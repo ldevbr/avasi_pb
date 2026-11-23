@@ -10,10 +10,10 @@ return [
         'user' => 'User',
         'entity' => 'Entity',
         'action' => 'Action',
-        'summary' => 'Summary',
         'changes' => 'Changes',
     ],
     'filters' => [
+        'period' => 'Period',
         'user' => 'User',
         'entity' => 'Entity type',
         'from' => 'From',

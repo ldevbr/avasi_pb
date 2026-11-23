@@ -78,6 +78,20 @@ class AuditLog extends Page implements HasTable
             ->all();
     }
 
+    /**
+     * Renders a single attribute value for the changes column: null as a dash,
+     * booleans as translated yes/no, arrays as JSON and the rest as a string.
+     */
+    protected static function formatChangeValue(mixed $value): string
+    {
+        return match (true) {
+            $value === null => '—',
+            is_bool($value) => __($value ? 'common.yes' : 'common.no'),
+            is_scalar($value) => (string) $value,
+            default => (string) json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        };
+    }
+
     public static function canAccess(): bool
     {
         return Auth::user()?->can('audit.view') ?? false;
@@ -103,9 +117,6 @@ class AuditLog extends Page implements HasTable
                 TextColumn::make('event')
                     ->label(fn (): string => __('audit.columns.action'))
                     ->formatStateUsing(fn (?string $state): string => self::eventLabels()[$state] ?? ($state ?? '—')),
-                TextColumn::make('description')
-                    ->label(fn (): string => __('audit.columns.summary'))
-                    ->wrap(),
                 TextColumn::make('changes')
                     ->label(fn (): string => __('audit.columns.changes'))
                     ->state(function (Activity $record): string {
@@ -117,7 +128,7 @@ class AuditLog extends Page implements HasTable
                         }
 
                         return collect($attributes)
-                            ->map(fn ($newValue, $field) => "{$field}: ".($old[$field] ?? '—').' → '.(is_scalar($newValue) ? $newValue : json_encode($newValue)))
+                            ->map(fn (mixed $newValue, string|int $field): string => "{$field}: ".self::formatChangeValue($old[$field] ?? null).' → '.self::formatChangeValue($newValue))
                             ->implode('; ');
                     })
                     ->wrap()
@@ -135,6 +146,7 @@ class AuditLog extends Page implements HasTable
                     ->label(fn (): string => __('audit.filters.entity'))
                     ->options(fn (): array => self::logNameLabels()),
                 Filter::make('period')
+                    ->label(fn (): string => __('audit.filters.period'))
                     ->schema([
                         DatePicker::make('from')->label(fn (): string => __('audit.filters.from')),
                         DatePicker::make('until')->label(fn (): string => __('audit.filters.until')),

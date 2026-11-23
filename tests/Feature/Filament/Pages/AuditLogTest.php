@@ -70,4 +70,38 @@ class AuditLogTest extends TestCase
             array_keys(AuditLog::eventLabels()),
         );
     }
+
+    public function test_changes_column_renders_array_values_without_error(): void
+    {
+        $this->actingAs($this->auditor());
+
+        $activity = new Activity;
+        $activity->log_name = 'settings';
+        $activity->event = 'updated';
+        $activity->description = 'updated';
+        $activity->attribute_changes = [
+            'attributes' => ['options' => ['a' => 1], 'enabled' => true, 'note' => null],
+            'old' => ['options' => ['a' => 0], 'enabled' => false],
+        ];
+        $activity->save();
+
+        Livewire::test(AuditLog::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$activity])
+            ->assertSee('options: {"a":0} → {"a":1}')
+            ->assertSee('enabled: '.__('common.no').' → '.__('common.yes'))
+            ->assertSee('note: — → —');
+    }
+
+    public function test_period_filter_label_is_translated(): void
+    {
+        $this->actingAs($this->auditor());
+        app()->setLocale('en');
+
+        $component = Livewire::test(AuditLog::class)->assertOk();
+
+        $label = $component->instance()->getTable()->getFilter('period')->getLabel();
+
+        $this->assertSame('Period', $label);
+    }
 }
