@@ -5,6 +5,7 @@ return [
     'title' => 'Arquivos',
     'trash_navigation' => 'Lixeira',
     'trash_title' => 'Lixeira de arquivos',
+    'default_name' => 'arquivo',
     'root' => 'Início',
     'empty' => [
         'heading' => 'Esta pasta está vazia.',

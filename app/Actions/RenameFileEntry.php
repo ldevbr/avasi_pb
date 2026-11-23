@@ -4,6 +4,7 @@ namespace App\Actions;
 
 use App\Models\FileEntry;
 use App\Models\User;
+use App\Support\FileEntryName;
 use App\Support\FileTypeRules;
 use App\Support\UniqueFileEntryName;
 use InvalidArgumentException;
@@ -15,7 +16,7 @@ class RenameFileEntry
 {
     public function handle(User $actor, FileEntry $entry, string $name): FileEntry
     {
-        $name = trim($name);
+        $name = FileEntryName::sanitize($name);
 
         if (! $entry->isFolder() && FileTypeRules::isBlocked($name)) {
             throw new InvalidArgumentException(__('files.errors.blocked_type'));

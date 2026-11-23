@@ -12,6 +12,7 @@ class FileTypeRules
     public const array BLOCKED_EXTENSIONS = [
         'php', 'phtml', 'phar', 'php3', 'php4', 'php5', 'php7', 'php8', 'phps', 'cgi', 'pl', 'py', 'rb',
         'sh', 'bash', 'bat', 'cmd', 'com', 'exe', 'msi', 'dll', 'jar', 'js', 'mjs', 'vbs', 'ps1', 'htaccess',
+        'scr', 'hta', 'wsf', 'vbe', 'jse', 'pif', 'cpl', 'reg', 'msp', 'lnk',
     ];
 
     /**

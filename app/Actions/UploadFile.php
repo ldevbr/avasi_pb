@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Enums\FileEntryType;
 use App\Models\FileEntry;
 use App\Models\User;
+use App\Support\FileEntryName;
 use App\Support\FileTypeRules;
 use App\Support\UniqueFileEntryName;
 use Illuminate\Http\UploadedFile;
@@ -18,7 +19,7 @@ class UploadFile
 {
     public function handle(User $actor, ?FileEntry $folder, UploadedFile $file): FileEntry
     {
-        $name = $this->displayName($file->getClientOriginalName());
+        $name = FileEntryName::sanitize(basename(str_replace('\\', '/', $file->getClientOriginalName())));
 
         if (FileTypeRules::isBlocked($name)) {
             throw new InvalidArgumentException(__('files.errors.blocked_type'));
@@ -44,28 +45,5 @@ class UploadFile
             ->withProperties(['name' => $entry->name, 'size' => $entry->size])->log('uploaded');
 
         return $entry;
-    }
-
-    /**
-     * Basename without control characters, trimmed to 255 characters while
-     * keeping the extension.
-     */
-    private function displayName(string $clientName): string
-    {
-        $name = basename(str_replace('\\', '/', $clientName));
-        $name = trim((string) preg_replace('/[\x00-\x1F\x7F]/u', '', $name));
-
-        if ($name === '') {
-            $name = 'arquivo';
-        }
-
-        if (mb_strlen($name) <= 255) {
-            return $name;
-        }
-
-        $extension = pathinfo($name, PATHINFO_EXTENSION);
-        $suffix = $extension === '' ? '' : '.'.$extension;
-
-        return mb_substr($name, 0, 255 - mb_strlen($suffix)).$suffix;
     }
 }

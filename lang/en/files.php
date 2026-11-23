@@ -5,6 +5,7 @@ return [
     'title' => 'Files',
     'trash_navigation' => 'Trash',
     'trash_title' => 'Files trash',
+    'default_name' => 'file',
     'root' => 'Home',
     'empty' => [
         'heading' => 'This folder is empty.',

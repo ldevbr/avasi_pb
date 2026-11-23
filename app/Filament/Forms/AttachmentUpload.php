@@ -3,7 +3,6 @@
 namespace App\Filament\Forms;
 
 use App\Support\FileTypeRules;
-use App\Support\MediaUrl;
 use Closure;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Illuminate\Support\Str;
@@ -47,7 +46,7 @@ class AttachmentUpload
                     'name' => $media->name,
                     'size' => $media->size,
                     'type' => $media->mime_type,
-                    'url' => Str::sanitizeUrl(MediaUrl::for($media)),
+                    'url' => Str::sanitizeUrl(route('media.open', ['media' => $media])),
                 ];
             });
     }

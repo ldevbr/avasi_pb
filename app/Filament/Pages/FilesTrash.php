@@ -69,7 +69,7 @@ class FilesTrash extends Page implements HasTable
                     ->formatStateUsing(fn (?int $state): string => $state === null ? '—' : Number::fileSize($state))
                     ->placeholder('—'),
                 TextColumn::make('creator.name')->label(fn (): string => __('files.columns.created_by'))->placeholder('—'),
-                TextColumn::make('deleted_at')->label(fn (): string => __('files.columns.deleted_at'))->dateTime('d/m/Y H:i'),
+                TextColumn::make('deleted_at')->label(fn (): string => __('files.columns.deleted_at'))->dateTime(fn (): string => __('common.datetime_format')),
             ])
             ->recordActions([
                 Action::make('restore')

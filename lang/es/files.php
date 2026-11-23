@@ -5,6 +5,7 @@ return [
     'title' => 'Archivos',
     'trash_navigation' => 'Papelera',
     'trash_title' => 'Papelera de archivos',
+    'default_name' => 'archivo',
     'root' => 'Inicio',
     'empty' => [
         'heading' => 'Esta carpeta está vacía.',

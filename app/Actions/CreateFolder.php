@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Enums\FileEntryType;
 use App\Models\FileEntry;
 use App\Models\User;
+use App\Support\FileEntryName;
 use App\Support\UniqueFileEntryName;
 
 /**
@@ -17,7 +18,7 @@ class CreateFolder
         $folder = FileEntry::query()->create([
             'parent_id' => $parent?->getKey(),
             'type' => FileEntryType::Folder,
-            'name' => UniqueFileEntryName::resolve($parent?->getKey(), trim($name), FileEntryType::Folder),
+            'name' => UniqueFileEntryName::resolve($parent?->getKey(), FileEntryName::sanitize($name), FileEntryType::Folder),
             'created_by' => $actor->getKey(),
         ]);
 

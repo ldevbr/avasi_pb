@@ -71,7 +71,17 @@ class Files extends Page implements HasTable
 
     public function currentFolder(): ?FileEntry
     {
-        return $this->folder === null ? null : FileEntry::query()->find($this->folder);
+        if ($this->folder === null) {
+            return null;
+        }
+
+        $folder = FileEntry::query()->where('type', 'folder')->find($this->folder);
+
+        if ($folder === null) {
+            $this->folder = null;
+        }
+
+        return $folder;
     }
 
     /**
@@ -151,14 +161,15 @@ class Files extends Page implements HasTable
         return $table
             ->query(fn (): Builder => FileEntry::query()
                 ->when(
-                    $this->folder === null,
+                    $this->currentFolder() === null,
                     fn (Builder $query) => $query->whereNull('parent_id'),
                     fn (Builder $query) => $query->where('parent_id', $this->folder),
                 )
+                ->with('media')
                 ->orderByDesc('type')
                 ->orderBy('name'))
             ->paginated([25, 50, 100])
-            ->recordAction(fn (FileEntry $record): ?string => $record->isFolder() ? 'open' : null)
+            ->recordUrl(fn (FileEntry $record): ?string => $record->isFolder() ? static::getUrl(['folder' => $record->getKey()]) : null)
             ->columns([
                 IconColumn::make('type')
                     ->label('')
@@ -171,12 +182,9 @@ class Files extends Page implements HasTable
                     ->placeholder('—'),
                 TextColumn::make('updated_at')
                     ->label(fn (): string => __('files.columns.updated_at'))
-                    ->dateTime('d/m/Y H:i'),
+                    ->dateTime(fn (): string => __('common.datetime_format')),
             ])
             ->recordActions([
-                Action::make('open')
-                    ->hidden()
-                    ->action(fn (FileEntry $record) => $this->folder = $record->getKey()),
                 Action::make('preview')
                     ->label(fn (): string => __('files.actions.preview'))
                     ->icon(Heroicon::OutlinedEye)
@@ -192,7 +200,7 @@ class Files extends Page implements HasTable
                     ->icon(Heroicon::OutlinedArrowDownTray)
                     ->visible(fn (FileEntry $record): bool => ! $record->isFolder() && $record->getFirstMedia('file') !== null)
                     ->authorize(fn (FileEntry $record): bool => Gate::allows('view', $record))
-                    ->url(fn (FileEntry $record): string => MediaUrl::for($record->getFirstMedia('file')), shouldOpenInNewTab: true),
+                    ->action(fn (FileEntry $record) => $this->redirect(MediaUrl::for($record->getFirstMedia('file')))),
                 Action::make('rename')
                     ->label(fn (): string => __('files.actions.rename'))
                     ->icon(Heroicon::OutlinedPencilSquare)

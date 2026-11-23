@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\FileEntry;
+use App\Support\FileEntryName;
 use App\Support\FileTypeRules;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -21,7 +22,7 @@ class ShowMediaController extends Controller
         Gate::authorize('view', $media->model);
 
         $inline = $request->integer('inline') === 1 && FileTypeRules::canPreviewInline($media->mime_type);
-        $name = $media->model instanceof FileEntry ? $media->model->name : $media->file_name;
+        $name = FileEntryName::sanitize($media->model instanceof FileEntry ? $media->model->name : $media->file_name);
         $disk = Storage::disk($media->disk);
         $path = $media->getPathRelativeToRoot();
 
