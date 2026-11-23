@@ -90,14 +90,10 @@ class UsersTable
                     ->visible(fn (User $record): bool => $record->is_active)
                     ->requiresConfirmation()
                     ->before(function (Action $action, User $record): void {
-                        if ($record->id === Auth::id()) {
-                            static::blockDeletion($action, __('users.lockout.self_deactivate'));
+                        $reason = $record->deactivationBlockReason(Auth::user());
 
-                            return;
-                        }
-
-                        if ($record->isLastActiveAdministrator()) {
-                            static::blockDeletion($action, __('users.lockout.last_administrator_deactivate'));
+                        if ($reason !== null) {
+                            static::haltWithNotification($action, __($reason));
                         }
                     })
                     ->action(function (User $record): void {
@@ -114,19 +110,19 @@ class UsersTable
                     ->modalDescription(fn (): string => __('users.actions.delete_description'))
                     ->before(function (Action $action, User $record): void {
                         if ($record->id === Auth::id()) {
-                            static::blockDeletion($action, __('users.delete_blocked.self'));
+                            static::haltWithNotification($action, __('users.delete_blocked.self'));
 
                             return;
                         }
 
                         if ($record->isLastActiveAdministrator()) {
-                            static::blockDeletion($action, __('users.delete_blocked.last_administrator'));
+                            static::haltWithNotification($action, __('users.delete_blocked.last_administrator'));
 
                             return;
                         }
 
                         if ($record->hasBlockingRelationsForDeletion()) {
-                            static::blockDeletion(
+                            static::haltWithNotification(
                                 $action,
                                 __('users.delete_blocked.has_relations_title'),
                                 __('users.delete_blocked.has_relations_body'),

@@ -382,4 +382,17 @@ class UserResourceTest extends TestCase
 
         $this->assertFalse($admin->fresh()->hasRole($role));
     }
+
+    public function test_edit_form_cannot_deactivate_the_acting_user(): void
+    {
+        $actor = $this->fullyPrivilegedUser();
+        $this->actingAs($actor);
+
+        Livewire::test(EditUser::class, ['record' => $actor->getRouteKey()])
+            ->fillForm(['is_active' => false])
+            ->call('save')
+            ->assertNotified(__('users.lockout.self_deactivate'));
+
+        $this->assertTrue($actor->fresh()->is_active);
+    }
 }

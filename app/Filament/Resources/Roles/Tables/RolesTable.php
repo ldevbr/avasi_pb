@@ -53,13 +53,13 @@ class RolesTable
             ->modalDescription(fn (): string => __('roles.resource.actions.delete_description'))
             ->before(function (Action $action, Role $record): void {
                 if ($record->isStructural()) {
-                    static::blockDeletion($action, __('roles.resource.delete_blocked.structural'));
+                    static::haltWithNotification($action, __('roles.resource.delete_blocked.structural'));
 
                     return;
                 }
 
                 if ($record->isInUseByAnyUser()) {
-                    static::blockDeletion(
+                    static::haltWithNotification(
                         $action,
                         __('roles.resource.delete_blocked.in_use_title'),
                         __('roles.resource.delete_blocked.in_use_body'),

@@ -13,7 +13,7 @@ use Filament\Notifications\Notification;
  */
 trait BlocksUnsafeDeletion
 {
-    protected static function blockDeletion(Action $action, string $title, ?string $body = null): void
+    protected static function haltWithNotification(Action $action, string $title, ?string $body = null): void
     {
         Notification::make()
             ->title($title)

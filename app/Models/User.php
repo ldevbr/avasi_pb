@@ -75,6 +75,24 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
+     * Translation key explaining why `$actor` may not deactivate this user,
+     * or null when deactivation is allowed. Single source of the rule for
+     * every deactivation path (table action and edit form).
+     */
+    public function deactivationBlockReason(?self $actor): ?string
+    {
+        if ($actor !== null && $this->is($actor)) {
+            return 'users.lockout.self_deactivate';
+        }
+
+        if ($this->isLastActiveAdministrator()) {
+            return 'users.lockout.last_administrator_deactivate';
+        }
+
+        return null;
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
