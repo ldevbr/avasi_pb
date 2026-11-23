@@ -2,7 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use App\Http\Middleware\ApplySystemSettings;
+use App\Http\Middleware\BlockDisabledPasswordReset;
+use App\Http\Middleware\EnforceMaintenanceMode;
 use App\Support\SystemSettingsReader;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -47,7 +50,8 @@ class PainelPanelProvider extends PanelProvider
             ->darkModeBrandLogo(fn (): ?string => app(SystemSettingsReader::class)->logoDarkUrl())
             ->favicon(fn (): ?string => app(SystemSettingsReader::class)->faviconUrl())
             ->colors(fn (): array => ['primary' => Color::hex(app(SystemSettingsReader::class)->primaryColor())])
-            ->login()
+            ->login(Login::class)
+            ->passwordReset()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
@@ -80,6 +84,30 @@ class PainelPanelProvider extends PanelProvider
                 PanelsRenderHook::SCRIPTS_AFTER,
                 fn (): string => Blade::render("@vite('resources/js/filament/painel/table-scroll-sync.js')"),
             )
+            ->renderHook(
+                PanelsRenderHook::BODY_START,
+                function (): string {
+                    $settings = app(SystemSettingsReader::class);
+
+                    return view('filament.partials.maintenance-banner', [
+                        'show' => $settings->maintenanceEnabled() && auth()->check(),
+                        'message' => $settings->maintenanceMessage(),
+                    ])->render();
+                },
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
+                function (): string {
+                    $settings = app(SystemSettingsReader::class);
+
+                    if (! $settings->maintenanceEnabled()) {
+                        return '';
+                    }
+
+                    return '<p class="text-center text-sm text-warning-600 dark:text-warning-400" role="alert">'
+                        .e(__('maintenance.notice').' '.$settings->maintenanceMessage()).'</p>';
+                },
+            )
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')
             ->sidebarFullyCollapsibleOnDesktop()
@@ -88,6 +116,7 @@ class PainelPanelProvider extends PanelProvider
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 ApplySystemSettings::class,
+                BlockDisabledPasswordReset::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
@@ -97,6 +126,7 @@ class PainelPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                EnforceMaintenanceMode::class,
             ])
             ->maxContentWidth(Width::Full);
     }
