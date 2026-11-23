@@ -18,5 +18,6 @@ return [
         'recipients' => 'Recipients',
     ],
     'audience' => ['all' => 'Everyone', 'roles' => 'Roles', 'users' => 'People'],
-    'notification' => ['view' => 'View announcement'],
+    'actions' => ['send' => 'Send'],
+    'notification' => ['view' => 'View announcement', 'sent' => 'Announcement sent'],
 ];

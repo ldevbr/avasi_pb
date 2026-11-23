@@ -38,7 +38,7 @@ class EditProfile extends BaseEditProfile
         return FileUpload::make('avatar_path')
             ->label(__('profile.avatar'))
             ->avatar()
-            ->image()
+            ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp', 'image/gif'])
             ->disk('s3-public')
             ->directory('avatars')
             ->visibility('public')

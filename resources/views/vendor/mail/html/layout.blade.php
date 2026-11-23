@@ -10,6 +10,7 @@
 <style>
 .button-primary { background-color: {{ $brandColor }} !important; border-color: {{ $brandColor }} !important; }
 .inner-body a, .content-cell a { color: {{ $brandColor }} !important; }
+.content-cell a.button, .inner-body a.button-primary { color: #ffffff !important; }
 </style>
 <style>
 @media only screen and (max-width: 600px) {

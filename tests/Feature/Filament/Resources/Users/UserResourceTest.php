@@ -345,7 +345,7 @@ class UserResourceTest extends TestCase
     {
         $role = Role::findOrCreate(Role::ADMINISTRATOR);
         $admin = User::factory()->create()->assignRole($role);
-        $this->actingAs($this->fullyPrivilegedUser());
+        $this->actingAs($admin);
 
         Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
             ->fillForm(['roles' => []])
@@ -358,7 +358,7 @@ class UserResourceTest extends TestCase
     public function test_edit_form_cannot_deactivate_the_last_active_administrator(): void
     {
         $admin = User::factory()->create()->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
-        $this->actingAs($this->fullyPrivilegedUser());
+        $this->actingAs(User::factory()->inactive()->create()->assignRole(Role::findOrCreate(Role::ADMINISTRATOR)));
 
         Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
             ->fillForm(['is_active' => false])
@@ -372,8 +372,7 @@ class UserResourceTest extends TestCase
     {
         $role = Role::findOrCreate(Role::ADMINISTRATOR);
         $admin = User::factory()->create()->assignRole($role);
-        User::factory()->create()->assignRole($role);
-        $this->actingAs($this->fullyPrivilegedUser());
+        $this->actingAs(User::factory()->create()->assignRole($role));
 
         Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
             ->fillForm(['roles' => []])
@@ -394,5 +393,25 @@ class UserResourceTest extends TestCase
             ->assertNotified(__('users.lockout.self_deactivate'));
 
         $this->assertTrue($actor->fresh()->is_active);
+    }
+
+    public function test_user_with_only_update_permission_cannot_change_another_users_password(): void
+    {
+        $this->actingAs($this->privilegedUser(['users.view', 'users.update']));
+        $target = User::factory()->create(['password' => 'senha-original-1']);
+
+        Livewire::test(EditUser::class, ['record' => $target->getRouteKey()])
+            ->fillForm(['name' => 'Outro Nome', 'password' => 'nova-senha-9999'])
+            ->call('save');
+
+        $this->assertTrue(Hash::check('senha-original-1', $target->fresh()->password));
+    }
+
+    public function test_user_with_only_update_permission_cannot_edit_an_administrator(): void
+    {
+        $this->actingAs($this->privilegedUser(['users.view', 'users.update']));
+        $admin = User::factory()->create()->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
+
+        Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])->assertForbidden();
     }
 }

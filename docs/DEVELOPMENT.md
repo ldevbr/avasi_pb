@@ -27,7 +27,7 @@ Ver `docs/ARCHITECTURE.md`. E-mails de desenvolvimento chegam ao Mailpit (http:/
 
 ## Comandos úteis
 * Front em desenvolvimento: `vendor/bin/sail npm run dev`.
-* Filas: o serviço `horizon` roda sozinho; painel em `/horizon` (acesso restrito).
+* Filas: o serviço `horizon` roda sozinho; painel em `/horizon` (acesso restrito). Depois de `horizon:terminate` ou de mudar o `.env`, pode ser preciso `vendor/bin/sail restart horizon`.
 * Chaves VAPID de Web Push: `vendor/bin/sail artisan webpush:vapid --write`.
 * Notificação de teste: `vendor/bin/sail artisan notifications:test usuario@exemplo.com --sync`.
 * Diagnóstico de notificações: `vendor/bin/sail artisan notifications:diagnose`.

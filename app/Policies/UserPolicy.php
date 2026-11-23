@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\Role;
 use App\Models\User;
 
 class UserPolicy
@@ -35,7 +36,8 @@ class UserPolicy
      */
     public function update(User $user, User $model): bool
     {
-        return $user->can('users.update');
+        return $user->can('users.update')
+            && (! $model->hasRole(Role::ADMINISTRATOR) || $user->hasRole(Role::ADMINISTRATOR));
     }
 
     /**

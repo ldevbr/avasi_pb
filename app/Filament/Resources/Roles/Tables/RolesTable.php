@@ -30,7 +30,7 @@ class RolesTable
                     ->badge(),
                 TextColumn::make('created_at')
                     ->label(fn (): string => __('roles.resource.fields.created_at'))
-                    ->dateTime()
+                    ->dateTime(fn (): string => __('common.datetime_format'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

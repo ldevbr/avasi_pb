@@ -132,7 +132,9 @@ class PainelPanelProvider extends PanelProvider
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 ApplySystemSettings::class,
-                BlockDisabledPasswordReset::class,
+            ])
+            ->middleware([BlockDisabledPasswordReset::class], isPersistent: true)
+            ->middleware([
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
@@ -143,7 +145,7 @@ class PainelPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
                 EnforceMaintenanceMode::class,
-            ])
+            ], isPersistent: true)
             ->maxContentWidth(Width::Full);
     }
 }

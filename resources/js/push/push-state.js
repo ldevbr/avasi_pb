@@ -1,6 +1,6 @@
 /**
  * Pure helpers of the "Notifications on this device" control (no DOM, no
- * browser globals) — tested by tests/js/push-notifications.test.js.
+ * browser globals).
  */
 
 /**

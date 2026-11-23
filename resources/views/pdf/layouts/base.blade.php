@@ -26,7 +26,7 @@
             <img src="{{ $logo }}" alt="{{ $settings->siteName() }}">
         @endif
         <div class="brand-name">{{ $settings->siteName() }}</div>
-        <div class="generated-at">{{ __('pdf.generated_at', ['date' => now($settings->timezone())->format('Y-m-d H:i')]) }}</div>
+        <div class="generated-at">{{ __('pdf.generated_at', ['date' => now($settings->timezone())->format(__('common.datetime_format'))]) }}</div>
     </div>
 
     @yield('content')

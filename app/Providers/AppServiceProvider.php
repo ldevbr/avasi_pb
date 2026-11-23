@@ -35,7 +35,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Permission::class, PermissionPolicy::class);
 
         Gate::before(function (User $user, string $ability): ?bool {
-            return $user->hasRole('Administrator') ? true : null;
+            return $user->hasRole(Role::ADMINISTRATOR) ? true : null;
         });
     }
 }

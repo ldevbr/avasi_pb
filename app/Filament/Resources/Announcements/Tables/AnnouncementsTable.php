@@ -40,7 +40,7 @@ class AnnouncementsTable
                     ->label(fn (): string => __('announcements.fields.sender')),
                 TextColumn::make('sent_at')
                     ->label(fn (): string => __('announcements.fields.sent_at'))
-                    ->dateTime()
+                    ->dateTime(fn (): string => __('common.datetime_format'))
                     ->sortable(),
             ])
             ->recordActions([

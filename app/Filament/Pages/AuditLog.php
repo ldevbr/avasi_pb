@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Actions\SaveSystemSettings;
 use App\Models\User;
 use App\Settings\SystemSettings;
+use App\Support\SystemSettingsReader;
 use BackedEnum;
 use Filament\Forms\Components\DatePicker;
 use Filament\Pages\Page;
@@ -17,6 +18,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Activitylog\Models\Activity;
 
@@ -118,7 +120,7 @@ class AuditLog extends Page implements HasTable
             ->columns([
                 TextColumn::make('created_at')
                     ->label(fn (): string => __('audit.columns.date'))
-                    ->dateTime('d/m/Y H:i')
+                    ->dateTime(fn (): string => __('common.datetime_format'))
                     ->sortable(),
                 TextColumn::make('causer.name')
                     ->label(fn (): string => __('audit.columns.user'))
@@ -166,9 +168,13 @@ class AuditLog extends Page implements HasTable
                         DatePicker::make('from')->label(fn (): string => __('audit.filters.from')),
                         DatePicker::make('until')->label(fn (): string => __('audit.filters.until')),
                     ])
-                    ->query(fn (Builder $query, array $data): Builder => $query
-                        ->when($data['from'] ?? null, fn (Builder $query, $date) => $query->whereDate('created_at', '>=', $date))
-                        ->when($data['until'] ?? null, fn (Builder $query, $date) => $query->whereDate('created_at', '<=', $date))),
+                    ->query(function (Builder $query, array $data): Builder {
+                        $timezone = app(SystemSettingsReader::class)->timezone();
+
+                        return $query
+                            ->when($data['from'] ?? null, fn (Builder $query, $date) => $query->where('created_at', '>=', Carbon::parse($date, $timezone)->startOfDay()->utc()))
+                            ->when($data['until'] ?? null, fn (Builder $query, $date) => $query->where('created_at', '<=', Carbon::parse($date, $timezone)->endOfDay()->utc()));
+                    }),
             ])
             ->emptyStateHeading(fn (): string => __('audit.empty.heading'))
             ->emptyStateDescription(fn (): string => __('audit.empty.description'));

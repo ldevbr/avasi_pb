@@ -25,6 +25,7 @@ class AnnouncementForm
             RichEditor::make('body')
                 ->label(fn (): string => __('announcements.fields.body'))
                 ->required()
+                ->disableToolbarButtons(['attachFiles'])
                 ->columnSpanFull(),
             Select::make('audience_type')
                 ->label(fn (): string => __('announcements.fields.audience'))

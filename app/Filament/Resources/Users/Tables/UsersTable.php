@@ -41,12 +41,12 @@ class UsersTable
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->label(fn (): string => __('users.fields.created_at'))
-                    ->dateTime()
+                    ->dateTime(fn (): string => __('common.datetime_format'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
                     ->label(fn (): string => __('users.fields.updated_at'))
-                    ->dateTime()
+                    ->dateTime(fn (): string => __('common.datetime_format'))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

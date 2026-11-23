@@ -18,5 +18,6 @@ return [
         'recipients' => 'Destinatários',
     ],
     'audience' => ['all' => 'Todos', 'roles' => 'Perfis', 'users' => 'Pessoas'],
-    'notification' => ['view' => 'Ver comunicado'],
+    'actions' => ['send' => 'Enviar'],
+    'notification' => ['view' => 'Ver comunicado', 'sent' => 'Comunicado enviado'],
 ];

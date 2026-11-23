@@ -25,7 +25,7 @@ class RoleAndPermissionSeeder extends Seeder
             Permission::findOrCreate($name, 'web');
         }
 
-        Role::findOrCreate('Administrator', 'web')->syncPermissions(PermissionCatalog::names());
+        Role::findOrCreate(Role::ADMINISTRATOR, 'web')->syncPermissions(PermissionCatalog::names());
         Role::findOrCreate('User', 'web')->syncPermissions(['files.view']);
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();

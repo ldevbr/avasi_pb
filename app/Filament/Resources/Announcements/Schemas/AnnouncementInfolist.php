@@ -13,7 +13,7 @@ class AnnouncementInfolist
     {
         return $schema->components([
             TextEntry::make('title')->label(fn (): string => __('announcements.fields.title')),
-            TextEntry::make('sent_at')->label(fn (): string => __('announcements.fields.sent_at'))->dateTime(),
+            TextEntry::make('sent_at')->label(fn (): string => __('announcements.fields.sent_at'))->dateTime(fn (): string => __('common.datetime_format')),
             TextEntry::make('sender.name')->label(fn (): string => __('announcements.fields.sender')),
             TextEntry::make('audience_type')->label(fn (): string => __('announcements.fields.audience'))
                 ->formatStateUsing(fn ($state): string => $state->label()),

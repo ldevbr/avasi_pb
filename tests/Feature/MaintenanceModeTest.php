@@ -73,4 +73,24 @@ class MaintenanceModeTest extends TestCase
 
         $this->actingAs($admin)->get('/painel')->assertOk();
     }
+
+    public function test_maintenance_blocks_livewire_requests_of_a_user_without_bypass(): void
+    {
+        $user = User::factory()->create();
+        $user->givePermissionTo(Permission::findOrCreate('files.view'));
+        $this->actingAs($user);
+
+        $html = $this->get('/painel/arquivos')->assertOk()->getContent();
+        preg_match('/wire:snapshot="([^"]+)"/', $html, $matches);
+        $snapshot = html_entity_decode($matches[1]);
+
+        $this->maintenance(true);
+
+        $response = $this->postJson(route('default-livewire.update'), [
+            'components' => [['snapshot' => $snapshot, 'updates' => new \stdClass, 'calls' => [['path' => '', 'method' => '$refresh', 'params' => []]]]],
+        ], ['X-Livewire' => 'true']);
+
+        $this->assertNotSame(200, $response->getStatusCode());
+        $this->assertGuest();
+    }
 }
