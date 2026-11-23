@@ -1,0 +1,149 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Models\User;
+use BackedEnum;
+use Filament\Forms\Components\DatePicker;
+use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Concerns\InteractsWithTable;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
+use Spatie\Activitylog\Models\Activity;
+
+/**
+ * Read-only view of administrative changes recorded by
+ * spatie/laravel-activitylog.
+ */
+class AuditLog extends Page implements HasTable
+{
+    use InteractsWithTable;
+
+    protected string $view = 'filament.pages.audit-log';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'access';
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('audit.navigation');
+    }
+
+    public function getTitle(): string|Htmlable
+    {
+        return __('audit.title');
+    }
+
+    public function getSubheading(): string|Htmlable|null
+    {
+        return __('audit.subheading');
+    }
+
+    /**
+     * Translated labels for the `log_name` set by each model or action
+     * through the activity log.
+     *
+     * @return array<string, string>
+     */
+    public static function logNameLabels(): array
+    {
+        return collect(['user', 'role', 'permission', 'file', 'folder', 'announcement', 'settings'])
+            ->mapWithKeys(fn (string $name): array => [$name => __("audit.log_names.{$name}")])
+            ->all();
+    }
+
+    /**
+     * Translated labels for the activity `event` column.
+     *
+     * @return array<string, string>
+     */
+    public static function eventLabels(): array
+    {
+        return collect([
+            'created', 'updated', 'deleted', 'restored', 'activated', 'deactivated',
+            'uploaded', 'renamed', 'moved', 'sent', 'force-deleted',
+        ])
+            ->mapWithKeys(fn (string $event): array => [$event => __("audit.events.{$event}")])
+            ->all();
+    }
+
+    public static function canAccess(): bool
+    {
+        return Auth::user()?->can('audit.view') ?? false;
+    }
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->query(Activity::query()->with('causer'))
+            ->defaultSort('created_at', 'desc')
+            ->columns([
+                TextColumn::make('created_at')
+                    ->label(fn (): string => __('audit.columns.date'))
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
+                TextColumn::make('causer.name')
+                    ->label(fn (): string => __('audit.columns.user'))
+                    ->default(fn (): string => __('audit.system')),
+                TextColumn::make('log_name')
+                    ->label(fn (): string => __('audit.columns.entity'))
+                    ->formatStateUsing(fn (?string $state): string => self::logNameLabels()[$state] ?? ($state ?? '—'))
+                    ->badge(),
+                TextColumn::make('event')
+                    ->label(fn (): string => __('audit.columns.action'))
+                    ->formatStateUsing(fn (?string $state): string => self::eventLabels()[$state] ?? ($state ?? '—')),
+                TextColumn::make('description')
+                    ->label(fn (): string => __('audit.columns.summary'))
+                    ->wrap(),
+                TextColumn::make('changes')
+                    ->label(fn (): string => __('audit.columns.changes'))
+                    ->state(function (Activity $record): string {
+                        $attributes = $record->attribute_changes?->get('attributes') ?? [];
+                        $old = $record->attribute_changes?->get('old') ?? [];
+
+                        if ($attributes === []) {
+                            return '—';
+                        }
+
+                        return collect($attributes)
+                            ->map(fn ($newValue, $field) => "{$field}: ".($old[$field] ?? '—').' → '.(is_scalar($newValue) ? $newValue : json_encode($newValue)))
+                            ->implode('; ');
+                    })
+                    ->wrap()
+                    ->toggleable(),
+            ])
+            ->filters([
+                SelectFilter::make('causer_id')
+                    ->label(fn (): string => __('audit.filters.user'))
+                    ->options(fn () => User::query()->orderBy('name')->pluck('name', 'id'))
+                    ->query(fn (Builder $query, array $data): Builder => $query->when(
+                        $data['value'] ?? null,
+                        fn (Builder $query, $causerId) => $query->where('causer_id', $causerId)->where('causer_type', User::class),
+                    )),
+                SelectFilter::make('log_name')
+                    ->label(fn (): string => __('audit.filters.entity'))
+                    ->options(fn (): array => self::logNameLabels()),
+                Filter::make('period')
+                    ->schema([
+                        DatePicker::make('from')->label(fn (): string => __('audit.filters.from')),
+                        DatePicker::make('until')->label(fn (): string => __('audit.filters.until')),
+                    ])
+                    ->query(fn (Builder $query, array $data): Builder => $query
+                        ->when($data['from'] ?? null, fn (Builder $query, $date) => $query->whereDate('created_at', '>=', $date))
+                        ->when($data['until'] ?? null, fn (Builder $query, $date) => $query->whereDate('created_at', '<=', $date))),
+            ])
+            ->emptyStateHeading(fn (): string => __('audit.empty.heading'))
+            ->emptyStateDescription(fn (): string => __('audit.empty.description'));
+    }
+}

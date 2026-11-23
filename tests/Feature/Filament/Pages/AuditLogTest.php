@@ -1,0 +1,73 @@
+<?php
+
+namespace Tests\Feature\Filament\Pages;
+
+use App\Filament\Pages\AuditLog;
+use App\Models\Permission;
+use App\Models\User;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Livewire\Livewire;
+use Spatie\Activitylog\Models\Activity;
+use Tests\TestCase;
+
+class AuditLogTest extends TestCase
+{
+    use LazilyRefreshDatabase;
+
+    private function auditor(): User
+    {
+        $user = User::factory()->create();
+        $user->givePermissionTo(Permission::findOrCreate('audit.view'));
+
+        return $user;
+    }
+
+    public function test_requires_audit_view_permission(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(AuditLog::class)->assertForbidden();
+    }
+
+    public function test_lists_user_changes_with_translated_labels(): void
+    {
+        $auditor = $this->auditor();
+        $this->actingAs($auditor);
+
+        $target = User::factory()->create();
+        $target->update(['name' => 'Novo Nome']);
+
+        $activity = Activity::query()->where('log_name', 'user')->where('event', 'updated')->firstOrFail();
+
+        Livewire::test(AuditLog::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$activity])
+            ->assertSee(__('audit.log_names.user'))
+            ->assertSee(__('audit.events.updated'));
+    }
+
+    public function test_labels_follow_the_current_locale(): void
+    {
+        $this->actingAs($this->auditor());
+        app()->setLocale('en');
+
+        $this->assertSame('User', AuditLog::logNameLabels()['user']);
+        $this->assertSame('Created', AuditLog::eventLabels()['created']);
+
+        app()->setLocale('pt_BR');
+
+        $this->assertSame('Usuário', AuditLog::logNameLabels()['user']);
+    }
+
+    public function test_label_maps_cover_every_log_name_and_event(): void
+    {
+        $this->assertEqualsCanonicalizing(
+            ['user', 'role', 'permission', 'file', 'folder', 'announcement', 'settings'],
+            array_keys(AuditLog::logNameLabels()),
+        );
+        $this->assertEqualsCanonicalizing(
+            ['created', 'updated', 'deleted', 'restored', 'activated', 'deactivated', 'uploaded', 'renamed', 'moved', 'sent', 'force-deleted'],
+            array_keys(AuditLog::eventLabels()),
+        );
+    }
+}
