@@ -54,7 +54,8 @@ class User extends Authenticatable implements FilamentUser
         return Activity::query()
             ->where('causer_type', $this->getMorphClass())
             ->where('causer_id', $this->getKey())
-            ->exists();
+            ->exists()
+            || FileEntry::withTrashed()->where('created_by', $this->getKey())->exists();
     }
 
     /**
