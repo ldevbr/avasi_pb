@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Permission\Traits\HasRoles;
@@ -41,6 +42,19 @@ class User extends Authenticatable implements FilamentUser
     public function canAccessPanel(Panel $panel): bool
     {
         return (bool) $this->is_active;
+    }
+
+    /**
+     * Whether this user is referenced by records that make deleting it
+     * unsafe: today, the audit trail. Such users must be deactivated instead.
+     * Modules that introduce their own user references extend this check.
+     */
+    public function hasBlockingRelationsForDeletion(): bool
+    {
+        return Activity::query()
+            ->where('causer_type', $this->getMorphClass())
+            ->where('causer_id', $this->getKey())
+            ->exists();
     }
 
     /**

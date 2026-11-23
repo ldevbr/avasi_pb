@@ -125,4 +125,14 @@ return [
             'description' => 'Allows using the panel while the system is in maintenance mode.',
         ],
     ],
+    'resource' => [
+        'label' => 'Permission',
+        'plural' => 'Permissions',
+        'navigation' => 'Permissions',
+        'fields' => [
+            'permission' => 'Permission',
+            'module' => 'Module',
+            'roles' => 'Associated roles',
+        ],
+    ],
 ];

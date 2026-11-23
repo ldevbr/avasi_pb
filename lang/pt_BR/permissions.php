@@ -125,4 +125,14 @@ return [
             'description' => 'Permite usar o painel enquanto o sistema está em modo de manutenção.',
         ],
     ],
+    'resource' => [
+        'label' => 'Permissão',
+        'plural' => 'Permissões',
+        'navigation' => 'Permissões',
+        'fields' => [
+            'permission' => 'Permissão',
+            'module' => 'Módulo',
+            'roles' => 'Perfis associados',
+        ],
+    ],
 ];

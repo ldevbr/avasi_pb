@@ -125,4 +125,14 @@ return [
             'description' => 'Permite usar el panel mientras el sistema está en modo de mantenimiento.',
         ],
     ],
+    'resource' => [
+        'label' => 'Permiso',
+        'plural' => 'Permisos',
+        'navigation' => 'Permisos',
+        'fields' => [
+            'permission' => 'Permiso',
+            'module' => 'Módulo',
+            'roles' => 'Perfiles asociados',
+        ],
+    ],
 ];

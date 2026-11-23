@@ -115,6 +115,21 @@ final class PermissionCatalog
     }
 
     /**
+     * Translated label of the catalog group a permission belongs to, or an
+     * empty string when the permission is not part of the catalog.
+     */
+    public static function groupLabel(string $permission): string
+    {
+        foreach (self::STRUCTURE as $group => $permissions) {
+            if (in_array($permission, $permissions, true)) {
+                return __('permissions.groups.'.$group);
+            }
+        }
+
+        return '';
+    }
+
+    /**
      * Translated items indexed by permission name. Permission names contain
      * dots, so they cannot be addressed through nested translation keys.
      *
