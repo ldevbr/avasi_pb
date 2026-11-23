@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Single source of truth for every permission the kit knows about.
+ *
+ * Permission identifiers are technical (English); labels and descriptions
+ * are resolved through the translation files at call time, so they follow
+ * the locale of the current request. `RoleAndPermissionSeeder` creates its
+ * permissions from `names()`.
+ */
+final class PermissionCatalog
+{
+    /**
+     * Permission names grouped by catalog group key.
+     *
+     * @var array<string, list<string>>
+     */
+    private const STRUCTURE = [
+        'users' => [
+            'users.view',
+            'users.create',
+            'users.update',
+            'users.activate',
+            'users.deactivate',
+            'users.reset-password',
+            'users.manage-roles',
+            'users.delete',
+        ],
+        'roles' => [
+            'roles.view',
+            'roles.create',
+            'roles.update',
+            'roles.delete',
+            'roles.manage-permissions',
+        ],
+        'permissions' => [
+            'permissions.view',
+        ],
+        'audit' => [
+            'audit.view',
+        ],
+        'files' => [
+            'files.view',
+            'files.upload',
+            'files.update',
+            'files.manage-folders',
+            'files.delete',
+            'files.restore',
+            'files.force-delete',
+        ],
+        'announcements' => [
+            'announcements.view',
+            'announcements.send',
+        ],
+        'settings' => [
+            'settings.system.view',
+            'settings.system.update',
+        ],
+        'system' => [
+            'system.horizon',
+            'system.access-during-maintenance',
+        ],
+    ];
+
+    /**
+     * Groups with translated labels, each holding its translated permissions.
+     *
+     * @return array<string, array{label: string, permissions: array<string, array{label: string, description: string}>}>
+     */
+    public static function groups(): array
+    {
+        $groups = [];
+        $items = self::items();
+
+        foreach (self::STRUCTURE as $group => $permissions) {
+            $groups[$group] = [
+                'label' => __('permissions.groups.'.$group),
+                'permissions' => [],
+            ];
+
+            foreach ($permissions as $permission) {
+                $groups[$group]['permissions'][$permission] = [
+                    'label' => $items[$permission]['label'] ?? $permission,
+                    'description' => $items[$permission]['description'] ?? '',
+                ];
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
+     * Every permission name in the catalog.
+     *
+     * @return list<string>
+     */
+    public static function names(): array
+    {
+        return array_merge(...array_values(self::STRUCTURE));
+    }
+
+    /**
+     * Translated label for a permission, falling back to the raw name when
+     * the permission is not part of the catalog.
+     */
+    public static function label(string $permission): string
+    {
+        if (! in_array($permission, self::names(), true)) {
+            return $permission;
+        }
+
+        return self::items()[$permission]['label'] ?? $permission;
+    }
+
+    /**
+     * Translated items indexed by permission name. Permission names contain
+     * dots, so they cannot be addressed through nested translation keys.
+     *
+     * @return array<string, array{label: string, description: string}>
+     */
+    private static function items(): array
+    {
+        $items = __('permissions.items');
+
+        return is_array($items) ? $items : [];
+    }
+}

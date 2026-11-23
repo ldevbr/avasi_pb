@@ -7,4 +7,8 @@ return [
         'access' => 'Acceso',
         'settings' => 'Configuración',
     ],
+
+    'items' => [
+        'horizon' => 'Colas (Horizon)',
+    ],
 ];

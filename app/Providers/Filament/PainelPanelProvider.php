@@ -7,6 +7,7 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -48,6 +49,14 @@ class PainelPanelProvider extends PanelProvider
                 NavigationGroup::make()->label(fn (): string => __('navigation.groups.announcements')),
                 NavigationGroup::make()->label(fn (): string => __('navigation.groups.access')),
                 NavigationGroup::make()->label(fn (): string => __('navigation.groups.settings')),
+            ])
+            ->navigationItems([
+                NavigationItem::make()
+                    ->label(fn (): string => __('navigation.items.horizon'))
+                    ->group('settings')
+                    ->icon('heroicon-o-queue-list')
+                    ->url('/horizon', shouldOpenInNewTab: true)
+                    ->visible(fn (): bool => (bool) auth()->user()?->can('system.horizon')),
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
