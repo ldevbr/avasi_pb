@@ -1,0 +1,33 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/**/*';
+
+/**
+ * Missing from the Filament core build, which relies on x-cloak heavily:
+ * without it, x-cloak elements may flash before Alpine initializes.
+ */
+[x-cloak] {
+    display: none !important;
+}
+
+/**
+ * Extra horizontal scroll bar above wide tables. The element is rendered by
+ * the server (filament/partials/table-scroll-bar.blade.php); the spacer
+ * mirrors the scrollable content width and the script toggles display.
+ */
+.table-scroll-top {
+    display: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.table-scroll-top__spacer {
+    height: 1px;
+}
+
+.dark .table-scroll-top {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
