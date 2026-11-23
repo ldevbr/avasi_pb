@@ -1,0 +1,46 @@
+# Desenvolvimento
+
+Todos os comandos rodam via Sail (`vendor/bin/sail ...`).
+
+## Primeiro uso
+Em máquina limpa não existe `vendor/`; o primeiro `composer install` precisa de Docker:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php85-composer:latest composer install --ignore-platform-reqs
+```
+
+Depois:
+
+```bash
+cp .env.example .env
+vendor/bin/sail up -d
+vendor/bin/sail artisan key:generate
+vendor/bin/sail artisan migrate --seed
+vendor/bin/sail artisan webpush:vapid --write
+vendor/bin/sail npm install && vendor/bin/sail npm run build
+```
+
+App em http://localhost:8010. O usuário administrador é criado pelo `AdminUserSeeder` (veja o seeder). Buckets são criados automaticamente pelo `rustfs-init`.
+
+## Serviços e portas
+Ver `docs/ARCHITECTURE.md`. E-mails de desenvolvimento chegam ao Mailpit (http://localhost:8035); console do RustFS em http://localhost:9011.
+
+## Comandos úteis
+* Front em desenvolvimento: `vendor/bin/sail npm run dev`.
+* Filas: o serviço `horizon` roda sozinho; painel em `/horizon` (acesso restrito).
+* Chaves VAPID de Web Push: `vendor/bin/sail artisan webpush:vapid --write`.
+* Notificação de teste: `vendor/bin/sail artisan notifications:test usuario@exemplo.com --sync`.
+* Diagnóstico de notificações: `vendor/bin/sail artisan notifications:diagnose`.
+* Formatação: `vendor/bin/sail bin pint --dirty`.
+* Testes: `vendor/bin/sail artisan test --compact` (ou `--filter=Nome`).
+* Boost (agentes): `vendor/bin/sail artisan boost:install --guidelines --skills --mcp -n` após mudar `.ai/` ou `boost.json`.
+
+## Workflow
+* Leia `.ai/rules/index.md` antes de editar um arquivo.
+* Novos textos de interface: chaves nos três idiomas.
+* Novas permissões: `PermissionCatalog` + seeder.
+* Rode Pint e os testes afetados antes de commitar; suíte completa no fim.
+* `docs/superpowers/` e `.superpowers/` ficam fora do git.
+
+## Adaptando para um cliente
+Preencha `docs/PRODUCT.md`, `docs/DOMAIN.md`, `docs/UX.md` e a seção "Contexto do Projeto" em `.ai/guidelines/project.md`, depois rode o `boost:install` acima.
