@@ -45,10 +45,10 @@ class PainelPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->navigationGroups([
-                NavigationGroup::make()->label(fn (): string => __('navigation.groups.files')),
-                NavigationGroup::make()->label(fn (): string => __('navigation.groups.announcements')),
-                NavigationGroup::make()->label(fn (): string => __('navigation.groups.access')),
-                NavigationGroup::make()->label(fn (): string => __('navigation.groups.settings')),
+                'files' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.files')),
+                'announcements' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.announcements')),
+                'access' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.access')),
+                'settings' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.settings')),
             ])
             ->navigationItems([
                 NavigationItem::make()
