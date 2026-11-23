@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/filament/painel/theme.css',
                 'resources/js/filament/painel/table-scroll-sync.js',
+                'resources/js/filament/painel/push-notifications.js',
             ],
             refresh: true,
             fonts: [

@@ -2,11 +2,13 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Pages\Auth\Login;
 use App\Http\Middleware\ApplySystemSettings;
 use App\Http\Middleware\BlockDisabledPasswordReset;
 use App\Http\Middleware\EnforceMaintenanceMode;
 use App\Support\SystemSettingsReader;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -52,6 +54,8 @@ class PainelPanelProvider extends PanelProvider
             ->colors(fn (): array => ['primary' => Color::hex(app(SystemSettingsReader::class)->primaryColor())])
             ->login(Login::class)
             ->passwordReset()
+            ->profile(EditProfile::class)
+            ->multiFactorAuthentication([AppAuthentication::make()->recoverable()])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
@@ -83,6 +87,18 @@ class PainelPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::SCRIPTS_AFTER,
                 fn (): string => Blade::render("@vite('resources/js/filament/painel/table-scroll-sync.js')"),
+            )
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => view('filament.partials.web-app-head')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_PROFILE_AFTER,
+                fn (): string => view('filament.partials.push-notifications')->render(),
+            )
+            ->renderHook(
+                PanelsRenderHook::SCRIPTS_AFTER,
+                fn (): string => Blade::render("@vite('resources/js/filament/painel/push-notifications.js')"),
             )
             ->renderHook(
                 PanelsRenderHook::BODY_START,
