@@ -5,6 +5,7 @@ return [
     'title' => 'Audit log',
     'subheading' => 'History of administrative changes: users, roles, permissions, files, announcements and settings.',
     'system' => 'System',
+    'file_changed' => 'changed',
     'columns' => [
         'date' => 'Date/time',
         'user' => 'User',

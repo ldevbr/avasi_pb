@@ -9,6 +9,7 @@ return [
     ],
 
     'items' => [
+        'system' => 'System',
         'horizon' => 'Queues (Horizon)',
     ],
 ];

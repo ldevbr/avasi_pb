@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Middleware\ApplySystemSettings;
+use App\Support\SystemSettingsReader;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -11,6 +13,7 @@ use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Filament\Tables\View\TablesRenderHook;
 use Filament\View\PanelsRenderHook;
@@ -28,8 +31,9 @@ class PainelPanelProvider extends PanelProvider
     /**
      * Configure the admin panel.
      *
-     * Locale-dependent strings must stay inside closures: the panel is built
-     * once at boot, before the request locale is applied.
+     * Locale-dependent strings and system settings must stay inside
+     * closures: the panel is built once at boot, before the request locale
+     * and settings are applied by `ApplySystemSettings`.
      */
     public function panel(Panel $panel): Panel
     {
@@ -38,6 +42,11 @@ class PainelPanelProvider extends PanelProvider
             ->id('painel')
             ->path('painel')
             ->viteTheme('resources/css/filament/painel/theme.css')
+            ->brandName(fn (): string => app(SystemSettingsReader::class)->siteName())
+            ->brandLogo(fn (): ?string => app(SystemSettingsReader::class)->logoLightUrl())
+            ->darkModeBrandLogo(fn (): ?string => app(SystemSettingsReader::class)->logoDarkUrl())
+            ->favicon(fn (): ?string => app(SystemSettingsReader::class)->faviconUrl())
+            ->colors(fn (): array => ['primary' => Color::hex(app(SystemSettingsReader::class)->primaryColor())])
             ->login()
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -54,6 +63,7 @@ class PainelPanelProvider extends PanelProvider
                 NavigationItem::make()
                     ->label(fn (): string => __('navigation.items.horizon'))
                     ->group('settings')
+                    ->sort(2)
                     ->icon('heroicon-o-queue-list')
                     ->url('/horizon', shouldOpenInNewTab: true)
                     ->visible(fn (): bool => (bool) auth()->user()?->can('system.horizon')),
@@ -77,6 +87,7 @@ class PainelPanelProvider extends PanelProvider
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
+                ApplySystemSettings::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,

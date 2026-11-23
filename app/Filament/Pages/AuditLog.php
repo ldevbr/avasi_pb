@@ -2,7 +2,9 @@
 
 namespace App\Filament\Pages;
 
+use App\Actions\SaveSystemSettings;
 use App\Models\User;
+use App\Settings\SystemSettings;
 use BackedEnum;
 use Filament\Forms\Components\DatePicker;
 use Filament\Pages\Page;
@@ -92,6 +94,17 @@ class AuditLog extends Page implements HasTable
         };
     }
 
+    /**
+     * Whether a change is a settings file path recorded only as changed by
+     * `SaveSystemSettings`, without its old and new values.
+     */
+    protected static function isHiddenFileChange(Activity $record, string|int $field, mixed $value): bool
+    {
+        return $record->log_name === 'settings'
+            && in_array($field, SystemSettings::FILE_PROPERTIES, true)
+            && $value === SaveSystemSettings::FILE_CHANGED_MARKER;
+    }
+
     public static function canAccess(): bool
     {
         return Auth::user()?->can('audit.view') ?? false;
@@ -128,7 +141,9 @@ class AuditLog extends Page implements HasTable
                         }
 
                         return collect($attributes)
-                            ->map(fn (mixed $newValue, string|int $field): string => "{$field}: ".self::formatChangeValue($old[$field] ?? null).' → '.self::formatChangeValue($newValue))
+                            ->map(fn (mixed $newValue, string|int $field): string => self::isHiddenFileChange($record, $field, $newValue)
+                                ? "{$field}: ".__('audit.file_changed')
+                                : "{$field}: ".self::formatChangeValue($old[$field] ?? null).' → '.self::formatChangeValue($newValue))
                             ->implode('; ');
                     })
                     ->wrap()

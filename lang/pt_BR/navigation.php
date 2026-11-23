@@ -9,6 +9,7 @@ return [
     ],
 
     'items' => [
+        'system' => 'Sistema',
         'horizon' => 'Filas (Horizon)',
     ],
 ];

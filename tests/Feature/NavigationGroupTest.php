@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Permission;
 use App\Models\User;
+use App\Settings\SystemSettings;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -33,8 +34,7 @@ class NavigationGroupTest extends TestCase
 
     public function test_horizon_item_group_is_translated_in_english(): void
     {
-        config(['app.locale' => 'en']);
-        app()->setLocale('en');
+        app(SystemSettings::class)->fill(['locale' => 'en'])->save();
 
         $response = $this->actingAs($this->userWithHorizon())->get('/painel')->assertOk();
 

@@ -93,6 +93,26 @@ class AuditLogTest extends TestCase
             ->assertSee('note: — → —');
     }
 
+    public function test_settings_file_changes_render_as_translated_marker(): void
+    {
+        $this->actingAs($this->auditor());
+
+        $activity = new Activity;
+        $activity->log_name = 'settings';
+        $activity->event = 'updated';
+        $activity->description = 'updated';
+        $activity->attribute_changes = [
+            'attributes' => ['logo_light_path' => 'changed', 'site_name' => 'Acme'],
+            'old' => ['site_name' => 'Start Kit'],
+        ];
+        $activity->save();
+
+        Livewire::test(AuditLog::class)
+            ->assertOk()
+            ->assertSee('logo_light_path: '.__('audit.file_changed'))
+            ->assertSee('site_name: Start Kit → Acme');
+    }
+
     public function test_period_filter_label_is_translated(): void
     {
         $this->actingAs($this->auditor());

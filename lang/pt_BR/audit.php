@@ -5,6 +5,7 @@ return [
     'title' => 'Auditoria',
     'subheading' => 'Histórico de alterações administrativas: usuários, perfis, permissões, arquivos, avisos e configurações.',
     'system' => 'Sistema',
+    'file_changed' => 'alterado',
     'columns' => [
         'date' => 'Data/hora',
         'user' => 'Usuário',
