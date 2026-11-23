@@ -1,7 +1,9 @@
 <?php
 
 /**
- * Overrides of the Filament login page strings (merged over the package ones).
+ * Overrides Filament's pt_BR login wording ("Faça login"/"Login") to "Entrar".
+ *
+ * Merged over the package strings; only the keys listed here are replaced.
  */
 return [
     'title' => 'Entrar',
