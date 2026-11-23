@@ -152,7 +152,8 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             ->where('causer_type', $this->getMorphClass())
             ->where('causer_id', $this->getKey())
             ->exists()
-            || FileEntry::withTrashed()->where('created_by', $this->getKey())->exists();
+            || FileEntry::withTrashed()->where('created_by', $this->getKey())->exists()
+            || Announcement::where('sent_by', $this->getKey())->exists();
     }
 
     /**
