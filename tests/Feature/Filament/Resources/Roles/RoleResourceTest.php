@@ -214,4 +214,58 @@ class RoleResourceTest extends TestCase
         Livewire::test(ListRoles::class)
             ->assertActionHidden(TestAction::make('delete')->table($role));
     }
+
+    public function test_saving_a_role_without_manage_permissions_preserves_its_permissions(): void
+    {
+        $this->actingAs($this->privilegedUser(['roles.view', 'roles.update']));
+        $role = Role::findOrCreate('Editor');
+        $role->syncPermissions([Permission::findOrCreate('files.view'), Permission::findOrCreate('audit.view')]);
+
+        Livewire::test(EditRole::class, ['record' => $role->getRouteKey()])
+            ->fillForm(['name' => 'Editor Renamed'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $fresh = $role->fresh();
+        $this->assertSame('Editor Renamed', $fresh->name);
+        $this->assertTrue($fresh->hasPermissionTo('files.view'));
+        $this->assertTrue($fresh->hasPermissionTo('audit.view'));
+    }
+
+    public function test_creating_a_role_without_manage_permissions_creates_it_without_permissions(): void
+    {
+        $this->actingAs($this->privilegedUser(['roles.view', 'roles.create']));
+
+        Livewire::test(CreateRole::class)
+            ->fillForm(['name' => 'Bare'])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $this->assertCount(0, Role::findByName('Bare')->permissions);
+    }
+
+    public function test_structural_role_name_is_disabled_and_cannot_be_changed_even_when_tampered(): void
+    {
+        $this->actingAs($this->privilegedUser(['roles.view', 'roles.update']));
+
+        foreach (Role::STRUCTURAL_NAMES as $name) {
+            $role = Role::findOrCreate($name);
+
+            Livewire::test(EditRole::class, ['record' => $role->getRouteKey()])
+                ->assertFormFieldIsDisabled('name')
+                ->set('data.name', 'Hacked')
+                ->call('save');
+
+            $this->assertSame($name, $role->fresh()->name);
+        }
+    }
+
+    public function test_custom_role_name_is_editable(): void
+    {
+        $this->actingAs($this->privilegedUser(['roles.view', 'roles.update']));
+        $role = Role::findOrCreate('CustomRole');
+
+        Livewire::test(EditRole::class, ['record' => $role->getRouteKey()])
+            ->assertFormFieldIsEnabled('name');
+    }
 }

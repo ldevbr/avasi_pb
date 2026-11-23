@@ -303,4 +303,83 @@ class UserResourceTest extends TestCase
         Livewire::test(ListUsers::class)
             ->assertSee(__('roles.names.Administrator'));
     }
+
+    public function test_a_user_cannot_deactivate_themselves(): void
+    {
+        $admin = $this->fullyPrivilegedUser();
+        $this->actingAs($admin);
+
+        Livewire::test(ListUsers::class)
+            ->callAction(TestAction::make('deactivate')->table($admin))
+            ->assertNotified(__('users.lockout.self_deactivate'));
+
+        $this->assertTrue($admin->fresh()->is_active);
+    }
+
+    public function test_the_last_active_administrator_cannot_be_deactivated(): void
+    {
+        $admin = User::factory()->create()->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
+        $this->actingAs($this->fullyPrivilegedUser());
+
+        Livewire::test(ListUsers::class)
+            ->callAction(TestAction::make('deactivate')->table($admin))
+            ->assertNotified(__('users.lockout.last_administrator_deactivate'));
+
+        $this->assertTrue($admin->fresh()->is_active);
+    }
+
+    public function test_an_administrator_can_be_deactivated_when_another_active_one_exists(): void
+    {
+        $role = Role::findOrCreate(Role::ADMINISTRATOR);
+        $admin = User::factory()->create()->assignRole($role);
+        User::factory()->create()->assignRole($role);
+        $this->actingAs($this->fullyPrivilegedUser());
+
+        Livewire::test(ListUsers::class)
+            ->callAction(TestAction::make('deactivate')->table($admin));
+
+        $this->assertFalse($admin->fresh()->is_active);
+    }
+
+    public function test_administrator_role_cannot_be_removed_from_the_last_active_administrator(): void
+    {
+        $role = Role::findOrCreate(Role::ADMINISTRATOR);
+        $admin = User::factory()->create()->assignRole($role);
+        $this->actingAs($this->fullyPrivilegedUser());
+
+        Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
+            ->fillForm(['roles' => []])
+            ->call('save')
+            ->assertNotified(__('users.lockout.last_administrator_role'));
+
+        $this->assertTrue($admin->fresh()->hasRole($role));
+    }
+
+    public function test_edit_form_cannot_deactivate_the_last_active_administrator(): void
+    {
+        $admin = User::factory()->create()->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
+        $this->actingAs($this->fullyPrivilegedUser());
+
+        Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
+            ->fillForm(['is_active' => false])
+            ->call('save')
+            ->assertNotified(__('users.lockout.last_administrator_deactivate'));
+
+        $this->assertTrue($admin->fresh()->is_active);
+    }
+
+    public function test_administrator_role_can_be_removed_when_another_active_administrator_exists(): void
+    {
+        $role = Role::findOrCreate(Role::ADMINISTRATOR);
+        $admin = User::factory()->create()->assignRole($role);
+        User::factory()->create()->assignRole($role);
+        $this->actingAs($this->fullyPrivilegedUser());
+
+        Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])
+            ->fillForm(['roles' => []])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertFalse($admin->fresh()->hasRole($role));
+    }
 }

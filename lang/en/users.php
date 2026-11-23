@@ -44,4 +44,9 @@ return [
         'has_relations_title' => 'This record cannot be deleted because it has related information.',
         'has_relations_body' => 'There is activity history or records linked to this user. Deactivate the user instead of deleting it.',
     ],
+    'lockout' => [
+        'self_deactivate' => 'You cannot deactivate your own user.',
+        'last_administrator_deactivate' => 'This user cannot be deactivated because it is the only active Administrator in the system.',
+        'last_administrator_role' => 'The Administrator role cannot be removed from the only active Administrator in the system.',
+    ],
 ];

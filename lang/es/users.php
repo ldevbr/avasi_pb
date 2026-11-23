@@ -44,4 +44,9 @@ return [
         'has_relations_title' => 'Este registro no se puede eliminar porque tiene información relacionada.',
         'has_relations_body' => 'Existe historial de actividad o registros vinculados a este usuario. Desactive el usuario en lugar de eliminarlo.',
     ],
+    'lockout' => [
+        'self_deactivate' => 'No puede desactivar su propio usuario.',
+        'last_administrator_deactivate' => 'Este usuario no se puede desactivar porque es el único Administrador activo del sistema.',
+        'last_administrator_role' => 'El perfil Administrador no se puede quitar al único Administrador activo del sistema.',
+    ],
 ];

@@ -58,6 +58,23 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
+     * Whether this user holds the Administrator role and no other active
+     * Administrator exists. Deactivating, deleting or stripping the role from
+     * such a user would lock everyone out of the panel.
+     */
+    public function isLastActiveAdministrator(): bool
+    {
+        if (! $this->hasRole(Role::ADMINISTRATOR)) {
+            return false;
+        }
+
+        return ! static::role(Role::ADMINISTRATOR)
+            ->where('is_active', true)
+            ->whereKeyNot($this->getKey())
+            ->exists();
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

@@ -22,7 +22,8 @@ class RoleForm
                     ->label(fn (): string => __('roles.resource.fields.name'))
                     ->required()
                     ->maxLength(255)
-                    ->unique(ignoreRecord: true),
+                    ->unique(ignoreRecord: true)
+                    ->disabled(fn (?Role $record): bool => $record?->isStructural() ?? false),
                 Hidden::make('guard_name')
                     ->default('web'),
                 ...static::permissionSections(),

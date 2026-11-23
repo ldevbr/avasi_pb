@@ -16,13 +16,18 @@ class Role extends SpatieRole
     use LogsActivity;
 
     /**
+     * Name of the role that `Gate::before` grants full access.
+     */
+    public const ADMINISTRATOR = 'Administrator';
+
+    /**
      * Roles the whole authorization model depends on (`Gate::before` grants
      * full access based on the `Administrator` name). They can never be
      * deleted through the admin interface.
      *
      * @var list<string>
      */
-    public const STRUCTURAL_NAMES = ['Administrator', 'User'];
+    public const STRUCTURAL_NAMES = [self::ADMINISTRATOR, 'User'];
 
     /**
      * Translated display name for a role name.

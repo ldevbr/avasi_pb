@@ -89,6 +89,17 @@ class UsersTable
                     ->authorize('deactivate')
                     ->visible(fn (User $record): bool => $record->is_active)
                     ->requiresConfirmation()
+                    ->before(function (Action $action, User $record): void {
+                        if ($record->id === Auth::id()) {
+                            static::blockDeletion($action, __('users.lockout.self_deactivate'));
+
+                            return;
+                        }
+
+                        if ($record->isLastActiveAdministrator()) {
+                            static::blockDeletion($action, __('users.lockout.last_administrator_deactivate'));
+                        }
+                    })
                     ->action(function (User $record): void {
                         $record->update(['is_active' => false]);
 
@@ -108,7 +119,7 @@ class UsersTable
                             return;
                         }
 
-                        if ($record->hasRole('Administrator') && User::role('Administrator')->count() <= 1) {
+                        if ($record->isLastActiveAdministrator()) {
                             static::blockDeletion($action, __('users.delete_blocked.last_administrator'));
 
                             return;

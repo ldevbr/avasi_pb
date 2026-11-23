@@ -13,13 +13,19 @@ class EditRole extends EditRecord
     protected static string $resource = RoleResource::class;
 
     /**
-     * @var array<int, string>
+     * @var array<int, string>|null
      */
-    protected array $pendingPermissionNames = [];
+    protected ?array $pendingPermissionNames = null;
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $this->pendingPermissionNames = RoleForm::flattenPermissionGroups($data['permission_groups'] ?? []);
+        if ($this->record->isStructural()) {
+            unset($data['name']);
+        }
+
+        $this->pendingPermissionNames = array_key_exists('permission_groups', $data)
+            ? RoleForm::flattenPermissionGroups($data['permission_groups'])
+            : null;
 
         unset($data['permission_groups']);
 
@@ -28,7 +34,9 @@ class EditRole extends EditRecord
 
     protected function afterSave(): void
     {
-        $this->record->syncPermissions($this->pendingPermissionNames);
+        if ($this->pendingPermissionNames !== null) {
+            $this->record->syncPermissions($this->pendingPermissionNames);
+        }
     }
 
     protected function getHeaderActions(): array
