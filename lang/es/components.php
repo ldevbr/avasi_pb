@@ -153,6 +153,10 @@ return [
         'form' => 'Elige un formulario de este sitio.',
     ],
     'samples' => [
+        'section_subtitle' => 'Una frase breve que complementa el título.',
+        'list_lines' => 'Primer elemento
+Segundo elemento
+Tercer elemento',
         'brand' => 'Tu marca',
         'nav_button' => 'Contáctanos',
         'badge' => 'Novedad',

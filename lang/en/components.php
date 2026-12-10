@@ -153,6 +153,10 @@ return [
         'form' => 'Choose a form of this site.',
     ],
     'samples' => [
+        'section_subtitle' => 'A short line that complements the title.',
+        'list_lines' => 'First item
+Second item
+Third item',
         'brand' => 'Your brand',
         'nav_button' => 'Contact us',
         'badge' => 'New',
