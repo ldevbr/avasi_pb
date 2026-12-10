@@ -20,6 +20,7 @@ use App\Support\CurrentAccount;
 use App\Support\SystemSettingsReader;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
@@ -61,6 +62,9 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        // Anonymous Blade components of the block views: <x-pb::button>.
+        Blade::anonymousComponentPath(resource_path('views/page-builder/ui'), 'pb');
 
         RateLimiter::for('pb-forms', fn (Request $request): Limit => Limit::perMinute(10)->by($request->ip().'|'.$request->route('form')));
 

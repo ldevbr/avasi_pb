@@ -46,6 +46,7 @@ return [
         'capture' => 'Capture',
     ],
     'fields' => [
+        'background_image' => 'Background image',
         'brand' => 'Brand',
         'logo' => 'Logo',
         'button' => 'Button',
@@ -97,6 +98,7 @@ return [
         'layout_inline' => 'Fields in a row',
     ],
     'elements' => [
+        'background_image' => 'Background image',
         'logo' => 'Image logo',
         'button' => 'Button',
         'badge' => 'Badge above the title',
