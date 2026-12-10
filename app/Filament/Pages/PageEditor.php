@@ -242,6 +242,7 @@ class PageEditor extends Page
                 'category' => $component->category,
                 'tags' => $component->tagLabels(),
                 'preview' => route('components.preview', ['component' => $component->key, 'site' => $this->page()->site_id]),
+                'thumbnail' => $component->thumbnailUrl(),
             ])->values()->all(),
             'saved' => $saved->map(fn (SavedBlock $block): array => [
                 'id' => $block->id,
@@ -250,6 +251,7 @@ class PageEditor extends Page
                 'category' => 'saved',
                 'tags' => [$registry->get($block->component)->label()],
                 'preview' => route('components.preview', ['component' => $block->component, 'site' => $this->page()->site_id]),
+                'thumbnail' => null,
             ])->values()->all(),
         ];
     }

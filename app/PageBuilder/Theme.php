@@ -82,6 +82,26 @@ final readonly class Theme
     }
 
     /**
+     * Grays and one generic blue accent: the theme of the store screenshots,
+     * so every thumbnail looks the same whatever the original colors were.
+     */
+    public static function neutral(): self
+    {
+        return self::fromArray([
+            'colors' => [
+                'primary' => '#2563EB',
+                'on-primary' => '#FFFFFF',
+                'secondary' => '#71717A',
+                'bg' => '#FFFFFF',
+                'surface' => '#F4F4F5',
+                'text' => '#18181B',
+                'muted' => '#52525B',
+                'border' => '#E4E4E7',
+            ],
+        ]);
+    }
+
+    /**
      * Theme from stored tokens; anything missing or invalid uses the default.
      *
      * @param  array<string, mixed>|null  $tokens

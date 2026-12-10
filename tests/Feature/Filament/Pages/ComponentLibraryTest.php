@@ -12,12 +12,14 @@ use App\PageBuilder\ComponentRegistry;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
+use Tests\Concerns\MakesComponentFixtures;
 use Tests\TestCase;
 
 class ComponentLibraryTest extends TestCase
 {
-    use LazilyRefreshDatabase;
+    use LazilyRefreshDatabase, MakesComponentFixtures;
 
     private function actingAsCustomer(): User
     {
@@ -62,5 +64,39 @@ class ComponentLibraryTest extends TestCase
         $admin->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
 
         $this->actingAs($admin)->get(ComponentLibrary::getUrl())->assertForbidden();
+    }
+
+    public function test_store_uses_the_screenshot_of_a_component_that_has_one(): void
+    {
+        $this->actingAsCustomer();
+        $this->useComponentFixtures();
+        $folder = $this->makeComponent('hero.shot');
+        $this->makeComponent('hero.live');
+        File::put("{$folder}/thumbnail.png", self::png());
+
+        $catalog = collect(Livewire::test(ComponentLibrary::class)->instance()->catalog()['components'])->keyBy('key');
+
+        $this->assertNull($catalog['hero.live']['thumbnail']);
+        $this->get($catalog['hero.shot']['thumbnail'])
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+    }
+
+    public function test_thumbnail_of_a_component_in_review_is_not_served(): void
+    {
+        $this->actingAsCustomer();
+        $this->useComponentFixtures();
+        $folder = $this->makeComponent('hero.generated', ['status' => 'review']);
+        File::put("{$folder}/thumbnail.png", self::png());
+
+        $this->get(route('components.thumbnail', ['component' => 'hero.generated', 'device' => 'desktop']))->assertNotFound();
+    }
+
+    private static function png(): string
+    {
+        ob_start();
+        imagepng(imagecreatetruecolor(4, 4));
+
+        return (string) ob_get_clean();
     }
 }

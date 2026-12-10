@@ -54,12 +54,27 @@ final class PageRenderer
      */
     public function renderDocument(Site $site, ?Page $page, array $blocks, RenderContext $context, bool $noindex = false, ?string $selectedBlockId = null): string
     {
-        $body = $this->renderBlocks($blocks, $context);
+        return $this->document($site, $page, $this->renderBlocks($blocks, $context), $context, $site->theme(), $noindex, $selectedBlockId);
+    }
 
+    /**
+     * A document with one block of `$component` and its default content on
+     * `$theme`. Unlike `renderDocument()` it also renders components in
+     * review (signed screenshots of the component operator).
+     */
+    public function renderComponentDocument(ComponentDefinition $component, Site $site, RenderContext $context, Theme $theme): string
+    {
+        $body = $this->renderBlock($component, BlockData::create($component), $context);
+
+        return $this->document($site, null, $body, $context, $theme, noindex: true);
+    }
+
+    private function document(Site $site, ?Page $page, string $body, RenderContext $context, Theme $theme, bool $noindex = false, ?string $selectedBlockId = null): string
+    {
         return view('page-builder.document', [
             'site' => $site,
             'page' => $page,
-            'theme' => $site->theme(),
+            'theme' => $theme,
             'body' => $body,
             'formsScript' => $context->usesForms() && ! $context->editor,
             'noindex' => $noindex || ($page?->noindex ?? false),

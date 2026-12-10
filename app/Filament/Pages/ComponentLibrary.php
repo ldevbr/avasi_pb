@@ -72,6 +72,7 @@ class ComponentLibrary extends Page
                 'category' => $component->category,
                 'tags' => $component->tagLabels(),
                 'preview' => route('components.preview', ['component' => $component->key]),
+                'thumbnail' => $component->thumbnailUrl(),
             ])->values()->all(),
             'saved' => $saved->map(fn (SavedBlock $block): array => [
                 'id' => $block->id,
@@ -80,6 +81,7 @@ class ComponentLibrary extends Page
                 'category' => 'saved',
                 'tags' => [$registry->get($block->component)->label()],
                 'preview' => route('components.preview', ['component' => $block->component]),
+                'thumbnail' => null,
             ])->values()->all(),
         ];
     }

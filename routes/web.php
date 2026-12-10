@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ComponentPreviewController;
+use App\Http\Controllers\ComponentSnapshotController;
+use App\Http\Controllers\ComponentThumbnailController;
 use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\OpenMediaController;
 use App\Http\Controllers\PagePreviewController;
@@ -38,7 +40,20 @@ Route::domain(PlatformHosts::panelHost())->group(function (): void {
         Route::get('/painel/componentes/{component}/previa', ComponentPreviewController::class)
             ->where('component', '[a-z0-9-]+\.[a-z0-9-]+')
             ->name('components.preview');
+        Route::get('/painel/componentes/{component}/miniatura/{device}', ComponentThumbnailController::class)
+            ->where(['component' => '[a-z0-9-]+\.[a-z0-9-]+', 'device' => 'desktop|mobile'])
+            ->name('components.thumbnail');
     });
+
+    /*
+     * Neutral preview screenshotted by the component operator: signed links
+     * from `components:preview-urls`, without login or session.
+     */
+    Route::get('/painel/componentes/{component}/previa-neutra', ComponentSnapshotController::class)
+        ->where('component', '[a-z0-9-]+\.[a-z0-9-]+')
+        ->middleware('signed')
+        ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
+        ->name('components.snapshot');
 
     /*
      * Ploi calls this signed URL when a tenant certificate is issued. On the

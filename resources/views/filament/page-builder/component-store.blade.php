@@ -1,7 +1,8 @@
 {{--
     Component store. $catalog comes from storeCatalog(); $canAdd shows the
-    "Adicionar" buttons (editor). Opened with the window event
-    pb-open-store { mode: insert|replace, category? }.
+    "Adicionar" buttons (editor). Cards show the component screenshot
+    (thumbnail) when there is one, else a scaled live preview. Opened with
+    the window event pb-open-store { mode: insert|replace, category? }.
 --}}
 <div
     x-data="{
@@ -90,14 +91,19 @@
                 <template x-for="item in items" x-bind:key="(item.id ?? 'c') + '-' + item.key">
                     <div class="flex flex-col overflow-hidden rounded-xl ring-1 ring-gray-950/10 dark:ring-white/10">
                         <div class="relative h-40 overflow-hidden bg-gray-50 dark:bg-white/5">
-                            <iframe
-                                x-bind:src="item.preview"
-                                loading="lazy"
-                                tabindex="-1"
-                                aria-hidden="true"
-                                class="pointer-events-none absolute top-0 left-0 origin-top-left"
-                                style="width: 1280px; height: 640px; transform: scale(0.25);"
-                            ></iframe>
+                            <template x-if="item.thumbnail">
+                                <img x-bind:src="item.thumbnail" alt="" loading="lazy" class="absolute inset-0 size-full object-cover object-top">
+                            </template>
+                            <template x-if="! item.thumbnail">
+                                <iframe
+                                    x-bind:src="item.preview"
+                                    loading="lazy"
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute top-0 left-0 origin-top-left"
+                                    style="width: 1280px; height: 640px; transform: scale(0.25);"
+                                ></iframe>
+                            </template>
                         </div>
                         <div class="flex flex-1 flex-col gap-2 p-3">
                             <p class="text-sm font-semibold text-gray-950 dark:text-white" x-text="item.label"></p>
