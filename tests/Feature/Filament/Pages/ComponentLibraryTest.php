@@ -72,14 +72,14 @@ class ComponentLibraryTest extends TestCase
         $this->useComponentFixtures();
         $folder = $this->makeComponent('hero.shot');
         $this->makeComponent('hero.live');
-        File::put("{$folder}/thumbnail.png", self::png());
+        File::put("{$folder}/thumbnail.webp", self::webp());
 
         $catalog = collect(Livewire::test(ComponentLibrary::class)->instance()->catalog()['components'])->keyBy('key');
 
         $this->assertNull($catalog['hero.live']['thumbnail']);
         $this->get($catalog['hero.shot']['thumbnail'])
             ->assertOk()
-            ->assertHeader('Content-Type', 'image/png');
+            ->assertHeader('Content-Type', 'image/webp');
     }
 
     public function test_local_option_lists_components_in_review_with_the_review_flag(): void
@@ -100,15 +100,15 @@ class ComponentLibraryTest extends TestCase
         $this->actingAsCustomer();
         $this->useComponentFixtures();
         $folder = $this->makeComponent('hero.generated', ['status' => 'review']);
-        File::put("{$folder}/thumbnail.png", self::png());
+        File::put("{$folder}/thumbnail.webp", self::webp());
 
         $this->get(route('components.thumbnail', ['component' => 'hero.generated', 'device' => 'desktop']))->assertNotFound();
     }
 
-    private static function png(): string
+    private static function webp(): string
     {
         ob_start();
-        imagepng(imagecreatetruecolor(4, 4));
+        imagewebp(imagecreatetruecolor(4, 4));
 
         return (string) ob_get_clean();
     }

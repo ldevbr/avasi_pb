@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * The store thumbnail of a published component (`thumbnail.png` or
- * `thumbnail-mobile.png` in its folder). The URL carries the file date, so
+ * The store thumbnail of a published component (`thumbnail.webp` or
+ * `thumbnail-mobile.webp` in its folder). The URL carries the file date, so
  * the browser may keep it for a long time.
  */
 class ComponentThumbnailController extends Controller
@@ -23,7 +23,7 @@ class ComponentThumbnailController extends Controller
         abort_if($path === null, 404);
 
         return response()->file($path, [
-            'Content-Type' => 'image/png',
+            'Content-Type' => 'image/webp',
             'Cache-Control' => 'private, max-age=31536000, immutable',
         ]);
     }

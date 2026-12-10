@@ -16,7 +16,7 @@ use InvalidArgumentException;
  * - `status`: optional, `review` keeps a generated component out of the
  *   store until someone approves it (removes the line).
  *
- * The folder may also hold `thumbnail.png` and `thumbnail-mobile.png`,
+ * The folder may also hold `thumbnail.webp` and `thumbnail-mobile.webp`,
  * screenshots used by the store instead of a live preview.
  */
 final readonly class ComponentDefinition
@@ -30,7 +30,7 @@ final readonly class ComponentDefinition
      *
      * @var array<string, string>
      */
-    public const array THUMBNAILS = ['desktop' => 'thumbnail.png', 'mobile' => 'thumbnail-mobile.png'];
+    public const array THUMBNAILS = ['desktop' => 'thumbnail.webp', 'mobile' => 'thumbnail-mobile.webp'];
 
     /**
      * @param  list<string>  $tags
