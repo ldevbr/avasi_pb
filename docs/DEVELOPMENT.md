@@ -3,10 +3,16 @@
 Todos os comandos rodam via Sail (`vendor/bin/sail ...`).
 
 ## Primeiro uso
-Em máquina limpa não existe `vendor/`; o primeiro `composer install` precisa de Docker:
+O jeito rápido é o script, que só precisa de Docker. Ele faz todas as etapas abaixo, mais o `boost:install`, e pode rodar de novo a qualquer momento (por exemplo, depois de um `git pull`): pula o que já está feito e nunca sobrescreve o `.env`, a `APP_KEY` nem as chaves VAPID.
 
 ```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php85-composer:latest composer install --ignore-platform-reqs
+./install.sh
+```
+
+Passo a passo manual: em máquina limpa não existe `vendor/`; o primeiro `composer install` precisa de Docker. Não há imagem `laravelsail/php85-composer`; a de PHP 8.4 com `--ignore-platform-reqs` funciona:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php84-composer:latest composer install --ignore-platform-reqs
 ```
 
 Depois:

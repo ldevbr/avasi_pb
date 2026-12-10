@@ -4,6 +4,14 @@ Base Laravel 13 + Filament 5 para novos projetos: painel administrativo com usuÃ
 
 ## Primeiro uso
 
+Com Docker instalado, um comando sobe tudo (dependÃªncias, containers, banco, assets e diretrizes de IA):
+
+```bash
+./install.sh
+```
+
+Ou, passo a passo:
+
 ```bash
 cp .env.example .env
 vendor/bin/sail up -d

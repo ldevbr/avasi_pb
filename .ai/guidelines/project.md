@@ -6,7 +6,7 @@ Regras permanentes para agentes de IA neste repositório. Complementam as instru
 
 # 1. Contexto do Projeto
 
-> Preencher por cliente: uma ou duas frases sobre o que o sistema faz, quem usa e qual problema resolve.
+Plataforma SaaS de páginas de vendas (landing pages) multiconta: o cliente aponta o próprio domínio, monta páginas com componentes prontos (sem arrastar e soltar), testa variantes por A/B ou regras, captura leads com formulários com regras e mantém contextos tabelados (produto, concorrentes, criativos) para uso por IA. Hoje uma pessoa por conta; o painel do kit (usuários, papéis, sistema) é da equipe da plataforma.
 
 Antes de implementar funcionalidades relevantes, consulte somente a documentação necessária para a tarefa atual. Não carregue toda a documentação em toda tarefa.
 
