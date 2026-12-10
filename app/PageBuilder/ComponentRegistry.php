@@ -9,6 +9,10 @@ use InvalidArgumentException;
  * `resources/views/page-builder/components/{category}/{name}/schema.php`
  * (each folder also holds `view.blade.php`). Adding a component is adding
  * a folder: there is no class per component and no manual map.
+ *
+ * Components in review (`'status' => 'review'`) are left out of `all()`,
+ * `find()` and `get()`, so the store, the editor and the pages never use
+ * them; only the validation command and the signed neutral preview see them.
  */
 final class ComponentRegistry
 {
@@ -29,9 +33,29 @@ final class ComponentRegistry
     public function __construct(private readonly string $path) {}
 
     /**
+     * Folder that holds the `{category}/{name}` component folders.
+     */
+    public function path(): string
+    {
+        return $this->path;
+    }
+
+    /**
+     * Published components, in store order.
+     *
      * @return array<string, ComponentDefinition>
      */
     public function all(): array
+    {
+        return array_filter($this->allIncludingReview(), fn (ComponentDefinition $component): bool => ! $component->isInReview());
+    }
+
+    /**
+     * Every component, published or in review.
+     *
+     * @return array<string, ComponentDefinition>
+     */
+    public function allIncludingReview(): array
     {
         return $this->components ??= $this->discover();
     }
@@ -39,6 +63,11 @@ final class ComponentRegistry
     public function find(string $key): ?ComponentDefinition
     {
         return $this->all()[$key] ?? null;
+    }
+
+    public function findIncludingReview(string $key): ?ComponentDefinition
+    {
+        return $this->allIncludingReview()[$key] ?? null;
     }
 
     public function get(string $key): ComponentDefinition
@@ -78,7 +107,7 @@ final class ComponentRegistry
                 throw new InvalidArgumentException("Component schema [{$file}] must return an array.");
             }
 
-            $component = ComponentDefinition::fromSchema($category, $name, $schema);
+            $component = ComponentDefinition::fromSchema($category, $name, $schema, dirname($file));
             $components[$component->key] = $component;
         }
 

@@ -10,16 +10,18 @@ use App\PageBuilder\RenderContext;
 use App\Support\CurrentAccount;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Arr;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Concerns\MakesComponentFixtures;
 use Tests\TestCase;
 
 class ComponentRegistryTest extends TestCase
 {
-    use LazilyRefreshDatabase;
+    use LazilyRefreshDatabase, MakesComponentFixtures;
 
     /**
-     * Component keys read straight from the folders, so a folder without a
-     * valid schema still shows up here.
+     * Component keys read straight from the folders (also the ones in
+     * review), so a folder without a valid schema still shows up here.
      *
      * @return array<string, array{string}>
      */
@@ -39,7 +41,7 @@ class ComponentRegistryTest extends TestCase
     {
         $registry = app(ComponentRegistry::class);
 
-        $this->assertEqualsCanonicalizing(array_keys(self::componentKeys()), array_keys($registry->all()));
+        $this->assertEqualsCanonicalizing(array_keys(self::componentKeys()), array_keys($registry->allIncludingReview()));
         $this->assertSame('navigation.simple', array_key_first($registry->all()));
         $this->assertSame('footer.simple', array_key_last($registry->all()));
         $this->assertSame(3, $registry->categoryCounts()['hero']);
@@ -50,7 +52,7 @@ class ComponentRegistryTest extends TestCase
     {
         $site = Site::factory()->create();
         app(CurrentAccount::class)->set($site->account);
-        $component = app(ComponentRegistry::class)->get($key);
+        $component = app(ComponentRegistry::class)->findIncludingReview($key);
         $block = BlockData::create($component);
 
         $validated = BlockData::validate($component, $block, $site);
@@ -66,7 +68,7 @@ class ComponentRegistryTest extends TestCase
     {
         [$category, $name] = explode('.', $key);
         $schema = require resource_path("views/page-builder/components/{$category}/{$name}/schema.php");
-        $keys = array_filter(Arr::flatten($schema), fn (mixed $value): bool => is_string($value) && str_starts_with($value, 'components.'));
+        $keys = array_filter(Arr::flatten($schema), fn (mixed $value): bool => is_string($value) && preg_match('/^components(-generated)?\./', $value) === 1);
         $missing = [];
 
         foreach (['pt_BR', 'en', 'es'] as $locale) {
@@ -78,5 +80,29 @@ class ComponentRegistryTest extends TestCase
         }
 
         $this->assertSame([], $missing);
+    }
+
+    public function test_components_in_review_stay_out_of_the_store_and_the_editor(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeComponent('hero.approved');
+        $this->makeComponent('hero.generated', ['status' => 'review']);
+        $registry = app(ComponentRegistry::class);
+
+        $this->assertSame(['hero.approved'], array_keys($registry->all()));
+        $this->assertNull($registry->find('hero.generated'));
+        $this->assertSame(['hero' => 1], $registry->categoryCounts());
+        $this->assertTrue($registry->findIncludingReview('hero.generated')->isInReview());
+        $this->assertSame(['hero.approved', 'hero.generated'], array_keys($registry->allIncludingReview()));
+    }
+
+    public function test_unknown_status_fails_when_the_catalog_loads(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeComponent('hero.generated', ['status' => 'draft']);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        app(ComponentRegistry::class)->all();
     }
 }
