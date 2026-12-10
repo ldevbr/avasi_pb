@@ -1,5 +1,9 @@
 <div>
-  <div class="mb-40 md:mb-12 py-18 bg-cover bg-no-repeat bg-center">
+  <div class="mb-40 md:mb-12 py-18 bg-cover bg-no-repeat bg-center relative">
+    @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
+    <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
+    <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
+    @endif
     <div class="relative container px-4 mx-auto">
       <div class="w-full xl:w-1/2 px-4 mb-24 xl:mb-0">
         <div class="max-w-md md:max-w-lg mx-auto">

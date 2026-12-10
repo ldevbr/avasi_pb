@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.hero_bendis_01',
-    'tags' => ['text', 'button', 'logos'],
+    'tags' => ['text', 'button', 'image', 'logos'],
     'spacing' => 'lg',
     'status' => 'review',
     'fields' => [
@@ -22,10 +22,12 @@ return [
             'fields' => ['logo' => ['type' => 'image', 'label' => 'components.fields.logo']],
             'default' => [[], [], [], [], []],
         ],
+        'background' => ['type' => 'image', 'label' => 'components.fields.background_image'],
     ],
     'elements' => [
         'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
         'logos' => ['label' => 'components.elements.logos', 'default' => true, 'fields' => ['logos']],
+        'background' => ['label' => 'components.elements.background_image', 'default' => true, 'fields' => ['background']],
     ],
     'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

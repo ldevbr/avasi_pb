@@ -12,28 +12,40 @@ return [
     'status' => 'review',
     'fields' => [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.hero_title'],
-        'items' => [
+        'stats' => [
             'type' => 'repeater',
-            'label' => 'components.fields.items',
-            'item_label' => 'text',
+            'label' => 'components.fields.stats',
+            'item_label' => 'value',
             'min' => 0,
             'max' => 12,
-            'fields' => ['image' => ['type' => 'image', 'label' => 'components.fields.image'], 'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 120]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'fields' => [
+                'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+                'value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 120],
+                'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 120],
+                'text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 120],
+            ],
+            'default' => [
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'text_4' => 'components.samples.extra_text'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'text_4' => 'components.samples.extra_text'],
+            ],
         ],
-        'items_2' => [
+        'stats_2' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
             'item_label' => 'title',
             'min' => 0,
             'max' => 12,
-            'fields' => ['image' => ['type' => 'image', 'label' => 'components.fields.image'], 'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120]],
-            'default' => [['title' => 'components.samples.list_item'], ['title' => 'components.samples.list_item']],
+            'fields' => [
+                'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+                'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120],
+                'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 120],
+            ],
+            'default' => [['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'], ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item']],
         ],
     ],
     'elements' => [
-        'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
-        'items_2' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items_2']],
+        'stats' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats']],
+        'stats_2' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats_2']],
     ],
     'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

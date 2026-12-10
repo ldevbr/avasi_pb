@@ -1,5 +1,9 @@
 <div>
   <div class="relative py-32 text-center bg-cover overflow-hidden">
+    @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
+    <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
+    <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
+    @endif
     <div class="relative max-w-4xl mx-auto px-4">
       @if ($elements['badge'] && filled($data['badge']))
       <span class="text-lg text-(--b-heading) font-semibold uppercase">{{ $data['badge'] }}</span>

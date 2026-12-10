@@ -9,9 +9,17 @@
         @if ($elements['extra_text'] && filled($data['extra_text']))
         <span class="block mb-3 text-xs">{{ $data['extra_text'] }}</span>
         @endif
-        @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-        <p>{{ $data['extra_text_2'] }}</p>
-        @endif
+        <p>
+          @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
+          <span class="block">{{ $data['extra_text_2'] }}</span>
+          @endif
+          @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
+          <span class="block">{{ $data['extra_text_3'] }}</span>
+          @endif
+          @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
+          <span class="block">{{ $data['extra_text_4'] }}</span>
+          @endif
+        </p>
       </div>
     </div>
     <div class="flex flex-wrap -mx-3 align-items-end">

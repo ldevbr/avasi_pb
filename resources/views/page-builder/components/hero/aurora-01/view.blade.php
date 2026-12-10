@@ -25,7 +25,7 @@
           @if ($elements['subtitle'] && filled($data['subtitle']))
           <p class="max-w-lg mx-auto text-lg text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn group relative flex sm:inline-flex items-center justify-center px-5 h-12 font-bold'])
+          <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn group relative flex sm:inline-flex items-center justify-center px-5 h-12 font-bold"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-300"><svg width="7" height="12" viewbox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
         </div>
       </div>
       @if ($elements['image'])

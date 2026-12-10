@@ -12,7 +12,7 @@
               <div class="w-auto p-2">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block px-5 py-4 font-semibold tracking-tight'])</div>
               @if ($elements['secondary_button'])
               <div class="w-auto p-2">
-                @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary inline-flex items-center px-5 py-4 bg-transparent border'])
+                <x-pb::button :pb="$pb" :button="$data['secondary_button']" class="pb-btn-secondary inline-flex items-center px-5 py-4 bg-transparent border"><x-slot:before><div class="inline-block"><svg class="mr-2.5" width="18" height="19" viewbox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12.5L3 13.25C3 14.4926 4.00736 15.5 5.25 15.5L12.75 15.5C13.9926 15.5 15 14.4926 15 13.25L15 12.5M12 9.5L9 12.5M9 12.5L6 9.5M9 12.5L9 3.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></x-slot:before></x-pb::button>
               </div>
               @endif
             </div>

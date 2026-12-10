@@ -17,12 +17,14 @@ return [
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
         'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+        'background' => ['type' => 'image', 'label' => 'components.fields.background_image'],
     ],
     'elements' => [
         'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
         'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
         'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
+        'background' => ['label' => 'components.elements.background_image', 'default' => true, 'fields' => ['background']],
     ],
     'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];
