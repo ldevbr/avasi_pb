@@ -13,6 +13,8 @@ use InvalidArgumentException;
  * Components in review (`'status' => 'review'`) are left out of `all()`,
  * `find()` and `get()`, so the store, the editor and the pages never use
  * them; only the validation command and the signed neutral preview see them.
+ * Outside production, `platform.show_review_components` lets them in, so
+ * they can be tried in the editor before approval.
  */
 final class ComponentRegistry
 {
@@ -41,12 +43,17 @@ final class ComponentRegistry
     }
 
     /**
-     * Published components, in store order.
+     * Published components (plus the ones in review when the local option
+     * is on), in store order.
      *
      * @return array<string, ComponentDefinition>
      */
     public function all(): array
     {
+        if ($this->showsComponentsInReview()) {
+            return $this->allIncludingReview();
+        }
+
         return array_filter($this->allIncludingReview(), fn (ComponentDefinition $component): bool => ! $component->isInReview());
     }
 
@@ -89,6 +96,11 @@ final class ComponentRegistry
         }
 
         return array_filter($counts);
+    }
+
+    private function showsComponentsInReview(): bool
+    {
+        return config('platform.show_review_components') === true && ! app()->isProduction();
     }
 
     /**

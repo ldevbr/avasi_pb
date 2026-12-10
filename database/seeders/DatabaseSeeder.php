@@ -15,5 +15,9 @@ class DatabaseSeeder extends Seeder
             RoleAndPermissionSeeder::class,
             AdminUserSeeder::class,
         ]);
+
+        if (app()->isLocal()) {
+            $this->call(DemoCustomerSeeder::class);
+        }
     }
 }

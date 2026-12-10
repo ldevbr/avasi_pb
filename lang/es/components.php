@@ -212,6 +212,7 @@ Soporte por correo',
         'link' => 'Más información',
     ],
     'store' => [
+        'in_review' => 'En revisión',
         'title' => 'Agregar componente',
         'description' => 'Elige un bloque listo. Entra en la página y editas sus campos en el panel lateral.',
         'search' => 'Buscar: hero con imagen, testimonios...',

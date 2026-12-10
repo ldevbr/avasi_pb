@@ -96,6 +96,27 @@ class ComponentRegistryTest extends TestCase
         $this->assertSame(['hero.approved', 'hero.generated'], array_keys($registry->allIncludingReview()));
     }
 
+    public function test_local_option_lets_components_in_review_into_the_catalog(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeComponent('hero.approved');
+        $this->makeComponent('hero.generated', ['status' => 'review']);
+        config(['platform.show_review_components' => true]);
+
+        $this->assertSame(['hero.approved', 'hero.generated'], array_keys(app(ComponentRegistry::class)->all()));
+        $this->assertNotNull(app(ComponentRegistry::class)->find('hero.generated'));
+    }
+
+    public function test_local_option_is_ignored_in_production(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeComponent('hero.generated', ['status' => 'review']);
+        config(['platform.show_review_components' => true]);
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->assertSame([], app(ComponentRegistry::class)->all());
+    }
+
     public function test_unknown_status_fails_when_the_catalog_loads(): void
     {
         $this->useComponentFixtures();

@@ -73,6 +73,7 @@ class ComponentLibrary extends Page
                 'tags' => $component->tagLabels(),
                 'preview' => route('components.preview', ['component' => $component->key]),
                 'thumbnail' => $component->thumbnailUrl(),
+                'review' => $component->isInReview(),
             ])->values()->all(),
             'saved' => $saved->map(fn (SavedBlock $block): array => [
                 'id' => $block->id,

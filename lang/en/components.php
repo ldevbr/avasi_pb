@@ -212,6 +212,7 @@ Email support',
         'link' => 'Learn more',
     ],
     'store' => [
+        'in_review' => 'In review',
         'title' => 'Add component',
         'description' => 'Pick a ready block. It goes into the page and you edit its fields in the side panel.',
         'search' => 'Search: hero with image, testimonials...',

@@ -106,7 +106,12 @@
                             </template>
                         </div>
                         <div class="flex flex-1 flex-col gap-2 p-3">
-                            <p class="text-sm font-semibold text-gray-950 dark:text-white" x-text="item.label"></p>
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="text-sm font-semibold text-gray-950 dark:text-white" x-text="item.label"></p>
+                                <template x-if="item.review">
+                                    <x-filament::badge color="warning" size="sm">{{ __('components.store.in_review') }}</x-filament::badge>
+                                </template>
+                            </div>
                             <div class="flex flex-wrap gap-1">
                                 <template x-for="tag in item.tags" x-bind:key="tag">
                                     <span class="rounded-md bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300" x-text="tag"></span>

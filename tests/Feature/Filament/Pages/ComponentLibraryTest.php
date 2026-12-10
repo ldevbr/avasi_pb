@@ -82,6 +82,19 @@ class ComponentLibraryTest extends TestCase
             ->assertHeader('Content-Type', 'image/png');
     }
 
+    public function test_local_option_lists_components_in_review_with_the_review_flag(): void
+    {
+        $this->actingAsCustomer();
+        $this->useComponentFixtures();
+        $this->makeComponent('hero.approved');
+        $this->makeComponent('hero.generated', ['status' => 'review']);
+        config(['platform.show_review_components' => true]);
+
+        $catalog = collect(Livewire::test(ComponentLibrary::class)->instance()->catalog()['components'])->pluck('review', 'key');
+
+        $this->assertSame(['hero.approved' => false, 'hero.generated' => true], $catalog->all());
+    }
+
     public function test_thumbnail_of_a_component_in_review_is_not_served(): void
     {
         $this->actingAsCustomer();

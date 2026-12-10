@@ -212,6 +212,7 @@ Suporte por e-mail',
         'link' => 'Saiba mais',
     ],
     'store' => [
+        'in_review' => 'Em revisão',
         'title' => 'Adicionar componente',
         'description' => 'Escolha um bloco pronto. Ele entra na página e você edita os campos no painel lateral.',
         'search' => 'Buscar: hero com imagem, depoimentos...',
