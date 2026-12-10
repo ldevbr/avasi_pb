@@ -15,6 +15,7 @@ use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -118,6 +119,38 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     }
 
     /**
+     * Customer accounts this user belongs to; the pivot `role` holds an
+     * `App\Enums\AccountRole` value.
+     *
+     * @return BelongsToMany<Account, $this>
+     */
+    public function accounts(): BelongsToMany
+    {
+        return $this->belongsToMany(Account::class)
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    /**
+     * The account this user works in. Today a person has a single account,
+     * so this is their first membership. Request code reads it through
+     * `App\Support\CurrentAccount`, which caches it.
+     */
+    public function currentAccount(): ?Account
+    {
+        return $this->accounts()->orderBy('account_user.id')->first();
+    }
+
+    /**
+     * Whether this user is a member of the account with id `$accountId`.
+     * Policies use it to deny records of other accounts.
+     */
+    public function isMemberOfAccount(?int $accountId): bool
+    {
+        return $accountId !== null && $this->accounts()->whereKey($accountId)->exists();
+    }
+
+    /**
      * Channels this user receives `$type` through: catalog defaults overridden
      * by the user's saved preferences. Web Push only when a device is
      * subscribed.
@@ -143,8 +176,10 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
 
     /**
      * Whether this user is referenced by records that make deleting it
-     * unsafe: today, the audit trail. Such users must be deactivated instead.
-     * Modules that introduce their own user references extend this check.
+     * unsafe: the audit trail, files, announcements and customer accounts
+     * (deleting an owner would orphan the account). Such users must be
+     * deactivated instead. Modules that introduce their own user references
+     * extend this check.
      */
     public function hasBlockingRelationsForDeletion(): bool
     {
@@ -153,7 +188,8 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             ->where('causer_id', $this->getKey())
             ->exists()
             || FileEntry::withTrashed()->where('created_by', $this->getKey())->exists()
-            || Announcement::where('sent_by', $this->getKey())->exists();
+            || Announcement::where('sent_by', $this->getKey())->exists()
+            || $this->accounts()->exists();
     }
 
     /**

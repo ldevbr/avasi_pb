@@ -7,6 +7,8 @@ use App\Filament\Pages\Auth\Login;
 use App\Http\Middleware\ApplySystemSettings;
 use App\Http\Middleware\BlockDisabledPasswordReset;
 use App\Http\Middleware\EnforceMaintenanceMode;
+use App\Support\CurrentAccount;
+use App\Support\PlatformHosts;
 use App\Support\SystemSettingsReader;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -45,6 +47,7 @@ class PainelPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('painel')
+            ->domain(PlatformHosts::panelHost())
             ->path('painel')
             ->viteTheme('resources/css/filament/painel/theme.css')
             ->brandName(fn (): string => app(SystemSettingsReader::class)->siteName())
@@ -62,6 +65,7 @@ class PainelPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->navigationGroups([
+                'library' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.library')),
                 'files' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.files')),
                 'announcements' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.announcements')),
                 'access' => NavigationGroup::make()->label(fn (): string => __('navigation.groups.access')),
@@ -99,6 +103,12 @@ class PainelPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::SCRIPTS_AFTER,
                 fn (): string => Blade::render("@vite('resources/js/filament/painel/push-notifications.js')"),
+            )
+            ->renderHook(
+                PanelsRenderHook::SIDEBAR_NAV_START,
+                fn (): string => view('filament.partials.current-account', [
+                    'account' => app(CurrentAccount::class)->get(),
+                ])->render(),
             )
             ->renderHook(
                 PanelsRenderHook::BODY_START,

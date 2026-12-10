@@ -1,0 +1,70 @@
+<?php
+
+namespace App\PageBuilder;
+
+use App\Models\Page;
+use App\Models\Site;
+
+/**
+ * Turns the blocks of a version into HTML: each block inside its wrapper
+ * (anchor id, spacing, visibility, color variables), then the full document
+ * with the site theme. Unknown components are skipped.
+ */
+final class PageRenderer
+{
+    public function __construct(private readonly ComponentRegistry $registry) {}
+
+    /**
+     * @param  list<array<string, mixed>>  $blocks
+     */
+    public function renderBlocks(array $blocks, RenderContext $context): string
+    {
+        $html = '';
+
+        foreach ($blocks as $block) {
+            $component = $this->registry->find((string) ($block['component'] ?? ''));
+
+            if ($component === null || ($block['hidden'] ?? false)) {
+                continue;
+            }
+
+            $html .= $this->renderBlock($component, BlockData::normalize($component, $block), $context);
+        }
+
+        return $html;
+    }
+
+    /**
+     * @param  array<string, mixed>  $block
+     */
+    public function renderBlock(ComponentDefinition $component, array $block, RenderContext $context): string
+    {
+        return view('page-builder.block', [
+            'component' => $component,
+            'block' => $block,
+            'variables' => BlockData::cssVariables($component, $block),
+            'pb' => $context,
+        ])->render();
+    }
+
+    /**
+     * A complete HTML document of `$blocks` on `$site`.
+     *
+     * @param  list<array<string, mixed>>  $blocks
+     */
+    public function renderDocument(Site $site, ?Page $page, array $blocks, RenderContext $context, bool $noindex = false, ?string $selectedBlockId = null): string
+    {
+        $body = $this->renderBlocks($blocks, $context);
+
+        return view('page-builder.document', [
+            'site' => $site,
+            'page' => $page,
+            'theme' => $site->theme(),
+            'body' => $body,
+            'formsScript' => $context->usesForms() && ! $context->editor,
+            'noindex' => $noindex || ($page?->noindex ?? false),
+            'editor' => $context->editor,
+            'selectedBlockId' => $selectedBlockId,
+        ])->render();
+    }
+}

@@ -62,6 +62,65 @@ final class PermissionCatalog
             'system.horizon',
             'system.access-during-maintenance',
         ],
+        'sites' => [
+            'sites.view',
+            'sites.create',
+            'sites.update',
+            'sites.delete',
+        ],
+        'domains' => [
+            'domains.view',
+            'domains.create',
+            'domains.update',
+            'domains.delete',
+        ],
+        'pages' => [
+            'pages.view',
+            'pages.create',
+            'pages.update',
+            'pages.delete',
+            'pages.publish',
+        ],
+        'themes' => [
+            'themes.view',
+            'themes.update',
+        ],
+        'components' => [
+            'components.view',
+            'components.create',
+            'components.delete',
+        ],
+        'menus' => [
+            'menus.view',
+            'menus.create',
+            'menus.update',
+            'menus.delete',
+        ],
+        'forms' => [
+            'forms.view',
+            'forms.create',
+            'forms.update',
+            'forms.delete',
+        ],
+        'leads' => [
+            'leads.view',
+            'leads.update',
+            'leads.export',
+            'leads.delete',
+        ],
+        'contexts' => [
+            'contexts.view',
+            'contexts.create',
+            'contexts.update',
+            'contexts.delete',
+        ],
+        'creatives' => [
+            'creatives.view',
+            'creatives.create',
+            'creatives.update',
+            'creatives.delete',
+            'creatives.sync',
+        ],
     ];
 
     /**
@@ -99,6 +158,17 @@ final class PermissionCatalog
     public static function names(): array
     {
         return array_merge(...array_values(self::STRUCTURE));
+    }
+
+    /**
+     * Permission names of the given catalog groups, in catalog order.
+     *
+     * @param  list<string>  $groups
+     * @return list<string>
+     */
+    public static function namesInGroups(array $groups): array
+    {
+        return array_merge(...array_values(array_intersect_key(self::STRUCTURE, array_flip($groups))));
     }
 
     /**

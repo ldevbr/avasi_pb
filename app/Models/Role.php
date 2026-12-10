@@ -21,13 +21,20 @@ class Role extends SpatieRole
     public const ADMINISTRATOR = 'Administrator';
 
     /**
+     * Name of the role held by every account owner (page builder customers).
+     * Assigned by `App\Actions\CreateAccountForUser`.
+     */
+    public const CUSTOMER = 'Customer';
+
+    /**
      * Roles the whole authorization model depends on (`Gate::before` grants
-     * full access based on the `Administrator` name). They can never be
-     * deleted through the admin interface.
+     * full access based on the `Administrator` name; account creation
+     * assigns `Customer` by name). They can never be deleted through the
+     * admin interface.
      *
      * @var list<string>
      */
-    public const STRUCTURAL_NAMES = [self::ADMINISTRATOR, 'User'];
+    public const STRUCTURAL_NAMES = [self::ADMINISTRATOR, 'User', self::CUSTOMER];
 
     /**
      * Translated display name for a role name.

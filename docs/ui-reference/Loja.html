@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja de componentes · Referência visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;font-size:14px}
+a{color:#4338CA;text-decoration:none}a:hover{color:#312E81}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid #D1D5DB;background:#fff;color:#374151;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn-p{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.btn-s{padding:6px 10px;font-size:13px}
+.inp{box-sizing:border-box;padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font:14px Inter,sans-serif;color:#111827;background:#fff}
+.b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;background:#F3F4F6;color:#374151}
+.mut{color:#6B7280;font-size:13px}
+.ln{height:7px;border-radius:4px;background:#D1D5DB}
+.th{height:130px;border-radius:8px;background:#F9FAFB;border:1px solid #E5E7EB;padding:14px;box-sizing:border-box;display:flex;gap:10px;align-items:center;overflow:hidden}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 860px; background: rgba(17,24,39,.5); display: flex; align-items: center; justify-content: center">
+<div role="dialog" aria-labelledby="loja-tit" style="width: 1200px; height: 800px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 25px 60px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 18px 24px; border-bottom: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div><h1 id="loja-tit" style="margin: 0; font-size: 18px">Adicionar componente</h1><div class="mut">Escolha um bloco pronto. Ele entra na página e você edita os campos no painel lateral.</div></div>
+<a class="btn btn-s" href="Builder.html" aria-label="Fechar">✕</a>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<label for="busca-comp" style="position: absolute; left: -9999px">Buscar componentes</label>
+<input id="busca-comp" class="inp" style="flex: 1 1 280px" placeholder="Buscar: hero com vídeo, depoimentos em grade…">
+<button class="btn btn-s" type="button">Estilo: Todos ▾</button>
+<button class="btn btn-s" type="button">Fundo: Claro ▾</button>
+<button class="btn btn-s" type="button">Inserir: após “Hero” ▾</button>
+</div>
+</div>
+<div style="flex: 1; display: flex; min-height: 0">
+<nav aria-label="Categorias" style="width: 230px; border-right: 1px solid #E5E7EB; padding: 14px; display: flex; flex-direction: column; gap: 2px; overflow: auto">
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Todos</span><span style="font-size: 12px; color: #6B7280">64</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Salvos da conta</span><span style="font-size: 12px; color: #6B7280">3</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Navegação</span><span style="font-size: 12px; color: #6B7280">6</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;background:#EEF2FF;color:#4338CA;font-weight:600"><span>Hero</span><span style="font-size: 12px; color: #6B7280">9</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Benefícios</span><span style="font-size: 12px; color: #6B7280">8</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Depoimentos</span><span style="font-size: 12px; color: #6B7280">6</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Prova social / logos</span><span style="font-size: 12px; color: #6B7280">4</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Preços</span><span style="font-size: 12px; color: #6B7280">5</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>FAQ</span><span style="font-size: 12px; color: #6B7280">4</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Chamada (CTA)</span><span style="font-size: 12px; color: #6B7280">6</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Formulário</span><span style="font-size: 12px; color: #6B7280">5</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Contador / urgência</span><span style="font-size: 12px; color: #6B7280">3</span></a>
+
+<a href="#" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:14px;text-decoration:none;color:#374151;font-weight:500"><span>Rodapé</span><span style="font-size: 12px; color: #6B7280">5</span></a>
+
+</nav>
+<div style="flex: 1; padding: 18px 20px; overflow: auto; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px"><h2 style="margin: 0; font-size: 15px">Hero <span class="mut" style="font-weight: 400">· 9 componentes</span></h2><span class="mut">Ordenar: mais usados ▾</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<div class="th"><div style="flex: 1; display: flex; flex-direction: column; gap: 7px"><div class="ln" style="width: 90%; height: 10px; background: #9CA3AF"></div><div class="ln" style="width: 70%"></div><div style="width: 50px; height: 14px; border-radius: 4px; background: #6366F1"></div></div><div style="flex: 1; height: 90px; border-radius: 6px; background: #C7D2FE"></div></div>
+
+
+
+
+<div>
+<div style="font-weight: 600">Hero · imagem à direita</div>
+<div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap"><span class="b">Imagem</span><span class="b">Botão</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-s" type="button" style="flex: 1">Pré-visualizar</button>
+<a class="btn btn-s btn-p" href="Builder.html" style="flex: 1">Adicionar</a>
+</div>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+
+<div class="th"><div style="flex: 1; height: 90px; border-radius: 6px; background: #C7D2FE"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 7px"><div class="ln" style="width: 90%; height: 10px; background: #9CA3AF"></div><div class="ln" style="width: 70%"></div><div style="width: 50px; height: 14px; border-radius: 4px; background: #6366F1"></div></div></div>
+
+
+
+<div>
+<div style="font-weight: 600">Hero · imagem à esquerda</div>
+<div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap"><span class="b">Imagem</span><span class="b">Botão</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-s" type="button" style="flex: 1">Pré-visualizar</button>
+<a class="btn btn-s btn-p" href="Builder.html" style="flex: 1">Adicionar</a>
+</div>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+
+
+<div class="th" style="flex-direction: column; justify-content: center"><div class="ln" style="width: 60%; height: 10px; background: #9CA3AF"></div><div class="ln" style="width: 45%"></div><div style="width: 60px; height: 14px; border-radius: 4px; background: #6366F1"></div></div>
+
+
+<div>
+<div style="font-weight: 600">Hero · centralizado</div>
+<div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap"><span class="b">Texto</span><span class="b">Botão</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-s" type="button" style="flex: 1">Pré-visualizar</button>
+<a class="btn btn-s btn-p" href="Builder.html" style="flex: 1">Adicionar</a>
+</div>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+
+
+
+<div class="th" style="background: #6366F1; flex-direction: column; justify-content: center"><div class="ln" style="width: 60%; height: 10px; background: #FFFFFF"></div><div class="ln" style="width: 45%; background: #C7D2FE"></div><div style="width: 60px; height: 14px; border-radius: 4px; background: #FFFFFF"></div></div>
+
+<div>
+<div style="font-weight: 600">Hero · fundo de cor</div>
+<div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap"><span class="b">Fundo cheio</span><span class="b">Botão</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-s" type="button" style="flex: 1">Pré-visualizar</button>
+<a class="btn btn-s btn-p" href="Builder.html" style="flex: 1">Adicionar</a>
+</div>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+
+
+
+
+<div class="th"><div style="flex: 1; display: flex; flex-direction: column; gap: 7px"><div class="ln" style="width: 90%; height: 10px; background: #9CA3AF"></div><div class="ln" style="width: 70%"></div></div><div style="flex: 1; padding: 8px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 6px"><div class="ln"></div><div class="ln"></div><div style="height: 12px; border-radius: 4px; background: #6366F1"></div></div></div>
+<div>
+<div style="font-weight: 600">Hero · com formulário</div>
+<div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap"><span class="b">Formulário</span><span class="b">Captura</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-s" type="button" style="flex: 1">Pré-visualizar</button>
+<a class="btn btn-s btn-p" href="Builder.html" style="flex: 1">Adicionar</a>
+</div>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<div class="th"><div style="flex: 1; display: flex; flex-direction: column; gap: 7px"><div class="ln" style="width: 90%; height: 10px; background: #9CA3AF"></div><div class="ln" style="width: 70%"></div><div style="width: 50px; height: 14px; border-radius: 4px; background: #6366F1"></div></div><div style="flex: 1; height: 90px; border-radius: 6px; background: #C7D2FE"></div></div>
+
+
+
+
+<div>
+<div style="font-weight: 600">Hero · vídeo à direita</div>
+<div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap"><span class="b">Vídeo</span><span class="b">Botão</span></div>
+</div>
+<div style="display: flex; gap: 8px">
+<button class="btn btn-s" type="button" style="flex: 1">Pré-visualizar</button>
+<a class="btn btn-s btn-p" href="Builder.html" style="flex: 1">Adicionar</a>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+<div style="padding: 12px 24px; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-between; align-items: center; background: #F9FAFB">
+<span class="mut">Adicionar mais de um? Segure Shift. A ordem se ajusta depois com ↑ ↓ na estrutura.</span>
+<a class="btn btn-s" href="Builder.html">Fechar</a>
+</div>
+</div>
+</div>
+</body>
+</html>

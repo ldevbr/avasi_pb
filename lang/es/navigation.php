@@ -2,11 +2,14 @@
 
 return [
     'groups' => [
+        'library' => 'Biblioteca',
         'files' => 'Archivos',
         'announcements' => 'Comunicados',
         'access' => 'Acceso',
         'settings' => 'Configuración',
     ],
+
+    'current_account' => 'Cuenta',
 
     'items' => [
         'system' => 'Sistema',

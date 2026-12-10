@@ -15,6 +15,7 @@ return [
         'created_at' => 'Criado em',
         'updated_at' => 'Atualizado em',
         'new_password' => 'Nova senha',
+        'account_name' => 'Nome da conta',
     ],
     'filters' => [
         'status' => 'Situação',
@@ -29,6 +30,9 @@ return [
         'activate' => 'Ativar',
         'deactivate' => 'Desativar',
         'reset_password' => 'Redefinir senha',
+        'create_account' => 'Criar conta de cliente',
+        'create_account_description' => 'Cria a conta do page builder para este usuário, como dono, e concede o perfil Cliente.',
+        'create_account_submit' => 'Criar conta',
         'delete' => 'Excluir',
         'delete_heading' => 'Excluir usuário',
         'delete_description' => 'Tem certeza de que deseja excluir este usuário? Esta ação não pode ser desfeita.',
@@ -37,6 +41,7 @@ return [
         'activated' => 'Usuário ativado com sucesso.',
         'deactivated' => 'Usuário desativado com sucesso.',
         'password_reset' => 'Senha redefinida com sucesso.',
+        'account_created' => 'Conta de cliente criada com sucesso.',
     ],
     'delete_blocked' => [
         'self' => 'Você não pode excluir o seu próprio usuário.',

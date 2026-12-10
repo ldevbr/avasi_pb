@@ -10,6 +10,16 @@ return [
         'announcements' => 'Comunicados',
         'settings' => 'Configuración',
         'system' => 'Sistema',
+        'sites' => 'Sitios',
+        'domains' => 'Dominios',
+        'pages' => 'Páginas',
+        'themes' => 'Temas',
+        'components' => 'Componentes',
+        'menus' => 'Menús',
+        'forms' => 'Formularios',
+        'leads' => 'Leads',
+        'contexts' => 'Contextos',
+        'creatives' => 'Creativos',
     ],
     'items' => [
         'users.view' => [
@@ -123,6 +133,162 @@ return [
         'system.access-during-maintenance' => [
             'label' => 'Acceder Durante el Mantenimiento',
             'description' => 'Permite usar el panel mientras el sistema está en modo de mantenimiento.',
+        ],
+        'sites.view' => [
+            'label' => 'Ver Sitios',
+            'description' => 'Permite consultar los sitios de la cuenta.',
+        ],
+        'sites.create' => [
+            'label' => 'Crear Sitios',
+            'description' => 'Permite crear nuevos sitios.',
+        ],
+        'sites.update' => [
+            'label' => 'Editar Sitios',
+            'description' => 'Permite cambiar los datos y la configuración de un sitio.',
+        ],
+        'sites.delete' => [
+            'label' => 'Eliminar Sitios',
+            'description' => 'Permite archivar y eliminar sitios.',
+        ],
+        'domains.view' => [
+            'label' => 'Ver Dominios',
+            'description' => 'Permite consultar los dominios de los sitios.',
+        ],
+        'domains.create' => [
+            'label' => 'Agregar Dominios',
+            'description' => 'Permite agregar dominios propios a los sitios.',
+        ],
+        'domains.update' => [
+            'label' => 'Editar Dominios',
+            'description' => 'Permite verificar dominios y definir el dominio principal.',
+        ],
+        'domains.delete' => [
+            'label' => 'Quitar Dominios',
+            'description' => 'Permite quitar dominios propios de un sitio.',
+        ],
+        'pages.view' => [
+            'label' => 'Ver Páginas',
+            'description' => 'Permite consultar las páginas de los sitios y abrir el editor.',
+        ],
+        'pages.create' => [
+            'label' => 'Crear Páginas',
+            'description' => 'Permite crear y duplicar páginas.',
+        ],
+        'pages.update' => [
+            'label' => 'Editar Páginas',
+            'description' => 'Permite editar bloques, SEO y configuración de las páginas.',
+        ],
+        'pages.delete' => [
+            'label' => 'Eliminar Páginas',
+            'description' => 'Permite eliminar páginas.',
+        ],
+        'pages.publish' => [
+            'label' => 'Publicar Páginas',
+            'description' => 'Permite publicar, programar y despublicar páginas.',
+        ],
+        'themes.view' => [
+            'label' => 'Ver Temas',
+            'description' => 'Permite consultar el tema de los sitios.',
+        ],
+        'themes.update' => [
+            'label' => 'Editar Temas',
+            'description' => 'Permite cambiar colores, fuentes y formas del tema de los sitios.',
+        ],
+        'components.view' => [
+            'label' => 'Ver Componentes',
+            'description' => 'Permite consultar la tienda de componentes y los guardados de la cuenta.',
+        ],
+        'components.create' => [
+            'label' => 'Guardar Componentes',
+            'description' => 'Permite guardar bloques como componentes de la cuenta.',
+        ],
+        'components.delete' => [
+            'label' => 'Eliminar Componentes',
+            'description' => 'Permite eliminar componentes guardados de la cuenta.',
+        ],
+        'menus.view' => [
+            'label' => 'Ver Menús',
+            'description' => 'Permite consultar los menús de los sitios.',
+        ],
+        'menus.create' => [
+            'label' => 'Crear Menús',
+            'description' => 'Permite crear y duplicar menús.',
+        ],
+        'menus.update' => [
+            'label' => 'Editar Menús',
+            'description' => 'Permite cambiar los elementos de los menús.',
+        ],
+        'menus.delete' => [
+            'label' => 'Eliminar Menús',
+            'description' => 'Permite eliminar menús.',
+        ],
+        'forms.view' => [
+            'label' => 'Ver Formularios',
+            'description' => 'Permite consultar los formularios de los sitios.',
+        ],
+        'forms.create' => [
+            'label' => 'Crear Formularios',
+            'description' => 'Permite crear y duplicar formularios.',
+        ],
+        'forms.update' => [
+            'label' => 'Editar Formularios',
+            'description' => 'Permite cambiar campos, reglas e integraciones de los formularios.',
+        ],
+        'forms.delete' => [
+            'label' => 'Eliminar Formularios',
+            'description' => 'Permite eliminar formularios.',
+        ],
+        'leads.view' => [
+            'label' => 'Ver Leads',
+            'description' => 'Permite consultar los envíos de los formularios.',
+        ],
+        'leads.update' => [
+            'label' => 'Gestionar Leads',
+            'description' => 'Permite aceptar leads bloqueados, agregar etiquetas y reenviar integraciones.',
+        ],
+        'leads.export' => [
+            'label' => 'Exportar Leads',
+            'description' => 'Permite exportar leads en CSV.',
+        ],
+        'leads.delete' => [
+            'label' => 'Eliminar Leads',
+            'description' => 'Permite eliminar leads (protección de datos).',
+        ],
+        'contexts.view' => [
+            'label' => 'Ver Contextos',
+            'description' => 'Permite consultar los contextos y sus datos.',
+        ],
+        'contexts.create' => [
+            'label' => 'Crear Contextos',
+            'description' => 'Permite crear contextos y agregarles datos.',
+        ],
+        'contexts.update' => [
+            'label' => 'Editar Contextos',
+            'description' => 'Permite cambiar contextos y sus datos.',
+        ],
+        'contexts.delete' => [
+            'label' => 'Eliminar Contextos',
+            'description' => 'Permite eliminar contextos y sus datos.',
+        ],
+        'creatives.view' => [
+            'label' => 'Ver Creativos',
+            'description' => 'Permite consultar los creativos catalogados.',
+        ],
+        'creatives.create' => [
+            'label' => 'Crear Creativos',
+            'description' => 'Permite catalogar creativos manualmente.',
+        ],
+        'creatives.update' => [
+            'label' => 'Editar Creativos',
+            'description' => 'Permite clasificar, marcar como referencia y vincular creativos.',
+        ],
+        'creatives.delete' => [
+            'label' => 'Descartar Creativos',
+            'description' => 'Permite descartar y restaurar creativos.',
+        ],
+        'creatives.sync' => [
+            'label' => 'Buscar Creativos',
+            'description' => 'Permite buscar en la biblioteca de anuncios y sincronizar la cuenta.',
         ],
     ],
     'resource' => [

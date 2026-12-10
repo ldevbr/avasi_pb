@@ -73,6 +73,15 @@ class UserPolicy
     }
 
     /**
+     * Determine whether the user can create a customer account for the
+     * model. It grants the Customer role, so it needs role management.
+     */
+    public function createAccount(User $user, User $model): bool
+    {
+        return $user->can('users.manage-roles');
+    }
+
+    /**
      * Determine whether the user can delete the model.
      *
      * This only gates visibility/capability. Structural invariants (a user

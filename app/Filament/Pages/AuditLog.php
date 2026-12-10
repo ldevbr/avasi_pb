@@ -62,7 +62,7 @@ class AuditLog extends Page implements HasTable
      */
     public static function logNameLabels(): array
     {
-        return collect(['user', 'role', 'permission', 'file', 'folder', 'announcement', 'settings'])
+        return collect(['user', 'role', 'permission', 'file', 'folder', 'announcement', 'settings', 'account', 'site', 'domain', 'page', 'theme'])
             ->mapWithKeys(fn (string $name): array => [$name => __("audit.log_names.{$name}")])
             ->all();
     }
@@ -77,6 +77,7 @@ class AuditLog extends Page implements HasTable
         return collect([
             'created', 'updated', 'deleted', 'restored', 'activated', 'deactivated',
             'uploaded', 'renamed', 'moved', 'sent', 'force-deleted',
+            'published', 'unpublished', 'scheduled',
         ])
             ->mapWithKeys(fn (string $event): array => [$event => __("audit.events.{$event}")])
             ->all();

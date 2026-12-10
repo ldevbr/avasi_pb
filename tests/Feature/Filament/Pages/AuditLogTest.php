@@ -62,11 +62,11 @@ class AuditLogTest extends TestCase
     public function test_label_maps_cover_every_log_name_and_event(): void
     {
         $this->assertEqualsCanonicalizing(
-            ['user', 'role', 'permission', 'file', 'folder', 'announcement', 'settings'],
+            ['user', 'role', 'permission', 'file', 'folder', 'announcement', 'settings', 'account', 'site', 'domain', 'page', 'theme'],
             array_keys(AuditLog::logNameLabels()),
         );
         $this->assertEqualsCanonicalizing(
-            ['created', 'updated', 'deleted', 'restored', 'activated', 'deactivated', 'uploaded', 'renamed', 'moved', 'sent', 'force-deleted'],
+            ['created', 'updated', 'deleted', 'restored', 'activated', 'deactivated', 'uploaded', 'renamed', 'moved', 'sent', 'force-deleted', 'published', 'unpublished', 'scheduled'],
             array_keys(AuditLog::eventLabels()),
         );
     }

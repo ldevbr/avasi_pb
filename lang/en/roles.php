@@ -4,6 +4,7 @@ return [
     'names' => [
         'Administrator' => 'Administrator',
         'User' => 'User',
+        'Customer' => 'Customer',
     ],
     'resource' => [
         'label' => 'Role',

@@ -2,13 +2,16 @@
 
 namespace Tests\Feature\Filament\Resources\Users;
 
+use App\Enums\AccountRole;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Resources\Users\UserResource;
+use App\Models\Account;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use Database\Seeders\RoleAndPermissionSeeder;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -413,5 +416,77 @@ class UserResourceTest extends TestCase
         $admin = User::factory()->create()->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
 
         Livewire::test(EditUser::class, ['record' => $admin->getRouteKey()])->assertForbidden();
+    }
+
+    public function test_privileged_user_creates_a_customer_account_for_a_user(): void
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+        $this->actingAs($this->privilegedUser(['users.view', 'users.manage-roles']));
+        $target = User::factory()->create();
+
+        Livewire::test(ListUsers::class)
+            ->callAction(
+                TestAction::make('createAccount')->table($target),
+                data: ['account_name' => 'Acme Marketing'],
+            )
+            ->assertHasNoFormErrors()
+            ->assertNotified(__('users.notifications.account_created'));
+
+        $account = Account::query()->sole();
+        $this->assertSame('Acme Marketing', $account->name);
+        $this->assertDatabaseHas('account_user', [
+            'account_id' => $account->id,
+            'user_id' => $target->id,
+            'role' => AccountRole::Owner->value,
+        ]);
+        $this->assertTrue($target->fresh()->hasRole(Role::CUSTOMER));
+    }
+
+    public function test_create_customer_account_requires_an_account_name(): void
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+        $this->actingAs($this->privilegedUser(['users.view', 'users.manage-roles']));
+        $target = User::factory()->create();
+
+        Livewire::test(ListUsers::class)
+            ->callAction(
+                TestAction::make('createAccount')->table($target),
+                data: ['account_name' => ''],
+            )
+            ->assertHasFormErrors(['account_name' => 'required']);
+
+        $this->assertSame(0, Account::count());
+    }
+
+    public function test_create_customer_account_action_is_hidden_for_a_user_who_already_has_one(): void
+    {
+        $this->actingAs($this->privilegedUser(['users.view', 'users.manage-roles']));
+        $customer = User::factory()->create();
+        Account::factory()->ownedBy($customer)->create();
+
+        Livewire::test(ListUsers::class)
+            ->assertActionHidden(TestAction::make('createAccount')->table($customer));
+    }
+
+    public function test_create_customer_account_action_is_hidden_without_users_manage_roles_permission(): void
+    {
+        $this->actingAs($this->privilegedUser(['users.view', 'users.update']));
+        $target = User::factory()->create();
+
+        Livewire::test(ListUsers::class)
+            ->assertActionHidden(TestAction::make('createAccount')->table($target));
+    }
+
+    public function test_user_who_owns_an_account_cannot_be_deleted(): void
+    {
+        $this->actingAs($this->fullyPrivilegedUser());
+        $customer = User::factory()->create();
+        Account::factory()->ownedBy($customer)->create();
+
+        Livewire::test(ListUsers::class)
+            ->callAction(TestAction::make('delete')->table($customer))
+            ->assertNotified(__('users.delete_blocked.has_relations_title'));
+
+        $this->assertModelExists($customer);
     }
 }

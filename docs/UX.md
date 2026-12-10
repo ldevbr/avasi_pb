@@ -1,6 +1,6 @@
 # UX
 
-Referência visual aprovada para validação: canvas "Page Builder — Telas Filament" (claude.ai/artifact/F8LABZARA4UPEyTCd1ToPs). As telas lá são o alvo; a implementação usa componentes nativos do Filament 5 sempre que possível.
+Referência visual aprovada: **`docs/ui-reference/`** (abra `index.html`; plano por passo em `docs/ui-reference/README.md`; prints em `screenshots/`). As telas são o alvo; a implementação usa componentes nativos do Filament 5, sem copiar o HTML/CSS. Original editável: canvas "Page Builder — Telas Filament" no claude.ai.
 
 ## Identidade visual (nome, logo, cores)
 * Nome provisório: "PageBuilder". Nome, logo e cor primária vêm das configurações do sistema do kit (não fixar no código).

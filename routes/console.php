@@ -1,7 +1,11 @@
 <?php
 
+use App\Jobs\CheckProvisioningDomains;
+use App\Jobs\PublishScheduledVersions;
+use App\Jobs\VerifyPendingDomains;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 use Minishlink\WebPush\VAPID;
 
 Artisan::command('inspire', function () {
@@ -44,3 +48,7 @@ Artisan::command('webpush:vapid {--write : Write the keys to .env} {--force : Re
 
     return 0;
 })->purpose('Generate the VAPID key pair for push notifications');
+
+Schedule::job(new VerifyPendingDomains)->everyFiveMinutes();
+Schedule::job(new CheckProvisioningDomains)->everyTenMinutes()->withoutOverlapping();
+Schedule::job(new PublishScheduledVersions)->everyMinute();

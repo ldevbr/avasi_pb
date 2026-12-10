@@ -89,7 +89,7 @@ Validação contra o schema do componente em toda escrita (Action).
 * Cores por bloco: token → classe fixa; hex personalizado → variável CSS local no wrapper do bloco (`style="--b-bg: #16A34A"`) + classes que leem a variável. Nunca montar nomes de classe dinamicamente.
 
 ## Entrega pública (sites dos clientes)
-* Hosts da plataforma (config): domínio base `avapages.com` (local: `avapages.localhost`), painel em `app.`, admin em `admin.`. As rotas do painel ficam presas a esses hosts (`Route::domain(...)`); o `Route::redirect('/', '/painel')` do kit só vale no host do painel.
+* Hosts da plataforma (config): domínio base `avasi.com.br` (local: `avasi.localhost`), painel em `app.`, admin em `admin.`. As rotas do painel ficam presas a esses hosts (`Route::domain(...)`); o `Route::redirect('/', '/painel')` do kit só vale no host do painel.
 * Nomes reservados de subdomínio: `www`, `app`, `admin`, `painel`, `api`, `mail`, `static`, `cdn` (lista em config).
 * Resolução de site **sempre pelo hostname completo** na tabela `domains` (nunca "primeiro pedaço do host", erro do `restaurant-menu` que quebra `www.` e domínios próprios). Host desconhecido, não verificado ou de site inativo → 404 genérico.
 * Páginas de erro públicas genéricas (401/403/404/500) sem vazar nomes, rotas ou sugestões.
@@ -101,12 +101,12 @@ Validação contra o schema do componente em toda escrita (Action).
 
 ## Domínios e SSL (produção no Ploi)
 ### Subdomínio temporário
-* Todo site recebe ao criar um domínio `temp-{8 caracteres aleatórios}.{domínio base}` (ex.: `temp-k7f3x9q2.avapages.com`), estável, papel "padrão", não removível. Serve para ver o site sem domínio próprio.
+* Todo site recebe ao criar um domínio `temp-{8 caracteres aleatórios}.{domínio base}` (ex.: `temp-k7f3x9q2.avasi.com.br`), estável, papel "padrão", não removível. Serve para ver o site sem domínio próprio.
 * Páginas servidas em `temp-*` saem com `noindex` (evita indexação duplicada e reduz abuso para phishing).
-* Infra feita uma única vez: DNS `*.avapages.com` → servidor; site no Ploi com subdomínios coringa; certificado Let's Encrypt coringa `avapages.com,*.avapages.com` via desafio DNS (DNS na Cloudflare + token). Criar subdomínio temporário é só uma linha no banco; nenhuma chamada à API.
+* Infra feita uma única vez: DNS `*.avasi.com.br` → servidor; site no Ploi com subdomínios coringa; certificado Let's Encrypt coringa `avasi.com.br,*.avasi.com.br` via desafio DNS (DNS na Cloudflare + token). Criar subdomínio temporário é só uma linha no banco; nenhuma chamada à API.
 
 ### Domínio próprio do cliente
-* O provisionamento fica atrás da interface `App\Contracts\DomainProvisioner`. Nas fundações só existe o driver `NullDomainProvisioner` (marca como ativo, sem chamada externa). O `PloiDomainProvisioner` abaixo **não faz parte das fundações**: entra quando domínios de clientes forem para produção.
+* O provisionamento fica atrás da interface `App\Contracts\DomainProvisioner`. Nas fundações só existe o driver `NullDomainProvisioner` (marca como ativo, sem chamada externa). O `PloiDomainProvisioner` é especificado em "Produção no Ploi" no fim deste documento.
 * Recurso **Tenants** do Ploi (um vhost NGINX + certificado por domínio, na mesma instalação), via API:
   1. Cliente adiciona o domínio → `VerifyDomainDns` (job agendado a cada 5 min para pendentes) confere CNAME/ALIAS para o host da plataforma.
   2. Verificado → `ProvisionTenantDomain` chama `POST /api/servers/{server}/sites/{site}/tenants`.
@@ -116,7 +116,7 @@ Validação contra o schema do componente em toda escrita (Action).
 * Plano B para escala muito grande (milhares de domínios): proxy com TLS sob demanda (Caddy) na frente; não implementar agora.
 
 ### Desenvolvimento local
-* `*.localhost` resolve para 127.0.0.1 no navegador e no Ubuntu (systemd-resolved): painel em `app.avapages.localhost:8010`, sites em `temp-xxxx.avapages.localhost:8010`, sem editar `/etc/hosts`.
+* `*.localhost` resolve para 127.0.0.1 no navegador e no Ubuntu (systemd-resolved): painel em `app.avasi.localhost:8010`, sites em `temp-xxxx.avasi.localhost:8010`, sem editar `/etc/hosts`.
 * Domínio próprio em local: testes simulam o header `Host`; para ver no navegador, uma linha no `/etc/hosts` só quando necessário. Em local não há chamada ao Ploi (cliente fake por config).
 
 ## Contextos e criativos
@@ -162,6 +162,7 @@ Evolução do protótipo `components-shuffle` (scripts `test.py`/`test2.py` e a 
 7. Contextos; depois criativos.
 
 ## Fundações: detalhamento dos passos 1 e 2
+Telas de referência: `docs/ui-reference/` (seção "Plano por passo" do README de lá diz o que de cada tela entra em cada passo).
 Seguir `CLAUDE.md` e `.ai/rules`: lógica em Actions, permissões no `PermissionCatalog`, textos nos 3 idiomas, recursos com `Schemas/` e `Tables/`, testes de feature para cada comportamento, Pint no fim.
 
 ### Passo 1: contas e acesso
@@ -175,7 +176,7 @@ Seguir `CLAUDE.md` e `.ai/rules`: lógica em Actions, permissões no `Permission
 8. **Testes:** criação de conta pela Action; escopo isola registros de contas diferentes; policy nega acesso a registro de outra conta mesmo com ID direto; teste catálogo × seeder e `TranslationParityTest` verdes.
 
 ### Passo 2: sites, domínios e entrega por host
-1. **Config `config/platform.php`:** `base_domain` (local `avapages.localhost`, produção `avapages.com`), host do painel (`app.`), host do admin (`admin.`), alvo do CNAME (`sites.{base}`) e IPs aceitos, nomes reservados, prefixo `temp-`, driver do provisionador (`null`). Valores via `.env`.
+1. **Config `config/platform.php`:** `base_domain` (local `avasi.localhost`, produção `avasi.com.br`), host do painel (`app.`), host do admin (`admin.`), alvo do CNAME (`sites.{base}`) e IPs aceitos, nomes reservados, prefixo `temp-`, driver do provisionador (`null`). Valores via `.env`.
 2. **Migrations:** `sites` (`account_id`, `name`, `slug` único por conta, `status` active/archived, timestamps) e `domains` (`account_id`, `site_id`, `hostname` único global, `kind` temporary/custom, `role` primary/alias/redirect, `status` pending/verified/active/failing, `verified_at`, `last_checked_at`, `last_error`). Coluna de página-alvo fica para o passo 4.
 3. **Modelos e enums:** `Site`, `Domain` (ambos `BelongsToAccount`), `SiteStatus`, `DomainKind`, `DomainRole`, `DomainStatus`. Normalização de hostname num só lugar (`App\Support\Hostname`): minúsculas, sem porta, sem ponto final, IDN para punycode.
 4. **Actions:**
@@ -198,4 +199,33 @@ Seguir `CLAUDE.md` e `.ai/rules`: lógica em Actions, permissões no `Permission
 10. **Testes:** normalização de hostname; geração do temporário (único, sem reservados); validação de domínio próprio (base e duplicado recusados); verificação de DNS com resolver fake (pending → verified → active, e falha → failing); host temporário entrega o site; host desconhecido e site arquivado → 404; host do painel não é capturado pela entrega; redirect 301; `noindex` nos temporários; cliente não acessa site/domínio de outra conta pelo painel.
 
 **Fora dos passos 1 e 2:** páginas, variantes, componentes, temas, menus, formulários, Ploi real, painel admin separado, cobrança.
+
+## Produção no Ploi
+Objetivo: colocar a plataforma em produção em `avasi.com.br`, com subdomínios temporários e domínios próprios de clientes com SSL. As fundações já têm `DomainProvisioner` (interface), `NullDomainProvisioner`, `VerifyDomain`, `RemoveDomain` e os jobs de verificação; aqui entra o driver real.
+
+### 1. Domínio da plataforma
+* Trocar os exemplos `avapages.com`/`avapages.localhost` por `avasi.com.br`/`avasi.localhost` em `docs/`, `.env.example` e defaults de `config/platform.php`.
+* Produção: `PLATFORM_BASE_DOMAIN=avasi.com.br` → painel `app.avasi.com.br`, admin `admin.avasi.com.br`, temporários `temp-xxxxxxxx.avasi.com.br`, alvo do CNAME `sites.avasi.com.br`, `PLATFORM_ACCEPTED_IPS` = IP(s) do servidor (para domínios raiz com ALIAS/ANAME).
+* `avasi.com.br` puro é servido pela própria aplicação (página simples ou redirecionamento para o painel).
+
+### 2. Driver `PloiDomainProvisioner` (código)
+* `config/services.php` → `ploi`: `token` (`PLOI_API_TOKEN`), `server_id` (`PLOI_SERVER_ID`), `site_id` (`PLOI_SITE_ID`), `base_url` (`https://ploi.io/api`). `PLATFORM_DOMAIN_PROVISIONER=ploi` liga o driver no `AppServiceProvider` (o `match` já existe).
+* `App\Services\PloiClient`: HTTP do Laravel (sem dependência nova), `Authorization: Bearer`, `Accept: application/json`, timeout curto, retentativa em 429/5xx. Métodos: `createTenant`, `listTenants`, `requestTenantCertificate`, `deleteTenant`.
+  * Criar tenant: `POST /servers/{server}/sites/{site}/tenants` com `{"tenants": ["<hostname>"]}`.
+  * Pedir certificado: `POST /servers/{server}/sites/{site}/tenants/{tenant}/request-certificate` com `{"domains": "<hostname>", "webhook": "<URL assinada>"}`. O Ploi chama o `webhook` quando o certificado foi emitido.
+  * Remover: `DELETE` do tenant (ver doc "delete tenant" da API); 404 conta como sucesso.
+* `provision()` não chama a API direto: despacha o job `ProvisionPloiTenant` (fila `domains`, retentativas com backoff). O job garante o tenant (lista antes; se já existe, segue), pede o certificado com o webhook e deixa o domínio em `verified` até a confirmação.
+* Webhook: rota pública assinada (`URL::signedRoute`, por domínio) fora dos hosts de site, sem `auth` (ver `.ai/rules/routes.md`), com throttle. Ao receber: marca `active`, grava `provisioned_at`, limpa `last_error`. Idempotente.
+* Rede de segurança: job agendado `CheckProvisioningDomains` (a cada 10 min) para domínios `verified` há mais de 15 min: testa HTTPS no hostname; se responde com certificado válido, marca `active`; após 2 h sem sucesso, registra `last_error = ploi_certificate_timeout`, notifica (catálogo de notificações) e permite "Verificar agora" refazer o pedido.
+* `deprovision()` despacha `DeprovisionPloiTenant` (idempotente). Erros da API ficam em `last_error` com códigos (`ploi_tenant_failed`, `ploi_certificate_failed`), com tradução para exibir na tela de domínios.
+* Migration: `domains.provisioned_at` (nullable).
+* Testes com `Http::fake`: criação idempotente do tenant, pedido de certificado com webhook assinado, webhook ativa o domínio (e recusa assinatura inválida), timeout marca erro, remoção chama o delete e aceita 404, driver `null` continua igual.
+
+### 3. Infra (feito pelo dono no painel do Ploi e na Cloudflare)
+1. **DNS (Cloudflare, "DNS only")**: `A avasi.com.br → IP` e `A *.avasi.com.br → IP` (o coringa cobre `app.`, `admin.`, `sites.` e os `temp-`).
+2. **Site no Ploi**: domínio `avasi.com.br`, com **subdomínios coringa** ligados; deploy do repositório; `.env` de produção.
+3. **SSL coringa**: certificado Let's Encrypt `avasi.com.br,*.avasi.com.br` via DNS (provedor Cloudflare + token).
+4. **Token da API do Ploi** → `PLOI_API_TOKEN`; anotar `PLOI_SERVER_ID` e `PLOI_SITE_ID`.
+5. **Filas e agenda**: daemon do Horizon e o cron do `schedule:run` no Ploi.
+6. Testar: criar site (abre no `temp-`), adicionar um domínio de teste com CNAME para `sites.avasi.com.br`, aguardar verificação + SSL.
 

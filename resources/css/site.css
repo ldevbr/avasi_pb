@@ -1,0 +1,99 @@
+/*
+ * Public CSS of every customer site, compiled once. Blocks only use the
+ * theme utilities below (bg-primary, text-muted...) and the block color
+ * variables (--b-*); the per-site values come from the :root block that
+ * App\PageBuilder\Theme generates.
+ */
+@import 'tailwindcss';
+
+@source '../views/page-builder/**/*.blade.php';
+@source '../../app/PageBuilder/**/*.php';
+
+@theme {
+    --color-primary: rgb(var(--c-primary));
+    --color-on-primary: rgb(var(--c-on-primary));
+    --color-secondary: rgb(var(--c-secondary));
+    --color-bg: rgb(var(--c-bg));
+    --color-surface: rgb(var(--c-surface));
+    --color-text: rgb(var(--c-text));
+    --color-muted: rgb(var(--c-muted));
+    --color-border: rgb(var(--c-border));
+    --color-primary-soft: color-mix(in srgb, rgb(var(--c-primary)) 12%, transparent);
+    --font-heading: var(--pb-font-heading);
+    --font-body: var(--pb-font-body);
+    --radius-theme: var(--pb-radius);
+}
+
+@layer base {
+    html {
+        font-size: var(--pb-root-size, 16px);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: rgb(var(--c-bg));
+        color: rgb(var(--c-text));
+        font-family: var(--pb-font-body);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--pb-font-heading);
+    }
+}
+
+@layer components {
+    .pb-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid var(--b-button-bg);
+        border-radius: var(--pb-radius);
+        background: var(--b-button-bg);
+        color: var(--b-button-text);
+        font-weight: 600;
+        line-height: 1.25;
+        text-decoration: none;
+        transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+
+    .pb-btn:hover {
+        opacity: 0.92;
+    }
+
+    [data-button-style='outline'] .pb-btn {
+        background: transparent;
+        color: var(--b-button-bg);
+    }
+
+    [data-button-style='shadow'] .pb-btn {
+        box-shadow: 0 12px 24px -10px var(--b-button-bg);
+    }
+
+    .pb-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid rgb(var(--c-border));
+        border-radius: var(--pb-radius);
+        color: var(--b-heading);
+        font-weight: 600;
+        line-height: 1.25;
+        text-decoration: none;
+    }
+
+    .pb-card {
+        border-radius: min(var(--pb-radius), 1.25rem);
+    }
+
+    .pb-media {
+        border-radius: min(var(--pb-radius), 1.5rem);
+    }
+}

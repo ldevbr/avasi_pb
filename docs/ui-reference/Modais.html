@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modais de criação e publicação · Referência visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;font-size:14px}
+a{color:#4338CA;text-decoration:none}a:hover{color:#312E81}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid #D1D5DB;background:#fff;color:#374151;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn-p{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.md{width:420px;background:#fff;border-radius:14px;box-shadow:0 25px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.mh{padding:18px 20px 8px}.mb{padding:8px 20px 18px;display:flex;flex-direction:column;gap:14px}.mf{padding:12px 20px;border-top:1px solid #E5E7EB;background:#F9FAFB;display:flex;justify-content:flex-end;gap:8px}
+.inp{box-sizing:border-box;width:100%;padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font:14px Inter,sans-serif;color:#111827;background:#fff}
+.lbl{display:block;font-size:13px;font-weight:500;color:#374151;margin-bottom:6px}
+.mut{color:#6B7280;font-size:13px}
+.r{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:8px 10px;border:1px solid #E5E7EB;border-radius:8px}
+.b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-g{background:#F3F4F6;color:#374151}.b-i{background:#EEF2FF;color:#4338CA}.b-w{background:#FFFBEB;color:#B45309}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<div style="width: 1840px; height: 780px; box-sizing: border-box; background: rgba(17,24,39,.5); padding: 40px 32px; display: flex; gap: 24px; align-items: flex-start">
+<div class="md" role="dialog" aria-labelledby="m1">
+<div class="mh"><h2 id="m1" style="margin: 0; font-size: 18px">Novo site</h2><p class="mut" style="margin: 4px 0 0">Você conecta domínios depois.</p></div>
+<div class="mb">
+<div><label class="lbl" for="ns-n">Nome</label><input id="ns-n" class="inp" value="Curso Fluent"></div>
+<div><label class="lbl" for="ns-s">Endereço provisório</label><div style="display: flex; align-items: center; gap: 6px"><input id="ns-s" class="inp" value="curso-fluent"><span class="mut" style="white-space: nowrap">.pagebuilder.app</span></div></div>
+<div><span class="lbl">Contextos usados pela IA</span><div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center"><span class="b b-i">Escola Fluent ×</span><span class="b b-i">Inglês básico ×</span><button class="btn" type="button" style="padding: 4px 10px; font-size: 13px">+ Adicionar</button></div></div>
+<div><span class="lbl">Começar com</span><div style="display: flex; flex-direction: column; gap: 6px"><label class="r"><input type="radio" name="ns" checked> Site em branco</label><label class="r"><input type="radio" name="ns"> Duplicar um site existente</label></div></div>
+<div><label class="lbl" for="ns-t">Tema inicial</label><select id="ns-t" class="inp"><option>Padrão da conta</option><option>Tema “Fluent”</option></select></div>
+</div>
+<div class="mf"><a class="btn" href="Sites.html">Cancelar</a><a class="btn btn-p" href="Paginas.html">Criar site</a></div>
+</div>
+<div class="md" role="dialog" aria-labelledby="m2">
+<div class="mh"><h2 id="m2" style="margin: 0; font-size: 18px">Nova página</h2><p class="mut" style="margin: 4px 0 0">Curso Fluent</p></div>
+<div class="mb">
+<div><label class="lbl" for="np-p">Endereço</label><div style="display: flex; align-items: center; gap: 6px"><span class="mut">fluent.com.br/</span><input id="np-p" class="inp" value="oferta"></div></div>
+<div><label class="lbl" for="np-t">Título (aba do navegador e SEO)</label><input id="np-t" class="inp" value="Oferta do curso"></div>
+<div><span class="lbl">Começar com</span><div style="display: flex; flex-direction: column; gap: 6px"><label class="r"><input type="radio" name="np" checked> Em branco (menu e rodapé do site já inclusos)</label><label class="r"><input type="radio" name="np"> Duplicar uma página deste site</label><label class="r"><input type="radio" name="np"> Componentes salvos da conta</label></div></div>
+<div><label class="lbl" for="np-c">Contexto</label><select id="np-c" class="inp"><option>Herdar do site</option><option>Black Friday 2026</option></select></div>
+</div>
+<div class="mf"><a class="btn" href="Paginas.html">Cancelar</a><a class="btn btn-p" href="Builder.html">Criar e abrir editor</a></div>
+</div>
+<div class="md" role="dialog" aria-labelledby="m3">
+<div class="mh"><h2 id="m3" style="margin: 0; font-size: 18px">Adicionar domínio</h2><p class="mut" style="margin: 4px 0 0">Curso Fluent</p></div>
+<div class="mb">
+<div><label class="lbl" for="ad-d">Domínio ou subdomínio</label><input id="ad-d" class="inp" value="oferta.fluent.com.br"></div>
+<div><label class="lbl" for="ad-f">Função</label><select id="ad-f" class="inp"><option>Alias (mostra o site)</option><option>Principal</option><option>Redirecionar para o principal</option></select></div>
+<div><label class="lbl" for="ad-a">Aponta para</label><select id="ad-a" class="inp"><option>Página /oferta</option><option>Site inteiro</option></select></div>
+<div style="padding: 12px; border-radius: 8px; background: #F9FAFB; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600">Crie este registro no seu DNS</div>
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><code>CNAME · oferta → sites.pagebuilder.app</code><button class="btn" type="button" style="padding: 4px 10px; font-size: 13px">Copiar</button></div>
+<div><span class="b b-w">Aguardando DNS</span> <span class="mut">verificamos a cada 5 min; SSL sai sozinho</span></div>
+</div>
+</div>
+<div class="mf"><a class="btn" href="Dominios.html">Cancelar</a><a class="btn btn-p" href="Dominios.html">Adicionar e verificar</a></div>
+</div>
+<div class="md" role="dialog" aria-labelledby="m4">
+<div class="mh"><h2 id="m4" style="margin: 0; font-size: 18px">Publicar /oferta</h2><p class="mut" style="margin: 4px 0 0">O rascunho vira a versão no ar. A anterior fica no histórico.</p></div>
+<div class="mb">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="r" style="justify-content: space-between"><span><strong>Variante A</strong><br><span class="mut">2 blocos alterados · 1 adicionado</span></span><input type="checkbox" checked aria-label="Publicar variante A"></div>
+<div class="r" style="justify-content: space-between"><span><strong>Variante B</strong><br><span class="mut">Sem alterações</span></span><input type="checkbox" disabled aria-label="Publicar variante B"></div>
+</div>
+<div><span class="lbl">Quando</span><div style="display: flex; flex-direction: column; gap: 6px"><label class="r"><input type="radio" name="pq" checked> Agora</label><label class="r"><input type="radio" name="pq"> Agendar para uma data e hora</label></div></div>
+<div><label class="lbl" for="pb-n">Nota da versão (opcional)</label><input id="pb-n" class="inp" placeholder="Ex.: nova headline no hero"></div>
+</div>
+<div class="mf"><a class="btn" href="Builder.html">Cancelar</a><a class="btn btn-p" href="Paginas.html">Publicar</a></div>
+</div>
+</div>
+</body>
+</html>

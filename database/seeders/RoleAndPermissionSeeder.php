@@ -11,6 +11,14 @@ use Spatie\Permission\PermissionRegistrar;
 class RoleAndPermissionSeeder extends Seeder
 {
     /**
+     * Catalog groups granted to the `Customer` role: the page builder
+     * capabilities over the customer's own account.
+     *
+     * @var list<string>
+     */
+    private const CUSTOMER_GROUPS = ['sites', 'domains', 'pages', 'themes', 'components', 'menus', 'forms', 'leads', 'contexts', 'creatives'];
+
+    /**
      * Seed the permissions of the catalog and the structural roles.
      *
      * The permission cache is reset first: a fresh migration drops the
@@ -27,6 +35,7 @@ class RoleAndPermissionSeeder extends Seeder
 
         Role::findOrCreate(Role::ADMINISTRATOR, 'web')->syncPermissions(PermissionCatalog::names());
         Role::findOrCreate('User', 'web')->syncPermissions(['files.view']);
+        Role::findOrCreate(Role::CUSTOMER, 'web')->syncPermissions(PermissionCatalog::namesInGroups(self::CUSTOMER_GROUPS));
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }

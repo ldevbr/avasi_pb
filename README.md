@@ -21,7 +21,7 @@ vendor/bin/sail artisan webpush:vapid --write
 vendor/bin/sail npm install && vendor/bin/sail npm run build
 ```
 
-Em máquina limpa, o primeiro `composer install` precisa de Docker (veja `docs/DEVELOPMENT.md`). O app fica em http://localhost:8010; o administrador vem do `AdminUserSeeder`.
+Em máquina limpa, o primeiro `composer install` precisa de Docker (veja `docs/DEVELOPMENT.md`). O painel fica em http://app.avasi.localhost:8010/painel; o administrador vem do `AdminUserSeeder`.
 
 ## Testes
 

@@ -10,6 +10,16 @@ return [
         'announcements' => 'Announcements',
         'settings' => 'Settings',
         'system' => 'System',
+        'sites' => 'Sites',
+        'domains' => 'Domains',
+        'pages' => 'Pages',
+        'themes' => 'Themes',
+        'components' => 'Components',
+        'menus' => 'Menus',
+        'forms' => 'Forms',
+        'leads' => 'Leads',
+        'contexts' => 'Contexts',
+        'creatives' => 'Creatives',
     ],
     'items' => [
         'users.view' => [
@@ -123,6 +133,162 @@ return [
         'system.access-during-maintenance' => [
             'label' => 'Access During Maintenance',
             'description' => 'Allows using the panel while the system is in maintenance mode.',
+        ],
+        'sites.view' => [
+            'label' => 'View Sites',
+            'description' => 'Allows viewing the account\'s sites.',
+        ],
+        'sites.create' => [
+            'label' => 'Create Sites',
+            'description' => 'Allows creating new sites.',
+        ],
+        'sites.update' => [
+            'label' => 'Edit Sites',
+            'description' => 'Allows changing a site\'s data and settings.',
+        ],
+        'sites.delete' => [
+            'label' => 'Delete Sites',
+            'description' => 'Allows archiving and deleting sites.',
+        ],
+        'domains.view' => [
+            'label' => 'View Domains',
+            'description' => 'Allows viewing the sites\' domains.',
+        ],
+        'domains.create' => [
+            'label' => 'Add Domains',
+            'description' => 'Allows adding custom domains to sites.',
+        ],
+        'domains.update' => [
+            'label' => 'Edit Domains',
+            'description' => 'Allows verifying domains and setting the primary domain.',
+        ],
+        'domains.delete' => [
+            'label' => 'Remove Domains',
+            'description' => 'Allows removing custom domains from a site.',
+        ],
+        'pages.view' => [
+            'label' => 'View Pages',
+            'description' => 'Allows viewing site pages and opening the editor.',
+        ],
+        'pages.create' => [
+            'label' => 'Create Pages',
+            'description' => 'Allows creating and duplicating pages.',
+        ],
+        'pages.update' => [
+            'label' => 'Edit Pages',
+            'description' => 'Allows editing page blocks, SEO and settings.',
+        ],
+        'pages.delete' => [
+            'label' => 'Delete Pages',
+            'description' => 'Allows deleting pages.',
+        ],
+        'pages.publish' => [
+            'label' => 'Publish Pages',
+            'description' => 'Allows publishing, scheduling and unpublishing pages.',
+        ],
+        'themes.view' => [
+            'label' => 'View Themes',
+            'description' => 'Allows viewing site themes.',
+        ],
+        'themes.update' => [
+            'label' => 'Edit Themes',
+            'description' => 'Allows changing site theme colors, fonts and shapes.',
+        ],
+        'components.view' => [
+            'label' => 'View Components',
+            'description' => 'Allows browsing the component store and the account\'s saved components.',
+        ],
+        'components.create' => [
+            'label' => 'Save Components',
+            'description' => 'Allows saving blocks as account components.',
+        ],
+        'components.delete' => [
+            'label' => 'Delete Components',
+            'description' => 'Allows deleting the account\'s saved components.',
+        ],
+        'menus.view' => [
+            'label' => 'View Menus',
+            'description' => 'Allows viewing site menus.',
+        ],
+        'menus.create' => [
+            'label' => 'Create Menus',
+            'description' => 'Allows creating and duplicating menus.',
+        ],
+        'menus.update' => [
+            'label' => 'Edit Menus',
+            'description' => 'Allows changing menu items.',
+        ],
+        'menus.delete' => [
+            'label' => 'Delete Menus',
+            'description' => 'Allows deleting menus.',
+        ],
+        'forms.view' => [
+            'label' => 'View Forms',
+            'description' => 'Allows viewing site forms.',
+        ],
+        'forms.create' => [
+            'label' => 'Create Forms',
+            'description' => 'Allows creating and duplicating forms.',
+        ],
+        'forms.update' => [
+            'label' => 'Edit Forms',
+            'description' => 'Allows changing form fields, rules and integrations.',
+        ],
+        'forms.delete' => [
+            'label' => 'Delete Forms',
+            'description' => 'Allows deleting forms.',
+        ],
+        'leads.view' => [
+            'label' => 'View Leads',
+            'description' => 'Allows viewing form submissions.',
+        ],
+        'leads.update' => [
+            'label' => 'Manage Leads',
+            'description' => 'Allows accepting blocked leads, adding tags and resending integrations.',
+        ],
+        'leads.export' => [
+            'label' => 'Export Leads',
+            'description' => 'Allows exporting leads as CSV.',
+        ],
+        'leads.delete' => [
+            'label' => 'Delete Leads',
+            'description' => 'Allows deleting leads (data protection).',
+        ],
+        'contexts.view' => [
+            'label' => 'View Contexts',
+            'description' => 'Allows viewing contexts and their data.',
+        ],
+        'contexts.create' => [
+            'label' => 'Create Contexts',
+            'description' => 'Allows creating contexts and adding data to them.',
+        ],
+        'contexts.update' => [
+            'label' => 'Edit Contexts',
+            'description' => 'Allows changing contexts and their data.',
+        ],
+        'contexts.delete' => [
+            'label' => 'Delete Contexts',
+            'description' => 'Allows deleting contexts and their data.',
+        ],
+        'creatives.view' => [
+            'label' => 'View Creatives',
+            'description' => 'Allows viewing cataloged creatives.',
+        ],
+        'creatives.create' => [
+            'label' => 'Create Creatives',
+            'description' => 'Allows cataloging creatives manually.',
+        ],
+        'creatives.update' => [
+            'label' => 'Edit Creatives',
+            'description' => 'Allows classifying, marking as reference and linking creatives.',
+        ],
+        'creatives.delete' => [
+            'label' => 'Discard Creatives',
+            'description' => 'Allows discarding and restoring creatives.',
+        ],
+        'creatives.sync' => [
+            'label' => 'Search Creatives',
+            'description' => 'Allows searching the ad library and syncing the ads account.',
         ],
     ],
     'resource' => [

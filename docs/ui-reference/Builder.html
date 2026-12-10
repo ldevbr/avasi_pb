@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de página · Referência visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;font-size:14px}
+a{color:#4338CA;text-decoration:none}a:hover{color:#312E81}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid #D1D5DB;background:#fff;color:#374151;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn-p{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.btn-s{padding:6px 10px;font-size:13px}
+.ib{width:30px;height:30px;padding:0;border-radius:6px;border:1px solid transparent;background:none;color:#4B5563;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:12px}
+.b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-w{background:#FFFBEB;color:#B45309}.b-g{background:#F3F4F6;color:#374151}.b-i{background:#EEF2FF;color:#4338CA}
+.inp{box-sizing:border-box;width:100%;padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font:14px Inter,sans-serif;color:#111827;background:#fff}
+.lbl{display:block;font-size:13px;font-weight:500;color:#374151;margin-bottom:6px}
+.mut{color:#6B7280;font-size:13px}
+.sec{font-size:12px;font-weight:700;color:#4B5563;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#374151;padding:4px 0}
+.seg{display:flex;border:1px solid #D1D5DB;border-radius:8px;overflow:hidden}.seg button{flex:1;padding:7px 8px;border:0;background:#fff;font:500 13px Inter,sans-serif;color:#374151;cursor:pointer}.seg .on{background:#EEF2FF;color:#4338CA;font-weight:600}
+.ln{height:8px;border-radius:4px;background:#E5E7EB}
+</style>
+</head>
+<body>
+<div style="min-height: 1560px; background: #F3F4F6; display: flex; flex-direction: column">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<a class="btn btn-s" href="Paginas.html">← Páginas</a>
+<div>
+<h1 style="margin: 0; font-size: 16px; font-weight: 700">/oferta · Oferta do curso</h1>
+<div class="mut">Curso Fluent · salvo automaticamente há 10 s</div>
+</div>
+<span class="b b-w">Alterações não publicadas</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap" aria-label="Variantes">
+<span class="mut" style="margin-right: 4px">Variante</span>
+<button class="btn btn-s" type="button" style="background: #EEF2FF; border-color: #C7D2FE; color: #4338CA">A · 50%</button>
+<button class="btn btn-s" type="button">B · 50%</button>
+<a class="btn btn-s" href="Variantes.html">+ Variante</a>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<div class="seg" role="group" aria-label="Dispositivo"><button type="button" class="on">Desktop</button><button type="button">Mobile</button></div>
+<button class="btn btn-s" type="button">Histórico</button>
+<button class="btn btn-s" type="button">Pré-visualizar ↗</button>
+<button class="btn btn-s" type="button">Salvar rascunho</button>
+<a class="btn btn-s btn-p" href="Modais.html">Publicar</a>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; flex: 1; align-items: flex-start">
+<section aria-label="Estrutura da página" class="card" style="flex: 1 1 300px; max-width: 320px; padding: 16px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+<h2 style="margin: 0; font-size: 15px">Estrutura</h2>
+<span class="mut">8 blocos</span>
+</div>
+<a class="btn" href="Loja.html" style="width: 100%; box-sizing: border-box; border-style: dashed; color: #4338CA; border-color: #A5B4FC; margin-bottom: 12px">+ Adicionar componente</a>
+<div style="display: flex; flex-direction: column; gap: 6px">
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">1</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Navbar · logo à esquerda</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Navegação</span><span class="b b-i" style="font-size: 11px">Menu: Principal</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;border-color:#818CF8;background:#EEF2FF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">2</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hero · imagem à direita</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Hero</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">3</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Benefícios · 3 colunas</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Benefícios</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;opacity:.7;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">4</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Depoimentos · carrossel</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Depoimentos</span><span class="b b-w" style="font-size: 11px">Oculto</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">5</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Preços · 2 planos</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Preços</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">6</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Formulário · 3 campos em linha</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Formulário</span><span class="b b-i" style="font-size: 11px">Form: Matrícula</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">7</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">FAQ · acordeão</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">FAQ</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+<div style="display:flex;align-items:center;gap:4px;padding:8px 6px 8px 8px;border-radius:8px;border:1px solid #E5E7EB;background:#FFFFFF;">
+<span style="width: 20px; font-size: 12px; color: #6B7280; text-align: center">8</span>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Rodapé · simples</div>
+<div style="display: flex; gap: 4px; margin-top: 2px; flex-wrap: wrap"><span class="b b-g" style="font-size: 11px">Rodapé</span><span class="b b-i" style="font-size: 11px">Menu: Rodapé</span></div>
+</div>
+<button class="ib" type="button" aria-label="Mover para cima"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mover para baixo"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button class="ib" type="button" aria-label="Mais ações do bloco"><svg width="16" height="16" viewbox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+
+</div>
+<div class="card" style="margin-top: 12px; padding: 10px 12px; background: #F9FAFB; box-shadow: none">
+<div style="font-size: 13px; font-weight: 600; margin-bottom: 4px">Menu do bloco (•••)</div>
+<div class="mut" style="line-height: 1.6">Editar · Duplicar · Ocultar / mostrar · Ocultar só no mobile · Trocar layout · Salvar como componente da conta · Copiar para outra variante · Remover</div>
+</div>
+</section>
+<section aria-label="Pré-visualização" style="flex: 999 1 480px; min-width: 0">
+<div class="card" style="overflow: hidden">
+<div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #F9FAFB; border-bottom: 1px solid #E5E7EB">
+<span style="width: 10px; height: 10px; border-radius: 999px; background: #D1D5DB"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #D1D5DB"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #D1D5DB"></span>
+<span class="mut" style="margin-left: 10px">fluent.com.br/oferta</span>
+</div>
+<div style="padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F3F4F6">
+<span style="font-weight: 800; color: #4F46E5">Fluent</span>
+<span style="display: flex; gap: 18px; font-size: 13px; color: #4B5563">Início · Cursos · Depoimentos · Contato</span>
+<span style="padding: 6px 12px; border-radius: 6px; background: #4F46E5; color: #FFFFFF; font-size: 12px; font-weight: 600">Matricule-se</span>
+</div>
+<div style="position: relative; margin: 10px; outline: 2px solid #6366F1; border-radius: 6px; padding: 40px 24px; display: flex; gap: 32px; align-items: center">
+<span style="position: absolute; top: -12px; left: 12px; background: #4F46E5; color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px">Hero · imagem à direita</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 30px; font-weight: 800; line-height: 1.15">Fale inglês com confiança em 6 meses</div>
+<div style="color: #4B5563; font-size: 15px; line-height: 1.5">Aulas ao vivo em grupos pequenos, com professores certificados.</div>
+<span style="align-self: flex-start; padding: 10px 16px; border-radius: 8px; background: #16A34A; color: #FFFFFF; font-size: 14px; font-weight: 600">Quero minha vaga</span>
+</div>
+<div style="flex: 1; aspect-ratio: 4 / 3; background: #E0E7FF; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #4338CA; font-size: 13px">Imagem do hero</div>
+</div>
+<div style="padding: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><div class="ln" style="width: 40%; background: #C7D2FE"></div><div class="ln"></div><div class="ln" style="width: 70%"></div></div>
+<div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><div class="ln" style="width: 40%; background: #C7D2FE"></div><div class="ln"></div><div class="ln" style="width: 70%"></div></div>
+<div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><div class="ln" style="width: 40%; background: #C7D2FE"></div><div class="ln"></div><div class="ln" style="width: 70%"></div></div>
+</div>
+<div style="margin: 0 28px 28px; padding: 20px; border-radius: 8px; background: #F9FAFB; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700">Garanta sua vaga</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><div style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; background: #FFFFFF"></div><div style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; background: #FFFFFF"></div><div style="height: 36px; border-radius: 6px; background: #4F46E5"></div></div>
+</div>
+</div>
+</section>
+<aside aria-label="Propriedades" class="card" style="flex: 1 1 320px; max-width: 360px; box-sizing: border-box">
+<div style="display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid #E5E7EB">
+<button class="btn btn-s" type="button" style="flex: 1; background: #EEF2FF; border-color: #C7D2FE; color: #4338CA">Bloco</button>
+<button class="btn btn-s" type="button" style="flex: 1">Página (SEO)</button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div><div style="font-weight: 700">Hero · imagem à direita</div><div class="mut">Categoria Hero</div></div>
+<a class="btn btn-s" href="Loja.html">Trocar layout</a>
+</div>
+<div>
+<p class="sec">Conteúdo</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div><label class="lbl" for="f-tit">Título</label><input id="f-tit" class="inp" value="Fale inglês com confiança em 6 meses"></div>
+<div><label class="lbl" for="f-sub">Subtítulo</label><textarea id="f-sub" class="inp" rows="2" style="resize: vertical">Aulas ao vivo em grupos pequenos, com professores certificados.</textarea></div>
+<div style="display: flex; gap: 8px"><div style="flex: 1"><label class="lbl" for="f-btn">Texto do botão</label><input id="f-btn" class="inp" value="Quero minha vaga"></div><div style="flex: 1"><label class="lbl" for="f-dst">Destino</label><select id="f-dst" class="inp"><option>Âncora: formulário</option><option>Página do site</option><option>URL externa</option></select></div></div>
+<div><span class="lbl">Imagem</span><div style="display: flex; gap: 10px; align-items: center"><div style="width: 64px; height: 48px; border-radius: 6px; background: #E0E7FF"></div><button class="btn btn-s" type="button">Trocar imagem</button><button class="btn btn-s" type="button">Remover</button></div></div>
+</div>
+</div>
+<div>
+<p class="sec">Elementos do bloco</p>
+<label class="chk"><input type="checkbox" checked> Selo acima do título</label>
+<label class="chk"><input type="checkbox" checked> Subtítulo</label>
+<label class="chk"><input type="checkbox" checked> Imagem</label>
+<label class="chk"><input type="checkbox"> Botão secundário</label>
+<label class="chk"><input type="checkbox"> Prova social (avatares)</label>
+</div>
+<div>
+<p class="sec">Aparência</p>
+<span class="lbl">Fundo (cores do tema)</span>
+<div class="seg" role="group" aria-label="Fundo" style="margin-bottom: 12px"><button type="button" class="on">Base</button><button type="button">Superfície</button><button type="button">Primária</button></div>
+<span class="lbl">Espaçamento</span>
+<div class="seg" role="group" aria-label="Espaçamento" style="margin-bottom: 12px"><button type="button">P</button><button type="button" class="on">M</button><button type="button">G</button></div>
+<span class="lbl">Visível em</span>
+<div style="display: flex; gap: 16px"><label class="chk"><input type="checkbox" checked> Desktop</label><label class="chk"><input type="checkbox" checked> Mobile</label></div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><p class="sec" style="margin: 0">Cores do bloco</p><a href="#" style="font-size: 13px">Restaurar cores do tema</a></div>
+<div style="display: flex; align-items: center; gap: 6px; margin-bottom: 12px; flex-wrap: wrap"><span class="mut">Atalhos do tema:</span>
+<button type="button" aria-label="Primária" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid #E5E7EB; background: #4F46E5; cursor: pointer"></button>
+<button type="button" aria-label="Secundária" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid #E5E7EB; background: #0EA5E9; cursor: pointer"></button>
+<button type="button" aria-label="Superfície" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid #E5E7EB; background: #F8FAFC; cursor: pointer"></button>
+<button type="button" aria-label="Texto" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid #E5E7EB; background: #0F172A; cursor: pointer"></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 96px; font-size: 13px; color: #374151; flex: none">Fundo</span>
+<select class="inp" style="padding: 6px 8px; font-size: 13px" aria-label="Cor: Fundo"><option>Do tema (Base)</option><option>Do tema</option><option>Primária</option><option>Secundária</option><option>Superfície</option><option>Texto</option><option>Personalizada</option></select>
+<span style="width:28px;height:28px;border-radius:6px;border:1px solid #E5E7EB;flex:none;background:#FFFFFF" aria-hidden="true"></span>
+</div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 96px; font-size: 13px; color: #374151; flex: none">Título</span>
+<select class="inp" style="padding: 6px 8px; font-size: 13px" aria-label="Cor: Título"><option>Do tema (Texto)</option><option>Do tema</option><option>Primária</option><option>Secundária</option><option>Superfície</option><option>Texto</option><option>Personalizada</option></select>
+<span style="width:28px;height:28px;border-radius:6px;border:1px solid #E5E7EB;flex:none;background:#0F172A" aria-hidden="true"></span>
+</div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 96px; font-size: 13px; color: #374151; flex: none">Texto</span>
+<select class="inp" style="padding: 6px 8px; font-size: 13px" aria-label="Cor: Texto"><option>Do tema (Texto suave)</option><option>Do tema</option><option>Primária</option><option>Secundária</option><option>Superfície</option><option>Texto</option><option>Personalizada</option></select>
+<span style="width:28px;height:28px;border-radius:6px;border:1px solid #E5E7EB;flex:none;background:#475569" aria-hidden="true"></span>
+</div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 96px; font-size: 13px; color: #374151; flex: none">Botão · fundo</span>
+<select class="inp" style="padding: 6px 8px; font-size: 13px" aria-label="Cor: Botão · fundo"><option>Personalizada</option><option>Do tema</option><option>Primária</option><option>Secundária</option><option>Superfície</option><option>Texto</option><option>Personalizada</option></select>
+<span style="width:28px;height:28px;border-radius:6px;border:1px solid #E5E7EB;flex:none;background:#16A34A" aria-hidden="true"></span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px; padding-left: 104px"><input class="inp" style="padding: 6px 8px; font-size: 13px; font-family: ui-monospace, Menlo, monospace" value="#16A34A" aria-label="Hex: Botão · fundo"><span class="b b-i">Personalizada</span></div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="width: 96px; font-size: 13px; color: #374151; flex: none">Botão · texto</span>
+<select class="inp" style="padding: 6px 8px; font-size: 13px" aria-label="Cor: Botão · texto"><option>Do tema (Sobre primária)</option><option>Do tema</option><option>Primária</option><option>Secundária</option><option>Superfície</option><option>Texto</option><option>Personalizada</option></select>
+<span style="width:28px;height:28px;border-radius:6px;border:1px solid #E5E7EB;flex:none;background:#FFFFFF" aria-hidden="true"></span>
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</body>
+</html>

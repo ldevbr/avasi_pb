@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
+use App\Actions\CreateAccountForUser;
 use App\Filament\Concerns\BlocksUnsafeDeletion;
 use App\Models\Role;
 use App\Models\User;
@@ -16,6 +17,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 
 class UsersTable
@@ -25,6 +27,7 @@ class UsersTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->withExists('accounts'))
             ->columns([
                 TextColumn::make('name')
                     ->label(fn (): string => __('users.fields.name'))
@@ -128,6 +131,30 @@ class UsersTable
                                 __('users.delete_blocked.has_relations_body'),
                             );
                         }
+                    }),
+                Action::make('createAccount')
+                    ->label(fn (): string => __('users.actions.create_account'))
+                    ->icon(Heroicon::OutlinedBuildingStorefront)
+                    ->color('gray')
+                    ->authorize('createAccount')
+                    ->visible(fn (User $record): bool => ! ($record->accounts_exists ?? $record->accounts()->exists()))
+                    ->modalHeading(fn (): string => __('users.actions.create_account'))
+                    ->modalDescription(fn (): string => __('users.actions.create_account_description'))
+                    ->modalSubmitActionLabel(fn (): string => __('users.actions.create_account_submit'))
+                    ->fillForm(fn (User $record): array => ['account_name' => $record->name])
+                    ->schema([
+                        TextInput::make('account_name')
+                            ->label(fn (): string => __('users.fields.account_name'))
+                            ->required()
+                            ->maxLength(255),
+                    ])
+                    ->action(function (array $data, User $record): void {
+                        app(CreateAccountForUser::class)->handle($record, $data['account_name']);
+
+                        Notification::make()
+                            ->title(__('users.notifications.account_created'))
+                            ->success()
+                            ->send();
                     }),
                 Action::make('resetPassword')
                     ->label(fn (): string => __('users.actions.reset_password'))

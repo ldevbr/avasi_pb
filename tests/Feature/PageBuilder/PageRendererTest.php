@@ -1,0 +1,150 @@
+<?php
+
+namespace Tests\Feature\PageBuilder;
+
+use App\Actions\CreateForm;
+use App\Actions\CreateMenu;
+use App\Actions\SaveMenuItems;
+use App\Actions\SubmitLead;
+use App\Models\Page;
+use App\Models\Site;
+use App\PageBuilder\BlockData;
+use App\PageBuilder\ComponentRegistry;
+use App\PageBuilder\PageRenderer;
+use App\PageBuilder\RenderContext;
+use App\Support\CurrentAccount;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Tests\TestCase;
+
+class PageRendererTest extends TestCase
+{
+    use LazilyRefreshDatabase;
+
+    private function site(): Site
+    {
+        $site = Site::factory()->create(['name' => 'Loja da Ana']);
+        app(CurrentAccount::class)->set($site->account);
+
+        return $site;
+    }
+
+    private function block(string $key, array $overrides = []): array
+    {
+        return array_replace_recursive(BlockData::create(app(ComponentRegistry::class)->get($key)), $overrides);
+    }
+
+    private function render(Site $site, array $blocks): string
+    {
+        return app(PageRenderer::class)->renderBlocks($blocks, RenderContext::forSite($site));
+    }
+
+    public function test_block_colors_become_css_variables_from_tokens_or_custom_hex(): void
+    {
+        $block = $this->block('hero.centered', ['colors' => ['button_bg' => ['hex' => '#16a34a'], 'heading' => ['token' => 'secondary']]]);
+
+        $html = $this->render($this->site(), [$block]);
+
+        $this->assertStringContainsString('--b-button-bg: #16A34A', $html);
+        $this->assertStringContainsString('--b-heading: rgb(var(--c-secondary))', $html);
+        $this->assertStringContainsString('--b-background: rgb(var(--c-bg))', $html);
+    }
+
+    public function test_hidden_blocks_and_unknown_components_are_skipped(): void
+    {
+        $hidden = $this->block('hero.centered', ['hidden' => true, 'data' => ['title' => 'Oculto']]);
+        $unknown = ['id' => 'x1', 'component' => 'removed.component', 'data' => ['title' => 'Sumiu']];
+        $visible = $this->block('cta.banner', ['data' => ['title' => 'Visível']]);
+
+        $html = $this->render($this->site(), [$hidden, $unknown, $visible]);
+
+        $this->assertStringNotContainsString('Oculto', $html);
+        $this->assertStringNotContainsString('Sumiu', $html);
+        $this->assertStringContainsString('Visível', $html);
+    }
+
+    public function test_mobile_only_and_desktop_only_visibility(): void
+    {
+        $desktopOnly = $this->block('cta.banner', ['visibility' => ['mobile' => false]]);
+        $mobileOnly = $this->block('faq.accordion', ['visibility' => ['desktop' => false]]);
+
+        $html = $this->render($this->site(), [$desktopOnly, $mobileOnly]);
+
+        $this->assertMatchesRegularExpression('/id="pb-'.$desktopOnly['id'].'"[^>]*max-md:hidden/s', $html);
+        $this->assertMatchesRegularExpression('/id="pb-'.$mobileOnly['id'].'"[^>]*md:hidden/s', $html);
+    }
+
+    public function test_customer_text_is_escaped(): void
+    {
+        $block = $this->block('hero.centered', ['data' => ['title' => '<img src=x onerror=alert(1)>']]);
+
+        $html = $this->render($this->site(), [$block]);
+
+        $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $html);
+        $this->assertStringNotContainsString('<img src=x', $html);
+    }
+
+    public function test_links_point_to_anchors_pages_and_urls(): void
+    {
+        $site = $this->site();
+        $offer = Page::factory()->for($site)->create(['path' => '/oferta']);
+        $home = Page::factory()->for($site)->home()->create(['path' => '/inicio']);
+        $faq = $this->block('faq.accordion');
+        $hero = $this->block('hero.centered', ['elements' => ['secondary_button' => true], 'data' => [
+            'button' => ['text' => 'Ver oferta', 'link' => ['type' => 'page', 'target' => $offer->id]],
+            'secondary_button' => ['text' => 'Dúvidas', 'link' => ['type' => 'anchor', 'target' => $faq['id']]],
+        ]]);
+        $cta = $this->block('cta.banner', ['data' => ['button' => ['text' => 'Início', 'link' => ['type' => 'page', 'target' => $home->id]]]]);
+
+        $html = $this->render($site, [$hero, $faq, $cta]);
+
+        $this->assertStringContainsString('href="/oferta"', $html);
+        $this->assertStringContainsString('href="#pb-'.$faq['id'].'"', $html);
+        $this->assertStringContainsString('href="/"', $html);
+    }
+
+    public function test_document_carries_the_site_theme_and_page_seo(): void
+    {
+        $site = $this->site();
+        $site->themeRecord()->create(['tokens' => ['colors' => ['primary' => '#16A34A']], 'account_id' => $site->account_id]);
+        $page = Page::factory()->for($site)->create(['title' => 'Oferta', 'meta_description' => 'Curso de inglês', 'noindex' => true]);
+
+        $html = app(PageRenderer::class)->renderDocument($site->refresh(), $page, [], RenderContext::forSite($site));
+
+        $this->assertStringContainsString('<title>Oferta</title>', $html);
+        $this->assertStringContainsString('<meta name="description" content="Curso de inglês">', $html);
+        $this->assertStringContainsString('<meta name="robots" content="noindex">', $html);
+        $this->assertStringContainsString('--c-primary: 22 163 74;', $html);
+        $this->assertStringContainsString('data-button-style="solid"', $html);
+    }
+
+    public function test_navigation_renders_the_site_menu_escaped(): void
+    {
+        $site = $this->site();
+        $offer = Page::factory()->for($site)->create(['path' => '/oferta']);
+        $menu = app(CreateMenu::class)->handle($site, 'Principal');
+        app(SaveMenuItems::class)->handle($menu, [
+            ['label' => 'Oferta <b>já</b>', 'link_type' => 'page', 'page_id' => $offer->id],
+            ['label' => 'Depoimentos', 'link_type' => 'anchor', 'anchor' => 'depoimentos'],
+        ]);
+
+        $html = $this->render($site, [$this->block('navigation.simple', ['data' => ['menu' => $menu->id]])]);
+
+        $this->assertStringContainsString('href="/oferta"', $html);
+        $this->assertStringContainsString('href="#depoimentos"', $html);
+        $this->assertStringContainsString('Oferta &lt;b&gt;já&lt;/b&gt;', $html);
+    }
+
+    public function test_form_block_renders_the_form_fields_with_honeypot_and_script(): void
+    {
+        $site = $this->site();
+        $form = app(CreateForm::class)->handle($site, 'Matrícula');
+        $page = Page::factory()->for($site)->create();
+
+        $html = app(PageRenderer::class)->renderDocument($site, $page, [$this->block('form.simple', ['data' => ['form' => $form->id]])], RenderContext::forSite($site, page: $page));
+
+        $this->assertStringContainsString('action="/_pb/forms/'.$form->id.'"', $html);
+        $this->assertStringContainsString('name="email"', $html);
+        $this->assertStringContainsString('name="'.SubmitLead::HONEYPOT.'"', $html);
+        $this->assertStringContainsString('pb_utm', $html);
+    }
+}

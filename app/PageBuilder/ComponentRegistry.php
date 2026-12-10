@@ -1,0 +1,97 @@
+<?php
+
+namespace App\PageBuilder;
+
+use InvalidArgumentException;
+
+/**
+ * Catalog of block components, discovered from
+ * `resources/views/page-builder/components/{category}/{name}/schema.php`
+ * (each folder also holds `view.blade.php`). Adding a component is adding
+ * a folder: there is no class per component and no manual map.
+ */
+final class ComponentRegistry
+{
+    /**
+     * Categories in store order.
+     *
+     * @var list<string>
+     */
+    public const array CATEGORIES = [
+        'navigation', 'hero', 'benefits', 'testimonials', 'social-proof', 'pricing', 'faq', 'cta', 'form', 'countdown', 'footer',
+    ];
+
+    /**
+     * @var array<string, ComponentDefinition>|null
+     */
+    private ?array $components = null;
+
+    public function __construct(private readonly string $path) {}
+
+    /**
+     * @return array<string, ComponentDefinition>
+     */
+    public function all(): array
+    {
+        return $this->components ??= $this->discover();
+    }
+
+    public function find(string $key): ?ComponentDefinition
+    {
+        return $this->all()[$key] ?? null;
+    }
+
+    public function get(string $key): ComponentDefinition
+    {
+        return $this->find($key) ?? throw new InvalidArgumentException("Unknown component [{$key}].");
+    }
+
+    /**
+     * Number of components per category, only categories that have some.
+     *
+     * @return array<string, int>
+     */
+    public function categoryCounts(): array
+    {
+        $counts = array_fill_keys(self::CATEGORIES, 0);
+
+        foreach ($this->all() as $component) {
+            $counts[$component->category] = ($counts[$component->category] ?? 0) + 1;
+        }
+
+        return array_filter($counts);
+    }
+
+    /**
+     * @return array<string, ComponentDefinition>
+     */
+    private function discover(): array
+    {
+        $components = [];
+
+        foreach (glob($this->path.'/*/*/schema.php') ?: [] as $file) {
+            $category = basename(dirname($file, 2));
+            $name = basename(dirname($file));
+            $schema = require $file;
+
+            if (! is_array($schema)) {
+                throw new InvalidArgumentException("Component schema [{$file}] must return an array.");
+            }
+
+            $component = ComponentDefinition::fromSchema($category, $name, $schema);
+            $components[$component->key] = $component;
+        }
+
+        uasort($components, function (ComponentDefinition $a, ComponentDefinition $b): int {
+            $order = function (ComponentDefinition $component): int {
+                $position = array_search($component->category, self::CATEGORIES, true);
+
+                return $position === false ? PHP_INT_MAX : $position;
+            };
+
+            return [$order($a), $a->key] <=> [$order($b), $b->key];
+        });
+
+        return $components;
+    }
+}

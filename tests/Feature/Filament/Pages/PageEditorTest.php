@@ -1,0 +1,171 @@
+<?php
+
+namespace Tests\Feature\Filament\Pages;
+
+use App\Actions\CreateAccountForUser;
+use App\Enums\PageVersionStatus;
+use App\Filament\Pages\PageEditor;
+use App\Models\Page;
+use App\Models\Site;
+use App\Models\User;
+use App\Support\CurrentAccount;
+use Database\Seeders\RoleAndPermissionSeeder;
+use Filament\Actions\Testing\TestAction;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Livewire\Livewire;
+use Tests\Concerns\CreatesPages;
+use Tests\TestCase;
+
+class PageEditorTest extends TestCase
+{
+    use CreatesPages, LazilyRefreshDatabase;
+
+    private User $customer;
+
+    /**
+     * A page of a logged-in customer with the given draft blocks.
+     *
+     * @param  list<array<string, mixed>>  $blocks
+     */
+    private function customerPage(array $blocks): Page
+    {
+        $this->seed(RoleAndPermissionSeeder::class);
+        $this->customer = User::factory()->create();
+        $account = app(CreateAccountForUser::class)->handle($this->customer, 'Conta da Ana');
+        $page = $this->pageWith(draft: $blocks, site: Site::factory()->for($account)->create());
+        app(CurrentAccount::class)->clear();
+        $this->actingAs($this->customer);
+
+        return $page;
+    }
+
+    private function editor(Page $page): mixed
+    {
+        return Livewire::test(PageEditor::class, ['record' => $page->getKey()]);
+    }
+
+    public function test_opens_full_screen_with_the_first_block_selected(): void
+    {
+        $navigation = $this->makeBlock('navigation.simple');
+        $page = $this->customerPage([$navigation, $this->makeBlock('footer.simple')]);
+
+        $this->get(PageEditor::getUrl(['record' => $page]))
+            ->assertOk()
+            ->assertSee(__('editor.structure.title'))
+            ->assertSee('moveBlock(\''.$navigation['id'].'\', 1)', false)
+            ->assertDontSee('@js(', false)
+            ->assertDontSee('fi-sidebar-nav', false);
+
+        $this->editor($page)
+            ->assertSet('selectedBlockId', $navigation['id'])
+            ->assertSee(__('components.items.navigation_simple'));
+    }
+
+    public function test_editing_a_field_saves_the_draft(): void
+    {
+        $hero = $this->makeBlock('hero.centered');
+        $page = $this->customerPage([$hero]);
+
+        $this->editor($page)
+            ->set('blockData.data.title', 'Fale inglês com confiança')
+            ->assertHasNoErrors();
+
+        $this->assertSame('Fale inglês com confiança', $this->variantOf($page)->draftVersion->blocks[0]['data']['title']);
+    }
+
+    public function test_custom_block_color_is_saved_and_reset_to_the_theme(): void
+    {
+        $hero = $this->makeBlock('hero.centered');
+        $page = $this->customerPage([$hero]);
+
+        $editor = $this->editor($page)
+            ->set('blockData.colors.button_bg.choice', 'custom')
+            ->set('blockData.colors.button_bg.hex', '#16a34a');
+
+        $this->assertSame(['hex' => '#16A34A'], $this->variantOf($page)->draftVersion->blocks[0]['colors']['button_bg']);
+
+        $editor->call('resetBlockColors');
+
+        $this->assertSame([], $this->variantOf($page)->draftVersion->blocks[0]['colors']);
+    }
+
+    public function test_structure_operations_change_the_draft(): void
+    {
+        $navigation = $this->makeBlock('navigation.simple');
+        $footer = $this->makeBlock('footer.simple');
+        $page = $this->customerPage([$navigation, $footer]);
+
+        $editor = $this->editor($page)
+            ->call('addComponent', 'hero.centered')
+            ->assertNotified();
+        $this->assertSame(['navigation.simple', 'hero.centered', 'footer.simple'], $this->draftComponents($page));
+
+        $heroId = $this->variantOf($page)->draftVersion->blocks[1]['id'];
+        $editor->assertSet('selectedBlockId', $heroId)
+            ->call('moveBlock', $heroId, -1)
+            ->call('duplicateBlock', $heroId)
+            ->call('toggleHidden', $heroId);
+        $this->assertSame(['hero.centered', 'hero.centered', 'navigation.simple', 'footer.simple'], $this->draftComponents($page));
+        $this->assertTrue($this->variantOf($page)->draftVersion->blocks[0]['hidden']);
+
+        $editor->callAction(TestAction::make('removeBlock')->arguments(['block' => $heroId]));
+        $this->assertSame(['hero.centered', 'navigation.simple', 'footer.simple'], $this->draftComponents($page));
+    }
+
+    public function test_change_layout_keeps_the_content(): void
+    {
+        $hero = $this->makeBlock('hero.image-right', ['data' => ['title' => 'Mantido']]);
+        $page = $this->customerPage([$hero]);
+
+        $this->editor($page)->call('replaceComponent', 'hero.centered');
+
+        $block = $this->variantOf($page)->draftVersion->blocks[0];
+        $this->assertSame('hero.centered', $block['component']);
+        $this->assertSame('Mantido', $block['data']['title']);
+    }
+
+    public function test_publish_puts_the_draft_on_the_air(): void
+    {
+        $page = $this->customerPage([$this->makeBlock('hero.centered')]);
+
+        $this->editor($page)
+            ->callAction('publish', data: ['when' => 'now', 'note' => 'Primeira versão'])
+            ->assertNotified(__('editor.notifications.published'));
+
+        $published = $this->variantOf($page)->publishedVersion;
+        $this->assertSame('Primeira versão', $published->note);
+        $this->assertSame(PageVersionStatus::Published, $published->status);
+        $this->assertNull($this->variantOf($page)->draftVersion);
+    }
+
+    public function test_saved_block_goes_to_the_account_library(): void
+    {
+        $hero = $this->makeBlock('hero.centered');
+        $page = $this->customerPage([$hero]);
+
+        $this->editor($page)
+            ->callAction(TestAction::make('saveBlock')->arguments(['block' => $hero['id']]), data: ['name' => 'Hero da oferta'])
+            ->assertHasNoFormErrors();
+
+        $this->assertDatabaseHas('saved_blocks', ['name' => 'Hero da oferta', 'component' => 'hero.centered', 'account_id' => $page->account_id]);
+    }
+
+    public function test_pages_of_another_account_are_not_found(): void
+    {
+        $this->customerPage([]);
+        $foreign = $this->pageWith();
+        app(CurrentAccount::class)->clear();
+
+        $this->get(PageEditor::getUrl(['record' => $foreign]))->assertNotFound();
+    }
+
+    public function test_member_without_page_permission_is_forbidden(): void
+    {
+        $page = $this->pageWith();
+        $member = User::factory()->create();
+        $page->account->users()->attach($member, ['role' => 'owner']);
+        app(CurrentAccount::class)->clear();
+
+        $this->actingAs($member)->get(PageEditor::getUrl(['record' => $page]))->assertForbidden();
+    }
+}

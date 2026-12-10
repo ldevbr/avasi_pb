@@ -26,13 +26,14 @@ vendor/bin/sail artisan webpush:vapid --write
 vendor/bin/sail npm install && vendor/bin/sail npm run build
 ```
 
-App em http://localhost:8010. O usuário administrador é criado pelo `AdminUserSeeder` (veja o seeder). Buckets são criados automaticamente pelo `rustfs-init`.
+Painel em http://app.avasi.localhost:8010/painel (o host vem de `APP_URL` e `PLATFORM_BASE_DOMAIN`); os sites temporários respondem em http://temp-xxxxxxxx.avasi.localhost:8010. O usuário administrador é criado pelo `AdminUserSeeder` (veja o seeder). Buckets são criados automaticamente pelo `rustfs-init`.
 
 ## Serviços e portas
 Ver `docs/ARCHITECTURE.md`. E-mails de desenvolvimento chegam ao Mailpit (http://localhost:8035); console do RustFS em http://localhost:9011.
 
 ## Comandos úteis
 * Front em desenvolvimento: `vendor/bin/sail npm run dev`.
+* Agenda (verificação de domínios próprios a cada 5 min e publicações agendadas a cada minuto): `vendor/bin/sail artisan schedule:work`. Não há serviço de agenda no `compose.yaml`.
 * Filas: o serviço `horizon` roda sozinho; painel em `/horizon` (acesso restrito). Depois de `horizon:terminate` ou de mudar o `.env`, pode ser preciso `vendor/bin/sail restart horizon`.
 * Chaves VAPID de Web Push: `vendor/bin/sail artisan webpush:vapid --write`.
 * Notificação de teste: `vendor/bin/sail artisan notifications:test usuario@exemplo.com --sync`.

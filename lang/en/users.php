@@ -15,6 +15,7 @@ return [
         'created_at' => 'Created at',
         'updated_at' => 'Updated at',
         'new_password' => 'New password',
+        'account_name' => 'Account name',
     ],
     'filters' => [
         'status' => 'Status',
@@ -29,6 +30,9 @@ return [
         'activate' => 'Activate',
         'deactivate' => 'Deactivate',
         'reset_password' => 'Reset password',
+        'create_account' => 'Create customer account',
+        'create_account_description' => 'Creates the page builder account for this user, as its owner, and grants the Customer role.',
+        'create_account_submit' => 'Create account',
         'delete' => 'Delete',
         'delete_heading' => 'Delete user',
         'delete_description' => 'Are you sure you want to delete this user? This action cannot be undone.',
@@ -37,6 +41,7 @@ return [
         'activated' => 'User activated successfully.',
         'deactivated' => 'User deactivated successfully.',
         'password_reset' => 'Password reset successfully.',
+        'account_created' => 'Customer account created successfully.',
     ],
     'delete_blocked' => [
         'self' => 'You cannot delete your own user.',

@@ -11,9 +11,48 @@ return [
             'label' => 'Comunicados',
             'description' => 'Avisos enviados pela administração.',
         ],
+        'domain_verified' => [
+            'label' => 'Domínio verificado',
+            'description' => 'Quando um domínio próprio passa a apontar para a plataforma.',
+        ],
+        'domain_failing' => [
+            'label' => 'Domínio com problema',
+            'description' => 'Quando o DNS de um domínio próprio não aponta para a plataforma.',
+        ],
         'system_test' => [
             'label' => 'Teste do sistema',
             'description' => 'Notificação de diagnóstico enviada pelo comando de teste.',
+        ],
+        'lead_received' => [
+            'label' => 'Novo lead',
+            'description' => 'Quando um formulário recebe um envio aceito.',
+        ],
+        'lead_integration_failed' => [
+            'label' => 'Falha na integração de lead',
+            'description' => 'Quando o webhook de um formulário falha depois das tentativas.',
+        ],
+        'creatives_search_completed' => [
+            'label' => 'Busca de criativos concluída',
+            'description' => 'Quando uma busca na biblioteca de anúncios termina.',
+        ],
+        'domain_provisioning_failed' => [
+            'label' => 'Certificado de domínio não emitido',
+            'description' => 'Quando um domínio próprio verificado não recebe o certificado SSL a tempo.',
+        ],
+    ],
+    'domain' => [
+        'verified' => [
+            'title' => 'Domínio ativo',
+            'body' => ':hostname já está no ar no site :site.',
+        ],
+        'failing' => [
+            'title' => 'Domínio com problema no DNS',
+            'body' => ':hostname não aponta para a plataforma. Confira o DNS do site :site.',
+        ],
+        'view' => 'Ver domínios',
+        'provisioning_failed' => [
+            'title' => 'Certificado SSL não emitido',
+            'body' => 'O domínio :hostname do site :site ainda não tem certificado SSL. Confira o DNS e use "Verificar agora".',
         ],
     ],
     'test' => [
@@ -95,5 +134,23 @@ return [
             'rejected' => 'O sino recebeu, mas o serviço de push não aceitou o envio depois disso. Rode `notifications:test :email --sync` para ver a resposta de cada dispositivo.',
             'queue_stuck' => 'As novas tentativas estão paradas ou falhando na fila (confira o Horizon).',
         ],
+    ],
+    'lead' => [
+        'received' => [
+            'title' => 'Novo lead em :form',
+            'body' => ':lead enviou o formulário :form.',
+        ],
+        'integration_failed' => [
+            'title' => 'Falha no webhook de :form',
+            'body' => 'O lead :lead não foi entregue ao webhook. Você pode reenviar na tela de Leads.',
+        ],
+        'view' => 'Ver leads',
+    ],
+    'creatives' => [
+        'search_completed' => [
+            'title' => 'Busca ":term" concluída',
+            'body' => ':new novos, :known já conhecidos.',
+        ],
+        'view' => 'Ver criativos',
     ],
 ];

@@ -11,9 +11,48 @@ return [
             'label' => 'Announcements',
             'description' => 'Notices sent by the administration.',
         ],
+        'domain_verified' => [
+            'label' => 'Domain verified',
+            'description' => 'When a custom domain starts pointing to the platform.',
+        ],
+        'domain_failing' => [
+            'label' => 'Domain problem',
+            'description' => 'When the DNS of a custom domain does not point to the platform.',
+        ],
         'system_test' => [
             'label' => 'System test',
             'description' => 'Diagnostic notification sent by the test command.',
+        ],
+        'lead_received' => [
+            'label' => 'New lead',
+            'description' => 'When a form receives an accepted submission.',
+        ],
+        'lead_integration_failed' => [
+            'label' => 'Lead integration failed',
+            'description' => 'When a form webhook keeps failing after the retries.',
+        ],
+        'creatives_search_completed' => [
+            'label' => 'Creative search completed',
+            'description' => 'When an ad library search finishes.',
+        ],
+        'domain_provisioning_failed' => [
+            'label' => 'Domain certificate not issued',
+            'description' => 'When a verified custom domain does not get its SSL certificate in time.',
+        ],
+    ],
+    'domain' => [
+        'verified' => [
+            'title' => 'Domain active',
+            'body' => ':hostname is now live on the site :site.',
+        ],
+        'failing' => [
+            'title' => 'Domain DNS problem',
+            'body' => ':hostname does not point to the platform. Check the DNS of the site :site.',
+        ],
+        'view' => 'View domains',
+        'provisioning_failed' => [
+            'title' => 'SSL certificate not issued',
+            'body' => 'The domain :hostname of site :site still has no SSL certificate. Check the DNS and use "Verify now".',
         ],
     ],
     'test' => [
@@ -95,5 +134,23 @@ return [
             'rejected' => 'The bell received it, but the push service did not accept the delivery afterwards. Run `notifications:test :email --sync` to see each device\'s answer.',
             'queue_stuck' => 'Retries are stopped or failing in the queue (check Horizon).',
         ],
+    ],
+    'lead' => [
+        'received' => [
+            'title' => 'New lead on :form',
+            'body' => ':lead submitted the form :form.',
+        ],
+        'integration_failed' => [
+            'title' => 'Webhook failed on :form',
+            'body' => 'Lead :lead was not delivered to the webhook. You can resend it in the Leads screen.',
+        ],
+        'view' => 'View leads',
+    ],
+    'creatives' => [
+        'search_completed' => [
+            'title' => 'Search ":term" completed',
+            'body' => ':new new, :known already known.',
+        ],
+        'view' => 'View creatives',
     ],
 ];

@@ -46,4 +46,16 @@ return [
         ],
     ],
 
+    /*
+     * Ploi API, used by App\Services\PloiClient when
+     * `platform.domain_provisioner` is "ploi". `PLOI` is accepted as a
+     * fallback name for the token.
+     */
+    'ploi' => [
+        'token' => env('PLOI_API_TOKEN') ?: env('PLOI'),
+        'server_id' => env('PLOI_SERVER_ID'),
+        'site_id' => env('PLOI_SITE_ID'),
+        'base_url' => env('PLOI_BASE_URL', 'https://ploi.io/api'),
+    ],
+
 ];

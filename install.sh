@@ -121,20 +121,22 @@ step "Laravel Boost (diretrizes e skills dos agentes de IA)"
 
 step "Verificando a aplicação"
 app_port=$(env_value APP_PORT)
-app_port=${app_port:-8010}
+app_url=$(env_value APP_URL)
+app_url=${app_url:-http://localhost:${app_port:-8010}}
+app_url=${app_url%/}
 mailpit_port=$(env_value FORWARD_MAILPIT_DASHBOARD_PORT)
 rustfs_console_port=$(env_value FORWARD_RUSTFS_CONSOLE_PORT)
 
 http_status=000
 for _ in $(seq 1 15); do
-    http_status=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:${app_port}/painel/login" || true)
+    http_status=$(curl -s -o /dev/null -w '%{http_code}' "${app_url}/painel/login" || true)
     [ "$http_status" = 200 ] && break
     sleep 2
 done
-[ "$http_status" = 200 ] || fail "http://localhost:${app_port}/painel/login respondeu ${http_status}. Veja: $SAIL logs laravel.test"
+[ "$http_status" = 200 ] || fail "${app_url}/painel/login respondeu ${http_status}. Veja: $SAIL logs laravel.test"
 
 printf '\n\033[1;32mPronto!\033[0m\n'
-info "Aplicação:      http://localhost:${app_port}/painel"
+info "Aplicação:      ${app_url}/painel"
 info "Administrador:  veja database/seeders/AdminUserSeeder.php"
 info "Mailpit:        http://localhost:${mailpit_port:-8035}"
 info "Console RustFS: http://localhost:${rustfs_console_port:-9011}"
