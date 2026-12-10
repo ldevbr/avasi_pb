@@ -92,7 +92,7 @@
                     <div class="flex flex-col overflow-hidden rounded-xl ring-1 ring-gray-950/10 dark:ring-white/10">
                         <div class="relative h-40 overflow-hidden bg-gray-50 dark:bg-white/5">
                             <template x-if="item.thumbnail">
-                                <img x-bind:src="item.thumbnail" alt="" loading="lazy" class="absolute inset-0 size-full object-cover object-top">
+                                <img x-bind:src="item.thumbnail" alt="" loading="lazy" class="absolute inset-0 size-full object-cover object-left-top">
                             </template>
                             <template x-if="! item.thumbnail">
                                 <iframe
@@ -109,7 +109,7 @@
                             <div class="flex items-start justify-between gap-2">
                                 <p class="text-sm font-semibold text-gray-950 dark:text-white" x-text="item.label"></p>
                                 <template x-if="item.review">
-                                    <x-filament::badge color="warning" size="sm">{{ __('components.store.in_review') }}</x-filament::badge>
+                                    <x-filament::badge color="warning" size="sm" class="shrink-0">{{ __('components.store.in_review') }}</x-filament::badge>
                                 </template>
                             </div>
                             <div class="flex flex-wrap gap-1">
