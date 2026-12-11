@@ -1,0 +1,26 @@
+<div class="overflow-x-clip">
+  <div class="container mx-auto px-4">
+    @if ($elements['badge'] && filled($data['badge']))
+    <p class="uppercase text-center text-(--b-accent) text-sm font-bold font-heading mb-4">{{ $data['badge'] }}</p>
+    @endif
+    <h1 class="text-center text-4xl lg:text-5xl font-bold font-heading mb-24 text-(--b-heading)">{{ $data['title'] }}</h1>
+    <div class="flex flex-wrap -mx-4">
+      @if ($elements['image'])
+      <div class="w-full lg:w-1/2 p-4">
+        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+      </div>
+      @endif
+      <div class="w-full lg:w-1/2 p-4">
+        <div class="flex flex-col justify-center items-start h-full lg:px-8">
+          @if ($elements['subtitle'] && filled($data['subtitle']))
+          <h2 class="text-4xl font-bold font-heading mb-6 text-(--b-heading)">{{ $data['subtitle'] }}</h2>
+          @endif
+          @if ($elements['extra_text'] && filled($data['extra_text']))
+          <p class="text-(--b-text) text-lg mb-10">{{ $data['extra_text'] }}</p>
+          @endif
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary w-full sm:w-auto h-14 inline-flex items-center justify-center text-center py-4 px-6 border shadow-sm font-bold font-heading'])
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
