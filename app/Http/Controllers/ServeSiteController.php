@@ -8,6 +8,7 @@ use App\Enums\PageDeliveryMode;
 use App\Models\Domain;
 use App\Models\Page;
 use App\PageBuilder\PageStats;
+use App\PageBuilder\PageVariantResolver;
 use App\PageBuilder\PublishedPages;
 use App\PageBuilder\VariantChooser;
 use App\Support\CurrentAccount;
@@ -22,10 +23,10 @@ use function Illuminate\Support\defer;
  * Serves customer sites on every host that is not the platform's own.
  * Unknown, unverified or archived → generic 404. Redirect domains answer
  * with a 301 to the primary domain. `/` is the home page; the home page's
- * own path redirects to `/`. The variant comes from VariantChooser (sticky
- * cookie, rules, A/B); only published versions are ever served, and each
- * human visit is counted. A site whose home is not published yet shows an
- * "under construction" page.
+ * own path redirects to `/` when the requested page qualifies. The delivery
+ * profile can select another page before VariantChooser picks a published
+ * version (sticky cookie, rules, A/B). Each human visit is counted. A site
+ * whose home is not published yet shows an "under construction" page.
  */
 class ServeSiteController extends Controller
 {
@@ -35,6 +36,7 @@ class ServeSiteController extends Controller
         CurrentAccount $currentAccount,
         PublishedPages $publishedPages,
         VariantChooser $variantChooser,
+        PageVariantResolver $pageVariantResolver,
     ): Response|RedirectResponse {
         $domain = $resolveSiteDomain->handle($request->getHost());
 
@@ -53,26 +55,36 @@ class ServeSiteController extends Controller
         $path = PagePath::normalize($request->path()) ?? '/';
         $pages = $domain->site->pages();
 
-        $page = $path === '/'
+        $requestedPage = $path === '/'
             ? $pages->where('is_home', true)->first()
             : $pages->where('path', $path)->first();
+        $delivery = $requestedPage === null ? null : $pageVariantResolver->delivery($domain, $requestedPage, $request);
 
-        if ($page?->is_home && $path !== '/') {
+        abort_if($requestedPage !== null && $delivery === null, 404);
+
+        $page = $delivery['page'] ?? null;
+        $variantId = $delivery['variant_id'] ?? null;
+
+        if ($page === $requestedPage && $page?->is_home && $path !== '/') {
             $query = $request->getQueryString();
 
             return redirect()->away($domain->url('/'.($query ? '?'.$query : '')), 301);
         }
 
-        $choice = $page === null ? null : $variantChooser->choose(
+        $choice = $page === null || $variantId !== null ? null : $variantChooser->choose(
             $page,
             VariantChooser::contextFrom($request),
             $request->cookie(VariantChooser::cookieName($page)) !== null ? (int) $request->cookie(VariantChooser::cookieName($page)) : null,
         );
-        $variant = $choice['variant'] ?? null;
+        $variant = $variantId === null
+            ? ($choice['variant'] ?? null)
+            : $page->deliverableVariants()->with('publishedVersion')->find($variantId);
+
+        abort_if($variantId !== null && $variant === null, 404);
         $html = $variant === null ? null : $publishedPages->html($domain, $page, $variant, $request->root());
 
         if ($html === null) {
-            abort_unless($path === '/', 404);
+            abort_unless($path === '/' && $page === $requestedPage, 404);
 
             return $this->noindex($domain, null, response()->view('delivery.under-construction', [
                 'siteName' => $domain->site->name,
@@ -82,7 +94,12 @@ class ServeSiteController extends Controller
 
         $response = response($html);
 
-        if ($page->delivery_mode !== PageDeliveryMode::Single && $page->sticky_days > 0) {
+        if ($requestedPage->delivery_profile_id !== null || $domain->delivery_profile_id !== null) {
+            $response->headers->set('Cache-Control', 'private, no-store');
+        }
+
+        if ($choice !== null && $choice['reason'] !== 'rule'
+            && $page->delivery_mode !== PageDeliveryMode::Single && $page->sticky_days > 0) {
             $response->cookie(VariantChooser::cookieName($page), (string) $variant->id, $page->sticky_days * 24 * 60);
         }
 

@@ -17,6 +17,7 @@ use App\Actions\UpdatePageSettings;
 use App\Enums\PageState;
 use App\Enums\PageVersionStatus;
 use App\Filament\Forms\BlockForm;
+use App\Filament\Forms\DeliveryAssignmentFields;
 use App\Filament\Resources\Pages\Pages\ManagePageVariants;
 use App\Filament\Resources\Sites\Pages\ManageSitePages;
 use App\Models\Page as SitePage;
@@ -502,6 +503,11 @@ class PageEditor extends Page
                     Notification::make()->title(__('editor.notifications.draft_saved'))->success()->send();
                 }
             });
+    }
+
+    public function deliveryAction(): Action
+    {
+        return DeliveryAssignmentFields::pageAction(fn (): SitePage => $this->page());
     }
 
     public function historyAction(): Action

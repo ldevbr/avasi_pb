@@ -58,10 +58,7 @@ final class VariantChooser
     public function choose(Page $page, array $context, ?int $stickyVariantId = null, ?Closure $random = null): array
     {
         /** @var Collection<int, PageVariant> $eligible */
-        $eligible = $page->variants()
-            ->with('publishedVersion')
-            ->where('status', '!=', PageVariantStatus::Paused)
-            ->get()
+        $eligible = $page->deliverableVariants()->with('publishedVersion')->get()
             ->filter(fn (PageVariant $variant): bool => $variant->publishedVersion !== null)
             ->values();
 
@@ -71,10 +68,6 @@ final class VariantChooser
 
         if ($page->delivery_mode === PageDeliveryMode::Single) {
             return ['variant' => $eligible->first(), 'reason' => 'single', 'rule' => null];
-        }
-
-        if ($stickyVariantId !== null && ($sticky = $eligible->firstWhere('id', $stickyVariantId)) !== null) {
-            return ['variant' => $sticky, 'reason' => 'sticky', 'rule' => null];
         }
 
         if ($page->delivery_mode === PageDeliveryMode::RulesAb) {
@@ -88,10 +81,14 @@ final class VariantChooser
         }
 
         $pool = $eligible->filter(fn (PageVariant $variant): bool => $variant->status === PageVariantStatus::Active)->values();
+        if ($stickyVariantId !== null && ($sticky = $pool->firstWhere('id', $stickyVariantId)) !== null) {
+            return ['variant' => $sticky, 'reason' => 'sticky', 'rule' => null];
+        }
+
         $total = (int) $pool->sum('weight');
 
-        if ($pool->isEmpty() || $total <= 0) {
-            return ['variant' => $pool->first() ?? $eligible->first(), 'reason' => 'ab', 'rule' => null];
+        if ($total <= 0) {
+            return ['variant' => $pool->first(), 'reason' => 'ab', 'rule' => null];
         }
 
         $ticket = ($random ?? random_int(...))(1, $total);

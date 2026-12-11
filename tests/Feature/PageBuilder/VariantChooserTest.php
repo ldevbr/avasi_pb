@@ -72,8 +72,8 @@ class VariantChooserTest extends TestCase
             ]],
         ]]);
 
-        $this->assertTrue($b->is($this->choose($page->refresh(), ['device' => 'mobile', 'utm_campaign' => 'BF-2026'])));
-        $this->assertTrue($a->is($this->choose($page, ['device' => 'desktop', 'utm_campaign' => 'bf-2026'])));
+        $this->assertTrue($b->is($this->choose($page->refresh(), ['device' => 'mobile', 'utm_campaign' => 'BF-2026'], sticky: $a->id)));
+        $this->assertTrue($a->is($this->choose($page, ['device' => 'desktop', 'utm_campaign' => 'bf-2026'], sticky: $b->id)));
     }
 
     public function test_variants_without_a_published_version_are_never_served(): void

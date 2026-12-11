@@ -92,6 +92,7 @@
                 </button>
             </div>
 
+            {{ $this->deliveryAction }}
             {{ $this->historyAction }}
 
             <x-filament::button tag="a" :href="$this->fullPreviewUrl()" target="_blank" color="gray" icon="heroicon-m-arrow-top-right-on-square" icon-position="after">

@@ -5,10 +5,13 @@ namespace App\Filament\Resources\Sites\Tables;
 use App\Actions\AddCustomDomain;
 use App\Actions\MakeDomainPrimary;
 use App\Actions\RemoveDomain;
+use App\Actions\SaveDeliveryAssignment;
 use App\Actions\VerifyDomain;
 use App\Enums\DomainKind;
 use App\Enums\DomainRole;
 use App\Enums\DomainStatus;
+use App\Filament\Forms\DeliveryAssignmentFields;
+use App\Models\DeliveryProfile;
 use App\Models\Domain;
 use App\Models\Site;
 use App\Support\PlatformHosts;
@@ -20,6 +23,8 @@ use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * Domains of one site: the temporary subdomain plus the customer's own
@@ -32,6 +37,7 @@ class SiteDomainsTable
         return $table
             ->recordTitleAttribute('hostname')
             ->defaultSort('created_at')
+            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with('deliveryProfile'))
             ->paginated(false)
             ->columns([
                 TextColumn::make('hostname')
@@ -50,6 +56,11 @@ class SiteDomainsTable
                     ->formatStateUsing(fn (DomainStatus $state): string => $state->label())
                     ->color(fn (DomainStatus $state): string => $state->color())
                     ->tooltip(fn (Domain $record): ?string => $record->last_error ? __('domains.errors.'.$record->last_error) : null),
+                TextColumn::make('deliveryProfile.name')
+                    ->label(fn (): string => __('delivery_profiles.profile'))
+                    ->visible(fn (): bool => Gate::allows('viewAny', DeliveryProfile::class))
+                    ->badge()
+                    ->placeholder(fn (): string => __('delivery_profiles.none')),
                 TextColumn::make('verified_at')
                     ->label(fn (): string => __('domains.fields.verified_at'))
                     ->dateTime(fn (): string => __('common.datetime_format'))
@@ -59,6 +70,7 @@ class SiteDomainsTable
                 self::addAction($site),
             ])
             ->recordActions([
+                self::deliveryAction(),
                 self::verifyAction(),
                 self::makePrimaryAction(),
                 self::removeAction(),
@@ -123,6 +135,25 @@ class SiteDomainsTable
                     ->body(__('domains.notifications.added_body'))
                     ->success()
                     ->send();
+            });
+    }
+
+    private static function deliveryAction(): Action
+    {
+        return Action::make('editDelivery')
+            ->label(fn (): string => __('delivery_profiles.edit_domain'))
+            ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
+            ->color('gray')
+            ->authorize(fn (Domain $record): bool => Gate::allows('update', $record) && Gate::allows('viewAny', DeliveryProfile::class))
+            ->visible(fn (Domain $record): bool => $record->role !== DomainRole::Redirect)
+            ->modalHeading(fn (): string => __('delivery_profiles.edit_domain'))
+            ->modalDescription(fn (Domain $record): string => $record->hostname)
+            ->fillForm(fn (Domain $record): array => $record->only(['delivery_profile_id']))
+            ->schema(fn (Domain $record): array => DeliveryAssignmentFields::for($record))
+            ->action(function (Domain $record, array $data): void {
+                app(SaveDeliveryAssignment::class)->handle($record, $data['delivery_profile_id'] ?? null);
+
+                Notification::make()->title(__('delivery_profiles.assignment_saved'))->success()->send();
             });
     }
 

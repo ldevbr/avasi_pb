@@ -2,6 +2,7 @@
 
 return [
     'groups' => [
+        'delivery_profiles' => 'Delivery profiles',
         'users' => 'Access — Users',
         'roles' => 'Access — Roles',
         'permissions' => 'Access — Permissions',
@@ -22,6 +23,18 @@ return [
         'creatives' => 'Creatives',
     ],
     'items' => [
+        'delivery_profiles.view' => [
+            'label' => 'View delivery profiles',
+            'description' => 'Allows viewing profiles in the account.',
+        ],
+        'delivery_profiles.create' => [
+            'label' => 'Create delivery profiles',
+            'description' => 'Allows creating profiles in the account.',
+        ],
+        'delivery_profiles.update' => [
+            'label' => 'Edit delivery profiles',
+            'description' => 'Allows editing profiles in the account.',
+        ],
         'users.view' => [
             'label' => 'View Users',
             'description' => 'Allows browsing the list and details of users.',

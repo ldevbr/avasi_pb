@@ -6,6 +6,7 @@ use App\Concerns\BelongsToAccount;
 use App\Concerns\HasContexts;
 use App\Enums\PageDeliveryMode;
 use App\Enums\PageState;
+use App\Enums\PageVariantStatus;
 use App\Enums\PageVersionStatus;
 use Database\Factories\PageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -67,6 +68,14 @@ class Page extends Model
     public function variants(): HasMany
     {
         return $this->hasMany(PageVariant::class)->orderBy('key');
+    }
+
+    /** @return HasMany<PageVariant, $this> */
+    public function deliverableVariants(): HasMany
+    {
+        return $this->variants()
+            ->where('status', '!=', PageVariantStatus::Paused)
+            ->whereHas('publishedVersion');
     }
 
     /**
