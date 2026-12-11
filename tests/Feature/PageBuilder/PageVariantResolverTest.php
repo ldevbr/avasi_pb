@@ -129,6 +129,19 @@ class PageVariantResolverTest extends TestCase
         Process::assertRanTimes(fn ($process) => in_array('iso_code', $process->command, true), 1);
     }
 
+    public function test_lookup_reads_the_databases_from_the_configured_folder(): void
+    {
+        [$domain, $page] = $this->delivery(['allowed_countries' => ['BR']]);
+        config(['platform.geoip_path' => '/usr/share/GeoIP/']);
+        Process::fake(['*' => Process::result('"BR" <utf8_string>')])->preventStrayProcesses();
+        $request = Request::create('/', server: ['REMOTE_ADDR' => '8.8.8.8']);
+
+        $resolved = app(PageVariantResolver::class)->resolve($domain, $page, $request);
+
+        $this->assertTrue($page->is($resolved));
+        Process::assertRan(fn ($process) => in_array('/usr/share/GeoIP/GeoLite2-Country.mmdb', $process->command, true));
+    }
+
     /** @return array{Domain, Page, Page} */
     private function delivery(array $profileSettings): array
     {

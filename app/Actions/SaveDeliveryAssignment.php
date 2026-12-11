@@ -53,7 +53,7 @@ final class SaveDeliveryAssignment
     /** @return Builder<DeliveryProfile> */
     public static function profiles(Domain|Page $target): Builder
     {
-        return DeliveryProfile::query()->where('tenant_id', $target->account_id);
+        return DeliveryProfile::query()->where('account_id', $target->account_id);
     }
 
     /** @return Builder<Page> */

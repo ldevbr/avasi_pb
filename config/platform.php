@@ -56,6 +56,10 @@ return [
     // Optional country simulation for local development hosts.
     'local_delivery_country' => env('PLATFORM_LOCAL_DELIVERY_COUNTRY'),
 
+    // Folder with GeoLite2-Country.mmdb and GeoLite2-ASN.mmdb, read with
+    // `mmdblookup` by the country and ASN filters of delivery profiles.
+    'geoip_path' => env('PLATFORM_GEOIP_PATH', storage_path('app/private')),
+
     /*
     |--------------------------------------------------------------------------
     | Domain provisioner

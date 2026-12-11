@@ -36,6 +36,10 @@ return [
             'label' => 'Editar perfiles de entrega',
             'description' => 'Permite editar perfiles de la cuenta.',
         ],
+        'delivery_profiles.delete' => [
+            'label' => 'Eliminar perfiles de entrega',
+            'description' => 'Permite eliminar perfiles de la cuenta; las páginas y dominios que los usan dejan de usarlos.',
+        ],
         'users.view' => [
             'label' => 'Ver Usuarios',
             'description' => 'Permite consultar la lista y los datos de los usuarios.',

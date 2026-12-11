@@ -3,6 +3,7 @@
 namespace Tests\Feature\Filament\Resources;
 
 use App\Actions\CreateAccountForUser;
+use App\Actions\DeleteDeliveryProfile;
 use App\Actions\SaveDeliveryAssignment;
 use App\Filament\Pages\PageEditor;
 use App\Filament\Resources\DeliveryProfiles\Pages\ListDeliveryProfiles;
@@ -14,10 +15,12 @@ use App\Models\Domain;
 use App\Models\Page;
 use App\Models\PageVariant;
 use App\Models\PageVersion;
+use App\Models\Role;
 use App\Models\Site;
 use App\Models\User;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -89,6 +92,56 @@ class DeliveryProfilesTest extends TestCase
         Livewire::test(ListDeliveryProfiles::class)
             ->assertCanSeeTableRecords([$own])
             ->assertCanNotSeeTableRecords([$foreign]);
+    }
+
+    public function test_deleting_a_profile_removes_it_from_pages_and_domains(): void
+    {
+        $site = Site::factory()->for(auth()->user()->currentAccount())->create();
+        $profile = DeliveryProfile::create(['name' => 'Campanha']);
+        $other = DeliveryProfile::create(['name' => 'Outro']);
+        $domain = Domain::factory()->for($site)->active()->create(['delivery_profile_id' => $profile->id]);
+        $fallback = $this->pageWith(published: [], site: $site);
+        $page = $this->pageWith(site: $site, attributes: ['delivery_profile_id' => $profile->id, 'fallback_page_id' => $fallback->id]);
+        $untouched = $this->pageWith(site: $site, attributes: ['path' => '/outra', 'delivery_profile_id' => $other->id]);
+
+        Livewire::test(ListDeliveryProfiles::class)
+            ->mountAction(TestAction::make('deleteDeliveryProfile')->table($profile))
+            ->assertMountedActionModalSee(__('delivery_profiles.delete_used', [
+                'pages' => trans_choice('delivery_profiles.pages_count', 1),
+                'domains' => trans_choice('delivery_profiles.domains_count', 1),
+            ]))
+            ->callMountedAction()
+            ->assertNotified(__('delivery_profiles.deleted'));
+
+        $this->assertModelMissing($profile);
+        $this->assertNull($page->refresh()->delivery_profile_id);
+        $this->assertSame($fallback->id, $page->fallback_page_id);
+        $this->assertNull($domain->refresh()->delivery_profile_id);
+        $this->assertSame($other->id, $untouched->refresh()->delivery_profile_id);
+    }
+
+    public function test_delete_needs_the_delete_permission(): void
+    {
+        Role::findByName('Customer')->revokePermissionTo('delivery_profiles.delete');
+        $profile = DeliveryProfile::create(['name' => 'Campanha']);
+
+        Livewire::test(ListDeliveryProfiles::class)
+            ->assertActionHidden(TestAction::make('deleteDeliveryProfile')->table($profile));
+
+        $this->expectException(AuthorizationException::class);
+        app(DeleteDeliveryProfile::class)->handle($profile);
+    }
+
+    public function test_profiles_of_other_accounts_cannot_be_deleted(): void
+    {
+        $foreign = $this->foreignProfile();
+
+        try {
+            app(DeleteDeliveryProfile::class)->handle($foreign);
+            $this->fail('A profile of another account was deleted.');
+        } catch (AuthorizationException) {
+            $this->assertModelExists($foreign);
+        }
     }
 
     public function test_customer_can_set_and_clear_the_domain_default(): void
@@ -179,7 +232,7 @@ class DeliveryProfilesTest extends TestCase
     private function foreignProfile(): DeliveryProfile
     {
         $profile = new DeliveryProfile(['name' => 'Perfil externo']);
-        $profile->tenant_id = Account::factory()->create()->id;
+        $profile->account_id = Account::factory()->create()->id;
         $profile->save();
 
         return $profile;

@@ -88,6 +88,7 @@ final class PermissionCatalog
             'delivery_profiles.view',
             'delivery_profiles.create',
             'delivery_profiles.update',
+            'delivery_profiles.delete',
         ],
         'themes' => [
             'themes.view',

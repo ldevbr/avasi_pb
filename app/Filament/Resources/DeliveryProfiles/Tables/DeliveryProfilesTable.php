@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\DeliveryProfiles\Tables;
 
+use App\Actions\DeleteDeliveryProfile;
 use App\Actions\SaveDeliveryProfile;
 use App\Filament\Resources\DeliveryProfiles\Schemas\DeliveryProfileForm;
 use App\Models\DeliveryProfile;
@@ -40,7 +41,36 @@ final class DeliveryProfilesTable
                         ...$record->only(['name', 'allowed_countries', 'allowed_devices', 'is_active', 'block_datacenter_ips', 'required_query_params', 'block_empty_referer']),
                         'blocked_asns' => array_map('strval', $record->blocked_asns ?? []),
                     ]),
+                self::deleteAction(),
             ]);
+    }
+
+    private static function deleteAction(): Action
+    {
+        return Action::make('deleteDeliveryProfile')
+            ->label(fn (): string => __('delivery_profiles.delete'))
+            ->icon(Heroicon::OutlinedTrash)
+            ->color('danger')
+            ->authorize('delete')
+            ->requiresConfirmation()
+            ->modalHeading(fn (): string => __('delivery_profiles.delete_heading'))
+            ->modalDescription(function (DeliveryProfile $record): string {
+                $usage = DeleteDeliveryProfile::usage($record);
+
+                if ($usage['pages'] === 0 && $usage['domains'] === 0) {
+                    return __('delivery_profiles.delete_unused');
+                }
+
+                return __('delivery_profiles.delete_used', [
+                    'pages' => trans_choice('delivery_profiles.pages_count', $usage['pages']),
+                    'domains' => trans_choice('delivery_profiles.domains_count', $usage['domains']),
+                ]);
+            })
+            ->action(function (DeliveryProfile $record): void {
+                app(DeleteDeliveryProfile::class)->handle($record);
+
+                Notification::make()->title(__('delivery_profiles.deleted'))->success()->send();
+            });
     }
 
     private static function formAction(string $name, string $label, Heroicon $icon): Action

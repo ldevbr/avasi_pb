@@ -28,6 +28,7 @@ class RoleAndPermissionSeederTest extends TestCase
             'delivery_profiles.view',
             'delivery_profiles.create',
             'delivery_profiles.update',
+            'delivery_profiles.delete',
             'domains.view',
             'domains.create',
             'domains.update',
@@ -75,7 +76,7 @@ class RoleAndPermissionSeederTest extends TestCase
         $this->seed(RoleAndPermissionSeeder::class);
         $this->seed(RoleAndPermissionSeeder::class);
 
-        $this->assertSame(71, Permission::count());
+        $this->assertSame(72, Permission::count());
         $this->assertSame(3, Role::count());
     }
 
@@ -85,7 +86,7 @@ class RoleAndPermissionSeederTest extends TestCase
         $this->assertContains('files.force-delete', PermissionCatalog::names());
         $this->assertContains('sites.view', PermissionCatalog::names());
         $this->assertContains('domains.delete', PermissionCatalog::names());
-        $this->assertCount(71, PermissionCatalog::names());
+        $this->assertCount(72, PermissionCatalog::names());
     }
 
     public function test_catalog_labels_are_translated_for_every_locale(): void

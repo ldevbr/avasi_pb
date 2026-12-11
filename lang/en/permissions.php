@@ -36,6 +36,10 @@ return [
             'label' => 'Edit delivery profiles',
             'description' => 'Allows editing profiles in the account.',
         ],
+        'delivery_profiles.delete' => [
+            'label' => 'Delete delivery profiles',
+            'description' => 'Allows deleting profiles of the account; pages and domains that use them stop using them.',
+        ],
         'users.view' => [
             'label' => 'View Users',
             'description' => 'Allows browsing the list and details of users.',

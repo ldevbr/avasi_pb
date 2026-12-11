@@ -13,7 +13,7 @@ final class SaveDeliveryProfile
     public function handle(array $data, ?DeliveryProfile $profile = null): DeliveryProfile
     {
         $accountId = app(CurrentAccount::class)->id();
-        abort_if($accountId === null || ($profile !== null && (int) $profile->tenant_id !== $accountId), 403);
+        abort_if($accountId === null || ($profile !== null && (int) $profile->account_id !== $accountId), 403);
         Gate::authorize($profile === null ? 'create' : 'update', $profile ?? DeliveryProfile::class);
 
         $data['name'] = trim((string) ($data['name'] ?? ''));

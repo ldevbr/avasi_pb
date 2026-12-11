@@ -51,8 +51,8 @@ final class PageVariantResolver
             return ['page' => $page, 'variant_id' => null];
         }
 
-        $profile = DeliveryProfile::withoutGlobalScope(DeliveryProfile::TENANT_SCOPE)
-            ->where('tenant_id', $page->account_id)
+        $profile = DeliveryProfile::withoutGlobalScope(DeliveryProfile::ACCOUNT_SCOPE)
+            ->where('account_id', $page->account_id)
             ->find($profileId);
 
         if ($profile?->is_active === false) {
@@ -173,7 +173,7 @@ final class PageVariantResolver
             return null;
         }
 
-        $database = storage_path("app/private/GeoLite2-{$edition}.mmdb");
+        $database = rtrim((string) config('platform.geoip_path'), '/')."/GeoLite2-{$edition}.mmdb";
         $key = 'page-builder:'.strtolower($edition).':'.hash('sha256', inet_pton($ip));
 
         return Cache::remember($key, now()->addDay(), function () use ($database, $ip, $field, $pattern): ?string {
