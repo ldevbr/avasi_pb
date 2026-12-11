@@ -1,0 +1,60 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de acros/faq/faq_one (sha1 a16f2291e219).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.faq_acros_01',
+    'tags' => ['text', 'button'],
+    'spacing' => 'md',
+    'status' => 'review',
+    'fields' => [
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.faq_title'],
+        'subtitle' => ['type' => 'textarea', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.faq_subtitle'],
+        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
+        'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
+        'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+        'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_2' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_5' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_6' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_7' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_8' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_9' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_10' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_11' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_12' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_13' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_14' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+    ],
+    'elements' => [
+        'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
+        'link' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link']],
+        'link_2' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_2']],
+        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
+        'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
+        'extra_text_2' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_2']],
+        'extra_text_3' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_3']],
+        'extra_text_4' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_4']],
+        'extra_text_5' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_5']],
+        'extra_text_6' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_6']],
+        'extra_text_7' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_7']],
+        'extra_text_8' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_8']],
+        'extra_text_9' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_9']],
+        'extra_text_10' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_10']],
+        'extra_text_11' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_11']],
+        'extra_text_12' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_12']],
+        'extra_text_13' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_13']],
+        'extra_text_14' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_14']],
+    ],
+    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];
