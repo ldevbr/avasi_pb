@@ -16,7 +16,7 @@ return [
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
         'logos' => [
             'type' => 'repeater',
-            'label' => 'components.fields.logos',
+            'label' => 'components.fields.items',
             'min' => 0,
             'max' => 12,
             'fields' => ['logo' => ['type' => 'image', 'label' => 'components.fields.logo']],

@@ -1,4 +1,4 @@
-<div class="relative">
+<div class="relative overflow-x-clip">
   <div class="relative">
     <div class="container px-4 mx-auto">
       <div class="max-w-2xl mb-14 mx-auto text-center">

@@ -14,19 +14,19 @@ return [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.hero_title'],
         'stats' => [
             'type' => 'repeater',
-            'label' => 'components.fields.stats',
+            'label' => 'components.fields.items',
             'item_label' => 'value',
             'min' => 0,
             'max' => 12,
             'fields' => [
                 'image' => ['type' => 'image', 'label' => 'components.fields.image'],
-                'value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 120],
-                'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 120],
-                'text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 120],
+                'value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160],
+                'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160],
+                'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
             ],
             'default' => [
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'text_4' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'text_4' => 'components.samples.extra_text'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
             ],
         ],
         'stats_2' => [
@@ -37,8 +37,8 @@ return [
             'max' => 12,
             'fields' => [
                 'image' => ['type' => 'image', 'label' => 'components.fields.image'],
-                'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120],
-                'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 120],
+                'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 160],
+                'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
             ],
             'default' => [['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'], ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item']],
         ],

@@ -1,4 +1,4 @@
-<div class="relative overflow-hidden">
+<div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['image'])
   <div class="relative w-2/3 ml-auto">
     <div class="absolute top-0 right-0 -mt-52 lg:-mt-0 -mr-64">

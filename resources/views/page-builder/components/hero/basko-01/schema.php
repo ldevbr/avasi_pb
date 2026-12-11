@@ -19,7 +19,7 @@ return [
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
         'avatars' => [
             'type' => 'repeater',
-            'label' => 'components.fields.avatars',
+            'label' => 'components.fields.items',
             'min' => 0,
             'max' => 12,
             'fields' => ['avatar' => ['type' => 'image', 'label' => 'components.fields.avatar']],

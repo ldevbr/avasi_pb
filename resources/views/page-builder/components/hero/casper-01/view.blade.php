@@ -1,4 +1,4 @@
-<div class="relative overflow-hidden">
+<div class="relative overflow-hidden overflow-x-clip">
   <div class="relative">
     <div class="container mx-auto px-4">
       <div class="pt-16 pb-8 xl:pb-4 text-center">
@@ -19,7 +19,7 @@
             <div class="relative flex flex-col p-10 h-full">
               <span class="block text-5xl text-(--b-background) font-medium">{{ $item['value'] }}</span>
               <span class="block mt-auto text-4xl text-(--b-background)">{{ $item['label'] }}</span>
-              <span class="block text-4xl text-(--b-background)">{{ $item['text_4'] }}</span>
+              <span class="block text-4xl text-(--b-background)">{{ $item['extra_text'] }}</span>
             </div>
           </div>
         </span>
@@ -35,8 +35,8 @@
               @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-52 lg:h-64 transform group-hover:scale-105 transition duration-300', 'placeholderClass' => 'h-52 lg:h-64 transform group-hover:scale-105 transition duration-300 w-full'])
             </div>
             <div class="relative flex flex-col p-10 h-full">
-              <span class="block text-5xl text-(--b-background) font-medium">{{ $item['title'] }}</span>
-              <span class="block mt-auto text-4xl text-(--b-background)">{{ $item['text'] }}</span>
+              <span class="block text-5xl text-(--b-button-text) font-medium">{{ $item['title'] }}</span>
+              <span class="block mt-auto text-4xl text-(--b-button-text)">{{ $item['text'] }}</span>
             </div>
           </div>
         </span>

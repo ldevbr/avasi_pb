@@ -21,7 +21,7 @@ return [
         'image_2' => ['type' => 'image', 'label' => 'components.fields.images'],
         'images' => [
             'type' => 'repeater',
-            'label' => 'components.fields.images',
+            'label' => 'components.fields.items',
             'min' => 0,
             'max' => 12,
             'fields' => ['image' => ['type' => 'image', 'label' => 'components.fields.image']],

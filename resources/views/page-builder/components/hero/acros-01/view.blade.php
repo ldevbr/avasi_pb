@@ -1,4 +1,4 @@
-<div>
+<div class="overflow-x-clip">
   <div class="mb-40 md:mb-12 py-18 bg-cover bg-no-repeat bg-center relative">
     @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
     <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">

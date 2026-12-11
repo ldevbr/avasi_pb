@@ -1,4 +1,4 @@
-<div class="overflow-hidden">
+<div class="overflow-hidden overflow-x-clip">
   <div class="relative overflow-hidden">
     <div class="container mx-auto px-4">
       <div class="flex flex-wrap -mx-4">

@@ -1,4 +1,4 @@
-<div class="relative overflow-hidden">
+<div class="relative overflow-hidden overflow-x-clip">
   <div class="container mx-auto px-4">
     <div class="relative mx-auto mb-12 pt-12 pb-64 sm:pb-40 lg:pb-12 border-b">
       <h1 class="font-heading text-6xl sm:text-9xl md:text-9xl xl:text-9xl tracking-tightest text-(--b-heading)">{{ $data['title'] }}</h1>

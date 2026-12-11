@@ -1,0 +1,65 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de mirga/headers/headers_fourteen (sha1 2bc7fb421669).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.hero_mirga_14',
+    'tags' => ['text', 'button', 'image', 'photos'],
+    'spacing' => 'lg',
+    'status' => 'review',
+    'fields' => [
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.hero_title'],
+        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.hero_subtitle'],
+        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
+        'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'image_2' => ['type' => 'image', 'label' => 'components.fields.images'],
+        'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+        'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'image_3' => ['type' => 'image', 'label' => 'components.fields.images'],
+        'extra_text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'image_4' => ['type' => 'image', 'label' => 'components.fields.images'],
+        'extra_text_5' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'link_3' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+        'images' => [
+            'type' => 'repeater',
+            'label' => 'components.fields.items',
+            'min' => 0,
+            'max' => 12,
+            'fields' => ['image' => ['type' => 'image', 'label' => 'components.fields.image']],
+            'default' => [[], [], []],
+        ],
+        'background' => ['type' => 'image', 'label' => 'components.fields.background_image'],
+        'background_2' => ['type' => 'image', 'label' => 'components.fields.background_image'],
+    ],
+    'elements' => [
+        'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
+        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
+        'link' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link']],
+        'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
+        'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
+        'extra_text_2' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_2']],
+        'image_2' => ['label' => 'components.elements.images', 'default' => true, 'fields' => ['image_2']],
+        'link_2' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_2']],
+        'extra_text_3' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_3']],
+        'image_3' => ['label' => 'components.elements.images', 'default' => true, 'fields' => ['image_3']],
+        'extra_text_4' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_4']],
+        'image_4' => ['label' => 'components.elements.images', 'default' => true, 'fields' => ['image_4']],
+        'extra_text_5' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_5']],
+        'link_3' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_3']],
+        'images' => ['label' => 'components.elements.images', 'default' => true, 'fields' => ['images']],
+        'background' => ['label' => 'components.elements.background_image', 'default' => true, 'fields' => ['background']],
+        'background_2' => ['label' => 'components.elements.background_image', 'default' => true, 'fields' => ['background_2']],
+    ],
+    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];
