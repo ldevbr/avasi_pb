@@ -52,6 +52,14 @@ final class DeliveryProfileForm
         ];
     }
 
+    /**
+     * Two-letter ICU regions that are not countries a GeoIP lookup returns:
+     * groupings (EU, UN...), pseudo-locales and exceptionally reserved codes.
+     *
+     * @var list<string>
+     */
+    private const array NOT_COUNTRIES = ['AC', 'CP', 'CQ', 'DG', 'EA', 'EU', 'EZ', 'IC', 'QO', 'TA', 'UN', 'XA', 'XB', 'ZZ'];
+
     /** @return array<string, string> */
     public static function countries(): array
     {
@@ -59,7 +67,7 @@ final class DeliveryProfileForm
         $countries = [];
 
         foreach ($regions as $code => $label) {
-            if (preg_match('/^[A-Z]{2}$/D', $code) && $code !== 'ZZ') {
+            if (preg_match('/^[A-Z]{2}$/D', $code) && ! in_array($code, self::NOT_COUNTRIES, true)) {
                 $countries[$code] = $label;
             }
         }

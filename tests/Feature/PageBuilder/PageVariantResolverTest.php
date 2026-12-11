@@ -48,7 +48,6 @@ class PageVariantResolverTest extends TestCase
     public function test_asn_criteria(array $settings, int $asn, bool $qualified): void
     {
         [$domain, $page, $fallback] = $this->delivery($settings);
-        config(['cache.stores.redis' => ['driver' => 'array']]);
         Process::fake(['*GeoLite2-ASN.mmdb*autonomous_system_number*' => Process::result("$asn <uint32>\n")])
             ->preventStrayProcesses();
         $request = Request::create('/', server: ['REMOTE_ADDR' => '8.8.8.8']);
@@ -76,7 +75,6 @@ class PageVariantResolverTest extends TestCase
     public function test_missing_asn_uses_the_fallback(): void
     {
         [$domain, $page, $fallback] = $this->delivery(['block_datacenter_ips' => true]);
-        config(['cache.stores.redis' => ['driver' => 'array']]);
         Process::fake(['*GeoLite2-ASN.mmdb*' => Process::result(exitCode: 6)])->preventStrayProcesses();
         $request = Request::create('/', server: ['REMOTE_ADDR' => '8.8.8.8']);
 
@@ -122,7 +120,6 @@ class PageVariantResolverTest extends TestCase
     {
         [$domain, $page] = $this->delivery(['block_empty_referer' => true, 'block_datacenter_ips' => true]);
         $page->delivery_profile_id = DeliveryProfile::create(['name' => 'Page profile', 'allowed_countries' => ['BR']])->id;
-        config(['cache.stores.redis' => ['driver' => 'array']]);
         Process::fake(['*GeoLite2-Country.mmdb*' => Process::result('"BR" <utf8_string>')])->preventStrayProcesses();
         $request = Request::create('/', server: ['REMOTE_ADDR' => '8.8.8.8']);
 

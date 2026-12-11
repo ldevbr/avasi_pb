@@ -6,6 +6,7 @@ use App\Actions\CreateAccountForUser;
 use App\Actions\SaveDeliveryAssignment;
 use App\Filament\Pages\PageEditor;
 use App\Filament\Resources\DeliveryProfiles\Pages\ListDeliveryProfiles;
+use App\Filament\Resources\DeliveryProfiles\Schemas\DeliveryProfileForm;
 use App\Filament\Resources\Sites\Pages\ManageSiteDomains;
 use App\Models\Account;
 use App\Models\DeliveryProfile;
@@ -67,6 +68,17 @@ class DeliveryProfilesTest extends TestCase
 
         $this->assertFalse($profile->refresh()->is_active);
         $this->assertSame([16509], $profile->blocked_asns);
+    }
+
+    public function test_country_options_list_only_real_countries(): void
+    {
+        $countries = DeliveryProfileForm::countries();
+
+        $this->assertArrayHasKey('BR', $countries);
+        $this->assertArrayHasKey('XK', $countries);
+        $this->assertArrayNotHasKey('EU', $countries);
+        $this->assertArrayNotHasKey('UN', $countries);
+        $this->assertArrayNotHasKey('ZZ', $countries);
     }
 
     public function test_library_hides_profiles_from_other_accounts(): void

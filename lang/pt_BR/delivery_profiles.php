@@ -46,7 +46,7 @@ return [
     'variant_intro' => 'Escolha o que visitantes verão em :path, conforme atendam ou não ao perfil.',
     'matched_variant' => 'Variante para quem atende ao perfil',
     'normal_variant' => 'Usar entrega normal da página',
-    'matched_help' => 'A seleção substitui o modo Única, A/B ou Regras enquanto o perfil estiver ativo.',
+    'matched_help' => 'A seleção substitui o modo Única, A/B ou Regras enquanto o perfil estiver ativo. Se a variante for pausada, vale a entrega normal.',
     'fallback_variant' => 'Variante para quem não atende ao perfil',
     'no_fallback_variant' => 'Sem variante alternativa',
     'fallback_variant_help' => 'Exibe outra variante da mesma página, mantendo a URL. Escolha esta opção ou uma página alternativa.',

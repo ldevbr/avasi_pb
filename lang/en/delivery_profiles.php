@@ -46,7 +46,7 @@ return [
     'variant_intro' => 'Choose what visitors see at :path based on whether they match the profile.',
     'matched_variant' => 'Variant for matching visitors',
     'normal_variant' => 'Use normal page delivery',
-    'matched_help' => 'Overrides Single, A/B, or Rules while the profile is active.',
+    'matched_help' => 'Overrides Single, A/B, or Rules while the profile is active. If the variant is paused, normal delivery applies.',
     'fallback_variant' => 'Variant for visitors who do not match',
     'no_fallback_variant' => 'No fallback variant',
     'fallback_variant_help' => 'Show another variant at the same URL. Choose a fallback variant or a fallback page.',

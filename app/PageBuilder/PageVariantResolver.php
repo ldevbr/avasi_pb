@@ -60,7 +60,7 @@ final class PageVariantResolver
         }
 
         if ($profile !== null && $this->matches($profile, $request)) {
-            return ['page' => $page, 'variant_id' => $page->matched_variant_id];
+            return ['page' => $page, 'variant_id' => $this->matchedVariantId($page)];
         }
 
         if ($page->fallback_variant_id !== null) {
@@ -79,6 +79,23 @@ final class PageVariantResolver
             ->find($fallbackId);
 
         return $fallback === null ? null : ['page' => $fallback, 'variant_id' => null];
+    }
+
+    /**
+     * The variant chosen for qualified visitors while it can still be served.
+     * A paused or unpublished one ("promote winner" pauses the others) leaves
+     * the choice to the page's normal selection instead of answering 404 to
+     * the audience the profile is meant for.
+     */
+    private function matchedVariantId(Page $page): ?int
+    {
+        $variantId = $page->matched_variant_id;
+
+        if ($variantId === null || ! $page->deliverableVariants()->whereKey($variantId)->exists()) {
+            return null;
+        }
+
+        return (int) $variantId;
     }
 
     private function matches(DeliveryProfile $profile, Request $request): bool
@@ -159,7 +176,7 @@ final class PageVariantResolver
         $database = storage_path("app/private/GeoLite2-{$edition}.mmdb");
         $key = 'page-builder:'.strtolower($edition).':'.hash('sha256', inet_pton($ip));
 
-        return Cache::store('redis')->remember($key, now()->addDay(), function () use ($database, $ip, $field, $pattern): ?string {
+        return Cache::remember($key, now()->addDay(), function () use ($database, $ip, $field, $pattern): ?string {
             try {
                 $result = Process::timeout(2)->run(['mmdblookup', '--file', $database, '--ip', $ip, ...$field]);
             } catch (ProcessTimedOutException) {

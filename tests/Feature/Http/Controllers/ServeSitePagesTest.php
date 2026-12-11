@@ -2,10 +2,11 @@
 
 namespace Tests\Feature\Http\Controllers;
 
+use App\Actions\PromoteVariant;
 use App\Enums\PageDeliveryMode;
-use App\Enums\PageVariantStatus;
 use App\Models\DeliveryProfile;
 use App\Models\Domain;
+use App\Models\Page;
 use App\Models\PageStat;
 use App\Models\PageVariant;
 use App\Models\PageVersion;
@@ -91,20 +92,7 @@ class ServeSitePagesTest extends TestCase
 
     public function test_profile_switches_between_published_variants_at_the_same_address(): void
     {
-        $site = $this->siteOn('loja-ana.com.br');
-        $page = $this->pageWith(
-            draft: null,
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Variante padrão']])],
-            site: $site,
-            attributes: ['is_home' => true],
-        );
-        $a = $this->variantOf($page);
-        $b = PageVariant::factory()->for($page)->create(['key' => 'B']);
-        PageVersion::factory()->for($b, 'variant')->published()->withBlocks([
-            $this->makeBlock('hero.centered', ['data' => ['title' => 'Variante campanha']]),
-        ])->create();
-        $profile = DeliveryProfile::create(['name' => 'Campanha', 'required_query_params' => ['campaign']]);
-        $page->forceFill(['delivery_profile_id' => $profile->id, 'matched_variant_id' => $b->id, 'fallback_variant_id' => $a->id])->save();
+        [$page, $a, $b] = $this->homeWithProfileVariants();
 
         $this->withCookie('pb_v_'.$page->id, (string) $a->id)
             ->get('http://loja-ana.com.br/?campaign=summer')
@@ -113,9 +101,24 @@ class ServeSitePagesTest extends TestCase
         $this->withCookie('pb_v_'.$page->id, (string) $b->id)
             ->get('http://loja-ana.com.br/')
             ->assertOk()->assertHeaderMissing('Location')->assertSee('Variante padrão')->assertDontSee('Variante campanha');
+    }
 
-        $b->update(['status' => PageVariantStatus::Paused]);
-        $this->get('http://loja-ana.com.br/?campaign=summer')->assertNotFound();
+    public function test_qualified_visitors_get_the_normal_selection_when_the_matched_variant_is_paused(): void
+    {
+        [, $a] = $this->homeWithProfileVariants();
+        app(PromoteVariant::class)->handle($a);
+
+        $this->get('http://loja-ana.com.br/?campaign=summer')
+            ->assertOk()->assertSee('Variante padrão')->assertDontSee('Variante campanha');
+    }
+
+    public function test_unqualified_visitors_get_404_when_the_fallback_variant_is_paused(): void
+    {
+        [, , $b] = $this->homeWithProfileVariants();
+        app(PromoteVariant::class)->handle($b);
+
+        $this->get('http://loja-ana.com.br/')->assertNotFound();
+        $this->get('http://loja-ana.com.br/?campaign=summer')->assertOk()->assertSee('Variante campanha');
     }
 
     public function test_country_delivery_uses_the_real_ip_from_the_trusted_proxy_chain(): void
@@ -137,7 +140,6 @@ class ServeSitePagesTest extends TestCase
         config([
             'trustedproxy.proxies' => ['172.30.249.10'],
             'trustedproxy.cloudflare' => ['173.245.48.0/20'],
-            'cache.stores.redis' => ['driver' => 'array'],
         ]);
         Process::fake([
             '*GeoLite2-Country.mmdb*45.231.0.8*' => Process::result('"BR" <utf8_string>'),
@@ -224,5 +226,31 @@ class ServeSitePagesTest extends TestCase
 
         $this->get('http://loja-ana.com.br/', ['User-Agent' => 'Googlebot/2.1']);
         $this->assertSame(1, PageStat::query()->where('page_variant_id', $variant->id)->sole()->visits);
+    }
+
+    /**
+     * Home page with variant A ("Variante padrão") as the fallback and B
+     * ("Variante campanha") for visitors with `?campaign`.
+     *
+     * @return array{Page, PageVariant, PageVariant}
+     */
+    private function homeWithProfileVariants(): array
+    {
+        $site = $this->siteOn('loja-ana.com.br');
+        $page = $this->pageWith(
+            draft: null,
+            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Variante padrão']])],
+            site: $site,
+            attributes: ['is_home' => true],
+        );
+        $a = $this->variantOf($page);
+        $b = PageVariant::factory()->for($page)->create(['key' => 'B']);
+        PageVersion::factory()->for($b, 'variant')->published()->withBlocks([
+            $this->makeBlock('hero.centered', ['data' => ['title' => 'Variante campanha']]),
+        ])->create();
+        $profile = DeliveryProfile::create(['name' => 'Campanha', 'required_query_params' => ['campaign']]);
+        $page->forceFill(['delivery_profile_id' => $profile->id, 'matched_variant_id' => $b->id, 'fallback_variant_id' => $a->id])->save();
+
+        return [$page, $a, $b];
     }
 }

@@ -19,6 +19,8 @@ class DeliveryProfileResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAdjustmentsHorizontal;
 
     public static function canAccess(): bool
