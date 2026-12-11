@@ -1,0 +1,23 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de shopky/navigation/navigation_eleven (sha1 a10df5f019ea).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.navigation_shopky_11',
+    'tags' => ['text', 'image'],
+    'spacing' => 'sm',
+    'status' => 'review',
+    'fields' => [
+        'brand' => ['type' => 'text', 'label' => 'components.fields.brand', 'max' => 60, 'required' => true, 'default' => 'components.samples.brand'],
+        'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
+        'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+    ],
+    'elements' => [
+        'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
+        'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
+    ],
+    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];

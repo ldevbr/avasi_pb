@@ -1,0 +1,28 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de trizzle/navbar/navbar_five (sha1 4bdba1f717ee).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.navigation_trizzle_navbar_05',
+    'tags' => ['text', 'button', 'image'],
+    'spacing' => 'sm',
+    'status' => 'review',
+    'fields' => [
+        'brand' => ['type' => 'text', 'label' => 'components.fields.brand', 'max' => 60, 'required' => true, 'default' => 'components.samples.brand'],
+        'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
+        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
+        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.nav_button', 'link' => ['type' => 'none']]],
+        'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+    ],
+    'elements' => [
+        'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
+        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
+    ],
+    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];
