@@ -2,6 +2,7 @@
 
 return [
     'groups' => [
+        'delivery_profiles' => 'Perfis de entrega',
         'users' => 'Acesso — Usuários',
         'roles' => 'Acesso — Perfis',
         'permissions' => 'Acesso — Permissões',
@@ -23,6 +24,18 @@ return [
         'creatives' => 'Criativos',
     ],
     'items' => [
+        'delivery_profiles.view' => [
+            'label' => 'Visualizar perfis de entrega',
+            'description' => 'Permite consultar os perfis da conta.',
+        ],
+        'delivery_profiles.create' => [
+            'label' => 'Criar perfis de entrega',
+            'description' => 'Permite criar perfis na conta.',
+        ],
+        'delivery_profiles.update' => [
+            'label' => 'Editar perfis de entrega',
+            'description' => 'Permite editar perfis na conta.',
+        ],
         'users.view' => [
             'label' => 'Visualizar Usuários',
             'description' => 'Permite consultar a lista e os dados dos usuários.',

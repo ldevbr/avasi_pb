@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Middleware\ApplySystemSettings;
+use App\Http\Middleware\TrustProxies;
 use App\Support\PlatformHosts;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies as LaravelTrustProxies;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -16,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->replace(LaravelTrustProxies::class, TrustProxies::class);
         $middleware->redirectGuestsTo(fn () => route('filament.painel.auth.login'));
         $middleware->web(append: [
             ApplySystemSettings::class,

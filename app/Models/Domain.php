@@ -57,6 +57,12 @@ class Domain extends Model
         return $this->belongsTo(Site::class);
     }
 
+    /** @return BelongsTo<DeliveryProfile, $this> */
+    public function deliveryProfile(): BelongsTo
+    {
+        return $this->belongsTo(DeliveryProfile::class);
+    }
+
     public function isTemporary(): bool
     {
         return $this->kind === DomainKind::Temporary;

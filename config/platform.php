@@ -53,6 +53,9 @@ return [
 
     'temporary_prefix' => 'temp-',
 
+    // Optional country simulation for local development hosts.
+    'local_delivery_country' => env('PLATFORM_LOCAL_DELIVERY_COUNTRY'),
+
     /*
     |--------------------------------------------------------------------------
     | Domain provisioner

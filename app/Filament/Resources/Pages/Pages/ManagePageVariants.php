@@ -10,6 +10,7 @@ use App\Actions\SplitWeightsEvenly;
 use App\Actions\UpdateVariant;
 use App\Enums\PageDeliveryMode;
 use App\Enums\PageVariantStatus;
+use App\Filament\Forms\DeliveryAssignmentFields;
 use App\Filament\Pages\PageEditor;
 use App\Filament\Resources\Contexts\ContextResource;
 use App\Filament\Resources\Pages\PageResource;
@@ -338,6 +339,7 @@ class ManagePageVariants extends ManageRelatedRecords
     protected function getHeaderActions(): array
     {
         return [
+            DeliveryAssignmentFields::pageAction(fn (): Page => $this->page()),
             Action::make('testUrl')
                 ->label(fn (): string => __('variants.actions.test_url'))
                 ->color('gray')

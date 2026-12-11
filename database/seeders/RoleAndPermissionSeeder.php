@@ -16,7 +16,7 @@ class RoleAndPermissionSeeder extends Seeder
      *
      * @var list<string>
      */
-    private const CUSTOMER_GROUPS = ['sites', 'domains', 'pages', 'themes', 'components', 'menus', 'forms', 'leads', 'contexts', 'creatives'];
+    private const CUSTOMER_GROUPS = ['sites', 'domains', 'pages', 'delivery_profiles', 'themes', 'components', 'menus', 'forms', 'leads', 'contexts', 'creatives'];
 
     /**
      * Seed the permissions of the catalog and the structural roles.

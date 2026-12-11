@@ -84,6 +84,11 @@ final class PermissionCatalog
             'pages.delete',
             'pages.publish',
         ],
+        'delivery_profiles' => [
+            'delivery_profiles.view',
+            'delivery_profiles.create',
+            'delivery_profiles.update',
+        ],
         'themes' => [
             'themes.view',
             'themes.update',

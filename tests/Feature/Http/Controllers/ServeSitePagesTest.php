@@ -3,11 +3,16 @@
 namespace Tests\Feature\Http\Controllers;
 
 use App\Enums\PageDeliveryMode;
+use App\Enums\PageVariantStatus;
+use App\Models\DeliveryProfile;
 use App\Models\Domain;
 use App\Models\PageStat;
+use App\Models\PageVariant;
+use App\Models\PageVersion;
 use App\Models\Site;
 use App\Models\SiteTheme;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Process;
 use Tests\Concerns\CreatesPages;
 use Tests\TestCase;
 
@@ -52,6 +57,123 @@ class ServeSitePagesTest extends TestCase
 
         $this->get('http://loja-ana.com.br/oferta')->assertOk()->assertSee('Oferta especial');
         $this->get('http://loja-ana.com.br/inicio?utm_source=ig')->assertMovedPermanently()->assertRedirect('http://loja-ana.com.br/?utm_source=ig');
+    }
+
+    public function test_filtered_request_serves_the_fallback_at_the_original_url(): void
+    {
+        $this->withoutDefer();
+        $site = $this->siteOn('loja-ana.com.br');
+        $fallback = $this->pageWith(
+            draft: null,
+            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Conteúdo alternativo']])],
+            site: $site,
+            attributes: ['path' => '/alternativa', 'delivery_mode' => PageDeliveryMode::Ab],
+        );
+        $profile = DeliveryProfile::create(['name' => 'Campanha', 'required_query_params' => ['campaign']]);
+        $page = $this->pageWith(
+            draft: null,
+            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Oferta exclusiva']])],
+            site: $site,
+            attributes: ['path' => '/oferta', 'delivery_profile_id' => $profile->id, 'fallback_page_id' => $fallback->id],
+        );
+
+        $this->get('http://loja-ana.com.br/oferta?utm_source=email', ['User-Agent' => 'Mozilla/5.0'])
+            ->assertOk()
+            ->assertHeaderMissing('Location')
+            ->assertSee('Conteúdo alternativo')
+            ->assertDontSee('Oferta exclusiva')
+            ->assertCookie('pb_v_'.$fallback->id);
+        $this->assertSame(1, PageStat::query()->where('page_variant_id', $this->variantOf($fallback)->id)->sole()->visits);
+        $this->assertFalse(PageStat::query()->where('page_variant_id', $this->variantOf($page)->id)->exists());
+
+        $this->get('http://loja-ana.com.br/oferta?campaign=summer')->assertOk()->assertSee('Oferta exclusiva');
+    }
+
+    public function test_profile_switches_between_published_variants_at_the_same_address(): void
+    {
+        $site = $this->siteOn('loja-ana.com.br');
+        $page = $this->pageWith(
+            draft: null,
+            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Variante padrão']])],
+            site: $site,
+            attributes: ['is_home' => true],
+        );
+        $a = $this->variantOf($page);
+        $b = PageVariant::factory()->for($page)->create(['key' => 'B']);
+        PageVersion::factory()->for($b, 'variant')->published()->withBlocks([
+            $this->makeBlock('hero.centered', ['data' => ['title' => 'Variante campanha']]),
+        ])->create();
+        $profile = DeliveryProfile::create(['name' => 'Campanha', 'required_query_params' => ['campaign']]);
+        $page->forceFill(['delivery_profile_id' => $profile->id, 'matched_variant_id' => $b->id, 'fallback_variant_id' => $a->id])->save();
+
+        $this->withCookie('pb_v_'.$page->id, (string) $a->id)
+            ->get('http://loja-ana.com.br/?campaign=summer')
+            ->assertOk()->assertHeaderMissing('Location')->assertSee('Variante campanha')->assertDontSee('Variante padrão');
+
+        $this->withCookie('pb_v_'.$page->id, (string) $b->id)
+            ->get('http://loja-ana.com.br/')
+            ->assertOk()->assertHeaderMissing('Location')->assertSee('Variante padrão')->assertDontSee('Variante campanha');
+
+        $b->update(['status' => PageVariantStatus::Paused]);
+        $this->get('http://loja-ana.com.br/?campaign=summer')->assertNotFound();
+    }
+
+    public function test_country_delivery_uses_the_real_ip_from_the_trusted_proxy_chain(): void
+    {
+        $site = $this->siteOn('loja-ana.com.br');
+        $page = $this->pageWith(
+            draft: null,
+            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Conteúdo Brasil']])],
+            site: $site,
+            attributes: ['is_home' => true],
+        );
+        $fallback = $this->pageWith(
+            draft: null,
+            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Conteúdo internacional']])],
+            site: $site,
+        );
+        $profile = DeliveryProfile::create(['name' => 'Brasil', 'allowed_countries' => ['BR']]);
+        $page->forceFill(['delivery_profile_id' => $profile->id, 'fallback_page_id' => $fallback->id])->save();
+        config([
+            'trustedproxy.proxies' => ['172.30.249.10'],
+            'trustedproxy.cloudflare' => ['173.245.48.0/20'],
+            'cache.stores.redis' => ['driver' => 'array'],
+        ]);
+        Process::fake([
+            '*GeoLite2-Country.mmdb*45.231.0.8*' => Process::result('"BR" <utf8_string>'),
+            '*GeoLite2-Country.mmdb*8.8.8.8*' => Process::result('"US" <utf8_string>'),
+        ])->preventStrayProcesses();
+
+        $url = 'http://loja-ana.com.br/';
+        $this->withServerVariables(['REMOTE_ADDR' => '173.245.48.10'])
+            ->get($url, ['CF-Connecting-IP' => '45.231.0.8', 'X-Forwarded-For' => '8.8.8.8', 'X-Forwarded-Host' => 'another.example'])
+            ->assertOk()->assertSee('Conteúdo Brasil');
+        $this->withServerVariables(['REMOTE_ADDR' => '173.245.48.10'])
+            ->get($url, ['CF-Connecting-IP' => '8.8.8.8'])
+            ->assertOk()->assertSee('Conteúdo internacional');
+        $this->withServerVariables(['REMOTE_ADDR' => '172.30.249.10'])
+            ->get($url, ['X-Forwarded-For' => '45.231.0.8, 173.245.48.10', 'CF-Connecting-IP' => '8.8.8.8'])
+            ->assertOk()->assertSee('Conteúdo Brasil');
+        $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])
+            ->get($url, ['CF-Connecting-IP' => '45.231.0.8', 'X-Forwarded-For' => '45.231.0.8'])
+            ->assertOk()->assertSee('Conteúdo internacional');
+        $this->withServerVariables(['REMOTE_ADDR' => '172.30.249.11'])
+            ->get($url, ['CF-Connecting-IP' => '45.231.0.8', 'X-Forwarded-For' => '45.231.0.8'])
+            ->assertOk()->assertSee('Conteúdo internacional');
+
+        Process::assertRanTimes(fn ($process) => in_array('45.231.0.8', $process->command, true), 1);
+        Process::assertRanTimes(fn ($process) => in_array('8.8.8.8', $process->command, true), 1);
+    }
+
+    public function test_filtered_home_page_without_a_fallback_returns_404(): void
+    {
+        $site = $this->siteOn('loja-ana.com.br');
+        $this->pageWith(draft: null, published: [], site: $site, attributes: ['is_home' => true]);
+        $profile = DeliveryProfile::create(['name' => 'Campanha', 'block_empty_referer' => true]);
+        $site->domains()->firstOrFail()->forceFill(['delivery_profile_id' => $profile->id])->save();
+
+        $this->get('http://loja-ana.com.br/')->assertNotFound();
+        $this->get('http://loja-ana.com.br/', ['Referer' => 'https://example.com/'])->assertOk();
     }
 
     public function test_unpublished_pages_are_not_served(): void
