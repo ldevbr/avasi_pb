@@ -30,6 +30,11 @@ trait MakesComponentFixtures
         return $this->componentFixturesPath;
     }
 
+    protected function componentFixturesPath(): string
+    {
+        return (string) $this->componentFixturesPath;
+    }
+
     /**
      * Writes `{category}/{name}` with `$schema` (an array, or raw PHP source
      * for broken schemas) and `$view`; returns the folder.

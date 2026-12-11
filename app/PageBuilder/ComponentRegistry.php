@@ -2,6 +2,8 @@
 
 namespace App\PageBuilder;
 
+use App\Enums\ComponentReviewStatus;
+use App\Models\ComponentReview;
 use InvalidArgumentException;
 
 /**
@@ -10,11 +12,12 @@ use InvalidArgumentException;
  * (each folder also holds `view.blade.php`). Adding a component is adding
  * a folder: there is no class per component and no manual map.
  *
- * Components in review (`'status' => 'review'`) are left out of `all()`,
- * `find()` and `get()`, so the store, the editor and the pages never use
- * them; only the validation command and the signed neutral preview see them.
- * Outside production, `platform.show_review_components` lets them in, so
- * they can be tried in the editor before approval.
+ * Components in review (`'status' => 'review'`) stay out of `all()`,
+ * `find()` and `get()` (store, editor and pages) until the platform team
+ * approves them in the admin panel (`component_reviews`); the validation
+ * command, the signed neutral preview and the admin panel see all of them.
+ * Outside production, `platform.show_review_components` lets every one in,
+ * so they can be tried in the editor before approval.
  */
 final class ComponentRegistry
 {
@@ -54,7 +57,30 @@ final class ComponentRegistry
             return $this->allIncludingReview();
         }
 
-        return array_filter($this->allIncludingReview(), fn (ComponentDefinition $component): bool => ! $component->isInReview());
+        $decisions = null;
+
+        return array_filter($this->allIncludingReview(), function (ComponentDefinition $component) use (&$decisions): bool {
+            if (! $component->isInReview()) {
+                return true;
+            }
+
+            $decisions ??= ComponentReview::decisions();
+
+            return ($decisions[$component->key] ?? null) === ComponentReviewStatus::Approved->value;
+        });
+    }
+
+    /**
+     * Review status of a component in review: approved, rejected or pending
+     * (decided in the admin panel); null for a published component.
+     */
+    public function reviewStatus(ComponentDefinition $component): ?ComponentReviewStatus
+    {
+        if (! $component->isInReview()) {
+            return null;
+        }
+
+        return ComponentReviewStatus::tryFrom(ComponentReview::decisions()[$component->key] ?? '') ?? ComponentReviewStatus::Pending;
     }
 
     /**
