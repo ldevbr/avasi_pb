@@ -32,6 +32,9 @@ services:
         image: 'sail-8.5/app'
         command: 'php artisan horizon'
         restart: unless-stopped
+        # Os jobs chamam serviços que rodam no host (serviço de automações).
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
         environment:
             WWWUSER: '${WWWUSER}'
             LARAVEL_SAIL: 1
