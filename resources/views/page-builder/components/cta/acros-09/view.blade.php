@@ -1,0 +1,35 @@
+<div class="relative overflow-x-clip">
+  @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
+  <img src="{{ $backgroundUrl }}" alt="" class="absolute top-0 left-0 h-full w-full object-cover" aria-hidden="true">
+  <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
+  @endif
+  <div class="relative container px-4 mx-auto">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <h1 class="font-heading text-3xl sm:text-4xl text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
+      @if ($elements['subtitle'] && filled($data['subtitle']))
+      <p class="text-lg leading-8 text-(--b-heading)">{{ $data['subtitle'] }}</p>
+      @endif
+    </div>
+    @if ($elements['items'] && filled($data['items']))
+    <div class="flex flex-wrap -mx-4">
+      @foreach ($data['items'] as $item)
+      <div class="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
+        <div class="max-w-sm mx-auto pt-10 pb-8 px-8 text-center bg-(--b-heading) rounded-sm text-(--b-background)">
+          <div class="max-w-xxs mx-auto">
+            <div class="flex items-center justify-center w-14 h-14 p-4 mb-8 mx-auto rounded-md text-(--b-accent) bg-(--b-accent)/10">
+              <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5438 9.53998V10.7466C12.5438 11.1299 12.6204 11.4514 12.7714 11.7019C12.9798 12.0476 13.3219 12.2457 13.7102 12.2457C14.0907 12.2457 14.4688 12.0604 14.8339 11.6953L18.8194 7.70984C19.6945 6.83478 19.6945 5.41095 18.8194 4.53589L14.8339 0.550415C14.4688 0.18512 14.0907 0 13.7102 0C13.1296 0 12.5438 0.463623 12.5438 1.49908V2.59497C6.88552 2.92914 2.20132 7.27148 1.50515 12.9567C1.46615 13.2742 1.64669 13.5782 1.94424 13.6959C2.02846 13.7292 2.11617 13.7454 2.20278 13.7454C2.42214 13.7454 2.63491 13.6426 2.77041 13.4575C4.63772 10.9061 7.63589 9.38287 10.7904 9.38287C11.3749 9.38287 11.9627 9.43561 12.5438 9.53998Z" fill="currentColor"></path>
+                <path d="M22.0432 10.3041C21.7456 10.1862 21.4061 10.2843 21.217 10.5427C19.3499 13.0939 16.3517 14.6172 13.1972 14.6172C12.6127 14.6172 12.0249 14.5644 11.4437 14.4601V13.2534C11.4437 12.2179 10.8578 11.7543 10.2774 11.7543C9.89686 11.7543 9.51875 11.9396 9.15345 12.3049L5.16798 16.2902C4.2931 17.1652 4.2931 18.5891 5.16816 19.4643L9.15345 23.4496C9.51875 23.8149 9.89686 24 10.2774 24C10.8578 24 11.4437 23.5364 11.4437 22.5009V21.4051C17.1022 21.0709 21.7863 16.7285 22.4824 11.0435C22.5214 10.7258 22.3409 10.4218 22.0432 10.3041Z" fill="currentColor"></path>
+                <defs><rect width="24" height="24" fill="white"></rect></defs>
+              </svg>
+            </div>
+            <h4 class="text-lg font-heading font-medium mb-4 text-(--b-heading)">{{ $item['title'] }}</h4>
+            <p class="leading-7">{{ $item['text'] }}</p>
+          </div>
+        </div>
+      </div>
+      @endforeach
+      </div>
+    @endif
+  </div>
+</div>
