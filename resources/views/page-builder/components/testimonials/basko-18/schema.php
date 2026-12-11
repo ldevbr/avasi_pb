@@ -1,0 +1,34 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de basko/testimonials/testimonials_eighteen (sha1 14752b6fa18e).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.testimonials_basko_18',
+    'tags' => ['text', 'button', 'image'],
+    'spacing' => 'md',
+    'status' => 'review',
+    'fields' => [
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.testimonials_title'],
+        'subtitle' => ['type' => 'textarea', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
+        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
+        'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+        'extra_text' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'background' => ['type' => 'image', 'label' => 'components.fields.background_image'],
+    ],
+    'elements' => [
+        'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
+        'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
+        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
+        'extra_text_2' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_2']],
+        'background' => ['label' => 'components.elements.background_image', 'default' => true, 'fields' => ['background']],
+    ],
+    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];
