@@ -1,0 +1,28 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de saturn/footer/footer_eight (sha1 e21e5a81b089).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.footer_saturn_08',
+    'tags' => ['text', 'button', 'image'],
+    'spacing' => 'md',
+    'status' => 'review',
+    'fields' => [
+        'brand' => ['type' => 'text', 'label' => 'components.fields.brand', 'max' => 60, 'required' => true, 'default' => 'components.samples.brand'],
+        'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
+        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.footer_text'],
+        'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
+        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
+        'copyright' => ['type' => 'text', 'label' => 'components.fields.copyright', 'max' => 160, 'default' => 'components.samples.footer_copyright'],
+    ],
+    'elements' => [
+        'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'menu' => ['label' => 'components.elements.menu', 'default' => true, 'fields' => ['menu']],
+        'copyright' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['copyright']],
+    ],
+    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];
