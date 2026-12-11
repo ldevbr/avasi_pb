@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AutomationCallbackController;
 use App\Http\Controllers\ComponentPreviewController;
 use App\Http\Controllers\ComponentSnapshotController;
 use App\Http\Controllers\ComponentThumbnailController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ServeSiteController;
 use App\Http\Controllers\ShowMediaController;
 use App\Http\Controllers\SubmitFormController;
+use App\Http\Middleware\VerifyAutomationSignature;
 use App\Support\PlatformHosts;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Session\Middleware\StartSession;
@@ -64,6 +66,15 @@ Route::domain(PlatformHosts::panelHost())->group(function (): void {
         ->middleware(['signed', 'throttle:30,1'])
         ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
         ->name('ploi.certificate');
+
+    /*
+     * Answers of the automation service (Python): signed with the shared
+     * secret, on the panel host, without session or CSRF.
+     */
+    Route::post('/_automacoes/retorno', AutomationCallbackController::class)
+        ->middleware([VerifyAutomationSignature::class, 'throttle:240,1'])
+        ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
+        ->name('automations.callback');
 
     Route::middleware('throttle:30,1')->group(function (): void {
         Route::post('/painel/notificacoes-push/inscricao', [PushSubscriptionController::class, 'store'])->name('push-subscriptions.store');

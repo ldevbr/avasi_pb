@@ -51,6 +51,20 @@ return [
      * `platform.domain_provisioner` is "ploi". `PLOI` is accepted as a
      * fallback name for the token.
      */
+    /*
+     * External automation service (Python): ad library scraping, lead
+     * enrichment... Requests and answers are signed with the shared secret
+     * (App\Support\AutomationSignature). The callback defaults to the
+     * `automations.callback` route on the panel host.
+     */
+    'automations' => [
+        'url' => env('AUTOMATIONS_URL'),
+        'secret' => env('AUTOMATIONS_SECRET'),
+        'callback_url' => env('AUTOMATIONS_CALLBACK_URL'),
+        'timeout' => (int) env('AUTOMATIONS_TIMEOUT', 10),
+        'expire_after_minutes' => (int) env('AUTOMATIONS_EXPIRE_AFTER_MINUTES', 120),
+    ],
+
     'ploi' => [
         'token' => env('PLOI_API_TOKEN') ?: env('PLOI'),
         'server_id' => env('PLOI_SERVER_ID'),

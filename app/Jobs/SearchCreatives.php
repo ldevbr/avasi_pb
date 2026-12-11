@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Actions\CatalogSearchResults;
 use App\Contracts\CreativeLibrary;
+use App\Contracts\QueuesCreativeSearches;
 use App\Enums\CreativeSearchStatus;
 use App\Models\Account;
 use App\Models\CreativeSearch;
@@ -38,6 +39,12 @@ class SearchCreatives implements ShouldQueue
         }
 
         $currentAccount->set($account);
+
+        if ($library instanceof QueuesCreativeSearches) {
+            $library->request($search);
+
+            return;
+        }
 
         $results = $library->search($search->term, $search->country, $search->platform, $search->active_only);
         $catalog->handle($search, $results);

@@ -12,6 +12,7 @@ use App\Contracts\CreativeLibrary;
 use App\Enums\CreativeOwner;
 use App\Enums\CreativeResult;
 use App\Enums\CreativeSearchStatus;
+use App\Enums\CreativeSearchType;
 use App\Enums\CreativeSource;
 use App\Filament\Resources\Contexts\ContextResource;
 use App\Models\Context;
@@ -38,6 +39,7 @@ use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\View;
@@ -241,14 +243,21 @@ class ManageContextCreatives extends Page implements HasTable
             ->modalHeading(fn (): string => __('creatives.actions.search'))
             ->modalDescription(fn (): string => __('creatives.search.description'))
             ->modalSubmitActionLabel(fn (): string => __('creatives.actions.run_search'))
-            ->fillForm(fn (): array => ['country' => $this->context()->chain()->reverse()->first(fn (Context $node): bool => filled($node->country))?->country ?? 'BR', 'active_only' => true])
+            ->fillForm(fn (): array => ['search_type' => CreativeSearchType::Keyword->value, 'country' => $this->context()->chain()->reverse()->first(fn (Context $node): bool => filled($node->country))?->country ?? 'BR', 'active_only' => true])
             ->schema([
+                ToggleButtons::make('search_type')
+                    ->label(fn (): string => __('creatives.search.type'))
+                    ->options(fn (): array => collect(CreativeSearchType::cases())->mapWithKeys(fn (CreativeSearchType $type): array => [$type->value => $type->label()])->all())
+                    ->inline()
+                    ->required()
+                    ->live(),
                 TextInput::make('term')
-                    ->label(fn (): string => __('creatives.search.term'))
-                    ->placeholder(fn (): string => __('creatives.search.term_placeholder'))
+                    ->label(fn (Get $get): string => __($get('search_type') === CreativeSearchType::Page->value ? 'creatives.search.page' : 'creatives.search.term'))
+                    ->placeholder(fn (Get $get): string => __($get('search_type') === CreativeSearchType::Page->value ? 'creatives.search.page_placeholder' : 'creatives.search.term_placeholder'))
+                    ->helperText(fn (Get $get): ?string => $get('search_type') === CreativeSearchType::Page->value ? __('creatives.search.page_help') : null)
                     ->required()
                     ->minLength(2)
-                    ->maxLength(120),
+                    ->maxLength(fn (Get $get): int => $get('search_type') === CreativeSearchType::Page->value ? 2048 : 120),
                 Grid::make(['default' => 3])->schema([
                     TextInput::make('country')
                         ->label(fn (): string => __('creatives.search.country'))

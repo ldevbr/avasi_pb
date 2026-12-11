@@ -82,7 +82,8 @@ return [
     |
     | Driver of App\Contracts\CreativeLibrary, the ad library provider used
     | to search competitors' ads. Supported: "null" (no provider: creatives
-    | are added by hand).
+    | are added by hand) and "automations" (the external automation service
+    | scrapes the Meta Ad Library; see services.automations).
     |
     */
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Jobs\CheckProvisioningDomains;
+use App\Jobs\ExpireAutomationTasks;
 use App\Jobs\PublishScheduledVersions;
 use App\Jobs\VerifyPendingDomains;
 use Illuminate\Foundation\Inspiring;
@@ -52,3 +53,4 @@ Artisan::command('webpush:vapid {--write : Write the keys to .env} {--force : Re
 Schedule::job(new VerifyPendingDomains)->everyFiveMinutes();
 Schedule::job(new CheckProvisioningDomains)->everyTenMinutes()->withoutOverlapping();
 Schedule::job(new PublishScheduledVersions)->everyMinute();
+Schedule::job(new ExpireAutomationTasks)->everyFifteenMinutes()->withoutOverlapping();
