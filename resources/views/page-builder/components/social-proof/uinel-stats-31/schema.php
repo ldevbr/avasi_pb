@@ -1,0 +1,47 @@
+<?php
+
+/*
+ * Gerado pelo operador de componentes a partir de uinel/stats/stats_thirty-one (sha1 0ce7f938312a).
+ * Em revisão: remova a linha 'status' => 'review' para publicar na loja.
+ */
+
+return [
+    'label' => 'components-generated.items.social_proof_uinel_stats_31',
+    'tags' => ['text', 'button', 'image'],
+    'spacing' => 'md',
+    'status' => 'review',
+    'fields' => [
+        'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.logos_title'],
+        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
+        'image' => ['type' => 'image', 'label' => 'components.fields.image'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
+        'items' => [
+            'type' => 'repeater',
+            'label' => 'components.fields.items',
+            'item_label' => 'title',
+            'min' => 0,
+            'max' => 12,
+            'fields' => ['title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 160], 'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
+            'default' => [
+                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'],
+                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'],
+                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'],
+                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'],
+            ],
+        ],
+    ],
+    'elements' => [
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
+        'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
+        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
+        'extra_text_2' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_2']],
+        'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
+        'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
+    ],
+    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+];
