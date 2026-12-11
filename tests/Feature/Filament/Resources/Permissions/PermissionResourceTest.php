@@ -2,10 +2,11 @@
 
 namespace Tests\Feature\Filament\Resources\Permissions;
 
-use App\Filament\Resources\Permissions\Pages\ListPermissions;
-use App\Filament\Resources\Permissions\PermissionResource;
+use App\Filament\Admin\Resources\Permissions\Pages\ListPermissions;
+use App\Filament\Admin\Resources\Permissions\PermissionResource;
 use App\Models\Permission;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -14,11 +15,18 @@ class PermissionResourceTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Filament::setCurrentPanel('admin');
+    }
+
     public function test_guests_are_redirected_to_login_when_visiting_the_permission_list(): void
     {
         $response = $this->get(PermissionResource::getUrl('index'));
 
-        $response->assertRedirect(route('filament.painel.auth.login'));
+        $response->assertRedirect(route('filament.admin.auth.login'));
     }
 
     public function test_user_without_permissions_view_permission_cannot_access_the_route_directly(): void

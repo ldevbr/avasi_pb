@@ -3,7 +3,7 @@ paths:
   - 'app/Settings/**'
   - 'app/Support/SystemSettingsReader.php'
   - 'app/Http/Middleware/ApplySystemSettings.php'
-  - 'app/Filament/Pages/ManageSystem.php'
+  - 'app/Filament/Admin/Pages/ManageSystem.php'
 ---
 
 # Settings

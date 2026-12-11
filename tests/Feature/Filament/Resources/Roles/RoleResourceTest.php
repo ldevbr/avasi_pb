@@ -2,15 +2,16 @@
 
 namespace Tests\Feature\Filament\Resources\Roles;
 
-use App\Filament\Resources\Roles\Pages\CreateRole;
-use App\Filament\Resources\Roles\Pages\EditRole;
-use App\Filament\Resources\Roles\Pages\ListRoles;
-use App\Filament\Resources\Roles\RoleResource;
+use App\Filament\Admin\Resources\Roles\Pages\CreateRole;
+use App\Filament\Admin\Resources\Roles\Pages\EditRole;
+use App\Filament\Admin\Resources\Roles\Pages\ListRoles;
+use App\Filament\Admin\Resources\Roles\RoleResource;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\Testing\TestAction;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -18,6 +19,13 @@ use Tests\TestCase;
 class RoleResourceTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Filament::setCurrentPanel('admin');
+    }
 
     private function privilegedUser(array $permissions): User
     {
@@ -35,7 +43,7 @@ class RoleResourceTest extends TestCase
     {
         $response = $this->get(RoleResource::getUrl('index'));
 
-        $response->assertRedirect(route('filament.painel.auth.login'));
+        $response->assertRedirect(route('filament.admin.auth.login'));
     }
 
     public function test_user_without_roles_view_permission_cannot_access_the_route_directly(): void

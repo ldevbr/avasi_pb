@@ -2,10 +2,11 @@
 
 namespace Tests\Feature\Filament\Pages;
 
-use App\Filament\Pages\FilesTrash;
+use App\Filament\Admin\Pages\FilesTrash;
 use App\Models\FileEntry;
 use App\Models\Permission;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -13,6 +14,13 @@ use Tests\TestCase;
 class FilesTrashPageTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Filament::setCurrentPanel('admin');
+    }
 
     public function test_trash_page_restores_and_force_deletes(): void
     {

@@ -24,7 +24,7 @@ class BlockDisabledPasswordReset
     {
         $name = (string) $request->route()?->getName();
 
-        if (str_starts_with($name, 'filament.painel.auth.password-reset.') && ! $this->settings->passwordResetEnabled()) {
+        if (preg_match('/^filament\.(painel|admin)\.auth\.password-reset\./', $name) === 1 && ! $this->settings->passwordResetEnabled()) {
             abort(404);
         }
 

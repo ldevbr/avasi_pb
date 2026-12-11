@@ -10,6 +10,7 @@ return [
         'announcements' => 'Announcements',
         'settings' => 'Settings',
         'system' => 'System',
+        'catalog' => 'Component catalog',
         'sites' => 'Sites',
         'domains' => 'Domains',
         'pages' => 'Pages',
@@ -133,6 +134,10 @@ return [
         'system.access-during-maintenance' => [
             'label' => 'Access During Maintenance',
             'description' => 'Allows using the panel while the system is in maintenance mode.',
+        ],
+        'catalog.review' => [
+            'label' => 'Review Components',
+            'description' => 'Allows approving or rejecting generated components before they reach the store.',
         ],
         'sites.view' => [
             'label' => 'View Sites',

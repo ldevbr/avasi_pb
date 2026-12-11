@@ -80,7 +80,7 @@ class MaintenanceModeTest extends TestCase
         $user->givePermissionTo(Permission::findOrCreate('files.view'));
         $this->actingAs($user);
 
-        $html = $this->get('/painel/arquivos')->assertOk()->getContent();
+        $html = $this->get('/admin/arquivos')->assertOk()->getContent();
         preg_match('/wire:snapshot="([^"]+)"/', $html, $matches);
         $snapshot = html_entity_decode($matches[1]);
 

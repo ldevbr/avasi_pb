@@ -2,6 +2,7 @@
 
 return [
     'groups' => [
+        'components' => 'Components',
         'library' => 'Library',
         'files' => 'Files',
         'announcements' => 'Announcements',

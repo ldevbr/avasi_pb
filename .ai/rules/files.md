@@ -5,7 +5,7 @@ paths:
   - 'app/Support/MediaUrl.php'
   - 'app/Concerns/InteractsWithAttachments.php'
   - 'app/Filament/Forms/**'
-  - 'app/Filament/Pages/Files*.php'
+  - 'app/Filament/Admin/Pages/Files*.php'
 ---
 
 # Files

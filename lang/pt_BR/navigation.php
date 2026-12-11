@@ -2,6 +2,7 @@
 
 return [
     'groups' => [
+        'components' => 'Componentes',
         'library' => 'Biblioteca',
         'files' => 'Arquivos',
         'announcements' => 'Comunicados',

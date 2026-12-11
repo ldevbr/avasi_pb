@@ -22,7 +22,7 @@ class NavigationGroupTest extends TestCase
 
     public function test_horizon_item_is_rendered_under_the_translated_settings_group(): void
     {
-        $response = $this->actingAs($this->userWithHorizon())->get('/painel')->assertOk();
+        $response = $this->actingAs($this->userWithHorizon())->get('/admin')->assertOk();
 
         $response->assertSeeInOrder([
             __('navigation.groups.settings'),
@@ -36,7 +36,7 @@ class NavigationGroupTest extends TestCase
     {
         app(SystemSettings::class)->fill(['locale' => 'en'])->save();
 
-        $response = $this->actingAs($this->userWithHorizon())->get('/painel')->assertOk();
+        $response = $this->actingAs($this->userWithHorizon())->get('/admin')->assertOk();
 
         $response->assertSeeInOrder(['Settings', 'Queues (Horizon)']);
         $response->assertDontSee('>settings<', false);

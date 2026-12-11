@@ -62,6 +62,9 @@ final class PermissionCatalog
             'system.horizon',
             'system.access-during-maintenance',
         ],
+        'catalog' => [
+            'catalog.review',
+        ],
         'sites' => [
             'sites.view',
             'sites.create',
@@ -122,6 +125,14 @@ final class PermissionCatalog
             'creatives.sync',
         ],
     ];
+
+    /**
+     * Groups of the platform team: holding any of their permissions gives
+     * access to the admin panel.
+     *
+     * @var list<string>
+     */
+    public const array STAFF_GROUPS = ['users', 'roles', 'permissions', 'audit', 'files', 'announcements', 'settings', 'system', 'catalog'];
 
     /**
      * Groups with translated labels, each holding its translated permissions.

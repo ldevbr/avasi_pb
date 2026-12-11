@@ -6,7 +6,9 @@ use App\Filament\Resources\Announcements\AnnouncementResource;
 use App\Filament\Resources\Announcements\Pages\ListAnnouncements;
 use App\Models\Announcement;
 use App\Models\AnnouncementRecipient;
+use App\Models\Role;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -39,5 +41,19 @@ class AnnouncementResourceTest extends TestCase
         Livewire::actingAs($user)->test(ListAnnouncements::class)
             ->assertCanSeeTableRecords([$mine])
             ->assertCanNotSeeTableRecords([$other]);
+    }
+
+    public function test_announcements_are_sent_from_the_admin_panel_only(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole(Role::findOrCreate(Role::ADMINISTRATOR));
+        $this->actingAs($admin);
+
+        Filament::setCurrentPanel('painel');
+        $this->assertFalse(AnnouncementResource::canCreate());
+
+        Filament::setCurrentPanel('admin');
+        $this->assertTrue(AnnouncementResource::canCreate());
+        $this->get(AnnouncementResource::getUrl('create', panel: 'admin'))->assertOk();
     }
 }

@@ -3,16 +3,17 @@
 namespace Tests\Feature\Filament\Resources\Users;
 
 use App\Enums\AccountRole;
-use App\Filament\Resources\Users\Pages\CreateUser;
-use App\Filament\Resources\Users\Pages\EditUser;
-use App\Filament\Resources\Users\Pages\ListUsers;
-use App\Filament\Resources\Users\UserResource;
+use App\Filament\Admin\Resources\Users\Pages\CreateUser;
+use App\Filament\Admin\Resources\Users\Pages\EditUser;
+use App\Filament\Admin\Resources\Users\Pages\ListUsers;
+use App\Filament\Admin\Resources\Users\UserResource;
 use App\Models\Account;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Filament\Actions\Testing\TestAction;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
@@ -22,6 +23,13 @@ use Tests\TestCase;
 class UserResourceTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Filament::setCurrentPanel('admin');
+    }
 
     private function privilegedUser(array $permissions): User
     {
@@ -53,7 +61,7 @@ class UserResourceTest extends TestCase
     {
         $response = $this->get(UserResource::getUrl('index'));
 
-        $response->assertRedirect(route('filament.painel.auth.login'));
+        $response->assertRedirect(route('filament.admin.auth.login'));
     }
 
     public function test_user_without_users_view_permission_cannot_view_the_user_list(): void

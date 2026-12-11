@@ -2,11 +2,12 @@
 
 namespace Tests\Feature\Filament\Pages;
 
-use App\Filament\Pages\Files;
+use App\Filament\Admin\Pages\Files;
 use App\Models\FileEntry;
 use App\Models\Permission;
 use App\Models\User;
 use App\Support\MediaUrl;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -16,6 +17,13 @@ use Tests\TestCase;
 class FilesPageTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Filament::setCurrentPanel('admin');
+    }
 
     private function userWith(string ...$permissions): User
     {

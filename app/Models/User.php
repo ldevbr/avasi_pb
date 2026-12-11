@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Support\NotificationCatalog;
+use App\Support\PermissionCatalog;
 use App\Support\SystemSettingsReader;
 use Database\Factories\UserFactory;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
@@ -46,11 +47,22 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     }
 
     /**
-     * Inactive users can never authenticate into the panel.
+     * Inactive users never authenticate; the admin panel is for the platform
+     * team only.
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return (bool) $this->is_active;
+        return $this->is_active && ($panel->getId() !== 'admin' || $this->isPlatformStaff());
+    }
+
+    /**
+     * Administrators and users holding any permission of the platform-team
+     * groups (PermissionCatalog::STAFF_GROUPS).
+     */
+    public function isPlatformStaff(): bool
+    {
+        return $this->hasRole(Role::ADMINISTRATOR)
+            || $this->getAllPermissions()->pluck('name')->intersect(PermissionCatalog::namesInGroups(PermissionCatalog::STAFF_GROUPS))->isNotEmpty();
     }
 
     /**

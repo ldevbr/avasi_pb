@@ -2,9 +2,10 @@
 
 namespace Tests\Feature\Filament\Pages;
 
-use App\Filament\Pages\AuditLog;
+use App\Filament\Admin\Pages\AuditLog;
 use App\Models\Permission;
 use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Activitylog\Models\Activity;
@@ -13,6 +14,13 @@ use Tests\TestCase;
 class AuditLogTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Filament::setCurrentPanel('admin');
+    }
 
     private function auditor(): User
     {

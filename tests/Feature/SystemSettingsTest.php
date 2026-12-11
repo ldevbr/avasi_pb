@@ -47,11 +47,11 @@ class SystemSettingsTest extends TestCase
     {
         $admin = $this->admin();
 
-        $this->actingAs($admin)->get('/painel')->assertOk()->assertSee('Acesso');
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Acesso');
 
         app(SystemSettings::class)->fill(['locale' => 'en'])->save();
 
-        $this->actingAs($admin)->get('/painel')->assertOk()->assertSee('Access')->assertDontSee('Acesso');
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Access')->assertDontSee('Acesso');
     }
 
     public function test_request_applies_mail_sender_and_display_timezone(): void

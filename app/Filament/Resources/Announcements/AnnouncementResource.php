@@ -10,6 +10,7 @@ use App\Filament\Resources\Announcements\Schemas\AnnouncementInfolist;
 use App\Filament\Resources\Announcements\Tables\AnnouncementsTable;
 use App\Models\Announcement;
 use BackedEnum;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,6 +19,15 @@ use Filament\Tables\Table;
 class AnnouncementResource extends Resource
 {
     protected static ?string $model = Announcement::class;
+
+    /**
+     * Sending happens in the admin panel; the customer panel only reads the
+     * announcements a user received.
+     */
+    public static function canCreate(): bool
+    {
+        return Filament::getCurrentPanel()?->getId() === 'admin' && parent::canCreate();
+    }
 
     protected static ?string $slug = 'comunicados';
 

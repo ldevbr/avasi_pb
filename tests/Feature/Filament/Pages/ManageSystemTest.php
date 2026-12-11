@@ -3,11 +3,12 @@
 namespace Tests\Feature\Filament\Pages;
 
 use App\Actions\SaveSystemSettings;
-use App\Filament\Pages\ManageSystem;
+use App\Filament\Admin\Pages\ManageSystem;
 use App\Models\Permission;
 use App\Models\User;
 use App\Settings\SystemSettings;
 use App\Support\SystemSettingsReader;
+use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -23,6 +24,8 @@ class ManageSystemTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Filament::setCurrentPanel('admin');
 
         Storage::fake('s3-public');
     }
@@ -68,7 +71,7 @@ class ManageSystemTest extends TestCase
     public function test_page_lives_under_the_settings_group_with_its_slug(): void
     {
         $this->assertSame('settings', ManageSystem::getNavigationGroup());
-        $this->assertStringEndsWith('/painel/configuracoes/sistema', ManageSystem::getUrl());
+        $this->assertStringEndsWith('/admin/configuracoes/sistema', ManageSystem::getUrl());
     }
 
     public function test_viewer_sees_the_current_values(): void
