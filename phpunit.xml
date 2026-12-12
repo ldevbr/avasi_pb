@@ -23,6 +23,9 @@
         <env name="PLATFORM_BASE_DOMAIN" value="avasi.test"/>
         <env name="PLATFORM_ACCEPTED_IPS" value="203.0.113.10"/>
         <env name="PLATFORM_SHOW_REVIEW_COMPONENTS" value="false"/>
+        <env name="PLATFORM_CREATIVE_LIBRARY" value="null"/>
+        <env name="AUTOMATIONS_URL" value=""/>
+        <env name="AUTOMATIONS_SECRET" value=""/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

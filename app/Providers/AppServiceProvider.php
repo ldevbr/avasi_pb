@@ -11,6 +11,7 @@ use App\Models\User;
 use App\PageBuilder\ComponentRegistry;
 use App\Policies\PermissionPolicy;
 use App\Policies\RolePolicy;
+use App\Services\AutomationCreativeLibrary;
 use App\Services\NullCreativeLibrary;
 use App\Services\NullDomainProvisioner;
 use App\Services\PloiClient;
@@ -50,6 +51,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(CreativeLibrary::class, fn (): CreativeLibrary => match (config('platform.creative_library')) {
             'null' => new NullCreativeLibrary,
+            'automations' => $this->app->make(AutomationCreativeLibrary::class),
             default => throw new InvalidArgumentException('Unknown creative library ['.config('platform.creative_library').'].'),
         });
     }
