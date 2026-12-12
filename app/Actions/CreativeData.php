@@ -91,6 +91,17 @@ final class CreativeData
         ];
     }
 
+    /**
+     * A provider's image or video link, shown as is on the card: only a safe
+     * https URL is kept, anything else means no media (the ad stays valid).
+     */
+    public static function mediaUrl(mixed $url): ?string
+    {
+        $url = is_string($url) ? trim($url) : '';
+
+        return $url !== '' && mb_strlen($url) <= 2048 && str_starts_with(strtolower($url), 'https://') && self::isWebUrl($url) ? $url : null;
+    }
+
     private static function isWebUrl(string $url): bool
     {
         return preg_match('#^https?://#i', $url) === 1 && BlockData::isSafeUrl($url);

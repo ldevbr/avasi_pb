@@ -50,6 +50,24 @@ class AutomationCallbackControllerTest extends TestCase
         Notification::assertSentTo($user, CreativeSearchCompleted::class);
     }
 
+    public function test_completed_search_keeps_the_first_media_links_and_refreshes_known_ads(): void
+    {
+        [$task, $search] = $this->searchTask();
+        Creative::factory()->for($search->context)->create(['account_id' => $search->account_id, 'external_id' => '111', 'image_url' => 'https://scontent.xx.fbcdn.net/antigo.jpg']);
+
+        $this->answer($task, ['status' => 'completed', 'result' => ['ads' => [
+            ['external_id' => '111', 'advertiser' => 'Curso Alfa', 'image_urls' => ['https://scontent.xx.fbcdn.net/novo.jpg']],
+            ['external_id' => '222', 'advertiser' => 'Inglês Express', 'image_urls' => ['https://scontent.xx.fbcdn.net/capa.jpg', 'https://scontent.xx.fbcdn.net/outra.jpg'], 'video_urls' => ['https://video.xx.fbcdn.net/aula.mp4']],
+            ['external_id' => '333', 'advertiser' => 'Talk Já', 'image_urls' => [], 'video_urls' => []],
+        ]]])->assertOk();
+
+        $this->assertSame([
+            '111' => ['https://scontent.xx.fbcdn.net/novo.jpg', null],
+            '222' => ['https://scontent.xx.fbcdn.net/capa.jpg', 'https://video.xx.fbcdn.net/aula.mp4'],
+            '333' => [null, null],
+        ], Creative::withoutGlobalScopes()->orderBy('external_id')->get()->mapWithKeys(fn (Creative $creative): array => [$creative->external_id => [$creative->image_url, $creative->video_url]])->all());
+    }
+
     public function test_repeated_answer_is_ignored(): void
     {
         [$task] = $this->searchTask();

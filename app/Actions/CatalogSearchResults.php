@@ -12,7 +12,8 @@ use Illuminate\Validation\ValidationException;
 /**
  * Catalogues provider results in the search's context. A result already
  * known in the account (any context, discarded included) is only counted:
- * creatives are never duplicated and discarded ones never come back.
+ * creatives are never duplicated and discarded ones never come back. Its
+ * image and video links are refreshed: provider links expire within days.
  */
 class CatalogSearchResults
 {
@@ -33,14 +34,22 @@ class CatalogSearchResults
             }
 
             $seen[$externalId] = true;
+            $mediaLinks = array_filter([
+                'image_url' => CreativeData::mediaUrl($result['image_url'] ?? null),
+                'video_url' => CreativeData::mediaUrl($result['video_url'] ?? null),
+            ]);
 
-            $exists = Creative::withoutGlobalScope(Creative::ACCOUNT_SCOPE)
+            $knownId = Creative::withoutGlobalScope(Creative::ACCOUNT_SCOPE)
                 ->where('account_id', $search->account_id)
                 ->where('source', CreativeSource::LibraryProvider)
                 ->where('external_id', $externalId)
-                ->exists();
+                ->value('id');
 
-            if ($exists) {
+            if ($knownId !== null) {
+                if ($mediaLinks !== []) {
+                    Creative::withoutGlobalScope(Creative::ACCOUNT_SCOPE)->whereKey($knownId)->update($mediaLinks);
+                }
+
                 $known++;
 
                 continue;
@@ -54,6 +63,7 @@ class CatalogSearchResults
 
             $creative = new Creative([
                 ...$content,
+                ...$mediaLinks,
                 'context_id' => $search->context_id,
                 'creative_search_id' => $search->id,
                 'source' => CreativeSource::LibraryProvider,

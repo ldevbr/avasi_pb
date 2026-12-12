@@ -79,6 +79,23 @@ class CatalogSearchResultsTest extends TestCase
         Notification::assertSentTo($user, CreativeSearchCompleted::class);
     }
 
+    public function test_unsafe_media_links_are_dropped_but_the_ad_is_catalogued(): void
+    {
+        Notification::fake();
+        [, $product] = $this->companyAndProduct();
+        $this->fakeLibrary([
+            ['external_id' => '555', 'advertiser' => 'Curso Alfa', 'image_url' => 'http://scontent.xx.fbcdn.net/capa.jpg', 'video_url' => 'https://video.xx.fbcdn.net/aula.mp4'],
+            ['external_id' => '666', 'advertiser' => 'Talk Já', 'image_url' => 'https://scontent.xx.fbcdn.net/capa.jpg', 'video_url' => 'javascript:alert(1)'],
+        ]);
+
+        app(StartCreativeSearch::class)->handle($product, $this->customer(), ['term' => 'curso de inglês', 'country' => 'br']);
+
+        $this->assertSame([
+            '555' => [null, 'https://video.xx.fbcdn.net/aula.mp4'],
+            '666' => ['https://scontent.xx.fbcdn.net/capa.jpg', null],
+        ], Creative::withoutGlobalScopes()->orderBy('external_id')->get()->mapWithKeys(fn (Creative $creative): array => [$creative->external_id => [$creative->image_url, $creative->video_url]])->all());
+    }
+
     public function test_search_is_refused_without_a_provider(): void
     {
         [, $product] = $this->companyAndProduct();

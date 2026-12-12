@@ -7,7 +7,9 @@ namespace App\Contracts;
  * Library API does not return commercial ads from Brazil, so a third-party
  * provider plugs in here. Each result is the ad in library shape:
  * external_id, advertiser, body, headline, cta, link, details_url,
- * platforms, is_active, started_at (Y-m-d), media_type.
+ * platforms, is_active, started_at (Y-m-d), media_type, image_url and
+ * video_url (the provider's https links, shown as is: media is never
+ * downloaded).
  */
 interface CreativeLibrary
 {

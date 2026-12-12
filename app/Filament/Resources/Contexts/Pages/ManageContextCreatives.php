@@ -21,6 +21,7 @@ use App\Models\CreativeSearch;
 use App\Support\ContextTree;
 use App\Support\FileTypeRules;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DatePicker;
@@ -204,13 +205,15 @@ class ManageContextCreatives extends Page implements HasTable
             ], layout: FiltersLayout::AboveContent)
             ->filtersFormColumns(['default' => 2, 'md' => 3, 'xl' => 6])
             ->recordActions([
-                $this->toggleOwnerAction(),
                 $this->classifyAction(),
-                $this->referenceAction(),
-                $this->linkAction(),
-                $this->editAction(),
-                $this->discardAction(),
                 $this->restoreAction(),
+                ActionGroup::make([
+                    $this->toggleOwnerAction(),
+                    $this->referenceAction(),
+                    $this->linkAction(),
+                    $this->editAction(),
+                    $this->discardAction(),
+                ]),
             ])
             ->paginated([12, 24, 48])
             ->defaultPaginationPageOption(12)
@@ -416,8 +419,7 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('toggleOwner')
             ->label(fn (Creative $record): string => $record->owner === CreativeOwner::Own ? __('creatives.actions.mark_competitor') : __('creatives.actions.mark_own'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedArrowsRightLeft)
             ->visible(fn (Creative $record): bool => ! $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->action(function (Creative $record): void {
                 app(UpdateCreative::class)->handle($record, [
@@ -439,8 +441,9 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('classify')
             ->label(fn (): string => __('creatives.actions.classify'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedTag)
+            ->button()
+            ->outlined()
             ->visible(fn (Creative $record): bool => ! $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->modalHeading(fn (): string => __('creatives.actions.classify'))
             ->fillForm(fn (Creative $record): array => ['owner' => $record->owner->value, ...$this->currentClassification($record)])
@@ -456,8 +459,7 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('reference')
             ->label(fn (Creative $record): string => $record->is_reference ? __('creatives.actions.unmark_reference') : __('creatives.actions.mark_reference'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedStar)
             ->visible(fn (Creative $record): bool => ! $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->action(fn (Creative $record) => app(SetCreativeReference::class)->handle($record, ! $record->is_reference));
     }
@@ -466,8 +468,7 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('linkContexts')
             ->label(fn (): string => __('creatives.actions.link'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedLink)
             ->visible(fn (Creative $record): bool => ! $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->modalHeading(fn (): string => __('creatives.actions.link'))
             ->modalDescription(fn (Creative $record): string => __('creatives.help.link', ['name' => $record->context->name]))
@@ -490,8 +491,7 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('editCreative')
             ->label(fn (): string => __('creatives.actions.edit'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedPencilSquare)
             ->visible(fn (Creative $record): bool => $record->source === CreativeSource::Manual && ! $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->modalHeading(fn (): string => __('creatives.actions.edit'))
             ->modalWidth('3xl')
@@ -512,8 +512,7 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('discard')
             ->label(fn (): string => __('creatives.actions.discard'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedTrash)
             ->color('danger')
             ->visible(fn (Creative $record): bool => ! $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->requiresConfirmation()
@@ -538,8 +537,9 @@ class ManageContextCreatives extends Page implements HasTable
     {
         return Action::make('restore')
             ->label(fn (): string => __('creatives.actions.restore'))
-            ->link()
-            ->size('sm')
+            ->icon(Heroicon::OutlinedArrowUturnLeft)
+            ->button()
+            ->outlined()
             ->visible(fn (Creative $record): bool => $record->isDiscarded() && (Auth::user()?->can('update', $record) ?? false))
             ->action(function (Creative $record): void {
                 app(DiscardCreative::class)->restore($record);

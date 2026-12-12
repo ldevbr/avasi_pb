@@ -34,8 +34,11 @@ final class AdsLibrarySearchHandler implements AutomationHandler
             return;
         }
 
-        $ads = $task->result['ads'] ?? [];
-        $this->catalog->handle($search, is_array($ads) ? array_values(array_filter($ads, is_array(...))) : []);
+        $ads = is_array($task->result['ads'] ?? null) ? array_values(array_filter($task->result['ads'], is_array(...))) : [];
+        $this->catalog->handle($search, array_map(fn (array $ad): array => $ad + [
+            'image_url' => self::firstLink($ad, 'image_urls'),
+            'video_url' => self::firstLink($ad, 'video_urls'),
+        ], $ads));
 
         $search->user?->notify(new CreativeSearchCompleted($search->id, $search->context_id, $search->term, $search->new_count, $search->known_count));
     }
@@ -47,6 +50,19 @@ final class AdsLibrarySearchHandler implements AutomationHandler
             'error' => in_array($task->error, self::ERRORS, true) ? $task->error : 'failed',
             'completed_at' => now(),
         ]);
+    }
+
+    /**
+     * The ad's first link in `image_urls` (for videos, the cover) or
+     * `video_urls`.
+     *
+     * @param  array<string, mixed>  $ad
+     */
+    private static function firstLink(array $ad, string $key): ?string
+    {
+        $links = is_array($ad[$key] ?? null) ? array_values($ad[$key]) : [];
+
+        return is_string($links[0] ?? null) ? $links[0] : null;
     }
 
     private function runningSearch(AutomationTask $task): ?CreativeSearch

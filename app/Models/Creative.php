@@ -23,7 +23,7 @@ use Spatie\MediaLibrary\HasMedia;
  * the ad library. Unique per (account, source, external id); a discarded
  * creative stays in the table so new searches never bring it back.
  */
-#[Fillable(['context_id', 'creative_search_id', 'source', 'external_id', 'owner', 'advertiser', 'platforms', 'is_active', 'started_at', 'body', 'headline', 'cta', 'link', 'details_url', 'media_type', 'hook', 'angle', 'tags', 'result', 'is_reference', 'discarded_at', 'discard_reason'])]
+#[Fillable(['context_id', 'creative_search_id', 'source', 'external_id', 'owner', 'advertiser', 'platforms', 'is_active', 'started_at', 'body', 'headline', 'cta', 'link', 'details_url', 'image_url', 'video_url', 'media_type', 'hook', 'angle', 'tags', 'result', 'is_reference', 'discarded_at', 'discard_reason'])]
 class Creative extends Model implements HasMedia
 {
     /** @use HasFactory<CreativeFactory> */

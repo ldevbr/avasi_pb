@@ -12,6 +12,8 @@ return [
     'sponsored' => 'Patrocinado',
     'details' => 'Ver detalhes do anúncio',
     'no_media' => 'Sem mídia',
+    'see_more' => 'Ver mais',
+    'see_less' => 'Ver menos',
     'reference' => 'Referência',
     'hook_badge' => 'Gancho: :hook',
     'angle_badge' => 'Ângulo: :angle',

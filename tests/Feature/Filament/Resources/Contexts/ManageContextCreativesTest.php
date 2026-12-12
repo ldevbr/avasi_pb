@@ -63,6 +63,30 @@ class ManageContextCreativesTest extends TestCase
             ->assertSee(__('creatives.angle_badge', ['angle' => 'transformação']));
     }
 
+    public function test_library_cards_show_image_and_video_by_their_links_and_the_whole_copy(): void
+    {
+        $product = $this->customerProduct();
+        $body = str_repeat('Aprenda inglês conversando todos os dias. ', 12).'Garanta sua vaga.';
+        Creative::factory()->for($product)->create([
+            'account_id' => $product->account_id,
+            'body' => $body,
+            'image_url' => 'https://scontent.xx.fbcdn.net/v/anuncio.jpg?oh=abc&oe=6B228037',
+        ]);
+        Creative::factory()->for($product)->create([
+            'account_id' => $product->account_id,
+            'media_type' => 'video',
+            'image_url' => 'https://scontent.xx.fbcdn.net/v/capa.jpg',
+            'video_url' => 'https://video.xx.fbcdn.net/v/aula.mp4',
+        ]);
+
+        $this->get(ManageContextCreatives::getUrl(['record' => $product]))
+            ->assertOk()
+            ->assertSee('src="https://scontent.xx.fbcdn.net/v/anuncio.jpg?oh=abc&amp;oe=6B228037"', escape: false)
+            ->assertSee('src=&quot;https://video.xx.fbcdn.net/v/aula.mp4&quot; poster=&quot;https://scontent.xx.fbcdn.net/v/capa.jpg&quot;', escape: false)
+            ->assertSee('Garanta sua vaga.')
+            ->assertSee(__('creatives.see_more'));
+    }
+
     public function test_removing_discards_and_restoring_brings_it_back(): void
     {
         $product = $this->customerProduct();

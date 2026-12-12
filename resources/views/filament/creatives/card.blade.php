@@ -2,7 +2,8 @@
     /** @var \App\Models\Creative $creative */
     $creative = $getRecord();
     $media = $creative->getFirstMedia('media');
-    $format = $media !== null ? 'image' : $creative->media_type;
+    $imageUrl = $media !== null ? \App\Support\MediaUrl::for($media, inline: true) : $creative->image_url;
+    $placeholder = $creative->media_type ? __('creatives.media_types.'.$creative->media_type) : __('creatives.no_media');
     $initial = mb_strtoupper(mb_substr($creative->advertiser, 0, 1));
 @endphp
 
@@ -32,16 +33,67 @@
     </div>
 
     @if (filled($creative->body))
-        <p class="mt-3 whitespace-pre-line px-4 text-gray-800 dark:text-gray-200">{{ \Illuminate\Support\Str::limit($creative->body, 280) }}</p>
+        <div
+            class="mt-3 px-4"
+            x-data="{ expanded: false, clamped: false }"
+            x-init="$nextTick(() => clamped = $refs.body.scrollHeight > $refs.body.clientHeight + 1)"
+        >
+            <p x-ref="body" class="line-clamp-6 whitespace-pre-line text-gray-800 dark:text-gray-200" x-bind:class="{ 'line-clamp-6': ! expanded }">{{ $creative->body }}</p>
+            <button
+                type="button"
+                x-cloak
+                x-show="clamped"
+                x-on:click="expanded = ! expanded"
+                x-text="expanded ? @js(__('creatives.see_less')) : @js(__('creatives.see_more'))"
+                class="mt-1 font-medium text-primary-600 hover:underline dark:text-primary-400"
+            ></button>
+        </div>
     @endif
 
-    <div class="mt-3 flex aspect-video items-center justify-center bg-primary-100 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
-        @if ($media !== null)
-            <img src="{{ \App\Support\MediaUrl::for($media, inline: true) }}" alt="{{ $creative->headline ?? $creative->advertiser }}" class="size-full object-cover" loading="lazy">
-        @else
-            <span class="font-medium">{{ $format ? __('creatives.media_types.'.$format) : __('creatives.no_media') }}</span>
-        @endif
-    </div>
+    @if ($creative->video_url)
+        {{-- The provider's video host refuses requests carrying our Referer and <video> has no referrerpolicy, so the player lives in its own document. --}}
+        @php
+            $player = '<!doctype html><meta name="referrer" content="no-referrer">'
+                .'<style>html,body{margin:0;height:100%;background:#030712}video{display:block;width:100%;height:100%;object-fit:contain}</style>'
+                .'<video src="'.e($creative->video_url).'"'.($imageUrl ? ' poster="'.e($imageUrl).'"' : '').' controls preload="none" playsinline></video>';
+        @endphp
+        <div class="mt-3 aspect-square overflow-hidden bg-gray-950">
+            <iframe
+                srcdoc="{{ $player }}"
+                title="{{ __('creatives.media_types.video') }}"
+                sandbox=""
+                allow="fullscreen"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                class="size-full"
+            ></iframe>
+        </div>
+    @elseif ($imageUrl)
+        <div class="relative mt-3 flex aspect-square items-center justify-center overflow-hidden bg-gray-100 text-primary-700 dark:bg-white/5 dark:text-primary-300" x-data="{ broken: false }">
+            <img
+                src="{{ $imageUrl }}"
+                alt="{{ $creative->headline ?? $creative->advertiser }}"
+                class="absolute inset-0 size-full object-contain"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                x-show="! broken"
+                x-on:error="broken = true"
+            >
+            <span x-cloak x-show="broken" class="font-medium">{{ $placeholder }}</span>
+            @if ($creative->media_type === 'video')
+                <span x-show="! broken" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <span class="flex size-12 items-center justify-center rounded-full bg-gray-950/60 text-white" title="{{ __('creatives.media_types.video') }}">
+                        <x-filament::icon icon="heroicon-m-play" class="size-6" />
+                    </span>
+                </span>
+            @endif
+        </div>
+    @else
+        <div class="mt-3 flex aspect-video items-center justify-center bg-primary-100 text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
+            <span class="font-medium">{{ $placeholder }}</span>
+        </div>
+    @endif
 
     @if ($creative->linkDomain() || $creative->headline || $creative->cta)
         <div class="flex items-center justify-between gap-3 bg-gray-50 px-4 py-2.5 dark:bg-white/5">

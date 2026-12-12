@@ -12,6 +12,8 @@ return [
     'sponsored' => 'Sponsored',
     'details' => 'See ad details',
     'no_media' => 'No media',
+    'see_more' => 'See more',
+    'see_less' => 'See less',
     'reference' => 'Reference',
     'hook_badge' => 'Hook: :hook',
     'angle_badge' => 'Angle: :angle',
