@@ -1,14 +1,14 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4">
       <div class="w-full md:w-1/2 lg:w-5/12 px-4 mb-20 lg:mb-0">
         <div class="max-w-xs mb-10">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-flex items-center h-6 mb-4 px-2 text-xs uppercase font-medium text-(--b-button-text) bg-(--b-accent) rounded-full">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow inline-flex items-center h-6 mb-4 px-2 text-(--b-button-text) bg-(--b-accent) rounded-full">{{ $data['badge'] }}</span>
           @endif
-          <h1 class="font-heading tracking-tight text-4xl sm:text-5xl font-bold text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
+          <h1 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-heading) mb-10">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-heading) mb-10">{{ $data['subtitle'] }}</p>
           @endif
           <ul>
             <li class="flex mb-5 items-center">
@@ -21,7 +21,7 @@
                 </div>
               </div>
               @if ($elements['extra_text'] && filled($data['extra_text']))
-              <span class="font-semibold text-(--b-heading)">{{ $data['extra_text'] }}</span>
+              <span class="text-(--b-heading)">{{ $data['extra_text'] }}</span>
               @endif
             </li>
             @foreach ($data['benefits'] as $item)
@@ -34,18 +34,18 @@
                   <defs><clippath><rect width="16" height="16" fill="white"></rect></clippath></defs>
                 </svg>
               </div>
-              <span class="text-(--b-heading)">{{ $item['title'] }}</span>
+              <span class="pb-heading text-(--b-heading)">{{ $item['title'] }}</span>
             </li>
             @endforeach
             </ul>
         </div>
-        <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary sm:shrink-0 group relative w-full sm:w-auto h-12 flex sm:inline-flex items-center justify-center px-5 font-bold border shadow-md"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-300"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
+        <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary sm:shrink-0 group relative w-full sm:w-auto sm:inline-flex shadow-md"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-300"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
       </div>
       <div class="w-full md:w-1/2 lg:w-7/12 px-4">
         <div>
-          <div class="flex items-start max-w-xl mb-12">
-            <div class="shrink-0 flex items-center justify-center w-8 h-8 mr-6 p-px rounded-full bg-linear-to-br from-(--b-accent) to-(--b-accent)">
-              <div class="shrink-0 flex items-center justify-center w-8 h-8 p-px rounded-full bg-linear-to-br from-(--b-accent) to-(--b-accent)">
+          <div class="flex items-start max-w-xl mb-12 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
+            <div class="shrink-0 flex items-center w-8 h-8 mr-6 p-px rounded-full bg-linear-to-br from-(--b-accent) to-(--b-accent) snap-start overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
+              <div class="shrink-0 flex items-center justify-center w-8 h-8 p-px rounded-full bg-linear-to-br from-(--b-accent) to-(--b-accent) snap-start">
                 <div class="flex items-center justify-center bg-(--b-accent) h-full w-full rounded-full">
                   <svg width="16" height="16" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2 11.6V4.4C2 4.29391 2.04214 4.19217 2.11716 4.11716C2.19217 4.04214 2.29391 4 2.4 4H11.1193C11.2527 4 11.378 4.06667 11.4527 4.178L13.8527 7.778C13.8965 7.84373 13.9199 7.92098 13.9199 8C13.9199 8.07902 13.8965 8.15627 13.8527 8.222L11.4527 11.822C11.4161 11.8768 11.3665 11.9218 11.3083 11.9528C11.2502 11.9839 11.1853 12.0001 11.1193 12H2.4C2.34747 12 2.29546 11.9897 2.24693 11.9696C2.1984 11.9495 2.1543 11.92 2.11716 11.8828C2.08001 11.8457 2.05055 11.8016 2.03045 11.7531C2.01035 11.7045 2 11.6525 2 11.6Z" stroke="url(#paint0_linear_3018_20784)" stroke-width="1.5"></path>
@@ -54,9 +54,9 @@
                 </div>
               </div>
             </div>
-            <div>
+            <div class="snap-start">
               @if ($elements['note'] && filled($data['note']))
-              <h5 class="text-lg font-semibold text-(--b-heading) mb-1">{{ $data['note'] }}</h5>
+              <h5 class="text-(--b-heading) mb-1">{{ $data['note'] }}</h5>
               @endif
               @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
               <p class="text-(--b-heading)">{{ $data['extra_text_2'] }}</p>
@@ -65,7 +65,7 @@
           </div>
           @if ($elements['image'])
           <div>
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block w-full', 'placeholderClass' => 'block w-full aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block w-full aspect-[4/3] max-h-[40rem]'])
           </div>
           @endif
         </div>

@@ -3,10 +3,10 @@
     <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
     <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
     @endif
-    <div class="container mx-auto px-4 relative">
-        <h2 class="mb-10 font-heading text-4xl md:text-5xl text-(--b-heading) text-center font-bold">{{ $data['title'] }}</h2>
+    <div class="pb-container relative">
+        <h2 class="pb-title mb-10 text-(--b-heading) text-center">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="mb-20 text-xl text-(--b-heading) font-medium text-center">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead mb-20 text-(--b-heading) text-center">{{ $data['subtitle'] }}</p>
         @endif
         <div class="lg:hidden flex flex-wrap justify-center mb-8">
             <div class="w-auto p-4">
@@ -38,27 +38,27 @@
                     <div class="shrink-0 max-w-full px-6 snap-start">
                         <div class="flex flex-wrap -m-6">
                             <div class="w-full lg:w-1/2 p-6">
-                                <div class="py-14 px-10 flex flex-col justify-between items-center h-full text-center bg-(--b-heading)/20 border border-(--b-background)/20 rounded-3xl">
+                                <div class="pb-card py-14 px-10 flex flex-col justify-between items-center h-full text-center bg-(--b-heading)/20 border border-(--b-background)/20">
                                     <div class="w-full">
                                         <div class="mb-6 flex items-center justify-center mx-auto h-14 py-4 px-7 bg-(--b-accent) rounded-full">
-                                            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-6', 'placeholderClass' => 'h-6 w-full'])
+                                            @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-6 w-full'])
                                         </div>
-                                        <h3 class="font-heading mb-7 text-2xl text-(--b-background)/50 font-bold leading-snug">{{ $item['title'] }}</h3>
-                                        <p class="mb-10 text-lg font-medium text-(--b-background)/50 leading-relaxed">{{ $item['text'] }}</p>
+                                        <h3 class="pb-heading mb-7 text-(--b-heading)">{{ $item['title'] }}</h3>
+                                        <p class="mb-10 text-(--b-heading)">{{ $item['text'] }}</p>
                                     </div>
-                                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn inline-flex justify-center items-center text-center h-14 p-8 px-10 font-semibold'])
+                                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn'])
                                 </div>
                             </div>
                             <div class="w-full lg:w-1/2 p-6">
-                                <div class="py-14 px-10 flex flex-col justify-between items-center h-full text-center bg-(--b-heading)/20 border border-(--b-background)/20 rounded-3xl">
+                                <div class="pb-card py-14 px-10 flex flex-col justify-between items-center h-full text-center bg-(--b-heading)/20 border border-(--b-background)/20">
                                     <div class="w-full">
                                         <div class="mb-6 flex items-center justify-center mx-auto h-14 py-4 px-7 bg-(--b-accent) rounded-full">
-                                            @include('page-builder.partials.image', ['image' => $item['image_2'], 'class' => 'h-6', 'placeholderClass' => 'h-6 w-full'])
+                                            @include('page-builder.partials.image', ['image' => $item['image_2'], 'role' => 'photo', 'frame' => 'h-6 w-full'])
                                         </div>
-                                        <h3 class="font-heading mb-7 text-2xl text-(--b-background)/50 font-bold leading-snug">{{ $item['extra_text'] }}</h3>
-                                        <p class="mb-10 text-lg font-medium text-(--b-background)/50 leading-relaxed">{{ $item['extra_text_2'] }}</p>
+                                        <h3 class="mb-7 text-(--b-heading)">{{ $item['extra_text'] }}</h3>
+                                        <p class="mb-10 text-(--b-heading)">{{ $item['extra_text_2'] }}</p>
                                     </div>
-                                    @include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'pb-btn inline-flex justify-center items-center text-center h-14 p-8 px-10 font-semibold'])
+                                    @include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'pb-btn'])
                                 </div>
                             </div>
                         </div>

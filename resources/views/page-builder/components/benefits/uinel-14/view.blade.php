@@ -1,22 +1,22 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <h2 class="mb-6 text-9xl md:text-9xl xl:text-9xl font-heading font-medium text-(--b-heading)">{{ $data['title'] }}</h2>
+  <div class="pb-container">
+    <h2 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="mb-14 xl:mb-24 max-w-md text-xl font-heading font-medium">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead mb-14 xl:mb-24 max-w-md">{{ $data['subtitle'] }}</p>
     @endif
     <div class="flex flex-wrap md:flex-nowrap items-center justify-center -mx-4">
       @foreach ($data['benefits'] as $item)
       <div class="hidden md:block shrink-0 w-auto px-4">
         <div class="flex items-center">
           <div class="shrink-0 text-center mr-8">
-            <div class="h-32 w-44 flex items-center justify-center bg-(--b-accent)/30 rounded-t-3xl">
+            <div class="pb-card h-32 w-44 flex items-center justify-center bg-(--b-accent)/30">
             </div>
-            <div class="py-4 px-2 bg-(--b-accent) rounded-b-3xl">
-              <span class="font-heading font-bold">{{ $item['title'] }}</span>
+            <div class="pb-card py-4 px-2 bg-(--b-accent)">
+              <span class="pb-heading">{{ $item['title'] }}</span>
             </div>
           </div>
           <div>
-            <h3 class="mb-4 text-lg font-heading font-medium text-(--b-heading)">{{ $item['text'] }}</h3>
+            <h3 class="mb-4 text-(--b-heading)">{{ $item['text'] }}</h3>
             <p class="text-(--b-text)">{{ $item['extra_text'] }}</p>
           </div>
         </div>

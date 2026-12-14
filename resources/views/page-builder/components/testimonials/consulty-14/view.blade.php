@@ -1,8 +1,8 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h1 class="font-heading tracking-tight text-5xl md:text-6xl font-medium mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
+    <div class="pb-container">
+        <h1 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="tracking-tight text-lg mb-16">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead mb-16">{{ $data['subtitle'] }}</p>
         @endif
         <div class="flex flex-wrap -m-4">
             @foreach ($data['testimonials'] as $item)
@@ -21,8 +21,8 @@
                                 </svg>
                             </span>
                             <div>
-                                <p class="tracking-tight text-(--b-background) mb-2 max-w-sm">{{ $item['quote'] }}</p>
-                                <p class="tracking-tight font-semibold text-(--b-background)">{{ $item['name'] }}</p>
+                                <p class="pb-quote text-(--b-heading) mb-2 max-w-sm">{{ $item['quote'] }}</p>
+                                <p class="pb-heading text-(--b-heading)">{{ $item['name'] }}</p>
                             </div>
                         </div>
                     </div>

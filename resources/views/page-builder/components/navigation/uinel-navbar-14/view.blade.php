@@ -1,25 +1,26 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center justify-between -mx-4">
       <div class="w-full lg:w-auto px-4 mb-14 lg:mb-0">
         <div class="flex flex-wrap items-center">
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <h2 class="mr-5 text-7xl md:text-8xl font-heading font-bold leading-relaxed text-(--b-heading)">{{ $data['subtitle'] }}</h2>
+          <h2 class="mr-5 text-(--b-heading)">{{ $data['subtitle'] }}</h2>
           @endif
           @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-10">
+          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-10 w-auto max-w-44 object-contain">
           @else
           <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
           @endif
         </div>
       </div>
       <div class="w-full lg:w-auto px-4">
-        <div class="flex items-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block py-4 px-8 mr-4 text-lg leading-6 font-medium tracking-tighter font-heading text-center'])
+        <div class="flex items-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn pb-btn-sm mr-4'])
           @if ($elements['secondary_button'])
-          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn inline-block py-4 px-8 text-lg leading-6 font-medium tracking-tighter font-heading text-center'])
+          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn pb-btn-sm'])
           @endif
         </div>
       </div>
-    </div>
+    @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
+</div>
   </div>
 </div>

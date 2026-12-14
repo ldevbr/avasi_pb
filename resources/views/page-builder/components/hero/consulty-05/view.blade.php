@@ -1,13 +1,13 @@
 <div class="px-8 md:px-24 overflow-x-clip">
     <div class="relative">
         @if ($elements['image'])
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'h-full w-full object-cover rounded-2xl', 'placeholderClass' => 'h-full w-full object-cover rounded-2xl'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'h-full w-full pb-media'])
         @endif
         <div class="absolute bottom-0 left-0 w-3/4 lg:w-5/12">
-            <div class="bg-(--b-background) p-6 h-full rounded-tr-2xl">
+            <div class="pb-card bg-(--b-background) p-6 h-full">
                 <div class="flex flex-col items-start justify-end h-full">
-                    <h1 class="font-heading tracking-tight text-xl sm:text-3xl md:text-4xl font-semibold mb-6 max-w-xs sm:max-w-sm md:max-w-md text-(--b-heading)">{{ $data['title'] }}</h1>
-                    <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary px-5 py-3 h-14 inline-flex items-center justify-center gap-2"><x-slot:after><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none"><path d="M14 6.66675H7.33333C4.38781 6.66675 2 9.05456 2 12.0001V13.3334M14 6.66675L10 10.6667M14 6.66675L10 2.66675" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
+                    <h1 class="pb-display mb-6 max-w-xs sm:max-w-sm md:max-w-md text-(--b-heading)">{{ $data['title'] }}</h1>
+                    <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary gap-2"><x-slot:after><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none"><path d="M14 6.66675H7.33333C4.38781 6.66675 2 9.05456 2 12.0001V13.3334M14 6.66675L10 10.6667M14 6.66675L10 2.66675" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
                 </div>
             </div>
         </div>

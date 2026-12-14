@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.footer_saturn_15',
-    'tags' => ['text', 'image'],
+    'tags' => ['text', 'image', 'colored'],
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
@@ -17,7 +17,7 @@ return [
         'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
         'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
-        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'image_2' => ['type' => 'image', 'label' => 'components.fields.images'],
         'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'copyright' => ['type' => 'text', 'label' => 'components.fields.copyright', 'max' => 160, 'default' => 'components.samples.footer_copyright'],
@@ -33,5 +33,5 @@ return [
         'extra_text_3' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_3']],
         'copyright' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['copyright']],
     ],
-    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

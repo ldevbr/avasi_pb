@@ -1,21 +1,21 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="max-w-md mx-auto lg:max-w-none">
       <div class="flex flex-wrap -mx-4 items-center">
         <div class="w-full lg:w-1/2 mb-8 lg:mb-0 px-4">
           <div class="lg:max-w-md mx-auto">
-            <h4 class="text-4xl text-(--b-heading) font-bold mb-5">{{ $data['title'] }}</h4>
+            <h2 class="pb-title text-(--b-heading) mb-5">{{ $data['title'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
             @endif
             <div class="flex flex-col sm:flex-row flex-wrap sm:items-center">
-              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'relative group inline-block h-12 w-full sm:w-auto mb-3 sm:mb-0 sm:mr-4 px-8 py-3 text-center font-bold text-(--b-background) transition duration-200 overflow-hidden'])
+              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link relative group inline-block h-12 w-full sm:w-auto mb-3 sm:mb-0 sm:mr-4 px-8 py-3 text-center transition duration-200 overflow-hidden'])
               @if ($elements['note'] && filled($data['note']))
-              <span class="relative group inline-flex items-center justify-center p-px overflow-hidden">
+              <div class="relative group inline-flex items-center justify-center p-px overflow-hidden">
                 <div class="relative text-center bg-(--b-background) w-full h-full px-6 py-3">
-                  <span class="font-bold text-transparent bg-clip-text bg-linear-to-r from-(--b-accent) via-(--b-accent) to-(--b-accent)">{{ $data['note'] }}</span>
+                  <span class="text-transparent bg-clip-text bg-linear-to-r from-(--b-accent) via-(--b-accent) to-(--b-accent)">{{ $data['note'] }}</span>
                 </div>
-              </span>
+              </div>
               @endif
             </div>
           </div>
@@ -32,7 +32,7 @@
                     <defs><lineargradient x1="1.625" y1="1.375" x2="38.7904" y2="21.2329" gradientunits="userSpaceOnUse"><stop stop-color="#FBFF25"><stop offset="0.21875" stop-color="#E7E542"><stop offset="0.453125" stop-color="#AAEA5E"><stop offset="0.697917" stop-color="#51D9C6"><stop offset="1" stop-color="#4AA8FF"></stop></stop></stop></stop></stop></lineargradient></defs>
                   </svg>
                 </div>
-                <h5 class="text-xl font-bold text-(--b-heading) mb-3">{{ $item['title'] }}</h5>
+                <h5 class="pb-heading text-(--b-heading) mb-3">{{ $item['title'] }}</h5>
                 <p class="text-(--b-text)">{{ $item['text'] }}</p>
               </div>
             </div>

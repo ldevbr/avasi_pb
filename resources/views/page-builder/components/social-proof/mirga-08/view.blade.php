@@ -1,19 +1,19 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="text-xl font-medium mb-14 text-center tracking-tight">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead mb-14 text-center">{{ $data['subtitle'] }}</p>
     @endif
     <div class="flex flex-wrap items-center justify-center -m-8 mb-8">
       @foreach ($data['logos'] as $item)
       <div class="w-auto p-8">
-        @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-9 mix-blend-multiply', 'placeholderClass' => 'h-9 mix-blend-multiply h-8 w-28'])
+        @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-9 mix-blend-multiply w-32'])
       </div>
       @endforeach
       </div>
     <div class="flex flex-wrap items-center justify-center -m-8">
       @foreach ($data['logos_2'] as $item)
       <div class="w-auto p-8">
-        @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-9 mix-blend-multiply', 'placeholderClass' => 'h-9 mix-blend-multiply w-full'])
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-9 mix-blend-multiply w-full'])
       </div>
       @endforeach
       </div>

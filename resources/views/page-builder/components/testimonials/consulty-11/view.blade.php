@@ -5,12 +5,12 @@
     @endif
     <div class="w-full lg:w-1/2 ml-auto relative">
         @if ($elements['image'])
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'h-8 mb-12', 'placeholderClass' => 'h-8 mb-12 w-full'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'h-8 mb-12 w-full'])
         @endif
-        <h1 class="font-heading tracking-tight text-(--b-heading) text-4xl max-w-lg mb-12">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading) max-w-lg mb-12">{{ $data['title'] }}</h1>
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
-        <p class="text-(--b-heading) tracking-tight text-xl font-semibold mb-1">{{ $item['text'] }}</p>
+        <p class="text-(--b-heading) mb-1">{{ $item['text'] }}</p>
         @endforeach
         @endif
         </div>

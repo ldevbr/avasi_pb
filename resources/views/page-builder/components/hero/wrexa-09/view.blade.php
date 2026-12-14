@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="mx-auto">
       <div class="flex flex-wrap justify-center items-center -mx-4 mb-14">
         @if ($elements['badge'] && filled($data['badge']))
         <div class="w-full px-4 mb-10 text-center">
-          <span class="text-lg">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow">{{ $data['badge'] }}</span>
         </div>
         @endif
         <div class="hidden lg:block w-auto px-4">
@@ -16,21 +16,16 @@
         </div>
         <div class="w-full lg:w-2/3 px-4 text-center">
             <div class="overflow-hidden">
-                <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                <h1 class="pb-display mb-12 text-(--b-heading)">{{ $data['title'] }}</h1>
+                    @if ($elements['items'] && filled($data['items']))
+                    <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                    @foreach ($data['items'] as $item)
                     <div class="shrink-0 w-full snap-start">
-                        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl text-(--b-heading)">{{ $data['title'] }}</h1>
+                        <h1 class="text-(--b-heading)">{{ $item['text'] }}</h1>
                     </div>
-                    @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <div class="shrink-0 w-full snap-start">
-                        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl text-(--b-heading)">{{ $data['subtitle'] }}</h1>
-                    </div>
-                    @endif
-                    @if ($elements['extra_text'] && filled($data['extra_text']))
-                    <div class="shrink-0 w-full snap-start">
-                        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl text-(--b-heading)">{{ $data['extra_text'] }}</h1>
+                    @endforeach
                     </div>
                     @endif
-                </div>
             </div>
           <div class="lg:hidden mt-16">
             <span class="inline-block mr-4">
@@ -52,14 +47,14 @@
             </svg>
           </span>
         </div>
-        <div class="w-full mt-16 px-4 text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block w-full sm:w-auto px-8 sm:px-16 py-4 text-center font-medium'])</div>
+        <div class="w-full mt-16 px-4 text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto'])</div>
       </div>
       <div class="max-w-max mx-auto mb-14">
         <div class="h-14 w-px bg-(--b-heading) text-(--b-background)"></div>
         <div class="h-26 w-px bg-(--b-background)"></div>
       </div>
       @if ($elements['image'])
-      @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block w-full mx-auto', 'placeholderClass' => 'block w-full mx-auto aspect-[4/3]'])
+      @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block w-full mx-auto aspect-[4/3] max-h-[40rem]'])
       @endif
     </div>
   </div>

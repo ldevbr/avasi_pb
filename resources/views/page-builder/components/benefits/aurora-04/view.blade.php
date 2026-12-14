@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div>
       <div class="max-w-2xl mx-auto mb-24 text-center">
-        <h1 class="font-heading tracking-tight text-4xl sm:text-5xl font-bold text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
         @foreach ($data['benefits'] as $item)
-        <p class="text-(--b-heading)">{{ $item['title'] }}</p>
+        <p class="pb-heading text-(--b-heading)">{{ $item['title'] }}</p>
         @endforeach
         </div>
       @if ($elements['items'] && filled($data['items']))
@@ -18,8 +18,8 @@
               </svg>
             </div>
             <div class="mt-3">
-              <h5 class="text-xl font-bold text-(--b-heading) mb-1">{{ $item['title'] }}</h5>
-              <p class="text-lg text-(--b-heading)">{{ $item['text'] }}</p>
+              <h5 class="pb-heading text-(--b-heading) mb-1">{{ $item['title'] }}</h5>
+              <p class="text-(--b-heading)">{{ $item['text'] }}</p>
             </div>
           </div>
         </div>

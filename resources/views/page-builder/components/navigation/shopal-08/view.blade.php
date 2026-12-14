@@ -2,37 +2,32 @@
   <nav>
     <div class="flex h-20 px-6 items-center justify-between relative">
       @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
       @else
       <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
       @endif
       <ul class="hidden lg:flex items-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
         <li class="mr-6">
-          <x-pb::button :pb="$pb" :button="$data['button']" class="relative group inline-flex items-center text-left text-base font-bold text-(--b-heading) hover:text-(--b-accent)"><x-slot:after><svg width="8" height="6" viewbox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.99999 5.08071C3.91243 5.08081 3.82572 5.06361 3.74483 5.03009C3.66394 4.99657 3.59048 4.94739 3.52866 4.88538L0.700184 2.05728C0.575173 1.93227 0.504943 1.76272 0.504944 1.58593C0.504944 1.40913 0.575175 1.23958 0.700187 1.11457C0.825199 0.989561 0.99475 0.919331 1.17154 0.919331C1.34834 0.919332 1.51789 0.989563 1.6429 1.11457L3.99999 3.47132L6.35708 1.11455C6.48209 0.989543 6.65165 0.919312 6.82844 0.919312C7.00523 0.919311 7.17478 0.989541 7.29979 1.11455C7.42481 1.23956 7.49504 1.40911 7.49504 1.58591C7.49504 1.7627 7.42481 1.93225 7.2998 2.05726L4.47132 4.8854C4.4095 4.9474 4.33604 4.99658 4.25515 5.0301C4.17426 5.06361 4.08755 5.08082 3.99999 5.08071V5.08071Z" fill="currentColor"></path></svg></x-slot:after></x-pb::button>
+          <x-pb::button :pb="$pb" :button="$data['button']" class="pb-link relative group inline-flex items-center text-left"><x-slot:after><svg width="8" height="6" viewbox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.99999 5.08071C3.91243 5.08081 3.82572 5.06361 3.74483 5.03009C3.66394 4.99657 3.59048 4.94739 3.52866 4.88538L0.700184 2.05728C0.575173 1.93227 0.504943 1.76272 0.504944 1.58593C0.504944 1.40913 0.575175 1.23958 0.700187 1.11457C0.825199 0.989561 0.99475 0.919331 1.17154 0.919331C1.34834 0.919332 1.51789 0.989563 1.6429 1.11457L3.99999 3.47132L6.35708 1.11455C6.48209 0.989543 6.65165 0.919312 6.82844 0.919312C7.00523 0.919311 7.17478 0.989541 7.29979 1.11455C7.42481 1.23956 7.49504 1.40911 7.49504 1.58591C7.49504 1.7627 7.42481 1.93225 7.2998 2.05726L4.47132 4.8854C4.4095 4.9474 4.33604 4.99658 4.25515 5.0301C4.17426 5.06361 4.08755 5.08082 3.99999 5.08071V5.08071Z" fill="currentColor"></path></svg></x-slot:after></x-pb::button>
         </li>
-        @if ($elements['items'] && filled($data['items']))
-        @foreach ($data['items'] as $item)
-        <li class="mr-6">
-          <span class="relative group inline-flex items-center text-left text-base font-bold text-(--b-heading) hover:text-(--b-accent)">
-            <span class="mr-2">{{ $item['text'] }}</span>
-            <svg width="8" height="6" viewbox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3.99999 5.08071C3.91243 5.08081 3.82572 5.06361 3.74483 5.03009C3.66394 4.99657 3.59048 4.94739 3.52866 4.88538L0.700184 2.05728C0.575173 1.93227 0.504943 1.76272 0.504944 1.58593C0.504944 1.40913 0.575175 1.23958 0.700187 1.11457C0.825199 0.989561 0.99475 0.919331 1.17154 0.919331C1.34834 0.919332 1.51789 0.989563 1.6429 1.11457L3.99999 3.47132L6.35708 1.11455C6.48209 0.989543 6.65165 0.919312 6.82844 0.919312C7.00523 0.919311 7.17478 0.989541 7.29979 1.11455C7.42481 1.23956 7.49504 1.40911 7.49504 1.58591C7.49504 1.7627 7.42481 1.93225 7.2998 2.05726L4.47132 4.8854C4.4095 4.9474 4.33604 4.99658 4.25515 5.0301C4.17426 5.06361 4.08755 5.08082 3.99999 5.08071V5.08071Z" fill="currentColor"></path>
-            </svg>
-            <div class="hidden group-hover:block absolute z-50 bottom-0 left-0 transform translate-y-full w-56 pt-6">
-              <div class="p-2 bg-(--b-background) border-2 border-(--b-text)/20 rounded-md shadow-sm">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'block p-2 text-sm font-bold text-(--b-heading) hover:text-(--b-accent)'])@include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'block p-2 text-sm font-bold text-(--b-heading) hover:text-(--b-accent)'])@include('page-builder.partials.button', ['button' => $item['button_3'], 'class' => 'block p-2 text-sm font-bold text-(--b-heading) hover:text-(--b-accent)'])</div>
-            </div>
-          </span>
-        </li>
-        @endforeach
-        @endif
         @if ($elements['secondary_button'])
-        <li class="mr-6">@include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'inline-block font-bold text-(--b-heading) hover:text-(--b-accent)'])</li>
+        <li class="mr-6">
+          <x-pb::button :pb="$pb" :button="$data['secondary_button']" class="pb-link relative group inline-flex items-center text-left"><x-slot:after><svg width="8" height="6" viewbox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.99999 5.08071C3.91243 5.08081 3.82572 5.06361 3.74483 5.03009C3.66394 4.99657 3.59048 4.94739 3.52866 4.88538L0.700184 2.05728C0.575173 1.93227 0.504943 1.76272 0.504944 1.58593C0.504944 1.40913 0.575175 1.23958 0.700187 1.11457C0.825199 0.989561 0.99475 0.919331 1.17154 0.919331C1.34834 0.919332 1.51789 0.989563 1.6429 1.11457L3.99999 3.47132L6.35708 1.11455C6.48209 0.989543 6.65165 0.919312 6.82844 0.919312C7.00523 0.919311 7.17478 0.989541 7.29979 1.11455C7.42481 1.23956 7.49504 1.40911 7.49504 1.58591C7.49504 1.7627 7.42481 1.93225 7.2998 2.05726L4.47132 4.8854C4.4095 4.9474 4.33604 4.99658 4.25515 5.0301C4.17426 5.06361 4.08755 5.08082 3.99999 5.08071V5.08071Z" fill="currentColor"></path></svg></x-slot:after></x-pb::button>
+        </li>
         @endif
         @if ($elements['link'])
-        <li class="mr-6">@include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'inline-block font-bold text-(--b-heading) hover:text-(--b-accent)'])</li>
+        <li class="mr-6">
+          <x-pb::button :pb="$pb" :button="$data['link']" class="pb-link relative group inline-flex items-center text-left"><x-slot:after><svg width="8" height="6" viewbox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.99999 5.08071C3.91243 5.08081 3.82572 5.06361 3.74483 5.03009C3.66394 4.99657 3.59048 4.94739 3.52866 4.88538L0.700184 2.05728C0.575173 1.93227 0.504943 1.76272 0.504944 1.58593C0.504944 1.40913 0.575175 1.23958 0.700187 1.11457C0.825199 0.989561 0.99475 0.919331 1.17154 0.919331C1.34834 0.919332 1.51789 0.989563 1.6429 1.11457L3.99999 3.47132L6.35708 1.11455C6.48209 0.989543 6.65165 0.919312 6.82844 0.919312C7.00523 0.919311 7.17478 0.989541 7.29979 1.11455C7.42481 1.23956 7.49504 1.40911 7.49504 1.58591C7.49504 1.7627 7.42481 1.93225 7.2998 2.05726L4.47132 4.8854C4.4095 4.9474 4.33604 4.99658 4.25515 5.0301C4.17426 5.06361 4.08755 5.08082 3.99999 5.08071V5.08071Z" fill="currentColor"></path></svg></x-slot:after></x-pb::button>
+        </li>
         @endif
         @if ($elements['link_2'])
-        <li>@include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'inline-block font-bold text-(--b-heading) hover:text-(--b-accent)'])</li>
+        <li class="mr-6">@include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'pb-link inline-block'])</li>
+        @endif
+        @if ($elements['link_3'])
+        <li class="mr-6">@include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'pb-link inline-block'])</li>
+        @endif
+        @if ($elements['link_4'])
+        <li>@include('page-builder.partials.button', ['button' => $data['link_4'], 'class' => 'pb-link inline-block'])</li>
         @endif
       </ul>
       <div class="inline-flex items-center">
@@ -61,7 +56,8 @@
             </svg>
           </span>
         </div>
-      </div>
-    </div>
+        </div>
+    @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
+</div>
   </nav>
 </div>

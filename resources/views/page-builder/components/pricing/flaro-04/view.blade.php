@@ -1,22 +1,22 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative z-10 container px-4 mx-auto">
-    <h2 class="mb-6 text-6xl md:text-8xl xl:text-9xl font-bold font-heading tracking-px-n leading-none md:max-w-xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h2>
+  <div class="pb-container relative z-10">
+    <h2 class="pb-title mb-6 md:max-w-xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h2>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="mb-20 text-lg text-(--b-heading) text-center font-medium leading-normal md:max-w-lg mx-auto">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead mb-20 text-(--b-heading) text-center md:max-w-lg mx-auto">{{ $data['subtitle'] }}</p>
     @endif
     <div class="md:max-w-4xl mx-auto">
       <div class="flex flex-wrap -m-5">
         @foreach ($data['plans'] as $item)
         <div class="w-full md:w-1/2 p-5">
-          <div class="bg-(--b-background)/90 border border-(--b-text)/20 rounded-4xl shadow-2xl">
+          <div class="pb-card bg-(--b-background)/90 border border-(--b-text)/20 shadow-2xl">
             <div class="border-b border-(--b-text)/20">
               <div class="py-7 px-9">
-                <h3 class="mb-3 text-xl text-(--b-heading) font-bold leading-snug">{{ $item['name'] }}</h3>
-                <p class="text-(--b-text) font-medium leading-relaxed">{{ $item['text'] }}</p>
+                <h3 class="pb-heading mb-3 text-(--b-heading)">{{ $item['name'] }}</h3>
+                <p class="text-(--b-text)">{{ $item['text'] }}</p>
               </div>
             </div>
             <div class="pt-8 pb-9 px-9">
-              <p class="mb-6 text-(--b-text) font-medium leading-relaxed">{{ $item['extra_text'] }}</p>
+              <p class="mb-6 text-(--b-text)">{{ $item['extra_text'] }}</p>
               <ul class="mb-11">
                 @foreach ($pb->lines($item['features']) as $line)
                 <li class="mb-4 flex items-center">
@@ -27,9 +27,9 @@
                 </li>
                 @endforeach
                 </ul>
-              <p class="mb-6 text-xl text-(--b-text) font-semibold leading-normal">{{ $item['price'] }}</p>
+              <p class="pb-price mb-6 text-(--b-text)">{{ $item['price'] }}</p>
               <div class="md:inline-block">
-                @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn py-4 px-10 w-full font-semibold ease-in-out'])
+                @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn w-full ease-in-out'])
               </div>
             </div>
           </div>

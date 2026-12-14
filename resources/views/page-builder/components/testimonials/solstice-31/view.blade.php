@@ -1,25 +1,25 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <h1 class="text-(--b-heading) text-4xl lg:text-5xl text-center font-bold font-heading max-w-md lg:max-w-xl mx-auto mb-24">{{ $data['title'] }}</h1>
+  <div class="pb-container">
+    <h1 class="pb-title text-(--b-heading) text-center max-w-md lg:max-w-xl mx-auto mb-24">{{ $data['title'] }}</h1>
     <div class="h-96 mb-32 lg:mb-16">
       <div class="flex -mx-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
         @foreach ($data['testimonials'] as $item)
         <div class="shrink-0 w-full max-w-sm px-4 snap-start">
-          <div class="bg-(--b-heading) border border-(--b-background)/20 shadow-sm rounded-3xl p-8 text-(--b-background)">
+          <div class="pb-card bg-(--b-heading) border border-(--b-text)/20 shadow-sm p-8 text-(--b-background)">
             <div class="flex items-center flex-wrap gap-4 mb-20">
-              <div class="bg-(--b-accent)/10 rounded-xl overflow-hidden">
-                @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+              <div class="pb-card bg-(--b-heading)/10 overflow-hidden">
+                @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
               </div>
-              <div class="p-2 rounded-lg bg-(--b-heading)/50">
-                <p>{{ $item['name'] }}</p>
+              <div class="pb-card p-2 bg-(--b-heading)/50">
+                <p class="pb-heading text-(--b-background)">{{ $item['name'] }}</p>
               </div>
             </div>
-            <p class="text-(--b-background) text-lg">{{ $item['quote'] }}</p>
+            <p class="pb-quote text-(--b-background)">{{ $item['quote'] }}</p>
           </div>
         </div>
         @endforeach
         <div class="shrink-0 w-full max-w-sm px-4 snap-start">
-          <div class="bg-(--b-heading) border border-(--b-background)/20 shadow-sm rounded-3xl px-8 lg:px-12 py-8 lg:py-14 relative text-(--b-background)">
+          <div class="pb-card bg-(--b-heading) border border-(--b-text)/20 shadow-sm px-8 lg:px-12 py-8 lg:py-14 relative text-(--b-background)">
             <div class="absolute bottom-20 -right-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="57" height="65" viewbox="0 0 57 65" fill="none">
                 <g filter="url(#filter0_d_185_3282)">
@@ -32,23 +32,23 @@
             <div class="flex items-center flex-wrap gap-4 mb-20">
               @if ($elements['image'])
               <div class="rounded-xl overflow-hidden">
-                @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
               </div>
               @endif
               @if ($elements['subtitle'] && filled($data['subtitle']))
-              <div class="p-2 rounded-lg bg-(--b-heading)/50">
-                <p>{{ $data['subtitle'] }}</p>
+              <div class="pb-card p-2 bg-(--b-heading)/50">
+                <p class="pb-lead">{{ $data['subtitle'] }}</p>
               </div>
               @endif
             </div>
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <p class="font-medium text-xl">{{ $data['extra_text'] }}</p>
+            <p>{{ $data['extra_text'] }}</p>
             @endif
           </div>
         </div>
         </div>
     </div>
-    <div class="flex mx-auto w-40 h-1.5 bg-(--b-accent) rounded-full">
+    <div class="flex mx-auto w-40 h-1.5 bg-(--b-heading)/10 rounded-full">
       <span class="block w-1/5 h-1.5 bg-(--b-heading) rounded-full text-(--b-background)"></span>
       <span class="block w-1/5 h-1.5 bg-transparent rounded-full"></span>
       <span class="block w-1/5 h-1.5 bg-transparent rounded-full"></span>

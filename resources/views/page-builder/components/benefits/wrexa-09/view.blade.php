@@ -1,23 +1,21 @@
 <div class="relative overflow-x-clip">
   @if ($elements['link'])
-  <x-pb::button :pb="$pb" :button="$data['link']" class="hidden lg:flex absolute bottom-0 left-0 m-20 items-center text-(--b-text) hover:text-(--b-text)"><x-slot:before><div class="relative flex items-center justify-center w-24 h-24 text-(--b-text)"><svg width="12" height="32" viewbox="0 0 12 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.3109 -2.9239e-07L5.3109 29.4165L0.974389 25.1693L-1.88224e-07 26.1236L6 32L12 26.1236L11.0256 25.1693L6.6891 29.4165L6.6891 -2.32147e-07L5.3109 -2.9239e-07Z" fill="currentColor"></path></svg></div></x-slot:before></x-pb::button>
+  <x-pb::button :pb="$pb" :button="$data['link']" class="pb-link hidden lg:flex absolute bottom-0 left-0 m-20 items-center"><x-slot:before><div class="relative flex items-center justify-center w-24 h-24 text-(--b-text)"><svg width="12" height="32" viewbox="0 0 12 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.3109 -2.9239e-07L5.3109 29.4165L0.974389 25.1693L-1.88224e-07 26.1236L6 32L12 26.1236L11.0256 25.1693L6.6891 29.4165L6.6891 -2.32147e-07L5.3109 -2.9239e-07Z" fill="currentColor"></path></svg></div></x-slot:before></x-pb::button>
   @endif
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex items-center mb-10">
-      @if ($elements['badge'] && filled($data['badge']))
-      <span class="font-heading text-xl text-(--b-heading)">{{ $data['badge'] }}</span>
-      @endif
+      <span class="font-heading text-xl text-(--b-heading)">05</span>
       <div class="mx-4 rounded-full bg-(--b-heading) h-1 w-1 text-(--b-background)"></div>
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <span class="font-heading text-xl text-(--b-heading)">{{ $data['extra_text'] }}</span>
+      <span class="text-(--b-heading)">{{ $data['extra_text'] }}</span>
       @endif
     </div>
-    <h1 class="text-center font-heading text-5xl sm:text-6xl md:text-7xl text-(--b-heading) mb-24">{{ $data['title'] }}</h1>
-    <div class="max-w-6xl mx-auto">
+    <h1 class="pb-title text-center text-(--b-heading) mb-24">{{ $data['title'] }}</h1>
+    <div class="pb-container">
       <div class="flex flex-wrap justify-center -mx-3 lg:max-h-192 overflow-hidden">
         @foreach ($data['benefits'] as $item)
         <div class="w-full lg:w-1/2 px-3">
-          <div class="max-w-xl mx-auto pt-12 pb-18 px-6 sm:px-12 lg:px-24 border border-(--b-text)/20 rounded-sm">
+          <div class="pb-card max-w-xl mx-auto pt-12 pb-18 px-6 sm:px-12 lg:px-24 border border-(--b-text)/20">
             <div class="max-w-xs px-10 mx-auto text-center">
               <span class="inline-block text-(--b-accent)">
                 <svg width="34" height="34" viewbox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +23,7 @@
                 </svg>
               </span>
               <div class="mt-8">
-                <h5 class="font-heading text-2xl text-(--b-heading) mb-7">{{ $item['title'] }}</h5>
+                <h5 class="pb-heading text-(--b-heading) mb-7">{{ $item['title'] }}</h5>
                 <p class="text-(--b-text)">{{ $item['text'] }}</p>
               </div>
             </div>
@@ -34,6 +32,6 @@
         @endforeach
         </div>
     </div>
-    <x-pb::button :pb="$pb" :button="$data['button']" class="lg:hidden mt-24 flex items-center text-(--b-text) hover:text-(--b-text)"><x-slot:before><div class="relative flex items-center justify-center w-24 h-24 text-(--b-text)"><svg width="12" height="32" viewbox="0 0 12 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.3109 -2.9239e-07L5.3109 29.4165L0.974389 25.1693L-1.88224e-07 26.1236L6 32L12 26.1236L11.0256 25.1693L6.6891 29.4165L6.6891 -2.32147e-07L5.3109 -2.9239e-07Z" fill="currentColor"></path></svg></div></x-slot:before></x-pb::button>
+    <x-pb::button :pb="$pb" :button="$data['button']" class="pb-link lg:hidden mt-24 flex items-center"><x-slot:before><div class="relative flex items-center justify-center w-24 h-24 text-(--b-text)"><svg width="12" height="32" viewbox="0 0 12 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.3109 -2.9239e-07L5.3109 29.4165L0.974389 25.1693L-1.88224e-07 26.1236L6 32L12 26.1236L11.0256 25.1693L6.6891 29.4165L6.6891 -2.32147e-07L5.3109 -2.9239e-07Z" fill="currentColor"></path></svg></div></x-slot:before></x-pb::button>
   </div>
 </div>

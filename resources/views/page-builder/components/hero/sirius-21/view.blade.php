@@ -1,8 +1,8 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h4 class="text-(--b-accent) text-xl font-semibold mb-2">{{ $data['title'] }}</h4>
+    <div class="pb-container">
+        <h1 class="pb-display text-(--b-accent) mb-2">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-text) text-sm">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
         @endif
     </div>
 </div>

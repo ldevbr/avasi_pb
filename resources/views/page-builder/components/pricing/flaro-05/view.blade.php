@@ -1,10 +1,10 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <h2 class="mb-6 text-6xl md:text-8xl xl:text-9xl text-(--b-heading) text-center font-bold font-heading tracking-px-n leading-none md:max-w-xl mx-auto">{{ $data['title'] }}</h2>
+  <div class="pb-container">
+    <h2 class="pb-title mb-6 text-(--b-heading) text-center md:max-w-xl mx-auto">{{ $data['title'] }}</h2>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="mb-20 text-lg text-(--b-text) text-center font-medium leading-normal md:max-w-lg mx-auto">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead mb-20 text-(--b-text) text-center md:max-w-lg mx-auto">{{ $data['subtitle'] }}</p>
     @endif
-    <div class="relative overflow-hidden border border-(--b-text)/20 rounded-4xl md:max-w-3xl mx-auto">
+    <div class="pb-card relative overflow-hidden border border-(--b-text)/20 md:max-w-3xl mx-auto">
       <div class="flex flex-wrap divide-y md:divide-x md:divide-y-0 divide-(--b-text)/20">
         @foreach ($data['plans'] as $item)
         <div class="w-full md:w-1/2">
@@ -12,8 +12,8 @@
             <svg class="mb-9" width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M19.5 34L18 40L16 42H32L30 40L28.5 34M6 26H42M10 34H38C40.2091 34 42 32.2091 42 30V10C42 7.79086 40.2091 6 38 6H10C7.79086 6 6 7.79086 6 10V30C6 32.2091 7.79086 34 10 34Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
-            <p class="mb-3 text-(--b-text) font-semibold leading-normal">{{ $item['name'] }}</p>
-            <h3 class="mb-11 text-3xl text-(--b-heading) font-bold leading-snug">{{ $item['text'] }}</h3>
+            <p class="pb-heading mb-3 text-(--b-text)">{{ $item['name'] }}</p>
+            <h3 class="mb-11 text-(--b-heading)">{{ $item['text'] }}</h3>
             <ul class="mb-11">
               @foreach ($pb->lines($item['features']) as $line)
               <li class="mb-4 flex items-center">
@@ -25,7 +25,7 @@
               @endforeach
               </ul>
             <div class="md:inline-block">
-              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn py-4 px-10 w-full font-semibold ease-in-out'])
+              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn w-full ease-in-out'])
             </div>
           </div>
         </div>

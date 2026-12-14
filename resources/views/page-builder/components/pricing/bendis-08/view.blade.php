@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center -mx-4">
       <div class="relative w-full lg:w-auto lg:max-w-xs mr-auto px-4 mb-10 lg:mb-0">
         <div class="relative z-10">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="text-(--b-accent) uppercase font-semibold tracking-widest">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
           @endif
-          <h2 class="mt-4 mb-8 text-4xl font-bold font-heading text-(--b-accent)">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mt-4 mb-8 text-(--b-accent)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-xl text-(--b-text)">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
           @endif
         </div>
         <span class="hidden lg:block lg:absolute bottom-0 left-0 -mb-14 -ml-14">
@@ -20,13 +20,13 @@
         </span>
       </div>
       @foreach ($data['plans'] as $item)
-      <div class="w-full md-w-1/2 lg:w-2/6 px-4 mb-6 md:mb-0">
+      <div class="w-full lg:w-2/6 px-4 mb-6 md:mb-0">
         <div class="relative pt-12 pb-10 px-10 bg-(--b-accent) lg:text-center">
-          <span class="absolute top-0 left-0 w-1/2 py-2 bg-(--b-accent) clip-path-right-badge text-center text-sm leading-8 font-medium uppercase text-(--b-button-text) tracking-widest">{{ $item['name'] }}</span>
+          <span class="pb-heading absolute top-0 left-0 w-1/2 py-2 bg-(--b-accent) text-center uppercase text-(--b-button-text)">{{ $item['name'] }}</span>
           <div class="flex lg:justify-center mt-8 mb-8">
-            <span class="self-end inline-block text-6xl font-semibold text-(--b-button-text)">{{ $item['price'] }}</span>
-            <p class="self-start text-4xl font-semibold font-heading text-(--b-button-text)">{{ $item['text'] }}</p>
-            <span class="self-end inline-block ml-6 text-sm text-(--b-button-text)">{{ $item['period'] }}</span>
+            <span class="pb-price self-end inline-block text-(--b-button-text)">{{ $item['price'] }}</span>
+            <p class="self-start text-4xl font-semibold font-heading text-(--b-button-text)">{{ $loop->iteration }}</p>
+            <span class="text-sm self-end inline-block ml-6 text-(--b-button-text)">{{ $item['period'] }}</span>
           </div>
           <ul class="mb-6 text-left">
             @foreach ($pb->lines($item['features']) as $line)
@@ -38,7 +38,7 @@
             </li>
             @endforeach
             </ul>
-          @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn block py-5 text-sm text-center uppercase font-bold'])
+          @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn'])
         </div>
       </div>
       @endforeach

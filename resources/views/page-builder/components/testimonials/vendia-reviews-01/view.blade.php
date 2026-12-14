@@ -1,12 +1,12 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <h3 class="font-heading text-3xl font-bold text-(--b-heading) mb-8">{{ $data['title'] }}</h3>
+  <div class="pb-container">
+    <h3 class="pb-title text-(--b-heading) mb-8">{{ $data['title'] }}</h3>
     <div class="pt-px bg-linear-to-r from-(--b-accent) via-(--b-accent) to-(--b-accent) mb-5"></div>
     @foreach ($data['testimonials'] as $item)
     <div class="flex flex-wrap -mx-4 -mb-12 py-10">
       <div class="w-full md:w-1/2 lg:w-1/4 px-4 mb-12">
         <div>
-          <h6 class="text-(--b-heading) font-bold">{{ $item['name'] }}</h6>
+          <h6 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h6>
           <span class="text-sm text-(--b-text)">{{ $item['role'] }}</span>
         </div>
       </div>
@@ -21,14 +21,14 @@
               <path d="M103.605 4.44347C103.944 3.40101 105.418 3.40101 105.757 4.44347L106.967 8.16814C107.119 8.63434 107.553 8.94998 108.043 8.94998H111.96C113.056 8.94998 113.512 10.3526 112.625 10.9969L109.457 13.2989C109.06 13.587 108.894 14.0977 109.045 14.5639L110.256 18.2886C110.594 19.331 109.401 20.1979 108.515 19.5536L105.346 17.2517C104.95 16.9635 104.413 16.9635 104.016 17.2517L100.848 19.5536C99.9608 20.1979 98.7676 19.331 99.1064 18.2886L100.317 14.5639C100.468 14.0977 100.302 13.587 99.9055 13.2989L96.7371 10.9969C95.8504 10.3526 96.3061 8.94998 97.4022 8.94998H101.319C101.809 8.94998 102.243 8.63434 102.395 8.16814L103.605 4.44347Z" fill="currentColor"></path>
             </svg>
           </div>
-          <span class="ml-3 text-(--b-heading) font-bold">{{ $item['text'] }}</span>
+          <span class="ml-3 text-(--b-heading) font-bold">{{ $loop->iteration }}</span>
         </div>
       </div>
       <div class="w-full lg:w-2/4 px-4 mb-12">
         <div class="max-w-xl">
-          <h6 class="text-(--b-heading) font-bold mb-5">{{ $item['text_2'] }}</h6>
-          <p class="text-(--b-text) mb-4">{{ $item['text_3'] }}</p>
-          <p class="text-(--b-text)">{{ $item['quote'] }}</p>
+          <h6 class="text-(--b-heading) mb-5">{{ $item['text'] }}</h6>
+          <p class="text-(--b-text) mb-4">{{ $item['text_2'] }}</p>
+          <p class="pb-quote text-(--b-text)">{{ $item['quote'] }}</p>
         </div>
       </div>
     </div>
@@ -39,7 +39,7 @@
       <div class="w-full md:w-1/2 lg:w-1/4 px-4 mb-12">
         <div>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <h6 class="text-(--b-heading) font-bold">{{ $data['subtitle'] }}</h6>
+          <h6 class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</h6>
           @endif
           @if ($elements['extra_text'] && filled($data['extra_text']))
           <span class="text-sm text-(--b-text)">{{ $data['extra_text'] }}</span>
@@ -58,14 +58,14 @@
             </svg>
           </div>
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <span class="ml-3 text-(--b-heading) font-bold">{{ $data['extra_text_2'] }}</span>
+          <span class="ml-3 text-(--b-heading)">{{ $data['extra_text_2'] }}</span>
           @endif
         </div>
       </div>
       <div class="w-full lg:w-2/4 px-4 mb-12">
         <div class="max-w-xl">
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-          <h6 class="text-(--b-heading) font-bold mb-5">{{ $data['extra_text_3'] }}</h6>
+          <h6 class="text-(--b-heading) mb-5">{{ $data['extra_text_3'] }}</h6>
           @endif
           @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
           <p class="text-(--b-text)">{{ $data['extra_text_4'] }}</p>

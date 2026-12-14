@@ -1,15 +1,15 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center -mx-4 mb-28">
       <div class="w-full xl:w-2/3 px-4 mb-8 xl:mb-0">
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <h3 class="font-heading text-2xl sm:text-3xl mb-4 text-(--b-heading)">{{ $data['subtitle'] }}</h3>
+        <h3 class="mb-4 text-(--b-heading)">{{ $data['subtitle'] }}</h3>
         @endif
         @if ($elements['extra_text'] && filled($data['extra_text']))
-        <h2 class="font-heading text-4xl sm:text-5xl md:text-6xl text-(--b-heading)">{{ $data['extra_text'] }}</h2>
+        <h2 class="text-(--b-heading)">{{ $data['extra_text'] }}</h2>
         @endif
       </div>
-      <div class="w-full xl:w-auto px-4 xl:ml-auto">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block px-7 py-4 text-center font-medium'])</div>
+      <div class="w-full xl:w-auto px-4 xl:ml-auto">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])</div>
     </div>
     @if ($elements['items'] && filled($data['items']))
     <div class="flex flex-wrap -mx-4 -mb-8">
@@ -19,7 +19,7 @@
         @if ($elements['menu'])
         <ul>
           @foreach ($pb->menu($data['menu']) as $link)
-          <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) font-light" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+          <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
           @endforeach
           </ul>
         @endif
@@ -29,7 +29,7 @@
     @endif
     @if ($elements['menu_6'])
     <div class="mt-24 pb-16 -mb-4 border-b border-(--b-text)/20">@foreach ($pb->menu($data['menu_6']) as $link)
-<a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) font-light mb-4 mr-4" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+<a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) mb-4 mr-4" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
 @endforeach</div>
     @endif
     <div class="flex items-center justify-end mt-10">
@@ -37,7 +37,7 @@
       <span>{{ $data['copyright'] }}</span>
       @endif
       @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="w-16 h-16">
+      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-16 w-auto max-w-44 object-contain">
       @else
       <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
       @endif

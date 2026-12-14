@@ -3,12 +3,12 @@
         <div class="w-full lg:w-1/2 p-4">
             @if ($elements['items'] && filled($data['items']))
             @foreach ($data['items'] as $item)
-            <p class="tracking-tight text-(--b-text) font-medium mb-4">{{ $item['text'] }}</p>
+            <p class="text-(--b-text) mb-4">{{ $item['text'] }}</p>
             @endforeach
             @endif
-            <h1 class="font-heading tracking-tight text-4xl md:text-6xl font-medium max-w-sm md:max-w-xl mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
+            <h1 class="pb-title max-w-sm md:max-w-xl mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
             <div class="flex flex-wrap items-center gap-6">
-                @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary h-16 px-6 py-4 inline-flex items-center justify-center tracking-tight font-bold'])
+                @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
                 <div class="flex flex-wrap items-center gap-3">
                     <span class="rounded-full border border-(--b-text)/20 bg-(--b-background) hover:bg-(--b-surface) focus:bg-(--b-surface) focus:ring-4 focus:ring-(--b-text)/20 transition duration-200 w-11 h-11 flex items-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewbox="0 0 20 21" fill="none">
@@ -16,14 +16,14 @@
                         </svg>
                     </span>
                     @if ($elements['note'] && filled($data['note']))
-                    <p class="tracking-tight text-lg font-semibold">{{ $data['note'] }}</p>
+                    <p>{{ $data['note'] }}</p>
                     @endif
                 </div>
             </div>
         </div>
         @if ($elements['image'])
         <div class="w-full lg:w-1/2 p-4">
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'lg:ml-auto object-cover w-full', 'placeholderClass' => 'lg:ml-auto object-cover w-full aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'lg:ml-auto w-full aspect-[4/3] max-h-[40rem]'])
         </div>
         @endif
     </div>

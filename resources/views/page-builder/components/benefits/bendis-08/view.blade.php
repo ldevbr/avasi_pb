@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="hidden lg:flex absolute inset-0 items-center justify-center">
       <svg width="678" height="677" viewbox="0 0 678 677" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><line opacity="0.1" x1="677.354" y1="0.353553" x2="1.35357" y2="676.354" stroke="currentColor"></line><line opacity="0.1" y1="-0.5" x2="956.008" y2="-0.5" transform="matrix(0.707107 0.707107 0.707107 -0.707107 1 0)" stroke="currentColor"></line></svg>
     </div>
@@ -11,9 +11,9 @@
         <defs><clippath><rect width="38" height="38" fill="white"></rect></clippath></defs>
       </svg>
       <div>
-        <h3 class="mb-4 text-lg font-bold uppercase text-(--b-accent) font-heading">{{ $data['title'] }}</h3>
+        <h3 class="pb-title mb-4 uppercase text-(--b-accent)">{{ $data['title'] }}</h3>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-base text-(--b-text)">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
         @endif
       </div>
     </div>
@@ -25,8 +25,8 @@
             <path d="M33.8905 2.5705C31.489 0.0529735 25.0668 2.51085 18.2086 8.12064C11.3483 2.51085 4.92604 0.0542799 2.5258 2.5705C0.122247 5.08803 2.46886 11.8146 7.82169 19.0002C2.47011 26.1861 0.122247 32.9141 2.5258 35.4298C4.92728 37.9469 11.3512 35.4882 18.209 29.8797C25.0668 35.4882 31.4894 37.9469 33.8909 35.4298C36.2945 32.9123 33.9466 26.1844 28.5929 19.0002C33.9478 11.8146 36.2945 5.08672 33.8905 2.5705ZM31.1819 4.48455C31.6898 4.48455 31.9046 4.59515 31.9317 4.62345C32.0713 4.76931 32.4325 6.41646 30.696 10.2058C29.7542 12.2614 28.4213 14.4658 26.7979 16.6986C25.8407 15.5387 24.8128 14.3792 23.7164 13.231C22.6217 12.0859 21.5144 11.0087 20.4093 10.0064C24.9733 6.36987 28.984 4.48455 31.1819 4.48455ZM25.0261 18.9993C24.0111 20.2476 22.923 21.4955 21.7555 22.7186C20.5647 23.9677 19.3765 25.1042 18.2098 26.1422C17.0178 25.0806 15.827 23.9407 14.6604 22.7186C13.4679 21.4702 12.3819 20.225 11.3911 19.0037C12.4044 17.7532 13.4912 16.5075 14.6575 15.2848C15.8511 14.0361 17.039 12.8966 18.2057 11.8586C19.3993 12.9219 20.5905 14.0618 21.7563 15.2835C22.9492 16.5327 24.0356 17.7758 25.0261 18.9993ZM4.35247 5.40849C4.35247 4.8786 4.45804 4.65175 4.48464 4.62345C4.62263 4.47889 6.19535 4.09878 9.81336 5.91922C11.7755 6.90586 13.8782 8.30221 16.0112 10.0016C14.9039 11.0052 13.7946 12.0824 12.6986 13.2306C11.6051 14.3775 10.5769 15.5374 9.62176 16.6956C6.15213 11.9122 4.35247 7.71049 4.35247 5.40849ZM5.23443 33.5162C4.72695 33.5162 4.51083 33.4043 4.48464 33.3778C4.34541 33.2315 3.98381 31.5843 5.72154 27.795C6.66335 25.7398 7.99501 23.5354 9.61844 21.3026C10.5765 22.4621 11.6047 23.6233 12.7007 24.7715C13.7942 25.9188 14.901 26.9943 16.0082 27.9966C11.4426 31.6309 7.43184 33.5162 5.23443 33.5162ZM32.0642 32.5919C32.0642 33.1226 31.9574 33.349 31.9317 33.376C31.7924 33.5223 30.2201 33.902 26.6029 32.0816C24.6424 31.0949 22.5381 29.6986 20.4068 27.9979C21.5124 26.9951 22.6208 25.9184 23.7152 24.7711C24.8103 23.6242 25.8382 22.4647 26.7954 21.3052C30.2646 26.0882 32.0642 30.2881 32.0642 32.5919Z"></path>
           </svg>
           <div>
-            <h3 class="mb-4 text-lg font-bold uppercase text-(--b-accent) font-heading">{{ $item['title'] }}</h3>
-            <p class="text-base text-(--b-text)">{{ $item['text'] }}</p>
+            <h3 class="pb-heading mb-4 uppercase text-(--b-accent)">{{ $item['title'] }}</h3>
+            <p class="text-(--b-text)">{{ $item['text'] }}</p>
           </div>
         </div>
       </div>
@@ -40,10 +40,10 @@
       </svg>
       <div>
         @if ($elements['extra_text'] && filled($data['extra_text']))
-        <h3 class="mb-4 text-lg font-bold uppercase text-(--b-accent) font-heading">{{ $data['extra_text'] }}</h3>
+        <h3 class="mb-4 uppercase text-(--b-accent)">{{ $data['extra_text'] }}</h3>
         @endif
         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-        <p class="text-base text-(--b-text)">{{ $data['extra_text_2'] }}</p>
+        <p class="text-(--b-text)">{{ $data['extra_text_2'] }}</p>
         @endif
       </div>
     </div>

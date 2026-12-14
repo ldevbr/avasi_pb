@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.hero_title_start'],
         'title_highlight' => ['type' => 'text', 'label' => 'components.fields.title_highlight', 'max' => 60, 'default' => 'components.samples.hero_title_highlight'],
         'title_end' => ['type' => 'text', 'label' => 'components.fields.title_end', 'max' => 80, 'default' => 'components.samples.hero_title_end'],

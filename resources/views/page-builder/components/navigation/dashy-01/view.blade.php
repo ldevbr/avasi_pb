@@ -4,16 +4,14 @@
       <div class="flex items-center justify-between">
         <span class="inline-flex items-center h-7">
         </span>
-        <div class="xl:hidden">
         </div>
-      </div>
     </div>
     @if ($elements['menu'])
     <div class="hidden xl:block w-full md:w-auto px-2 mr-auto">
       <ul class="flex items-center">
         @foreach ($pb->menu($data['menu']) as $link)
         @continue (! $link['show_desktop'])
-        <li class="mr-10"><a href="{{ $link['href'] ?? '#' }}" class="text-sm font-medium text-(--b-text)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+        <li class="mr-10"><a href="{{ $link['href'] ?? '#' }}" class="pb-nav-link" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
         @endforeach
         </ul>
     </div>
@@ -22,9 +20,9 @@
       <div class="md:flex items-center">
         <div class="w-full md:w-auto mb-6 md:mb-0">
           <div class="flex flex-wrap items-center">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'mr-7 px-2.5 py-1 text-xs font-medium text-(--b-background) bg-gradient-purple-left focus:ring-4 focus:ring-(--b-accent) rounded-full'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link mr-7 px-2.5 py-1 focus:ring-4 focus:ring-(--b-accent) rounded-full'])
             @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="mr-3">
+            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="mr-3 h-8 w-auto max-w-44 object-contain">
             @else
             <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
             @endif
@@ -37,5 +35,6 @@
         </div>
       </div>
     </div>
-  </nav>
+  @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => 'xl:hidden'])
+</nav>
 </div>

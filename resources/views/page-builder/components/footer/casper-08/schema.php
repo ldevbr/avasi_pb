@@ -30,7 +30,7 @@ return [
                 'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 160],
                 'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
             ],
-            'default' => [['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'], ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item']],
+            'default' => [['title' => 'components.samples.short_text', 'text' => 'components.samples.short_text'], ['title' => 'components.samples.short_text', 'text' => 'components.samples.short_text']],
         ],
         'items_2' => [
             'type' => 'repeater',
@@ -39,7 +39,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
     ],
     'elements' => [

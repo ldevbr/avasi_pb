@@ -1,15 +1,15 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap pb-12 border-b border-(--b-text)/20 mb-8">
       <div class="w-full lg:w-1/2 p-4">
-        <h1 class="font-heading text-(--b-heading) text-5xl font-semibold mb-6">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-text) text-lg max-w-lg leading-7">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-text) max-w-lg">{{ $data['subtitle'] }}</p>
         @endif
       </div>
       @if ($elements['image'])
       <div class="w-full lg:w-1/2 p-4">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'rounded-xl lg:ml-auto w-full', 'placeholderClass' => 'rounded-xl lg:ml-auto w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'lg:ml-auto pb-media w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
     </div>
@@ -23,8 +23,8 @@
             </svg>
           </div>
           <div>
-            <p class="text-(--b-text) font-semibold">{{ $item['title'] }}</p>
-            <p class="text-(--b-text) text-sm font-medium">{{ $item['text'] }}</p>
+            <p class="pb-heading text-(--b-text)">{{ $item['title'] }}</p>
+            <p class="text-sm text-(--b-text)">{{ $item['text'] }}</p>
           </div>
         </div>
       </div>

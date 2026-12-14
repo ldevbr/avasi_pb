@@ -6,10 +6,10 @@
     @endif
     <div class="relative flex flex-col justify-center items-center h-full">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="inline-block justify-center text-center text-xl font-medium mb-7 tracking-tight">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow inline-block justify-center text-center mb-7">{{ $data['badge'] }}</span>
       @endif
-      <h1 class="text-center text-6xl sm:text-9xl xl:text-9xl tracking-tight font-semibold mb-12 md:max-w-4xl mx-auto font-heading text-(--b-heading)">{{ $data['title'] }}</h1>
-      @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-flex justify-center items-center text-center h-20 p-5 font-semibold tracking-tight text-2xl'])
+      <h1 class="pb-title text-center mb-12 md:max-w-4xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h1>
+      @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
     </div>
   </div>
 </div>

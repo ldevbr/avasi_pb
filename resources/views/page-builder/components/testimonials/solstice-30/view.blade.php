@@ -1,11 +1,11 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4">
       <div class="w-full lg:w-1/3 p-4">
         <div class="max-w-xs">
-          <h1 class="text-4xl lg:text-5xl font-bold font-heading mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
+          <h1 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
           @endif
         </div>
         <div class="flex flex-wrap gap-6 mb-16">
@@ -29,15 +29,15 @@
             <div class="flex -mx-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
               @foreach ($data['testimonials'] as $item)
               <div class="shrink-0 w-full max-w-sm px-4 snap-start">
-                <div class="flex flex-col justify-between h-full border border-(--b-text)/20 bg-(--b-background) p-8 rounded-3xl">
-                  <h2 class="text-lg font-semibold mb-20 text-(--b-heading)">{{ $item['quote'] }}</h2>
+                <div class="pb-card flex flex-col justify-between h-full border border-(--b-text)/20 bg-(--b-background) p-8">
+                  <h2 class="pb-quote mb-20 text-(--b-heading)">{{ $item['quote'] }}</h2>
                   <div class="flex items-center gap-4 flex-wrap">
                     <div class="rounded-full bg-(--b-accent)/10 overflow-hidden">
-                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                     </div>
                     <div>
-                      <h2 class="font-semibold mb-1 text-(--b-heading)">{{ $item['name'] }}</h2>
-                      <p class="text-(--b-text) text-sm">{{ $item['role'] }}</p>
+                      <h2 class="pb-heading mb-1 text-(--b-heading)">{{ $item['name'] }}</h2>
+                      <p class="text-sm text-(--b-text)">{{ $item['role'] }}</p>
                     </div>
                   </div>
                 </div>

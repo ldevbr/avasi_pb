@@ -1,28 +1,28 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="max-w-sm sm:max-w-md md:max-w-2xl mx-auto">
-      <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-(--b-heading) mb-10">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-10">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-lg text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
       @endif
       <div class="md:flex mb-10 items-center">
         @if ($elements['avatars'] && filled($data['avatars']))
         <div class="flex mb-6 md:mb-0 md:mr-6 items-center">
           @foreach ($data['avatars'] as $item)
-          @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+          @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
           @endforeach
           </div>
         @endif
         <div>
           @if ($elements['extra_text'] && filled($data['extra_text']))
-          <span class="block text-2xl font-bold leading-none">{{ $data['extra_text'] }}</span>
+          <span class="block">{{ $data['extra_text'] }}</span>
           @endif
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <span class="block text-xs text-(--b-text) font-semibold">{{ $data['extra_text_2'] }}</span>
+          <span class="text-sm block text-(--b-text)">{{ $data['extra_text_2'] }}</span>
           @endif
         </div>
       </div>
-      <span class="relative group inline-block py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+      <div class="pb-card relative group inline-block py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
         <div class="relative flex items-center justify-center">
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
           <span class="mr-4">{{ $data['extra_text_3'] }}</span>
@@ -33,7 +33,7 @@
             </svg>
           </span>
         </div>
-      </span>
+      </div>
     </div>
   </div>
 </div>

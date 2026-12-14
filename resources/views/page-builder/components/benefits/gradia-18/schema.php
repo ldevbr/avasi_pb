@@ -13,7 +13,7 @@ return [
     'fields' => [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.benefits_title'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.short_text'],
         'benefits' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -41,24 +41,24 @@ return [
                 [
                     'title' => 'components.samples.list_item',
                     'text' => 'components.samples.list_item',
-                    'extra_text' => 'components.samples.extra_text',
-                    'extra_text_2' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
+                    'extra_text_2' => 'components.samples.short_text',
                     'extra_text_3' => 'components.samples.extra_text',
                     'extra_text_4' => 'components.samples.extra_text',
                 ],
                 [
                     'title' => 'components.samples.list_item',
                     'text' => 'components.samples.list_item',
-                    'extra_text' => 'components.samples.extra_text',
-                    'extra_text_2' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
+                    'extra_text_2' => 'components.samples.short_text',
                     'extra_text_3' => 'components.samples.extra_text',
                     'extra_text_4' => 'components.samples.extra_text',
                 ],
                 [
                     'title' => 'components.samples.list_item',
                     'text' => 'components.samples.list_item',
-                    'extra_text' => 'components.samples.extra_text',
-                    'extra_text_2' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
+                    'extra_text_2' => 'components.samples.short_text',
                     'extra_text_3' => 'components.samples.extra_text',
                     'extra_text_4' => 'components.samples.extra_text',
                 ],
@@ -71,7 +71,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
     ],
     'elements' => [

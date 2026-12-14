@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.benefits_title'],
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.benefits_subtitle'],
         'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
@@ -27,9 +27,9 @@ return [
                 'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
             ],
             'default' => [
-                ['title' => 'components.samples.benefit_1', 'text' => 'components.samples.benefit_text', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.benefit_2', 'text' => 'components.samples.benefit_text', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.benefit_3', 'text' => 'components.samples.benefit_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.benefit_1', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.benefit_2', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.benefit_3', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
             ],
         ],
     ],

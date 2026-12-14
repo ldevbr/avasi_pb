@@ -3,13 +3,13 @@
   <img src="{{ $backgroundUrl }}" alt="" class="hidden sm:block absolute top-0 left-0 w-full h-full md:object-top object-cover" aria-hidden="true">
   <div class="absolute inset-0 bg-(--b-background)/70" aria-hidden="true"></div>
   @endif
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="max-w-xs sm:max-w-md lg:max-w-lg xl:max-w-2xl">
-      <h1 class="font-heading text-4xl sm:text-6xl lg:text-8xl xl:text-9xl font-bold text-(--b-heading) mb-12">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-12">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-sm lg:max-w-xl text-(--b-text) mb-12">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-sm lg:max-w-xl text-(--b-text) mb-12">{{ $data['subtitle'] }}</p>
       @endif
-      <span class="relative group inline-block py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+      <div class="pb-card relative group inline-block py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
         <div class="relative flex items-center justify-center">
           @if ($elements['extra_text'] && filled($data['extra_text']))
           <span class="mr-4">{{ $data['extra_text'] }}</span>
@@ -20,7 +20,7 @@
             </svg>
           </span>
         </div>
-      </span>
+      </div>
     </div>
   </div>
 </div>

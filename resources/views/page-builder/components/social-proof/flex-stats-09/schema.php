@@ -14,8 +14,8 @@ return [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.logos_title'],
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
         'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
-        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.social_proof'],
-        'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.social_proof'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
+        'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'extra_text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'stats' => [
             'type' => 'repeater',
@@ -29,8 +29,8 @@ return [
                 'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
             ],
             'default' => [
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.short_text'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.short_text'],
             ],
         ],
     ],

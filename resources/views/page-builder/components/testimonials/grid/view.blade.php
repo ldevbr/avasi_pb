@@ -1,5 +1,5 @@
-<div class="mx-auto max-w-6xl px-5 md:px-8">
-    <h2 class="mx-auto max-w-2xl text-center font-heading text-3xl font-bold tracking-tight text-(--b-heading) md:text-4xl">{{ $data['title'] }}</h2>
+<div class="pb-container">
+    <h2 class="pb-title mx-auto max-w-2xl text-center">{{ $data['title'] }}</h2>
     <div class="mt-12 grid gap-6 md:grid-cols-3">
         @foreach ($data['items'] as $item)
             <figure class="pb-card flex flex-col bg-(--b-surface) p-6">

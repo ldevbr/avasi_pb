@@ -1,13 +1,13 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -m-8">
       <div class="w-full md:w-1/2 p-8">
         <div class="max-w-xl">
-          <h2 class="font-heading mb-5 text-6xl text-(--b-heading) tracking-tighter">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-5 text-(--b-heading)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="mb-10 text-xl tracking-tight">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead mb-10">{{ $data['subtitle'] }}</p>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block px-5 py-4 font-semibold tracking-tight'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
         </div>
       </div>
       <div class="w-full md:w-1/2 p-8">
@@ -18,11 +18,11 @@
             <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
             <div class="absolute inset-0 bg-(--b-background)/70" aria-hidden="true"></div>
             @endif
-            <p class="max-w-xs mx-auto text-xl text-(--b-background) font-semibold relative">{{ $data['note'] }}</p>
+            <p class="max-w-xs mx-auto text-(--b-heading) relative">{{ $data['note'] }}</p>
           </div>
           @endif
           @if ($elements['image'])
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'transform hover:scale-105 transition duration-500 w-full', 'placeholderClass' => 'transform hover:scale-105 transition duration-500 w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'transform hover:scale-105 transition duration-500 w-full aspect-[4/3] max-h-[40rem]'])
           @endif
         </div>
       </div>

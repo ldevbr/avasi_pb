@@ -1,31 +1,31 @@
 <div class="overflow-x-clip">
-  <div class="skew skew-top mr-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 0 10 10 0 10"></polygon>
     </svg>
   </div>
-  <div class="skew skew-top ml-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 10 10 0 10 10"></polygon>
     </svg>
   </div>
-  <div class="py-20 bg-(--b-surface) radius-for-skewed">
-    <div class="container mx-auto px-4">
+  <div class="py-20 bg-(--b-surface)">
+    <div class="pb-container">
       <div class="flex flex-wrap">
         <div class="w-full lg:w-1/3 mb-16 lg:mb-0">
           @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-12">
+          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-12 w-auto max-w-44 object-contain">
           @else
           <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
           @endif
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="mb-4 max-w-sm text-(--b-text) leading-loose">{{ $data['subtitle'] }}</p>
+          <p class="mb-4 max-w-sm text-(--b-text)">{{ $data['subtitle'] }}</p>
           @endif
           @if ($elements['avatars'] && filled($data['avatars']))
           <div>
             @foreach ($data['avatars'] as $item)
-            <span class="inline-block w-10 mr-2 p-2 bg-(--b-surface) hover:bg-(--b-surface) rounded-sm">
-              @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'mx-auto', 'placeholderClass' => 'mx-auto size-10 rounded-full'])
+            <span class="pb-card inline-block w-10 mr-2 p-2 bg-(--b-surface) hover:bg-(--b-surface)">
+              @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'mx-auto size-12'])
             </span>
             @endforeach
             </div>
@@ -35,7 +35,7 @@
         <div class="w-full lg:w-2/3 lg:pl-16 flex flex-wrap justify-between">
           @foreach ($data['items'] as $item)
           <div class="w-full md:w-1/3 lg:w-auto mb-16 md:mb-0">
-            <h3 class="mb-6 text-2xl font-bold text-(--b-heading)">{{ $item['text'] }}</h3>
+            <h3 class="mb-6 text-(--b-heading)">{{ $item['text'] }}</h3>
             @if ($elements['menu'])
             <ul>
               @foreach ($pb->menu($data['menu']) as $link)
@@ -49,17 +49,17 @@
         @endif
       </div>
       @if ($elements['copyright'] && filled($data['copyright']))
-      <p class="lg:text-center text-sm text-(--b-text) border-t border-(--b-text)/20 pt-12 mt-16">{{ $data['copyright'] }}</p>
+      <p class="text-sm lg:text-center text-(--b-text) border-t border-(--b-text)/20 pt-12 mt-16">{{ $data['copyright'] }}</p>
       @endif
     </div>
   </div>
-  <div class="skew skew-bottom mr-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 0 10 0 0 10"></polygon>
     </svg>
   </div>
-  <div class="skew skew-bottom ml-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 0 10 0 10 10"></polygon>
     </svg>
   </div>

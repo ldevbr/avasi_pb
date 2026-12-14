@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center -mx-4">
       <div class="w-full lg:w-1/2 p-4">
         <div class="flex items-center flex-wrap gap-4 mb-10">
@@ -9,25 +9,25 @@
             <path d="M12.6006 26.0001C12.6006 22.4463 14.0123 19.0381 16.5252 16.5252C19.0381 14.0123 22.4463 12.6006 26.0001 12.6006C29.5539 12.6006 32.9621 14.0123 35.475 16.5252C37.9879 19.0381 39.3996 22.4463 39.3996 26.0001" stroke="currentColor" stroke-width="3" stroke-miterlimit="10"></path>
           </svg>
           @if ($elements['badge'] && filled($data['badge']))
-          <p class="text-(--b-heading) text-lg font-medium">{{ $data['badge'] }}</p>
+          <p class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</p>
           @endif
         </div>
         @if ($elements['images'] && filled($data['images']))
-        <div class="bg-(--b-heading) rounded-2xl border border-(--b-background)/20 flex flex-col p-2 lg:max-w-md text-(--b-background)">
+        <div class="pb-card bg-(--b-heading) border border-(--b-accent)/30 flex flex-col p-2 lg:max-w-md text-(--b-background)">
           @foreach ($data['images'] as $item)
-          <div class="bg-(--b-accent)/10 rounded-xl px-6 pt-4 mr-auto mb-2">
-            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+          <div class="pb-card bg-(--b-heading)/10 px-6 pt-4 mr-auto mb-2">
+            @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
           </div>
           @endforeach
           </div>
         @endif
       </div>
       <div class="w-full lg:w-1/2 p-4">
-        <h1 class="text-(--b-heading) text-4xl lg:text-5xl mb-6 font-bold font-heading max-w-xs lg:max-w-sm">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading) mb-6 max-w-xs lg:max-w-sm">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-accent) mb-10 max-w-sm">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-accent) mb-10 max-w-sm">{{ $data['subtitle'] }}</p>
         @endif
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto text-center h-16 inline-flex items-center justify-center py-5 px-8 border shadow-sm font-bold font-heading'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto shadow-sm'])
       </div>
     </div>
   </div>

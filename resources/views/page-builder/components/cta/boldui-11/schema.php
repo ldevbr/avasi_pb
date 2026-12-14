@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.cta_title'],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
         'image_2' => ['type' => 'image', 'label' => 'components.fields.images'],

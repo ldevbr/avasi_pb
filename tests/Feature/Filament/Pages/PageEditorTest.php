@@ -12,6 +12,8 @@ use App\Support\CurrentAccount;
 use Database\Seeders\RoleAndPermissionSeeder;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\Concerns\CreatesPages;
 use Tests\TestCase;
@@ -71,6 +73,20 @@ class PageEditorTest extends TestCase
             ->assertHasNoErrors();
 
         $this->assertSame('Fale inglês com confiança', $this->variantOf($page)->draftVersion->blocks[0]['data']['title']);
+    }
+
+    public function test_uploaded_image_is_stored_in_the_site_folder_and_saved_in_the_draft(): void
+    {
+        Storage::fake('s3-public');
+        $page = $this->customerPage([$this->makeBlock('hero.image-right')]);
+
+        $this->editor($page)
+            ->set('blockData.data.image.path', UploadedFile::fake()->image('retrato.jpg', 900, 1300))
+            ->assertHasNoErrors();
+
+        $path = $this->variantOf($page)->draftVersion->blocks[0]['data']['image']['path'];
+        $this->assertStringStartsWith("sites/{$page->site_id}/images/", $path);
+        Storage::disk('s3-public')->assertExists($path);
     }
 
     public function test_custom_block_color_is_saved_and_reset_to_the_theme(): void

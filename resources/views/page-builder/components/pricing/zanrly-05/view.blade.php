@@ -1,16 +1,16 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="px-8 rounded-3xl">
-      <div class="max-w-7xl mx-auto">
+      <div class="pb-container">
         <div class="flex flex-wrap -m-8">
           <div class="w-full md:w-1/2 p-8">
             <div class="py-9 md:max-w-md">
               @if ($elements['badge'] && filled($data['badge']))
-              <span class="inline-block mb-5 text-sm text-(--b-accent) font-bold uppercase tracking-widest">{{ $data['badge'] }}</span>
+              <span class="pb-eyebrow inline-block mb-5 text-(--b-accent)">{{ $data['badge'] }}</span>
               @endif
-              <h2 class="font-heading mb-4 text-4xl text-(--b-heading) font-black tracking-tight">{{ $data['title'] }}</h2>
+              <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
               @if ($elements['subtitle'] && filled($data['subtitle']))
-              <p class="mb-8 text-(--b-text) font-bold">{{ $data['subtitle'] }}</p>
+              <p class="pb-lead mb-8 text-(--b-text)">{{ $data['subtitle'] }}</p>
               @endif
               @if ($elements['items'] && filled($data['items']))
               <div class="flex flex-wrap -m-2">
@@ -23,7 +23,7 @@
                       </svg>
                     </div>
                     <div class="flex-1">
-                      <p class="text-sm text-(--b-heading) font-bold">{{ $item['text'] }}</p>
+                      <p class="text-sm text-(--b-heading)">{{ $item['text'] }}</p>
                     </div>
                   </div>
                 </div>
@@ -33,22 +33,22 @@
             </div>
           </div>
           <div class="w-full md:w-1/2 p-8">
-            <div class="py-24 px-8 text-center h-full bg-(--b-surface) rounded-3xl">
+            <div class="pb-card py-24 px-8 text-center h-full bg-(--b-surface)">
               <div class="flex flex-col justify-between h-full">
                 <div class="flex-initial mb-10">
                   @if ($elements['extra_text'] && filled($data['extra_text']))
-                  <span class="inline-block mb-3.5 text-(--b-heading) font-black uppercase">{{ $data['extra_text'] }}</span>
+                  <span class="inline-block mb-3.5 text-(--b-heading) uppercase">{{ $data['extra_text'] }}</span>
                   @endif
                   @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                  <h2 class="font-heading mb-4 text-5xl md:text-7xl text-(--b-accent) font-black tracking-tight">{{ $data['extra_text_2'] }}</h2>
+                  <h2 class="mb-4 text-(--b-accent)">{{ $data['extra_text_2'] }}</h2>
                   @endif
                   @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                  <p class="text-(--b-text) font-bold">{{ $data['extra_text_3'] }}</p>
+                  <p class="text-(--b-text)">{{ $data['extra_text_3'] }}</p>
                   @endif
                 </div>
                 <div class="flex-initial">
                   <div class="flex flex-wrap justify-center -m-2">
-                    <div class="w-full p-2">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn block md:max-w-xs mx-auto w-full px-8 py-3.5 text-lg text-center font-bold'])</div>
+                    <div class="w-full p-2">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn md:max-w-xs mx-auto w-full'])</div>
                   </div>
                 </div>
               </div>

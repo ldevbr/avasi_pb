@@ -1,26 +1,26 @@
 <div class="overflow-hidden overflow-x-clip">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="flex mb-4 items-center">
                 <svg width="8" height="8" viewbox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="4" cy="4" r="4" fill="currentColor"></circle>
                 </svg>
                 @if ($elements['badge'] && filled($data['badge']))
-                <span class="inline-block ml-2 text-sm font-medium text-(--b-accent)">{{ $data['badge'] }}</span>
+                <span class="pb-eyebrow inline-block ml-2 text-(--b-accent)">{{ $data['badge'] }}</span>
                 @endif
             </div>
             <div class="border-t pt-14">
                 <div class="max-w-sm sm:max-w-md md:max-w-none mb-20">
-                    <h1 class="font-heading text-5xl sm:text-6xl text-(--b-heading)">{{ $data['title'] }}</h1>
+                    <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
                 </div>
-                <div class="flex -mx-4 pb-16">
+                <div class="flex -mx-4 pb-16 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
                     @foreach ($data['testimonials'] as $item)
-                    <div class="shrink-0 w-full sm:w-100 xl:w-1/3 px-4">
+                    <div class="shrink-0 w-full sm:w-100 xl:w-1/3 px-4 snap-start">
                         <div class="flex flex-col h-full p-10 shadow-md rounded-2xl">
-                            <p class="text-2xl font-medium mb-10">{{ $item['quote'] }}</p>
+                            <p class="pb-quote mb-10">{{ $item['quote'] }}</p>
                             <div class="mt-auto flex items-center">
                                 <div class="ml-6">
-                                    <span class="block text-xl font-medium">{{ $item['name'] }}</span>
-                                    <span class="block text-lg text-(--b-text)">{{ $item['role'] }}</span>
+                                    <span class="pb-heading block">{{ $item['name'] }}</span>
+                                    <span class="block text-(--b-text)">{{ $item['role'] }}</span>
                                 </div>
                             </div>
                         </div>

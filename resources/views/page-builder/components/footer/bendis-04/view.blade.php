@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-5 mb-12 md:mb-20">
       <div class="w-full lg:w-1/3 px-5 mb-12 lg:mb-0">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-7">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-7 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="mb-6 max-w-sm text-base text-(--b-text)">{{ $data['subtitle'] }}</p>
+        <p class="mb-6 max-w-sm text-(--b-text)">{{ $data['subtitle'] }}</p>
         @endif
         <div>
           <span class="inline-flex items-center w-12 h-12 mr-4 bg-(--b-background)">
@@ -43,7 +43,7 @@
         <div class="flex flex-wrap justify-between -mx-4">
           @foreach ($data['items'] as $item)
           <div class="w-1/2 lg:w-1/4 px-4 mb-8 lg:mb-0">
-            <h3 class="mb-4 text-base font-bold text-(--b-accent)">{{ $item['text'] }}</h3>
+            <h3 class="mb-4 text-(--b-accent)">{{ $item['text'] }}</h3>
             @if ($elements['menu'])
             <ul class="text-sm">
               @foreach ($pb->menu($data['menu']) as $link)
@@ -58,7 +58,7 @@
       @endif
     </div>
     @if ($elements['copyright'] && filled($data['copyright']))
-    <p class="text-center text-sm text-(--b-text) pt-8 px-4 border-t border-(--b-text)/20">{{ $data['copyright'] }}</p>
+    <p class="text-sm text-center text-(--b-text) pt-8 px-4 border-t border-(--b-text)/20">{{ $data['copyright'] }}</p>
     @endif
   </div>
 </div>

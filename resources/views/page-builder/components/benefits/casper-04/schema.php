@@ -25,9 +25,9 @@ return [
                 'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
             ],
             'default' => [
-                ['title' => 'components.samples.benefit_1', 'text' => 'components.samples.benefit_text', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.benefit_2', 'text' => 'components.samples.benefit_text', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.benefit_3', 'text' => 'components.samples.benefit_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.benefit_1', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.benefit_2', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.benefit_3', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
             ],
         ],
     ],

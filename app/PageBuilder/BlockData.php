@@ -72,15 +72,35 @@ final class BlockData
     }
 
     /**
-     * A new block of `$component` with its default content.
+     * A new block of `$component` with its default content. With `$site`,
+     * it starts with the site's name as brand and its menus in the menu
+     * fields: the first menu in navigation blocks, the next ones (footer and
+     * extra menus) in other blocks.
      *
      * @return array<string, mixed>
      */
-    public static function create(ComponentDefinition $component): array
+    public static function create(ComponentDefinition $component, ?Site $site = null): array
     {
+        $data = self::defaults($component->fields);
+
+        if ($site !== null) {
+            $menuIds = Menu::withoutGlobalScope(Menu::ACCOUNT_SCOPE)->where('site_id', $site->id)->orderBy('id')->pluck('id')->all();
+            $next = $component->category === 'navigation' ? 0 : 1;
+
+            foreach ($component->fields as $name => $field) {
+                if ($field['type'] === 'menu') {
+                    $data[$name] = $menuIds[$next++] ?? null;
+                }
+            }
+
+            if (array_key_exists('brand', $data)) {
+                $data['brand'] = $site->name;
+            }
+        }
+
         return self::normalize($component, [
             'id' => (string) Str::uuid(),
-            'data' => self::defaults($component->fields),
+            'data' => $data,
         ]);
     }
 

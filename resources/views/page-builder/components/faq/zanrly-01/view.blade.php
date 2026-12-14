@@ -1,26 +1,26 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="relative px-8 overflow-hidden rounded-3xl">
       <div class="relative z-10">
         <div class="mb-10 md:max-w-xl mx-auto text-center">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-block mb-5 text-sm text-(--b-accent) font-bold uppercase tracking-widest">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow inline-block mb-5 text-(--b-accent)">{{ $data['badge'] }}</span>
           @endif
-          <h2 class="font-heading mb-6 text-4xl md:text-5xl lg:text-6xl text-(--b-heading) font-black tracking-tight">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-text) font-bold">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
           @endif
         </div>
         <div class="max-w-3xl mx-auto">
           <div class="flex flex-wrap -m-3 mb-10">
             @foreach ($data['questions'] as $item)
             <div class="w-full p-3">
-              <div class="block p-10 bg-(--b-surface) rounded-3xl cursor-pointer">
+              <div class="pb-card block p-10 bg-(--b-surface) cursor-pointer">
                 <div class="flex flex-wrap -m-2">
                   <div class="flex-1 p-2">
-                    <h3 class="font-heading text-xl text-(--b-heading) font-black">{{ $item['question'] }}</h3>
-                    <div class="overflow-hidden h-0 duration-500">
-                        <p class="text-(--b-text) mt-4 font-bold">{{ $item['answer'] }}</p>
+                    <h3 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h3>
+                    <div class="duration-500">
+                        <p class="text-(--b-text) mt-4">{{ $item['answer'] }}</p>
                     </div>
                   </div>
                   <div class="w-auto p-2">
@@ -39,7 +39,7 @@
             @if ($elements['extra_text'] && filled($data['extra_text']))
             <span>{{ $data['extra_text'] }}</span>
             @endif
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'text-(--b-accent) hover:text-(--b-accent)'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link'])
           </p>
         </div>
       </div>

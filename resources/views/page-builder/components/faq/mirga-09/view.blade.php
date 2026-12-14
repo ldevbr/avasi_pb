@@ -1,17 +1,17 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <h1 class="text-6xl sm:text-9xl xl:text-9xl font-semibold mb-10 relative max-w-xs sm:max-w-sm md:max-w-xl xl:max-w-2xl font-heading text-(--b-heading)">{{ $data['title'] }}</h1>
+  <div class="pb-container">
+    <h1 class="pb-title mb-10 relative max-w-xs sm:max-w-sm md:max-w-xl xl:max-w-2xl text-(--b-heading)">{{ $data['title'] }}</h1>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="text-(--b-text) text-2xl font-semibold tracking-tight mb-18">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead text-(--b-text) mb-18">{{ $data['subtitle'] }}</p>
     @endif
     <div class="flex flex-wrap -m-2 mb-16">
       <div class="w-full md:w-1/2 xl:w-1/3 p-2">
         @foreach ($data['questions'] as $item)
-        <div class="bg-(--b-background) rounded-3xl px-10 pt-10 pb-16 mb-4">
+        <div class="pb-card bg-(--b-background) px-10 pt-10 pb-16 mb-4">
           <div class="flex items-start justify-between gap-2">
-            <h2 class="text-4xl font-semibold max-w-xs font-heading text-(--b-heading)">{{ $item['question'] }}</h2>
+            <h2 class="pb-heading max-w-xs text-(--b-heading)">{{ $item['question'] }}</h2>
             <span class="text-(--b-accent) hover:text-(--b-accent) transition duration-200">
-                <div class="hidden">
+                <div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewbox="0 0 40 40" fill="none">
                         <circle cx="20" cy="20" r="20" fill="currentColor"></circle>
                         <rect x="15" y="18.7" width="10" height="2.6" rx="1.3" fill="currentColor"></rect>
@@ -25,8 +25,8 @@
                 </div>
             </span>
           </div>
-          <div class="overflow-hidden max-h-0 duration-500">
-            <p class="text-(--b-text) text-lg font-medium tracking-tight max-w-sm mt-6">{{ $item['answer'] }}</p>
+          <div class="duration-500">
+            <p class="text-(--b-text) max-w-sm mt-6">{{ $item['answer'] }}</p>
           </div>
         </div>
         @endforeach
@@ -35,16 +35,16 @@
         <div class="flex flex-col h-full">
           @if ($elements['image'])
           <div class="mb-4">
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'h-full w-full object-cover rounded-3xl', 'placeholderClass' => 'h-full w-full object-cover rounded-3xl'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'h-full w-full pb-media'])
           </div>
           @endif
-          <div class="bg-(--b-background) rounded-3xl px-10 pt-10 pb-16 mb-4">
+          <div class="pb-card bg-(--b-background) px-10 pt-10 pb-16 mb-4">
             <div class="flex items-start justify-between gap-2">
               @if ($elements['extra_text'] && filled($data['extra_text']))
-              <h2 class="text-4xl font-semibold max-w-lg font-heading text-(--b-heading)">{{ $data['extra_text'] }}</h2>
+              <h2 class="max-w-lg text-(--b-heading)">{{ $data['extra_text'] }}</h2>
               @endif
               <span class="text-(--b-accent) hover:text-(--b-accent) transition duration-200">
-                  <div class="hidden">
+                  <div>
                       <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewbox="0 0 40 40" fill="none">
                           <circle cx="20" cy="20" r="20" fill="currentColor"></circle>
                           <rect x="15" y="18.7" width="10" height="2.6" rx="1.3" fill="currentColor"></rect>
@@ -59,14 +59,14 @@
               </span>
             </div>
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-            <div class="overflow-hidden max-h-0 duration-500">
-              <p class="text-(--b-text) text-lg font-medium tracking-tight max-w-lg mt-6">{{ $data['extra_text_2'] }}</p>
+            <div class="duration-500">
+              <p class="text-(--b-text) max-w-lg mt-6">{{ $data['extra_text_2'] }}</p>
             </div>
             @endif
           </div>
         </div>
       </div>
     </div>
-    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-flex justify-center items-center text-center h-16 p-5 font-semibold tracking-tight text-lg'])
+    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
   </div>
 </div>

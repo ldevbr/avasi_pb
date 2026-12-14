@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex items-center flex-wrap">
       <div class="w-full md:w-2/3 p-4">
         <div class="flex items-center flex-wrap gap-4 mb-6">
@@ -9,26 +9,26 @@
             <path d="M12.6004 26.0001C12.6004 22.4463 14.0122 19.0381 16.5251 16.5252C19.038 14.0123 22.4462 12.6006 25.9999 12.6006C29.5537 12.6006 32.9619 14.0123 35.4748 16.5252C37.9877 19.0381 39.3994 22.4463 39.3994 26.0001" stroke="currentColor" stroke-width="3" stroke-miterlimit="10"></path>
           </svg>
           @if ($elements['badge'] && filled($data['badge']))
-          <p class="text-(--b-heading) text-lg font-medium">{{ $data['badge'] }}</p>
+          <p class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</p>
           @endif
         </div>
-        <h1 class="text-(--b-heading) text-4xl lg:text-5xl font-bold font-heading mb-10 max-w-md">{{ $data['title'] }}</h1>
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary w-full sm:w-auto text-center py-5 px-8 mb-8 h-16 inline-flex items-center justify-center border shadow-sm font-bold font-heading'])
+        <h1 class="pb-title text-(--b-heading) mb-10 max-w-md">{{ $data['title'] }}</h1>
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary w-full sm:w-auto mb-8 shadow-sm'])
       </div>
       <div class="w-full md:w-1/3 p-4">
         <div class="flex flex-col">
-          <div class="bg-(--b-accent) rounded-xl px-6 pt-4 relative mb-28 ml-auto">
+          <div class="pb-card bg-(--b-heading)/10 px-6 pt-4 relative mb-28 ml-auto">
             @if ($elements['note'] && filled($data['note']))
-            <div class="absolute left-2 bottom-2 bg-(--b-heading) p-2 rounded-md text-(--b-background)">
-              <p class="text-sm text-(--b-background) font-semibold">{{ $data['note'] }}</p>
+            <div class="pb-card absolute left-2 bottom-2 bg-(--b-heading) p-2 text-(--b-background)">
+              <p class="text-sm text-(--b-background)">{{ $data['note'] }}</p>
             </div>
             @endif
             @if ($elements['image'])
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
             @endif
           </div>
-          <div class="bg-(--b-accent)/10 rounded-xl px-6 pt-4 relative mr-auto">
-            <div class="absolute left-2 bottom-2 bg-(--b-heading) p-2 rounded-md flex items-center gap-2 text-(--b-background)">
+          <div class="pb-card bg-(--b-heading)/10 px-6 pt-4 relative mr-auto">
+            <div class="pb-card absolute left-2 bottom-2 bg-(--b-heading) p-2 flex items-center gap-2 text-(--b-background)">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
                 <mask fill="white">
                   <path d="M12 11.1666C11.8933 11.1666 11.7933 11.1333 11.7 11.0666C11.48 10.9 11.4333 10.5866 11.6 10.3666C12.6467 8.97331 12.6467 7.02665 11.6 5.63331C11.4333 5.41331 11.48 5.09998 11.7 4.93331C11.92 4.76665 12.2333 4.81331 12.4 5.03331C13.7067 6.77998 13.7067 9.21998 12.4 10.9666C12.3 11.1 12.1533 11.1666 12 11.1666Z"></path>
@@ -39,11 +39,11 @@
                 <path d="M9.34668 2.52002C8.60001 2.10669 7.64668 2.21335 6.67334 2.82002L4.72668 4.04002C4.59334 4.12002 4.44001 4.16669 4.28668 4.16669H3.66668H3.33334C1.72001 4.16669 0.833344 5.05335 0.833344 6.66669V9.33335C0.833344 10.9467 1.72001 11.8334 3.33334 11.8334H3.66668H4.28668C4.44001 11.8334 4.59334 11.88 4.72668 11.96L6.67334 13.18C7.26001 13.5467 7.83334 13.7267 8.36668 13.7267C8.71334 13.7267 9.04668 13.6467 9.34668 13.48C10.0867 13.0667 10.5 12.2067 10.5 11.06V4.94002C10.5 3.79335 10.0867 2.93335 9.34668 2.52002Z" fill="currentColor"></path>
               </svg>
               @if ($elements['extra_text'] && filled($data['extra_text']))
-              <p class="text-sm text-(--b-background) font-semibold">{{ $data['extra_text'] }}</p>
+              <p class="text-sm text-(--b-background)">{{ $data['extra_text'] }}</p>
               @endif
             </div>
             @if ($elements['image_2'])
-            @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
             @endif
           </div>
         </div>

@@ -30,19 +30,19 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_pro',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
             ],

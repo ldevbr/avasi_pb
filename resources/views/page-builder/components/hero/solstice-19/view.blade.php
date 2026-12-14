@@ -1,19 +1,19 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto relative">
+  <div class="pb-container relative">
     <div class="relative z-20">
-      <h1 class="text-center text-(--b-heading) text-5xl lg:text-7xl font-bold font-heading mb-6 mt-14 max-w-2xl mx-auto">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
+      <h1 class="pb-display text-center text-(--b-heading) mb-6 mt-14 max-w-2xl mx-auto">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-center text-(--b-heading) text-lg mb-10 max-w-lg mx-auto">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-center text-(--b-heading) mb-10 max-w-lg mx-auto">{{ $data['subtitle'] }}</p>
       @endif
-      <div class="flex justify-center lg:pb-56">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto text-center h-16 inline-flex items-center justify-center py-4 px-6 border shadow-sm font-bold font-heading'])</div>
+      <div class="flex justify-center lg:pb-56">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto shadow-sm'])</div>
       <div class="hidden lg:block absolute bottom-9 left-0 z-10">
-        <div class="bg-(--b-accent)/10 rounded-3xl pt-6 px-12 relative">
+        <div class="pb-card bg-(--b-heading)/10 pt-6 px-12 relative">
           @if ($elements['image'])
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
           @endif
           @if ($elements['note'] && filled($data['note']))
           <div class="absolute left-4 bottom-4">
-            <div class="bg-(--b-heading) p-2 rounded-md text-sm font-semibold text-(--b-background)">{{ $data['note'] }}</div>
+            <div class="text-sm pb-card bg-(--b-heading) p-2 text-(--b-background)">{{ $data['note'] }}</div>
           </div>
           @endif
         </div>
@@ -32,9 +32,9 @@
       </svg>
     </div>
     <div class="hidden lg:block absolute bottom-48 right-0">
-      <div class="bg-(--b-accent) rounded-xl pt-4 px-6 relative">
+      <div class="pb-card bg-(--b-heading)/10 pt-4 px-6 relative">
         <div class="absolute bottom-2 left-2">
-          <div class="bg-(--b-heading) p-1 rounded-md flex items-center gap-2 text-(--b-background)">
+          <div class="pb-card bg-(--b-heading) p-1 flex items-center gap-2 text-(--b-background)">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
               <mask fill="white">
                 <path d="M11.9999 11.1666C11.8933 11.1666 11.7933 11.1333 11.6999 11.0666C11.4799 10.9 11.4333 10.5866 11.5999 10.3666C12.6466 8.97331 12.6466 7.02665 11.5999 5.63331C11.4333 5.41331 11.4799 5.09998 11.6999 4.93331C11.9199 4.76665 12.2333 4.81331 12.3999 5.03331C13.7066 6.77998 13.7066 9.21998 12.3999 10.9666C12.2999 11.1 12.1533 11.1666 11.9999 11.1666Z"></path>
@@ -45,12 +45,12 @@
               <path d="M9.34659 2.52002C8.59992 2.10669 7.64659 2.21335 6.67325 2.82002L4.72659 4.04002C4.59325 4.12002 4.43992 4.16669 4.28659 4.16669H3.66659H3.33325C1.71992 4.16669 0.833252 5.05335 0.833252 6.66669V9.33335C0.833252 10.9467 1.71992 11.8334 3.33325 11.8334H3.66659H4.28659C4.43992 11.8334 4.59325 11.88 4.72659 11.96L6.67325 13.18C7.25992 13.5467 7.83325 13.7267 8.36659 13.7267C8.71325 13.7267 9.04659 13.6467 9.34659 13.48C10.0866 13.0667 10.4999 12.2067 10.4999 11.06V4.94002C10.4999 3.79335 10.0866 2.93335 9.34659 2.52002Z" fill="currentColor"></path>
             </svg>
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <span class="text-sm font-semibold">{{ $data['extra_text'] }}</span>
+            <span class="text-sm">{{ $data['extra_text'] }}</span>
             @endif
           </div>
         </div>
         @if ($elements['image_2'])
-        @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
         @endif
       </div>
     </div>

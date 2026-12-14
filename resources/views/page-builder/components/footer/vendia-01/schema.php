@@ -31,21 +31,21 @@ return [
             ],
             'default' => [
                 [
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_4' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                 ],
                 [
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_4' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                 ],
                 [
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],

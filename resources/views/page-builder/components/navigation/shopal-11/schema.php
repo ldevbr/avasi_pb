@@ -18,33 +18,8 @@ return [
         'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
         'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'items' => [
-            'type' => 'repeater',
-            'label' => 'components.fields.items',
-            'item_label' => 'text',
-            'min' => 0,
-            'max' => 12,
-            'fields' => [
-                'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
-                'button' => ['type' => 'button', 'label' => 'components.fields.button'],
-                'button_2' => ['type' => 'button', 'label' => 'components.fields.button'],
-                'button_3' => ['type' => 'button', 'label' => 'components.fields.button'],
-            ],
-            'default' => [
-                [
-                    'text' => 'components.samples.list_item',
-                    'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
-                    'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
-                    'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
-                ],
-                [
-                    'text' => 'components.samples.list_item',
-                    'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
-                    'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
-                    'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
-                ],
-            ],
-        ],
+        'link_3' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+        'link_4' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
     ],
     'elements' => [
         'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
@@ -52,7 +27,8 @@ return [
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
         'link' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link']],
         'link_2' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_2']],
-        'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
+        'link_3' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_3']],
+        'link_4' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_4']],
     ],
-    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

@@ -1,15 +1,15 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="relative max-w-2xl mx-auto mb-14 text-center">
       @if ($elements['image'])
-      @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'hidden md:block absolute bottom-0 left-0 -ml-40 lg:-ml-80 xl:-ml-112 lg:-mb-24 w-52 lg:w-auto', 'placeholderClass' => 'hidden md:block absolute bottom-0 left-0 -ml-40 lg:-ml-80 xl:-ml-112 lg:-mb-24 w-52 lg:w-auto aspect-[4/3]'])
+      @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'hidden md:block absolute bottom-0 left-0 -ml-40 lg:-ml-80 xl:-ml-112 lg:-mb-24 w-52 h-full aspect-[4/3] max-h-[40rem]'])
       @endif
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="inline-flex items-center px-3.5 h-7 mb-4 text-xs font-medium text-(--b-heading) leading-6 bg-gradient-tag rounded-full">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow inline-flex items-center px-3.5 h-7 mb-4 text-(--b-heading) rounded-full">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="font-heading text-4xl sm:text-5xl sm:text-6xl xl:text-7xl font-medium text-(--b-heading) tracking-tight mb-4">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-md mx-auto text-lg text-(--b-text) tracking-tight">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-md mx-auto text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="px-4 overflow-x-auto">
@@ -21,8 +21,8 @@
             <th class="pb-12 px-4">
               <div class="relative w-64 p-6 rounded-2xl overflow-hidden">
                 <div class="relative">
-                  @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'block w-18 h-18 mb-6', 'placeholderClass' => 'block w-18 h-18 mb-6'])
-                  <div class="flex items-end">{{ $item['price'] }}</div>
+                  @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'block w-18 h-18 mb-6'])
+                  <div class="pb-price flex items-end">{{ $item['price'] }}</div>
                 </div>
               </div>
             </th>

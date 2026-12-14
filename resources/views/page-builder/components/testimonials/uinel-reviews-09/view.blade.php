@@ -3,26 +3,26 @@
     <div class="w-full md:max-w-xs pt-24 pb-12 md:pb-24 px-8 bg-(--b-heading) text-(--b-background)">
       <div class="mb-10 text-center">
         @if ($elements['image'])
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block mb-16 mx-auto w-full', 'placeholderClass' => 'block mb-16 mx-auto w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block mb-16 mx-auto w-full aspect-[4/3] max-h-[40rem]'])
         @endif
         @if ($elements['badge'] && filled($data['badge']))
-        <h3 class="mb-5 text-3xl font-heading font-medium text-(--b-heading)">{{ $data['badge'] }}</h3>
+        <h3 class="pb-eyebrow mb-5 text-(--b-background)">{{ $data['badge'] }}</h3>
         @endif
         @if ($elements['extra_text'] && filled($data['extra_text']))
-        <p class="text-xl text-(--b-accent) font-heading font-medium">{{ $data['extra_text'] }}</p>
+        <p class="text-(--b-accent)">{{ $data['extra_text'] }}</p>
         @endif
       </div>
       @if ($elements['items'] && filled($data['items']))
       <div class="mb-14 md:mb-24">
         @foreach ($data['items'] as $item)
         <div class="py-3 px-6">
-          <h4 class="text-sm font-heading font-medium text-(--b-heading)">{{ $item['text'] }}</h4>
+          <h4 class="text-sm text-(--b-background)">{{ $item['text'] }}</h4>
         </div>
         @endforeach
         </div>
       @endif
       @if ($elements['link'])
-      <div class="text-center">@include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn inline-block py-4 px-10 text-center leading-8 font-heading font-medium tracking-tighter text-xl'])</div>
+      <div class="text-center">@include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn'])</div>
       @endif
     </div>
     <div class="relative w-full md:w-auto pt-12 pb-24 md:pt-24 lg:pb-32 px-4 md:pr-0 md:pl-10 lg:pl-20 overflow-hidden">
@@ -30,13 +30,13 @@
         <div class="flex mb-16 flex-wrap items-center justify-between">
           <div class="w-full lg:w-auto mb-12">
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-            <span class="text-xs text-(--b-heading) uppercase tracking-wide">{{ $data['extra_text_2'] }}</span>
+            <span class="text-sm text-(--b-heading) uppercase">{{ $data['extra_text_2'] }}</span>
             @endif
-            <h1 class="mt-8 text-8xl md:text-9xl xl:text-9xl font-heading font-medium leading-tight text-(--b-heading)">{{ $data['title'] }}</h1>
+            <h1 class="pb-title mt-8 text-(--b-heading)">{{ $data['title'] }}</h1>
           </div>
           @if ($elements['note'] && filled($data['note']))
           <div class="inline-block py-2 px-8 bg-(--b-heading)/10 rounded-full">
-            <span class="text-xl font-heading font-medium underline text-(--b-background)/50">{{ $data['note'] }}</span>
+            <span class="underline text-(--b-heading)">{{ $data['note'] }}</span>
           </div>
           @endif
         </div>
@@ -47,23 +47,23 @@
                   <div class="py-4 px-8 bg-(--b-accent)">
                     <div class="flex items-center">
                       @if ($elements['image_2'])
-                      @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'mr-6 w-full', 'placeholderClass' => 'mr-6 w-full aspect-[4/3]'])
+                      @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'mr-6 w-full aspect-[4/3] max-h-[40rem]'])
                       @endif
                       @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                      <h4 class="mr-auto text-lg font-heading font-medium text-(--b-button-text)">{{ $data['extra_text_3'] }}</h4>
+                      <h4 class="mr-auto text-(--b-button-text)">{{ $data['extra_text_3'] }}</h4>
                       @endif
                       @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                      <span class="pl-1 text-sm text-(--b-button-text)/80 font-medium">{{ $data['extra_text_4'] }}</span>
+                      <span class="text-sm pl-1 text-(--b-button-text)/80">{{ $data['extra_text_4'] }}</span>
                       @endif
                     </div>
                   </div>
                   <div class="p-8 bg-(--b-heading) overflow-hidden text-(--b-background)">
                     @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                    <p class="mb-6 text-sm text-(--b-background)/70 leading-loose">{{ $data['extra_text_5'] }}</p>
+                    <p class="text-sm mb-6 text-(--b-background)/70">{{ $data['extra_text_5'] }}</p>
                     @endif
                     <div class="flex mb-8 items-center">
                       @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                      <span class="mr-6 text-xl font-heading font-medium">{{ $data['extra_text_6'] }}</span>
+                      <span class="mr-6">{{ $data['extra_text_6'] }}</span>
                       @endif
                       <div class="flex">
                         <span class="inline-block mr-1">
@@ -102,7 +102,7 @@
                             <path d="M10.016 6.366H6.38V10.092H4.472V6.366H0.836V4.638H4.472V0.911999H6.38V4.638H10.016V6.366Z" fill="currentColor"></path>
                           </svg>
                         </div>
-                        <span class="text-xs text-(--b-accent) font-heading font-medium">{{ $item['text'] }}</span>
+                        <span class="text-sm text-(--b-accent)">{{ $item['text'] }}</span>
                       </div>
                       @endforeach
                       </div>
@@ -115,15 +115,15 @@
                 <div class="shadow-lg rounded-t-4xl rounded-b-4xl overflow-hidden">
                   <div class="py-4 px-8 bg-(--b-accent)">
                     <div class="flex items-center">
-                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'mr-6', 'placeholderClass' => 'mr-6 size-10 rounded-full'])
-                      <h4 class="mr-auto text-lg font-heading font-medium text-(--b-button-text)">{{ $item['name'] }}</h4>
-                      <span class="pl-1 text-sm text-(--b-button-text)/80 font-medium">{{ $item['role'] }}</span>
+                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'mr-6 size-12'])
+                      <h4 class="pb-heading mr-auto text-(--b-button-text)">{{ $item['name'] }}</h4>
+                      <span class="text-sm pl-1 text-(--b-button-text)/80">{{ $item['role'] }}</span>
                     </div>
                   </div>
                   <div class="p-8 bg-(--b-heading) overflow-hidden text-(--b-background)">
-                    <p class="mb-6 text-sm text-(--b-background)/70 leading-loose">{{ $item['quote'] }}</p>
+                    <p class="pb-quote mb-6 text-(--b-background)/70">{{ $item['quote'] }}</p>
                     <div class="flex mb-8 items-center">
-                      <span class="mr-6 text-xl font-heading font-medium">{{ $item['text'] }}</span>
+                      <span class="mr-6">{{ $item['text'] }}</span>
                       <div class="flex">
                         <span class="inline-block mr-1">
                           <svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -173,23 +173,23 @@
                   <div class="py-4 px-8 bg-(--b-accent)">
                     <div class="flex items-center">
                       @if ($elements['image_3'])
-                      @include('page-builder.partials.image', ['image' => $data['image_3'], 'class' => 'mr-6 w-full', 'placeholderClass' => 'mr-6 w-full aspect-[4/3]'])
+                      @include('page-builder.partials.image', ['image' => $data['image_3'], 'role' => 'photo', 'frame' => 'mr-6 w-full aspect-[4/3] max-h-[40rem]'])
                       @endif
                       @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
-                      <h4 class="mr-auto text-lg font-heading font-medium text-(--b-button-text)">{{ $data['extra_text_7'] }}</h4>
+                      <h4 class="mr-auto text-(--b-button-text)">{{ $data['extra_text_7'] }}</h4>
                       @endif
                       @if ($elements['extra_text_8'] && filled($data['extra_text_8']))
-                      <span class="pl-1 text-sm text-(--b-button-text)/80 font-medium">{{ $data['extra_text_8'] }}</span>
+                      <span class="text-sm pl-1 text-(--b-button-text)/80">{{ $data['extra_text_8'] }}</span>
                       @endif
                     </div>
                   </div>
                   <div class="p-8 bg-(--b-heading) overflow-hidden text-(--b-background)">
                     @if ($elements['extra_text_9'] && filled($data['extra_text_9']))
-                    <p class="mb-6 text-sm text-(--b-background)/70 leading-loose">{{ $data['extra_text_9'] }}</p>
+                    <p class="text-sm mb-6 text-(--b-background)/70">{{ $data['extra_text_9'] }}</p>
                     @endif
                     <div class="flex mb-8 items-center">
                       @if ($elements['extra_text_10'] && filled($data['extra_text_10']))
-                      <span class="mr-6 text-xl font-heading font-medium">{{ $data['extra_text_10'] }}</span>
+                      <span class="mr-6">{{ $data['extra_text_10'] }}</span>
                       @endif
                       <div class="flex">
                         <span class="inline-block mr-1">
@@ -227,7 +227,7 @@
                           </svg>
                         </div>
                         @if ($elements['extra_text_11'] && filled($data['extra_text_11']))
-                        <span class="text-xs text-(--b-accent) font-heading font-medium">{{ $data['extra_text_11'] }}</span>
+                        <span class="text-sm text-(--b-accent)">{{ $data['extra_text_11'] }}</span>
                         @endif
                       </div>
                     </div>
@@ -256,7 +256,7 @@
           </div>
         </div>
         <div class="text-center">
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block w-full md:w-auto h-full py-4 px-10 leading-8 font-heading font-medium tracking-tighter text-xl'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full md:w-auto h-full'])
         </div>
       </div>
     </div>

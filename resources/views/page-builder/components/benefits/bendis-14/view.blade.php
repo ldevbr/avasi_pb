@@ -1,6 +1,6 @@
 <div class="relative overflow-x-hidden overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'lg:absolute lg:top-0 lg:right-0 h-full w-full lg:w-5/12 mb-12 lg:mb-0 object-cover lg:clip-path-left-top', 'placeholderClass' => 'lg:absolute lg:top-0 lg:right-0 h-full w-full lg:w-5/12 mb-12 lg:mb-0 object-cover lg:clip-path-left-top'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'lg:absolute lg:top-0 lg:right-0 h-full w-full lg:w-5/12 mb-12 lg:mb-0'])
   @endif
   <div class="absolute inset-0 w-1/2 mx-auto">
     <svg width="608" height="608" viewbox="0 0 608 608" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -11,10 +11,10 @@
       </g>
     </svg>
   </div>
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="w-full lg:w-1/2">
       <div class="max-w-md">
-        <h2 class="mb-8 text-4xl font-bold font-heading text-(--b-accent)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mb-8 text-(--b-accent)">{{ $data['title'] }}</h2>
         @foreach ($data['benefits'] as $item)
         <div class="flex items-start mb-8">
           <div class="mr-4">
@@ -23,8 +23,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="mb-2 text-lg font-semibold font-heading text-(--b-accent)">{{ $item['title'] }}</h3>
-            <p class="text-base text-(--b-text) leading-loose">{{ $item['text'] }}</p>
+            <h3 class="pb-heading mb-2 text-(--b-accent)">{{ $item['title'] }}</h3>
+            <p class="text-(--b-text)">{{ $item['text'] }}</p>
           </div>
         </div>
         @endforeach

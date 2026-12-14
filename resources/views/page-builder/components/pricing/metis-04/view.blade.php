@@ -1,18 +1,18 @@
 <div class="bg-no-repeat overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="text-center mb-16">
-      <h2 class="max-w-lg mx-auto mb-4 text-4xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h2>
+      <h2 class="pb-title max-w-lg mx-auto mb-4 text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-sm mx-auto text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-sm mx-auto text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="flex flex-wrap -mx-3">
       @foreach ($data['plans'] as $item)
       <div class="w-full md:w-1/2 lg:w-1/3 px-3 mb-6">
-        <div class="pt-16 pb-8 px-4 text-center bg-(--b-background) rounded-sm shadow-sm">
-          @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-20 mb-6 mx-auto', 'placeholderClass' => 'h-20 mb-6 mx-auto w-full'])
-          <h3 class="mb-2 text-4xl font-bold font-heading text-(--b-heading)">{{ $item['name'] }}</h3>
-          <span class="text-4xl text-(--b-accent) font-bold font-heading">{{ $item['price'] }}</span>
+        <div class="pb-card pt-16 pb-8 px-4 text-center bg-(--b-background) shadow-sm">
+          @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-20 mb-6 mx-auto w-full'])
+          <h3 class="pb-heading mb-2 text-(--b-heading)">{{ $item['name'] }}</h3>
+          <span class="pb-price text-(--b-accent)">{{ $item['price'] }}</span>
           <p class="mt-2 mb-8 text-(--b-text)">{{ $item['period'] }}</p>
           <div class="flex flex-col items-center mb-8">
             <ul class="text-(--b-text)">
@@ -26,7 +26,7 @@
               @endforeach
               </ul>
           </div>
-          <div>@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn block sm:inline-block py-4 px-6 mb-4 sm:mb-0 sm:mr-3 text-xs text-center font-semibold leading-none'])@include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'pb-btn-secondary block sm:inline-block py-4 px-6 text-xs text-center font-semibold leading-none border'])</div>
+          <div>@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn sm:inline-block mb-4 sm:mb-0 sm:mr-3'])@include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'pb-btn-secondary sm:inline-block'])</div>
         </div>
       </div>
       @endforeach

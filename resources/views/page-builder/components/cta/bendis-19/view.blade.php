@@ -1,5 +1,5 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="absolute top-0 right-0 mt-20">
       <svg width="728" height="804" viewbox="0 0 728 804" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g opacity="0.1">
@@ -18,33 +18,33 @@
       <div class="text-center mb-16">
         <div class="pb-10 lg:pb-0">
           <div class="max-w-4xl mx-auto">
-            <h2 class="mt-8 mb-6 text-4xl lg:text-5xl font-bold text-(--b-heading)">{{ $data['title'] }}</h2>
+            <h2 class="pb-title mt-8 mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="max-w-3xl mx-auto mb-10 text-lg text-(--b-heading)">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead max-w-3xl mx-auto mb-10 text-(--b-heading)">{{ $data['subtitle'] }}</p>
             @endif
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block w-full md:w-auto py-5 px-8 text-sm font-bold uppercase'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full md:w-auto'])
           </div>
         </div>
       </div>
-      <div class="max-w-5xl mx-auto bg-(--b-heading) border border-(--b-background)/20 text-(--b-background)">
+      <div class="pb-container bg-(--b-heading) border border-(--b-accent)/30 text-(--b-background)">
         <div class="flex flex-wrap">
           @if ($elements['items'] && filled($data['items']))
           @foreach ($data['items'] as $item)
-          <div class="w-full lg:w-1/3 py-10 px-8 text-center border-b lg:border-b-0 lg:border-r border-(--b-background)/20">
-            <svg class="mx-auto mb-4 text-(--b-accent) w-8 h-8" viewbox="0 0 32 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <div class="w-full lg:w-1/3 py-10 px-8 text-center border-b lg:border-b-0 lg:border-r border-(--b-accent)/30">
+            <svg class="mx-auto mb-4 text-(--b-background) w-8 h-8" viewbox="0 0 32 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
               <g clip-path="url(#clip0)">
                 <path d="M16 0.585693L0 16.3724L16 32.159L32 16.3724L16 0.585693ZM3.7708 16.3724L16 4.30622L21.172 9.40926L19.2864 11.2697L16 8.02792L7.5428 16.3724L10.828 19.6149L8.9424 21.4754L3.7708 16.3724ZM20.6876 16.3724L16 20.9986L11.3136 16.3724L16 11.7484L20.6876 16.3724ZM10.828 23.3359L12.7136 21.4754L16 24.7168L24.4584 16.3724L21.172 13.1298L23.0576 11.2693L28.2292 16.3724L16 28.4385L10.828 23.3359Z"></path>
               </g>
               <defs><clippath><rect width="32" height="32" fill="white" transform="translate(0 0.638916)"></rect></clippath></defs>
             </svg>
-            <h3 class="mb-1 text-lg text-(--b-accent) font-semibold uppercase">{{ $item['title'] }}</h3>
+            <h3 class="pb-heading mb-1 text-(--b-background) uppercase">{{ $item['title'] }}</h3>
             <p class="text-(--b-background)">{{ $item['text'] }}</p>
           </div>
           @endforeach
           @endif
-          <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-(--b-background)/20">
+          <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-(--b-accent)/30">
             <div class="py-10 px-8 text-center">
-              <svg class="mx-auto mb-4 text-(--b-accent) w-8 h-8" viewbox="0 0 32 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <svg class="mx-auto mb-4 text-(--b-background) w-8 h-8" viewbox="0 0 32 33" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                 <path d="M17.333 0V2.66556C24.073 3.33474 29.333 9.01918 29.333 15.9328C29.333 22.8453 24.073 28.5293 17.333 29.1985V31.8657C25.5454 31.1877 31.9998 24.3183 31.9998 15.9328C31.9998 7.54619 25.5454 0.679536 17.333 0Z"></path>
                 <path d="M14.6668 29.1985C7.9296 28.5293 2.6668 22.8453 2.6668 15.9328C2.6668 9.01958 7.9296 3.33474 14.6668 2.66556V0C6.456 0.679536 0 7.54619 0 15.9328C0 24.3183 6.456 31.1877 14.6668 31.8657V29.1985Z"></path>
                 <path d="M8.12018 14.6052C8.75538 10.8383 12.0366 7.9664 16.0002 7.9664C19.9638 7.9664 23.245 10.8383 23.8802 14.6052H26.5742C25.9182 9.36689 21.4406 5.31079 16.0002 5.31079C10.5626 5.31079 6.08338 9.36689 5.42578 14.6052H8.12018Z"></path>
@@ -52,7 +52,7 @@
                 <path d="M16.0002 10.6221C13.055 10.6221 10.667 13 10.667 15.9329C10.667 18.8657 13.055 21.2437 16.0002 21.2437C18.9466 21.2437 21.3334 18.8657 21.3334 15.9329C21.3334 13 18.9466 10.6221 16.0002 10.6221ZM16.0002 18.5885C14.5274 18.5885 13.3334 17.3995 13.3334 15.9329C13.3334 14.4663 14.5274 13.2773 16.0002 13.2773C17.4742 13.2773 18.667 14.4663 18.667 15.9329C18.667 17.3995 17.4742 18.5885 16.0002 18.5885Z"></path>
               </svg>
               @if ($elements['note'] && filled($data['note']))
-              <h3 class="mb-1 text-lg text-(--b-accent) font-semibold uppercase">{{ $data['note'] }}</h3>
+              <h3 class="mb-1 text-(--b-background) uppercase">{{ $data['note'] }}</h3>
               @endif
               @if ($elements['extra_text'] && filled($data['extra_text']))
               <p class="text-(--b-background)">{{ $data['extra_text'] }}</p>
@@ -64,6 +64,6 @@
     </div>
   </div>
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'relative w-full h-72 -mt-28 object-cover', 'placeholderClass' => 'relative w-full h-72 -mt-28 object-cover'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'relative w-full h-72 -mt-28'])
   @endif
 </div>

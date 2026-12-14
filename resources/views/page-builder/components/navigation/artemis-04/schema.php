@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.navigation_artemis_04',
-    'tags' => ['text', 'button', 'image'],
+    'tags' => ['text', 'image'],
     'spacing' => 'sm',
     'status' => 'review',
     'fields' => [
@@ -15,7 +15,6 @@ return [
         'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
         'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
-        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.nav_button', 'link' => ['type' => 'none']]],
         'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -23,7 +22,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
     ],
     'elements' => [
@@ -32,5 +31,5 @@ return [
         'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
         'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
     ],
-    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

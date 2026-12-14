@@ -1,11 +1,11 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h1 class="font-heading text-(--b-heading) text-center text-5xl font-bold mb-4">{{ $data['title'] }}</h1>
+    <div class="pb-container">
+        <h1 class="pb-title text-(--b-heading) text-center mb-4">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-heading)/70 text-center mb-10">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-heading)/70 text-center mb-10">{{ $data['subtitle'] }}</p>
         @endif
         <div class="p-1 mb-10 rounded-full border border-(--b-background)/20 bg-(--b-heading)/5 flex items-center w-60 mx-auto gap-4">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'py-1 px-3 text-(--b-heading) text-sm font-medium'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link py-1 px-3'])
             @if ($elements['note'] && filled($data['note']))
             <span class="flex-1 py-1 px-3 flex items-center justify-center gap-2">{{ $data['note'] }}</span>
             @endif
@@ -14,16 +14,16 @@
             <div class="flex items-end lg:justify-center gap-8">
                 @foreach ($data['plans'] as $item)
                 <div class="shrink-0 rounded-2xl p-8">
-                    <p class="text-(--b-heading) text-2xl font-semibold mb-6">{{ $item['name'] }}</p>
+                    <p class="pb-heading text-(--b-heading) mb-6">{{ $item['name'] }}</p>
                     <div class="flex items-end gap-1 flex-wrap mb-8">
-                        <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $item['price'] }}</h2>
+                        <h2 class="pb-price text-(--b-heading)">{{ $item['price'] }}</h2>
                         <span class="text-(--b-heading)/50 mb-1">{{ $item['period'] }}</span>
                     </div>
-                    <span class="group relative inline-block w-full mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
+                    <div class="group relative inline-block w-full mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
                         <div class="relative z-50 flex justify-center items-center py-2 px-4 bg-(--b-accent)/80 rounded-full transition duration-200">
                             <p class="text-(--b-heading)">{{ $item['text'] }}</p>
                         </div>
-                    </span>
+                    </div>
                     <div class="w-full h-px bg-(--b-heading)/10 mb-8"></div>
                     <ul class="flex flex-col gap-3">
                         @foreach ($pb->lines($item['features']) as $line)

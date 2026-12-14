@@ -1,24 +1,21 @@
 <div class="overflow-x-clip">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="text-center mb-20">
-                <h1 class="font-heading text-6xl mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
+                <h1 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <p class="text-(--b-text)">{{ $data['subtitle'] }}</p>
+                <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
                 @endif
             </div>
             <div class="max-w-4xl mx-auto">
-                <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl">
+                @foreach ($data['questions'] as $item)
+                <div class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl">
                     <div>
-                        @if ($elements['extra_text'] && filled($data['extra_text']))
                         <div class="pr-5">
-                            <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text'] }}</h5>
+                            <h5 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h5>
                         </div>
-                        @endif
-                        @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                        <div class="overflow-hidden h-0 pr-5 duration-500">
-                            <p class="text-(--b-text) mt-4">{{ $data['extra_text_2'] }}</p>
+                        <div class="pr-5 duration-500">
+                            <p class="text-(--b-text) mt-4">{{ $item['answer'] }}</p>
                         </div>
-                        @endif
                     </div>
                     <span class="shrink-0">
                         <div>
@@ -27,122 +24,15 @@
                                 <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                             </svg>
                           </div>
-                          <div class="hidden">
+                          <div>
                             <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                             </svg>
                           </div>
                     </span>
-                </span>
-                <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl">
-                    <div>
-                        @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                        <div class="pr-5">
-                            <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_3'] }}</h5>
-                        </div>
-                        @endif
-                        @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                        <div class="overflow-hidden h-0 pr-5 duration-500">
-                            <p class="text-(--b-text) mt-4">{{ $data['extra_text_4'] }}</p>
-                        </div>
-                        @endif
-                    </div>
-                    <span class="shrink-0">
-                        <div>
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                          <div class="hidden">
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                    </span>
-                </span>
-                <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl">
-                    <div>
-                        @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                        <div class="pr-5">
-                            <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_5'] }}</h5>
-                        </div>
-                        @endif
-                        @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                        <div class="overflow-hidden h-0 pr-5 duration-500">
-                            <p class="text-(--b-text) mt-4">{{ $data['extra_text_6'] }}</p>
-                        </div>
-                        @endif
-                    </div>
-                    <span class="shrink-0">
-                        <div>
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                          <div class="hidden">
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                    </span>
-                </span>
-                <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl">
-                    <div>
-                        @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
-                        <div class="pr-5">
-                            <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_7'] }}</h5>
-                        </div>
-                        @endif
-                        @if ($elements['extra_text_8'] && filled($data['extra_text_8']))
-                        <div class="overflow-hidden h-0 pr-5 duration-500">
-                            <p class="text-(--b-text) mt-4">{{ $data['extra_text_8'] }}</p>
-                        </div>
-                        @endif
-                    </div>
-                    <span class="shrink-0">
-                        <div>
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                          <div class="hidden">
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                    </span>
-                </span>
-                <span class="flex w-full py-6 px-8 mb-24 items-start justify-between text-left shadow-md rounded-2xl">
-                    <div>
-                        @if ($elements['extra_text_9'] && filled($data['extra_text_9']))
-                        <div class="pr-5">
-                            <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_9'] }}</h5>
-                        </div>
-                        @endif
-                        @if ($elements['extra_text_10'] && filled($data['extra_text_10']))
-                        <div class="overflow-hidden h-0 pr-5 duration-500">
-                            <p class="text-(--b-text) mt-4">{{ $data['extra_text_10'] }}</p>
-                        </div>
-                        @endif
-                    </div>
-                    <span class="shrink-0">
-                        <div>
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                          </div>
-                          <div class="hidden">
-                            <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </svg>
-                        </div>
-                    </span>
-                </span>
-                <div class="sm:flex py-10 px-5 sm:px-10 bg-(--b-accent)/10 rounded-2xl">
+                </div>
+                @endforeach
+                <div class="pb-card sm:flex py-10 px-5 sm:px-10 bg-(--b-accent)/10">
                     <div class="mb-4 sm:mb-0 sm:mr-6">
                         <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0 8C0 3.58172 3.58172 0 8 0H40C44.4183 0 48 3.58172 48 8V40C48 44.4183 44.4183 48 40 48H8C3.58172 48 0 44.4183 0 40V8Z" fill="currentColor"></path>
@@ -153,22 +43,22 @@
                         </svg>
                     </div>
                     <div>
-                        @if ($elements['extra_text_11'] && filled($data['extra_text_11']))
-                        <h5 class="text-xl font-medium mb-4 text-(--b-heading)">{{ $data['extra_text_11'] }}</h5>
+                        @if ($elements['extra_text'] && filled($data['extra_text']))
+                        <h5 class="mb-4 text-(--b-heading)">{{ $data['extra_text'] }}</h5>
                         @endif
                         <p class="text-(--b-text)">
-                            @if ($elements['extra_text_12'] && filled($data['extra_text_12']))
-                            <span>{{ $data['extra_text_12'] }}</span>
+                            @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
+                            <span>{{ $data['extra_text_2'] }}</span>
                             @endif
-                            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'inline-block text-(--b-heading) font-medium underline'])
+                            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link inline-block'])
                             @if ($elements['note'] && filled($data['note']))
                             <span>{{ $data['note'] }}</span>
                             @endif
-                            @if ($elements['extra_text_13'] && filled($data['extra_text_13']))
-                            <span class="text-(--b-heading) font-medium">{{ $data['extra_text_13'] }}</span>
+                            @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
+                            <span class="text-(--b-heading)">{{ $data['extra_text_3'] }}</span>
                             @endif
-                            @if ($elements['extra_text_14'] && filled($data['extra_text_14']))
-                            <span>{{ $data['extra_text_14'] }}</span>
+                            @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
+                            <span>{{ $data['extra_text_4'] }}</span>
                             @endif
                         </p>
                     </div>

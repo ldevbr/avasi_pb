@@ -34,7 +34,7 @@ return [
                     'name' => 'components.samples.person_1',
                     'role' => 'components.samples.person_role',
                     'text' => 'components.samples.list_item',
-                    'text_2' => 'components.samples.list_item',
+                    'text_2' => 'components.samples.short_text',
                     'text_3' => 'components.samples.list_item',
                 ],
                 [
@@ -42,7 +42,7 @@ return [
                     'name' => 'components.samples.person_2',
                     'role' => 'components.samples.person_role',
                     'text' => 'components.samples.list_item',
-                    'text_2' => 'components.samples.list_item',
+                    'text_2' => 'components.samples.short_text',
                     'text_3' => 'components.samples.list_item',
                 ],
                 [
@@ -50,7 +50,7 @@ return [
                     'name' => 'components.samples.person_3',
                     'role' => 'components.samples.person_role',
                     'text' => 'components.samples.list_item',
-                    'text_2' => 'components.samples.list_item',
+                    'text_2' => 'components.samples.short_text',
                     'text_3' => 'components.samples.list_item',
                 ],
             ],

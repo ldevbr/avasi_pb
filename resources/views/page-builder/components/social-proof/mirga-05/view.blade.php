@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap justify-center -m-2 mb-8">
       @foreach ($data['logos'] as $item)
       <div class="w-full md:w-1/2 lg:w-1/6 p-2">
-        <div class="bg-(--b-background) rounded-2xl py-10 px-8 h-28 flex items-center justify-center">
-          @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-9', 'placeholderClass' => 'h-9 h-8 w-28'])
+        <div class="pb-card bg-(--b-background) py-10 px-8 h-28 flex items-center justify-center">
+          @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-9 w-32'])
         </div>
       </div>
       @endforeach

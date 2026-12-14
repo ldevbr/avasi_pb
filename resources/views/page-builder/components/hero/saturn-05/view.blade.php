@@ -1,22 +1,22 @@
 <div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'absolute top-0 left-0 w-32 md:w-auto z-10', 'placeholderClass' => 'absolute top-0 left-0 w-32 md:w-auto z-10 aspect-[4/3]'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'absolute top-0 left-0 w-32 z-10 h-full aspect-[4/3] max-h-[40rem]'])
   @endif
-  <div class="relative container px-4 mx-auto z-20">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container relative z-20">
+    <div class="pb-container">
       <div class="flex flex-wrap -mx-4 items-center">
         <div class="w-full lg:w-2/5 px-4 mb-16 lg:mb-0">
           <div class="relative max-w-lg lg:max-w-md mx-auto lg:mx-0">
             @if ($elements['image_2'])
-            @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'block h-112 md:h-150 w-full', 'placeholderClass' => 'block h-112 md:h-150 w-full'])
+            @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'block h-112 md:h-150 w-full'])
             @endif
             <div class="absolute bottom-0 left-0 p-7">
-              <div class="p-6 bg-(--b-background) rounded-2xl">
+              <div class="pb-card p-6 bg-(--b-background)">
                 @if ($elements['stats'] && filled($data['stats']))
                 @foreach ($data['stats'] as $item)
                 <div>
-                  <span class="text-3xl sm:text-5xl font-semibold text-(--b-heading)">{{ $item['value'] }}</span>
-                  <span class="block text-sm text-(--b-text)">{{ $item['label'] }}</span>
+                  <span class="pb-stat text-(--b-heading)">{{ $item['value'] }}</span>
+                  <span class="text-sm block text-(--b-text)">{{ $item['label'] }}</span>
                 </div>
                 @endforeach
                 @endif
@@ -28,7 +28,7 @@
         <div class="w-full lg:w-3/5 px-4">
           <div class="max-w-lg lg:max-w-2xl mx-auto lg:mr-0">
             <div class="max-w-2xl">
-              <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl xl:text-9xl font-bold text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
+              <h1 class="pb-display text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
             </div>
             <div class="md:flex mb-14 max-w-xs sm:max-w-sm md:max-w-none">
               <div class="mb-6 md:mb-0 md:mr-8 pt-3 text-(--b-text)">
@@ -38,12 +38,12 @@
               </div>
               @if ($elements['subtitle'] && filled($data['subtitle']))
               <div class="max-w-md">
-                <p class="md:text-xl text-(--b-text) font-semibold">{{ $data['subtitle'] }}</p>
+                <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
               </div>
               @endif
             </div>
             <div class="sm:flex items-center">
-              <span class="relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+              <div class="pb-card relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
                 <div class="relative flex items-center justify-center">
                   @if ($elements['extra_text'] && filled($data['extra_text']))
                   <span class="mr-4">{{ $data['extra_text'] }}</span>
@@ -54,11 +54,11 @@
                     </svg>
                   </span>
                 </div>
-              </span>
+              </div>
               @if ($elements['avatars'] && filled($data['avatars']))
               <div class="flex mt-8 sm:mt-0 sm:ml-8 items-center">
                 @foreach ($data['avatars'] as $item)
-                @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'w-10 h-10', 'placeholderClass' => 'w-10 h-10 size-10 rounded-full'])
+                @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'w-10 h-10'])
                 @endforeach
                 </div>
               @endif

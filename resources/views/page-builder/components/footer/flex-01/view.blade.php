@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="pt-24 pb-11 mx-auto max-w-4xl">
       <span class="block md:mx-auto mb-5 max-w-max">
         <svg class="text-(--b-accent)" width="95" height="32" viewbox="0 0 95 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -15,7 +15,7 @@
       @if ($elements['menu'])
       <div class="flex flex-wrap justify-center -mx-3 lg:-mx-6">
         @foreach ($pb->menu($data['menu']) as $link)
-        <div class="w-full md:w-auto p-3 md:px-6"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-lg md:text-xl text-(--b-text) hover:text-(--b-text) font-medium" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></div>
+        <div class="w-full md:w-auto p-3 md:px-6"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-text) hover:text-(--b-text)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></div>
         @endforeach
         </div>
       @endif
@@ -23,8 +23,8 @@
   </div>
   <div class="border-b border-(--b-text)/20"></div>
   @if ($elements['copyright'] && filled($data['copyright']))
-  <div class="container px-4 mx-auto">
-    <p class="py-10 md:pb-20 text-lg md:text-xl text-(--b-text) font-medium text-center">{{ $data['copyright'] }}</p>
+  <div class="pb-container">
+    <p class="py-10 md:pb-20 text-(--b-text) text-center">{{ $data['copyright'] }}</p>
   </div>
   @endif
 </div>

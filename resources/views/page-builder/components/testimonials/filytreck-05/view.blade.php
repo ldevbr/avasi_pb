@@ -1,22 +1,22 @@
 <div class="overflow-hidden overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h2 class="mb-24 font-heading text-4xl md:text-5xl font-bold text-(--b-heading)">{{ $data['title'] }}</h2>
+    <div class="pb-container">
+        <h2 class="pb-title mb-24 text-(--b-heading)">{{ $data['title'] }}</h2>
         <div class="flex -m-5 mb-14 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
             @foreach ($data['testimonials'] as $item)
             <div class="shrink-0 max-w-xl w-full p-5 snap-start">
-                <div class="relative py-18 px-14 bg-(--b-background) rounded-3xl">
-                    <div class="mb-12 bg-(--b-background) rounded-4xl">
+                <div class="pb-card relative py-18 px-14 bg-(--b-background)">
+                    <div class="pb-card mb-12 bg-(--b-background)">
                         <div class="flex flex-wrap items-center -m-2.5">
                             <div class="w-auto p-2.5">
-                                @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'h-16', 'placeholderClass' => 'h-16 size-10 rounded-full'])
+                                @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'h-16 aspect-square w-auto'])
                             </div>
                             <div class="flex-1 p-2.5">
-                                <h3 class="font-heading text-2xl font-bold text-(--b-heading)">{{ $item['name'] }}</h3>
-                                <span class="text-sm text-(--b-accent) font-medium">{{ $item['role'] }}</span>
+                                <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                                <span class="text-sm text-(--b-accent)">{{ $item['role'] }}</span>
                             </div>
                         </div>
                     </div>
-                    <p class="text-xl font-light leading-normal">{{ $item['quote'] }}</p>
+                    <p class="pb-quote">{{ $item['quote'] }}</p>
                 </div>
             </div>
             @endforeach

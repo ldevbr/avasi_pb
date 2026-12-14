@@ -1,45 +1,45 @@
 <div class="overflow-x-clip">
-  <div class="skew skew-top mr-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 0 10 10 0 10"></polygon>
     </svg>
   </div>
-  <div class="skew skew-top ml-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 10 10 0 10 10"></polygon>
     </svg>
   </div>
-  <div class="py-20 bg-(--b-background) radius-for-skewed">
-    <div class="container mx-auto px-4">
+  <div class="py-20 bg-(--b-background)">
+    <div class="pb-container">
       <div class="mb-16 max-w-lg mx-auto text-center">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="text-(--b-accent) font-bold">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
         @endif
-        <h2 class="mb-2 text-4xl lg:text-5xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mb-2 text-(--b-heading)">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="mb-6 text-(--b-text)">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead mb-6 text-(--b-text)">{{ $data['subtitle'] }}</p>
         @endif
-        <div class="inline-block py-1 px-1 bg-(--b-surface) rounded-lg">
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn mr-1 text-sm py-2 px-4 shadow-md font-bold'])
+        <div class="pb-card inline-block py-1 px-1 bg-(--b-surface)">
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn mr-1 shadow-md'])
           @if ($elements['secondary_button'])
-          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'text-sm py-2 px-4 text-(--b-text) hover:text-(--b-text) font-bold'])
+          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link py-2 px-4'])
           @endif
         </div>
       </div>
       <div class="flex flex-wrap max-w-4xl mx-auto">
         @foreach ($data['plans'] as $item)
         <div class="w-full lg:w-1/2 px-4 mb-8 lg:mb-0">
-          <div class="py-8 px-10 max-w-md mx-auto bg-(--b-heading) shadow-sm rounded-sm text-center text-(--b-background)">
+          <div class="pb-card py-8 px-10 max-w-md mx-auto bg-(--b-heading) shadow-sm text-center text-(--b-background)">
             <div class="mb-12">
-              <h3 class="mb-4 text-2xl font-bold font-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+              <h3 class="pb-heading mb-4 text-(--b-background)">{{ $item['name'] }}</h3>
               <p class="mb-6 text-(--b-background)">{{ $item['text'] }}</p>
             </div>
             <div>
-              <span class="text-5xl lg:text-6xl font-bold">{{ $item['price'] }}</span>
-              <span class="hidden text-5xl lg:text-6xl font-bold">{{ $item['extra_text'] }}</span>
+              <span class="pb-price text-(--b-background)">{{ $item['price'] }}</span>
+              <span>{{ $item['extra_text'] }}</span>
               <span class="text-(--b-background)">{{ $item['period'] }}</span>
-              <span class="hidden text-(--b-background)">{{ $item['extra_text_2'] }}</span>
-              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn inline-block mt-6 w-full py-2 px-6 font-bold leading-loose'])
+              <span class="text-(--b-background)">{{ $item['extra_text_2'] }}</span>
+              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn mt-6 w-full'])
             </div>
           </div>
         </div>
@@ -47,13 +47,13 @@
         </div>
     </div>
   </div>
-  <div class="skew skew-bottom mr-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 0 10 0 0 10"></polygon>
     </svg>
   </div>
-  <div class="skew skew-bottom ml-for-radius">
-    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-background)" viewbox="0 0 10 10" preserveaspectratio="none">
+  <div class="">
+    <svg class="h-8 md:h-12 lg:h-20 w-full text-(--b-heading)" viewbox="0 0 10 10" preserveaspectratio="none">
       <polygon fill="currentColor" points="0 0 10 0 10 10"></polygon>
     </svg>
   </div>

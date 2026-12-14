@@ -1,17 +1,17 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     @if ($elements['badge'] && filled($data['badge']))
-    <h3 class="text-5xl sm:text-7xl md:text-9xl font-semibold mb-10 font-heading text-(--b-heading)">{{ $data['badge'] }}</h3>
+    <h3 class="pb-eyebrow mb-10 text-(--b-heading)">{{ $data['badge'] }}</h3>
     @endif
     @if ($elements['extra_text'] && filled($data['extra_text']))
-    <p class="text-(--b-text) text-2xl font-semibold tracking-tight mb-16">{{ $data['extra_text'] }}</p>
+    <p class="text-(--b-text) mb-16">{{ $data['extra_text'] }}</p>
     @endif
     <div class="pt-6 pb-20 border-t border-(--b-text)/20">
       <div class="flex flex-wrap -mx-4">
         <div class="w-full lg:w-5/12 p-4">
-          <h2 class="text-4xl font-semibold mb-6 tracking-tight font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-text) text-lg font-medium max-w-xs tracking-tight">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text) max-w-xs">{{ $data['subtitle'] }}</p>
           @endif
         </div>
         <div class="w-full lg:w-7/12 p-4">
@@ -26,8 +26,8 @@
                   <defs><clippath><rect width="32" height="32" fill="white"></rect></clippath></defs>
                 </svg>
               </div>
-              <h2 class="text-4xl font-semibold mb-4 max-w-xs tracking-tight font-heading text-(--b-heading)">{{ $item['question'] }}</h2>
-              <p class="text-(--b-text) text-lg font-medium max-w-xs tracking-tight">{{ $item['answer'] }}</p>
+              <h2 class="pb-heading mb-4 max-w-xs text-(--b-heading)">{{ $item['question'] }}</h2>
+              <p class="text-(--b-text) max-w-xs">{{ $item['answer'] }}</p>
             </div>
             @endforeach
             </div>
@@ -38,10 +38,10 @@
       <div class="flex flex-wrap -mx-4">
         <div class="w-full lg:w-5/12 p-4">
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <h2 class="text-4xl font-semibold mb-6 tracking-tight font-heading text-(--b-heading)">{{ $data['extra_text_2'] }}</h2>
+          <h2 class="mb-6 text-(--b-heading)">{{ $data['extra_text_2'] }}</h2>
           @endif
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-          <p class="text-(--b-text) text-lg font-medium max-w-xs tracking-tight">{{ $data['extra_text_3'] }}</p>
+          <p class="text-(--b-text) max-w-xs">{{ $data['extra_text_3'] }}</p>
           @endif
         </div>
         @if ($elements['items'] && filled($data['items']))
@@ -57,8 +57,8 @@
                   <defs><clippath><rect width="32" height="32" fill="white"></rect></clippath></defs>
                 </svg>
               </div>
-              <h2 class="text-4xl font-semibold mb-4 max-w-xs tracking-tight font-heading text-(--b-heading)">{{ $item['title'] }}</h2>
-              <p class="text-(--b-text) text-lg font-medium max-w-xs tracking-tight">{{ $item['text'] }}</p>
+              <h2 class="pb-heading mb-4 max-w-xs text-(--b-heading)">{{ $item['title'] }}</h2>
+              <p class="text-(--b-text) max-w-xs">{{ $item['text'] }}</p>
             </div>
             @endforeach
             </div>

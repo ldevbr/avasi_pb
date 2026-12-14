@@ -28,7 +28,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
         'plans' => [
             'type' => 'repeater',
@@ -50,7 +50,7 @@ return [
                     'name' => 'components.samples.plan_basic',
                     'text' => 'components.samples.list_item',
                     'period' => 'components.samples.plan_period',
-                    'extra_text' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
                 [
@@ -58,7 +58,7 @@ return [
                     'name' => 'components.samples.plan_pro',
                     'text' => 'components.samples.list_item',
                     'period' => 'components.samples.plan_period',
-                    'extra_text' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
             ],

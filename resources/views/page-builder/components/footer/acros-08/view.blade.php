@@ -1,28 +1,28 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="relative flex flex-wrap justify-center md:justify-between items-center mb-20">
       <div class="w-full md:hidden mb-12 text-center">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
       </div>
       @if ($elements['menu'])
       <div class="w-full sm:w-auto mb-6 sm:mb-0 sm:mr-16 text-center">@foreach ($pb->menu($data['menu']) as $link)
-<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-16 font-heading text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-16 text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
 @endforeach</div>
       @endif
       @if ($elements['image'])
       <div class="hidden md:block absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-auto">
         <span class="inline-block">
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
         </span>
       </div>
       @endif
       @if ($elements['menu_2'])
       <div class="w-full sm:w-auto text-center">@foreach ($pb->menu($data['menu_2']) as $link)
-<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-16 font-heading text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-16 text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
 @endforeach</div>
       @endif
       <div class="w-full md:hidden mt-12">
@@ -108,7 +108,7 @@
           </span>
         </div>
       </div>
-      <div class="w-auto">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'text-(--b-text)'])</div>
+      <div class="w-auto">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link'])</div>
     </div>
   </div>
 </div>

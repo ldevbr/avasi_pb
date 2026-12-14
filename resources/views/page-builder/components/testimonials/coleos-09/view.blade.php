@@ -1,18 +1,18 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-md md:max-w-none mx-auto">
       @if ($elements['badge'] && filled($data['badge']))
-      <p class="text-(--b-text) text-xs font-bold mb-4 uppercase">{{ $data['badge'] }}</p>
+      <p class="pb-eyebrow text-(--b-text) mb-4">{{ $data['badge'] }}</p>
       @endif
-      <h1 class="text-(--b-heading) text-4xl md:text-5xl font-semibold mb-24 max-w-2xl leading-none font-heading">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-24 max-w-2xl">{{ $data['title'] }}</h1>
       <div class="flex flex-wrap -mx-4">
         @if ($elements['items'] && filled($data['items']))
         <div class="w-full md:w-1/2 p-4">
           @foreach ($data['items'] as $item)
           <div class="rounded-2xl p-8 flex gap-4 items-center shadow-md mb-10">
-            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'rounded-full w-12 h-12', 'placeholderClass' => 'rounded-full w-12 h-12'])
+            @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'rounded-full w-12 h-12'])
             <div>
-              <h2 class="text-(--b-heading) font-semibold">{{ $item['title'] }}</h2>
+              <h2 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h2>
               <p class="text-(--b-text)">{{ $item['text'] }}</p>
             </div>
           </div>
@@ -21,7 +21,7 @@
         @endif
         <div class="w-full md:w-1/2 p-4 xl:px-16">
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <h1 class="text-(--b-heading) text-3xl font-semibold mb-6">{{ $data['subtitle'] }}</h1>
+          <h1 class="pb-lead text-(--b-heading) mb-6">{{ $data['subtitle'] }}</h1>
           @endif
           <div class="flex gap-2 mb-6">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 20 20" fill="none">
@@ -41,7 +41,7 @@
             </svg>
           </div>
           @if ($elements['extra_text'] && filled($data['extra_text']))
-          <p class="text-(--b-text) leading-7">{{ $data['extra_text'] }}</p>
+          <p class="text-(--b-text)">{{ $data['extra_text'] }}</p>
           @endif
         </div>
       </div>

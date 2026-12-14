@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.testimonials_title'],
         'testimonials' => [
             'type' => 'repeater',
@@ -26,12 +26,12 @@ return [
                 'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
             ],
             'default' => [
-                ['name' => 'components.samples.person_1', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.list_item'],
-                ['name' => 'components.samples.person_2', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.list_item'],
-                ['name' => 'components.samples.person_3', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.list_item'],
-                ['name' => 'components.samples.person_1', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.list_item'],
-                ['name' => 'components.samples.person_2', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.list_item'],
-                ['name' => 'components.samples.person_3', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.list_item'],
+                ['name' => 'components.samples.person_1', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.short_text'],
+                ['name' => 'components.samples.person_2', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.short_text'],
+                ['name' => 'components.samples.person_3', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.short_text'],
+                ['name' => 'components.samples.person_1', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.short_text'],
+                ['name' => 'components.samples.person_2', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.short_text'],
+                ['name' => 'components.samples.person_3', 'quote' => 'components.samples.testimonial_quote', 'role' => 'components.samples.person_role', 'text' => 'components.samples.short_text'],
             ],
         ],
     ],

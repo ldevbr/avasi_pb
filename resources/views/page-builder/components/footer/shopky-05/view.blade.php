@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="pb-20 border-b border-(--b-text)/20 mb-4">
             <div class="flex flex-wrap -m-4">
                 <div class="w-full lg:w-1/2 p-4">
                     @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-                    <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8">
+                    <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
                     @else
                     <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
                     @endif
@@ -15,7 +15,7 @@
                 @if ($elements['items'] && filled($data['items']))
                 @foreach ($data['items'] as $item)
                 <div class="w-full sm:w-1/3 lg:w-1/6 p-4">
-                    <p class="font-semibold mb-6">{{ $item['text'] }}</p>
+                    <p class="mb-6">{{ $item['text'] }}</p>
                     @if ($elements['menu'])
                     <ul class="flex flex-col gap-4">
                         @foreach ($pb->menu($data['menu']) as $link)
@@ -40,7 +40,7 @@
             <div class="w-full md:w-1/3 p-4">
                 <div class="flex md:justify-center flex-wrap gap-4">
                     @foreach ($data['logos'] as $item)
-                    @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-6', 'placeholderClass' => 'h-6 h-8 w-28'])
+                    @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-6 w-32'])
                     @endforeach
                     </div>
             </div>

@@ -1,14 +1,14 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center">
       <div class="w-full lg:w-1/2 p-4">
-        <h1 class="text-(--b-heading) font-heading text-3xl lg:text-5xl font-semibold">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
       </div>
       <div class="w-full lg:w-1/2 p-4">
         <div class="flex flex-wrap">
           @foreach ($data['logos'] as $item)
           <div class="w-full md:w-1/2 lg:w-1/3">
-            @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'mx-auto', 'placeholderClass' => 'mx-auto h-8 w-28'])
+            @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'mx-auto h-10 w-32'])
           </div>
           @endforeach
           </div>

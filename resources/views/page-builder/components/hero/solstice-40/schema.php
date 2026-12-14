@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.hero_solstice_40',
-    'tags' => ['text', 'button', 'image'],
+    'tags' => ['text', 'button', 'image', 'colored'],
     'spacing' => 'lg',
     'status' => 'review',
     'fields' => [
@@ -17,8 +17,8 @@ return [
         'subtitle' => ['type' => 'textarea', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.hero_subtitle'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.short_text'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'image_2' => ['type' => 'image', 'label' => 'components.fields.images'],
     ],
     'elements' => [
@@ -28,5 +28,5 @@ return [
         'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
         'image_2' => ['label' => 'components.elements.images', 'default' => true, 'fields' => ['image_2']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

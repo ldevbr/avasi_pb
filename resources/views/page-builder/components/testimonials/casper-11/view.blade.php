@@ -1,23 +1,23 @@
 <div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'absolute bottom-0 left-0 w-full', 'placeholderClass' => 'absolute bottom-0 left-0 w-full aspect-[4/3]'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'absolute bottom-0 left-0 w-full aspect-[4/3] max-h-[40rem]'])
   @endif
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="max-w-3xl mx-auto mb-18 text-center">
-      <h2 class="font-heading text-4xl sm:text-5xl sm:text-6xl lg:text-7xl font-medium text-(--b-heading) tracking-tight mb-8">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading) mb-8">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-xl mx-auto text-xl text-(--b-text) leading-relaxed tracking-tight">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-xl mx-auto text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
-    <div class="max-w-lg lg:max-w-8xl mx-auto">
+    <div class="pb-container max-w-lg">
       <div class="flex flex-wrap -mx-4">
         @foreach ($data['testimonials'] as $item)
         <div class="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
-          <div class="p-7 mb-10 bg-(--b-heading) rounded-3xl text-(--b-background)">
+          <div class="pb-card p-7 mb-10 bg-(--b-heading) text-(--b-background)">
             <div class="flex mb-5 items-center">
-              @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'w-14 h-14 rounded-full', 'placeholderClass' => 'w-14 h-14 rounded-full size-10'])
+              @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'w-14 h-14 rounded-full'])
               <div class="ml-5">
-                <span class="block text-xl font-medium text-(--b-background) leading-6">{{ $item['name'] }}</span>
+                <span class="pb-heading block text-(--b-background)">{{ $item['name'] }}</span>
                 <span class="text-sm text-(--b-background)">{{ $item['role'] }}</span>
               </div>
             </div>
@@ -38,13 +38,13 @@
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M11.227 0.796478L13.2574 5.09148C13.4564 5.51312 13.8405 5.8055 14.2859 5.87316L18.8282 6.56543C19.9504 6.73699 20.397 8.17711 19.5848 9.00228L16.3002 12.344C15.9774 12.6727 15.8305 13.1451 15.9068 13.609L16.682 18.3268C16.8729 19.4939 15.6997 20.3843 14.6967 19.8322L10.6369 17.6032C10.2389 17.3845 9.76225 17.3845 9.3631 17.6032L5.30334 19.8322C4.30026 20.3843 3.1271 19.4939 3.31916 18.3268L4.09316 13.609C4.16952 13.1451 4.02259 12.6727 3.6998 12.344L0.4152 9.00228C-0.396983 8.17711 0.0496019 6.73699 1.17185 6.56543L5.71406 5.87316C6.15949 5.8055 6.54475 5.51312 6.74375 5.09148L8.77305 0.796478C9.27517 -0.265493 10.7248 -0.265493 11.227 0.796478Z" fill="currentColor"></path>
               </svg>
             </div>
-            <p class="text-lg text-(--b-background) tracking-tight leading-snug">{{ $item['quote'] }}</p>
+            <p class="pb-quote text-(--b-background)">{{ $item['quote'] }}</p>
           </div>
-          <div class="p-7 bg-(--b-heading) rounded-3xl text-(--b-background)">
+          <div class="pb-card p-7 bg-(--b-heading) text-(--b-background)">
             <div class="flex mb-5 items-center">
-              @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'class' => 'w-14 h-14 rounded-full', 'placeholderClass' => 'w-14 h-14 rounded-full size-10'])
+              @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'w-14 h-14 rounded-full'])
               <div class="ml-5">
-                <span class="block text-xl font-medium text-(--b-background) leading-6">{{ $item['text'] }}</span>
+                <span class="block text-(--b-background)">{{ $item['text'] }}</span>
                 <span class="text-sm text-(--b-background)">{{ $item['text_2'] }}</span>
               </div>
             </div>
@@ -65,20 +65,20 @@
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M11.227 0.796478L13.2574 5.09148C13.4564 5.51312 13.8405 5.8055 14.2859 5.87316L18.8282 6.56543C19.9504 6.73699 20.397 8.17711 19.5848 9.00228L16.3002 12.344C15.9774 12.6727 15.8305 13.1451 15.9068 13.609L16.682 18.3268C16.8729 19.4939 15.6997 20.3843 14.6967 19.8322L10.6369 17.6032C10.2389 17.3845 9.76225 17.3845 9.3631 17.6032L5.30334 19.8322C4.30026 20.3843 3.1271 19.4939 3.31916 18.3268L4.09316 13.609C4.16952 13.1451 4.02259 12.6727 3.6998 12.344L0.4152 9.00228C-0.396983 8.17711 0.0496019 6.73699 1.17185 6.56543L5.71406 5.87316C6.15949 5.8055 6.54475 5.51312 6.74375 5.09148L8.77305 0.796478C9.27517 -0.265493 10.7248 -0.265493 11.227 0.796478Z" fill="currentColor"></path>
               </svg>
             </div>
-            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'class' => 'block w-full mb-5', 'placeholderClass' => 'block w-full mb-5 size-10 rounded-full'])
-            <p class="text-lg text-(--b-background) tracking-tight leading-snug">{{ $item['text_3'] }}</p>
+            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'role' => 'avatar', 'frame' => 'block w-full mb-5 aspect-square'])
+            <p class="text-(--b-background)">{{ $item['text_3'] }}</p>
           </div>
         </div>
         @endforeach
         <div class="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
-          <div class="p-7 mb-10 bg-(--b-heading) rounded-3xl text-(--b-background)">
+          <div class="pb-card p-7 mb-10 bg-(--b-heading) text-(--b-background)">
             <div class="flex mb-5 items-center">
               @if ($elements['image_2'])
-              @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-14 h-14 rounded-full', 'placeholderClass' => 'w-14 h-14 rounded-full'])
+              @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'w-14 h-14 rounded-full'])
               @endif
               <div class="ml-5">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <span class="block text-xl font-medium text-(--b-background) leading-6">{{ $data['extra_text'] }}</span>
+                <span class="block text-(--b-background)">{{ $data['extra_text'] }}</span>
                 @endif
                 @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
                 <span class="text-sm text-(--b-background)">{{ $data['extra_text_2'] }}</span>
@@ -103,20 +103,20 @@
               </svg>
             </div>
             @if ($elements['image_3'])
-            @include('page-builder.partials.image', ['image' => $data['image_3'], 'class' => 'block w-full mb-5', 'placeholderClass' => 'block w-full mb-5 aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image_3'], 'role' => 'photo', 'frame' => 'block w-full mb-5 aspect-[4/3] max-h-[40rem]'])
             @endif
             @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-            <p class="text-lg text-(--b-background) tracking-tight leading-snug">{{ $data['extra_text_3'] }}</p>
+            <p class="text-(--b-background)">{{ $data['extra_text_3'] }}</p>
             @endif
           </div>
-          <div class="p-7 bg-(--b-heading) rounded-3xl text-(--b-background)">
+          <div class="pb-card p-7 bg-(--b-heading) text-(--b-background)">
             <div class="flex mb-5 items-center">
               @if ($elements['image_4'])
-              @include('page-builder.partials.image', ['image' => $data['image_4'], 'class' => 'w-14 h-14 rounded-full', 'placeholderClass' => 'w-14 h-14 rounded-full'])
+              @include('page-builder.partials.image', ['image' => $data['image_4'], 'role' => 'photo', 'frame' => 'w-14 h-14 rounded-full'])
               @endif
               <div class="ml-5">
                 @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                <span class="block text-xl font-medium text-(--b-background) leading-6">{{ $data['extra_text_4'] }}</span>
+                <span class="block text-(--b-background)">{{ $data['extra_text_4'] }}</span>
                 @endif
                 @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
                 <span class="text-sm text-(--b-background)">{{ $data['extra_text_5'] }}</span>
@@ -141,7 +141,7 @@
               </svg>
             </div>
             @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-            <p class="text-lg text-(--b-background) tracking-tight leading-snug">{{ $data['extra_text_6'] }}</p>
+            <p class="text-(--b-background)">{{ $data['extra_text_6'] }}</p>
             @endif
           </div>
         </div>

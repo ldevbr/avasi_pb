@@ -19,7 +19,6 @@ return [
         'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
         'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_3' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -27,7 +26,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
     ],
     'elements' => [
@@ -37,7 +36,6 @@ return [
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
         'link' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link']],
         'link_2' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_2']],
-        'link_3' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_3']],
         'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
     ],
     'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],

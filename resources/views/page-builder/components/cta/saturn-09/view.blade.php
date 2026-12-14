@@ -1,22 +1,22 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     @if ($elements['image'])
-    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'absolute bottom-0 left-0 w-2/3', 'placeholderClass' => 'absolute bottom-0 left-0 w-2/3 aspect-[4/3]'])
+    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'absolute bottom-0 left-0 w-2/3 h-full aspect-[4/3] max-h-[40rem]'])
     @endif
-    <div class="relative max-w-7xl mx-auto">
+    <div class="pb-container relative">
       <div class="flex flex-wrap -mx-4">
         <div class="w-full lg:w-2/3 xl:w-1/2 px-4 mb-16 lg:mb-0">
           <div class="sm:max-w-xs sm:max-w-lg lg:max-w-xl">
-            <h1 class="font-heading text-5xl sm:text-6xl font-bold text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
+            <h1 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
             @if ($elements['items'] && filled($data['items']))
             @foreach ($data['items'] as $item)
-            <p class="text-2xl font-semibold text-(--b-heading) mb-4">{{ $item['text'] }}</p>
+            <p class="text-(--b-heading) mb-4">{{ $item['text'] }}</p>
             @endforeach
             @endif
-            <span class="relative group inline-block py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+            <div class="pb-card relative group inline-block py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
               <div class="relative flex items-center justify-center">
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <span class="mr-4">{{ $data['subtitle'] }}</span>
+                <span class="pb-lead mr-4">{{ $data['subtitle'] }}</span>
                 @endif
                 <span>
                   <svg width="8" height="12" viewbox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,12 +24,12 @@
                   </svg>
                 </span>
               </div>
-            </span>
+            </div>
           </div>
         </div>
         @if ($elements['image_2'])
         <div class="w-full lg:w-1/3 xl:w-1/2 px-4">
-          @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-full max-w-sm ml-auto', 'placeholderClass' => 'w-full max-w-sm ml-auto aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'w-full max-w-sm ml-auto aspect-[4/3] max-h-[40rem]'])
         </div>
         @endif
       </div>

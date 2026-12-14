@@ -1,23 +1,23 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap justify-between -mx-4">
       <div class="w-full lg:w-1/4 xl:w-2/6 px-4 mb-16 lg:mb-0">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
         @if ($elements['copyright'] && filled($data['copyright']))
         <span class="block text-(--b-text) mb-6">{{ $data['copyright'] }}</span>
         @endif
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'inline-block font-heading text-(--b-heading) hover:text-(--b-heading) mr-8'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link inline-block mr-8'])
         @if ($elements['secondary_button'])
-        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'inline-block font-heading text-(--b-heading) hover:text-(--b-heading)'])
+        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link inline-block'])
         @endif
       </div>
       <div class="w-full sm:w-1/2 lg:w-1/4 xl:w-auto xl:mr-6 px-4 mb-16 lg:mb-0">
         @if ($elements['note'] && filled($data['note']))
-        <h4 class="font-heading text-lg text-(--b-heading) mb-6">{{ $data['note'] }}</h4>
+        <h4 class="text-(--b-heading) mb-6">{{ $data['note'] }}</h4>
         @endif
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
@@ -27,35 +27,35 @@
               <path fill-rule="evenodd" clip-rule="evenodd" d="M0.993636 2.24838C1.20452 1.89921 2.36641 0.629197 3.19556 0.667537C3.44341 0.688076 3.66251 0.838013 3.84053 1.01191C4.24928 1.41106 5.41939 2.9207 5.48581 3.23837C5.64739 4.01749 4.71897 4.46662 5.00311 5.25191C5.7275 7.02445 6.97566 8.27255 8.74898 8.99622C9.53362 9.28034 9.98277 8.35197 10.7619 8.51423C11.0789 8.58064 12.5893 9.75069 12.9885 10.1594C13.1617 10.3367 13.3124 10.5565 13.3329 10.8044C13.3637 11.6773 12.0149 12.8555 11.752 13.0062C11.1317 13.4498 10.3224 13.4423 9.33575 12.9836C6.58266 11.8382 2.18292 7.5215 1.01623 4.66448C0.56982 3.68339 0.53901 2.86866 0.993636 2.24838Z" fill="currentColor"></path>
             </svg>
           </div>
-          <span class="font-heading text-(--b-heading)">{{ $item['text'] }}</span>
+          <span class="text-(--b-heading)">{{ $item['text'] }}</span>
         </div>
         @endforeach
         @endif
         @if ($elements['extra_text'] && filled($data['extra_text']))
-        <span class="block text-sm text-(--b-text)">{{ $data['extra_text'] }}</span>
+        <span class="text-sm block text-(--b-text)">{{ $data['extra_text'] }}</span>
         @endif
         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-        <span class="block text-sm text-(--b-text)">{{ $data['extra_text_2'] }}</span>
+        <span class="text-sm block text-(--b-text)">{{ $data['extra_text_2'] }}</span>
         @endif
         @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-        <span class="block text-sm text-(--b-text)">{{ $data['extra_text_3'] }}</span>
+        <span class="text-sm block text-(--b-text)">{{ $data['extra_text_3'] }}</span>
         @endif
       </div>
       <div class="w-full sm:w-1/2 lg:w-1/4 xl:w-auto xl:mr-20 px-4 mb-16 lg:mb-0">
         @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-        <h4 class="font-heading text-lg text-(--b-heading) mb-8">{{ $data['extra_text_4'] }}</h4>
+        <h4 class="text-(--b-heading) mb-8">{{ $data['extra_text_4'] }}</h4>
         @endif
         @if ($elements['menu'])
         <ul>
           @foreach ($pb->menu($data['menu']) as $link)
-          <li class="mb-6"><a href="{{ $link['href'] ?? '#' }}" class="font-heading text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+          <li class="mb-6"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
           @endforeach
           </ul>
         @endif
       </div>
       <div class="w-full lg:w-1/4 xl:w-auto px-4">
         @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-        <h4 class="font-heading text-lg text-(--b-heading) mb-8">{{ $data['extra_text_5'] }}</h4>
+        <h4 class="text-(--b-heading) mb-8">{{ $data['extra_text_5'] }}</h4>
         @endif
         <div class="flex items-center">
           <span class="flex items-center justify-center w-12 h-12 mr-2 rounded-full bg-(--b-surface) hover:bg-(--b-surface)">

@@ -1,16 +1,16 @@
 <div class="overflow-x-clip">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
           <div class="max-w-xl mx-auto xl:max-w-none">
             <div class="relative flex flex-wrap py-12 items-center justify-between">
                 @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-                <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8">
+                <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
                 @else
                 <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
                 @endif
                 @if ($elements['menu'])
                 <ul class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 hidden xl:flex">
                     @foreach ($pb->menu($data['menu']) as $link)
-                    <li class="mr-16"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) hover:text-(--b-accent) font-medium" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                    <li class="mr-16"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) hover:text-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                     @endforeach
                     </ul>
                 @endif
@@ -37,7 +37,7 @@
                 <div class="w-full xl:hidden mt-8">
                     <ul class="flex flex-wrap -mb-4 sm:justify-between">
                         @foreach ($pb->menu($data['menu_2']) as $link)
-                        <li class="mb-4 mr-8"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) hover:text-(--b-accent) font-medium" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                        <li class="mb-4 mr-8"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) hover:text-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                         @endforeach
                         </ul>
                 </div>

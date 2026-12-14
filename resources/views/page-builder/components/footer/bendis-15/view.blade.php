@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap justify-between items-center -mx-2">
       <div class="w-full lg:w-2/6 px-2">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-7">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-7 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
         @if ($elements['copyright'] && filled($data['copyright']))
-        <p class="hidden lg:block text-sm text-(--b-text)">{{ $data['copyright'] }}</p>
+        <p class="text-sm hidden lg:block text-(--b-text)">{{ $data['copyright'] }}</p>
         @endif
       </div>
       <div class="w-full lg:w-4/6 px-2">
@@ -20,10 +20,10 @@
             @endforeach
             </ul>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block mr-auto lg:mr-0 py-5 px-8 text-sm font-bold uppercase'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn mr-auto lg:mr-0'])
         </div>
         @if ($elements['note'] && filled($data['note']))
-        <p class="mt-6 lg:hidden text-sm text-(--b-text)">{{ $data['note'] }}</p>
+        <p class="text-sm mt-6 lg:hidden text-(--b-text)">{{ $data['note'] }}</p>
         @endif
       </div>
     </div>

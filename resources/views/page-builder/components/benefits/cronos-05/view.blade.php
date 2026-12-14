@@ -1,8 +1,8 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="flex flex-wrap items-center -m-4">
             <div class="w-full lg:w-1/2 p-4">
-                <h1 class="font-heading font-bold text-4xl mb-16 max-w-md text-(--b-heading)">{{ $data['title'] }}</h1>
+                <h1 class="pb-title mb-16 max-w-md text-(--b-heading)">{{ $data['title'] }}</h1>
                 @foreach ($data['benefits'] as $item)
                 <div class="flex gap-4 mb-6">
                     <span>
@@ -12,7 +12,7 @@
                         </svg>
                     </span>
                     <div>
-                        <h2 class="text-xl font-bold mb-3 text-(--b-heading)">{{ $item['title'] }}</h2>
+                        <h2 class="pb-heading mb-3 text-(--b-heading)">{{ $item['title'] }}</h2>
                         <p class="text-(--b-text) max-w-sm">{{ $item['text'] }}</p>
                     </div>
                 </div>
@@ -21,7 +21,7 @@
             @if ($elements['image'])
             <div class="w-full lg:w-1/2 p-4">
                 <div class="lg:max-w-md ml-auto relative">
-                    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full object-cover h-full', 'placeholderClass' => 'w-full object-cover h-full'])
+                    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full h-full'])
                 </div>
             </div>
             @endif

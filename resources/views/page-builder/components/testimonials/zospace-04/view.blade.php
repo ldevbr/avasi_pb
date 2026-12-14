@@ -1,5 +1,5 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="flex flex-wrap items-center -mx-4">
       <div class="w-full lg:w-1/6 px-4 text-right">
         <span class="hidden lg:inline-flex items-center justify-center w-14 h-14 bg-(--b-accent) hover:bg-(--b-accent) rounded-full">
@@ -22,133 +22,41 @@
       </div>
       <div class="w-full lg:w-4/6 px-4">
         <div class="overflow-hidden">
-            <div class="flex -m-10 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                <div class="flex -m-10 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                @foreach ($data['testimonials'] as $item)
                 <div class="shrink-0 w-full p-10 snap-start">
                     <div class="relative text-center mb-14">
                       <div class="relative">
-                        @if ($elements['badge'] && filled($data['badge']))
-                        <span class="text-lg text-(--b-accent) font-bold">{{ $data['badge'] }}</span>
-                        @endif
-                        <h2 class="mt-24 mb-16 text-5xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+                        <span class="pb-heading text-(--b-accent)">{{ $item['name'] }}</span>
+                        <h2 class="mt-24 mb-16 text-(--b-heading)">{{ $item['role'] }}</h2>
                       </div>
                       <div class="max-w-xl mx-auto">
-                        @foreach ($data['testimonials'] as $item)
-                        <p class="mb-8 text-lg text-(--b-heading)">{{ $item['quote'] }}</p>
-                        @endforeach
-                        </div>
+                        <p class="mb-8 text-(--b-heading)">{{ $item['text'] }}</p>
+                        <p class="pb-quote text-(--b-heading)">{{ $item['quote'] }}</p>
+                      </div>
                     </div>
                     <div class="flex -mx-4 items-center justify-center">
-                        @if ($elements['image'])
                         <div class="px-4">
-                          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-30 h-40 rounded-full object-cover', 'placeholderClass' => 'w-30 h-40 rounded-full object-cover'])
+                          @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'w-30 h-40 rounded-full'])
                         </div>
-                        @endif
                         <div class="px-4">
-                          @if ($elements['images'] && filled($data['images']))
                           <div class="flex mb-4">
-                            @foreach ($data['images'] as $item)
-                            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'mr-1 w-full', 'placeholderClass' => 'mr-1 w-full aspect-[4/3]'])
-                            @endforeach
-                            </div>
-                          @endif
+                            @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'role' => 'avatar', 'frame' => 'size-12'])
+                          </div>
                           <div>
-                            @if ($elements['subtitle'] && filled($data['subtitle']))
-                            <h3 class="mb-1 text-2xl text-(--b-heading) font-bold">{{ $data['subtitle'] }}</h3>
-                            @endif
-                            @if ($elements['extra_text'] && filled($data['extra_text']))
-                            <p class="text-(--b-heading)">{{ $data['extra_text'] }}</p>
-                            @endif
+                            <h3 class="mb-1 text-(--b-heading)">{{ $item['text_2'] }}</h3>
+                            <p class="text-(--b-heading)">{{ $item['text_3'] }}</p>
                           </div>
                         </div>
                       </div>
                 </div>
-                <div class="shrink-0 w-full p-10 snap-start">
-                    <div class="relative text-center mb-14">
-                      <div class="relative">
-                        @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                        <span class="text-lg text-(--b-accent) font-bold">{{ $data['extra_text_2'] }}</span>
-                        @endif
-                        @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                        <h2 class="mt-24 mb-16 text-5xl font-bold font-heading text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
-                        @endif
-                      </div>
-                      @if ($elements['items'] && filled($data['items']))
-                      <div class="max-w-xl mx-auto">
-                        @foreach ($data['items'] as $item)
-                        <p class="mb-8 text-lg text-(--b-heading)">{{ $item['text'] }}</p>
-                        @endforeach
-                        </div>
-                      @endif
-                    </div>
-                    <div class="flex -mx-4 items-center justify-center">
-                        @if ($elements['image_2'])
-                        <div class="px-4">
-                          @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-30 h-40 rounded-full object-cover', 'placeholderClass' => 'w-30 h-40 rounded-full object-cover'])
-                        </div>
-                        @endif
-                        <div class="px-4">
-                          @if ($elements['images_2'] && filled($data['images_2']))
-                          <div class="flex mb-4">
-                            @foreach ($data['images_2'] as $item)
-                            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'mr-1 w-full', 'placeholderClass' => 'mr-1 w-full aspect-[4/3]'])
-                            @endforeach
-                            </div>
-                          @endif
-                          <div>
-                            @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                            <h3 class="mb-1 text-2xl text-(--b-heading) font-bold">{{ $data['extra_text_4'] }}</h3>
-                            @endif
-                            @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                            <p class="text-(--b-heading)">{{ $data['extra_text_5'] }}</p>
-                            @endif
-                          </div>
-                        </div>
-                      </div>
+                @endforeach
                 </div>
-                <div class="shrink-0 w-full p-10 snap-start">
-                    <div class="relative text-center mb-14">
-                      <div class="relative">
-                        @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                        <span class="text-lg text-(--b-accent) font-bold">{{ $data['extra_text_6'] }}</span>
-                        @endif
-                        @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
-                        <h2 class="mt-24 mb-16 text-5xl font-bold font-heading text-(--b-heading)">{{ $data['extra_text_7'] }}</h2>
-                        @endif
-                      </div>
-                      @if ($elements['items_2'] && filled($data['items_2']))
-                      <div class="max-w-xl mx-auto">
-                        @foreach ($data['items_2'] as $item)
-                        <p class="mb-8 text-lg text-(--b-heading)">{{ $item['text'] }}</p>
-                        @endforeach
-                        </div>
-                      @endif
-                    </div>
-                    <div class="flex -mx-4 items-center justify-center">
-                        @if ($elements['image_3'])
-                        <div class="px-4">
-                          @include('page-builder.partials.image', ['image' => $data['image_3'], 'class' => 'w-30 h-40 rounded-full object-cover', 'placeholderClass' => 'w-30 h-40 rounded-full object-cover'])
-                        </div>
-                        @endif
-                        <div class="px-4">
-                          @if ($elements['images_3'] && filled($data['images_3']))
-                          <div class="flex mb-4">
-                            @foreach ($data['images_3'] as $item)
-                            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'mr-1 w-full', 'placeholderClass' => 'mr-1 w-full aspect-[4/3]'])
-                            @endforeach
-                            </div>
-                          @endif
-                          <div>
-                            @if ($elements['extra_text_8'] && filled($data['extra_text_8']))
-                            <h3 class="mb-1 text-2xl text-(--b-heading) font-bold">{{ $data['extra_text_8'] }}</h3>
-                            @endif
-                            @if ($elements['extra_text_9'] && filled($data['extra_text_9']))
-                            <p class="text-(--b-heading)">{{ $data['extra_text_9'] }}</p>
-                            @endif
-                          </div>
-                        </div>
-                      </div>
-                </div>
-            </div>
         </div>
       </div>
       <div class="w-full lg:w-1/6 px-4">

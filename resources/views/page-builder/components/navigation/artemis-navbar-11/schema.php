@@ -7,15 +7,15 @@
 
 return [
     'label' => 'components-generated.items.navigation_artemis_navbar_11',
-    'tags' => ['text', 'button', 'image'],
+    'tags' => ['text', 'image'],
     'spacing' => 'sm',
     'status' => 'review',
     'fields' => [
         'brand' => ['type' => 'text', 'label' => 'components.fields.brand', 'max' => 60, 'required' => true, 'default' => 'components.samples.brand'],
         'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
-        'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.nav_button', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
+        'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -23,12 +23,13 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
     ],
     'elements' => [
         'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
-        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
+        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'menu' => ['label' => 'components.elements.menu', 'default' => true, 'fields' => ['menu']],
         'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
         'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
     ],

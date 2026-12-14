@@ -1,15 +1,15 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     @if ($elements['items'] && filled($data['items']))
     <div class="flex flex-wrap -m-6">
       @foreach ($data['items'] as $item)
       <div class="w-full md:w-1/2 lg:w-3/12 p-6">
         <div class="h-full">
-          <h3 class="mb-9 font-heading font-semibold text-xs text-(--b-text) uppercase tracking-px">{{ $item['text'] }}</h3>
+          <h3 class="text-sm mb-9 text-(--b-text) uppercase">{{ $item['text'] }}</h3>
           @if ($elements['menu'])
           <ul>
             @foreach ($pb->menu($data['menu']) as $link)
-            <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="font-heading font-medium text-base text-(--b-heading) hover:text-(--b-text)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+            <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-text)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
             @endforeach
             </ul>
           @endif
@@ -36,7 +36,7 @@
           </div>
           @if ($elements['subtitle'] && filled($data['subtitle']))
           <div class="w-auto p-1.5">
-            <h3 class="font-heading font-medium text-base text-(--b-heading)">{{ $data['subtitle'] }}</h3>
+            <h3 class="text-(--b-heading)">{{ $data['subtitle'] }}</h3>
           </div>
           @endif
         </div>

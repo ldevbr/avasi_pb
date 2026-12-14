@@ -2,35 +2,35 @@
   <div class="hidden md:block relative h-16 px-8 bg-(--b-background)">
     <div class="relative flex h-full items-center justify-center">
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <span class="text-sm lg:text-base text-(--b-heading)">{{ $data['extra_text'] }}</span>
+      <span class="text-sm text-(--b-heading)">{{ $data['extra_text'] }}</span>
       @endif
       <div class="h-6 w-px mx-4 bg-(--b-heading) opacity-20 text-(--b-background)"></div>
       @if ($elements['link'])
-      <x-pb::button :pb="$pb" :button="$data['link']" class="inline-flex items-center font-semibold text-(--b-accent) hover:text-(--b-accent)"><x-slot:after><svg width="16" height="16" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.00016 8H12.3335M12.3335 8L8.3335 4M12.3335 8L8.3335 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
+      <x-pb::button :pb="$pb" :button="$data['link']" class="pb-link inline-flex items-center"><x-slot:after><svg width="16" height="16" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.00016 8H12.3335M12.3335 8L8.3335 4M12.3335 8L8.3335 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
       @endif
     </div>
   </div>
   <div class="relative">
     @if ($elements['images'] && filled($data['images']))
     @foreach ($data['images'] as $item)
-    @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'hidden lg:block absolute top-0 right-0 w-full max-w-lg xl:max-w-xl', 'placeholderClass' => 'hidden lg:block absolute top-0 right-0 w-full max-w-lg xl:max-w-xl aspect-[4/3]'])
+    @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'hidden lg:block absolute top-0 right-0 w-full max-w-lg xl:max-w-xl aspect-[4/3] max-h-[40rem]'])
     @endforeach
     @endif
-    <div class="container px-4 mx-auto">
+    <div class="pb-container">
       <div class="max-w-sm sm:max-w-lg xl:max-w-2xl mx-auto lg:mx-0 lg:pt-10 lg:pr-10 pb-12 lg:pb-28">
-        <h1 class="font-heading tracking-tight text-4xl sm:text-5xl lg:text-6xl font-bold text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
+        <h1 class="pb-display text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
         @if ($elements['note'] && filled($data['note']))
-        <p class="max-w-sm xl:max-w-none text-lg text-(--b-heading) mb-10">{{ $data['note'] }}</p>
+        <p class="max-w-sm xl:max-w-none text-(--b-heading) mb-10">{{ $data['note'] }}</p>
         @endif
         <div class="flex flex-col sm:flex-row items-center mb-10">
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary group relative mb-4 sm:mb-0 sm:mr-8 flex w-full sm:w-auto items-center justify-center h-12 px-4 text-center text-base font-bold'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary group relative mb-4 sm:mb-0 sm:mr-8 w-full sm:w-auto'])
           @if ($elements['secondary_button'])
-          <x-pb::button :pb="$pb" :button="$data['secondary_button']" class="group inline-flex items-center font-bold text-(--b-heading) hover:text-(--b-accent) transition duration-300"><x-slot:after><span><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
+          <x-pb::button :pb="$pb" :button="$data['secondary_button']" class="pb-link group inline-flex items-center transition duration-300"><x-slot:after><span><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
           @endif
         </div>
         <div class="flex flex-col sm:flex-row items-center">
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <span class="block text-sm text-(--b-text) opacity-50">{{ $data['extra_text_2'] }}</span>
+          <span class="text-sm block text-(--b-text) opacity-50">{{ $data['extra_text_2'] }}</span>
           @endif
           <span class="inline-block my-4 sm:my-0 mx-auto sm:mx-4">
             <svg width="12" height="12" viewbox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +45,7 @@
             </svg>
           </span>
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-          <span class="block text-sm text-(--b-text) opacity-50">{{ $data['extra_text_3'] }}</span>
+          <span class="text-sm block text-(--b-text) opacity-50">{{ $data['extra_text_3'] }}</span>
           @endif
         </div>
       </div>

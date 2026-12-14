@@ -1,12 +1,12 @@
   @if ($elements['stats'] && filled($data['stats']))
   <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div>
       <div class="flex flex-wrap -m-5">
         @foreach ($data['stats'] as $item)
         <div class="w-full lg:w-1/3 p-5">
-          <div class="p-16 bg-(--b-surface) rounded-lg">
-            <span class="flex mb-8 justify-center items-center w-20 h-20 bg-(--b-accent) rounded-lg">
+          <div class="pb-card p-16 bg-(--b-surface)">
+            <span class="pb-card flex mb-8 justify-center items-center w-20 h-20 bg-(--b-accent)">
               <svg class="w-8 h-8" width="35" height="35" viewbox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clip-path="url(#clip0)">
                   <path d="M22.6042 34.9999H2.1875C0.981458 34.9999 0 34.0185 0 32.8124V12.3958C0 11.1897 0.981458 10.2083 2.1875 10.2083H22.6042C23.8102 10.2083 24.7917 11.1897 24.7917 12.3958V32.8124C24.7917 34.0185 23.8102 34.9999 22.6042 34.9999ZM2.1875 11.6666C1.78646 11.6666 1.45833 11.9933 1.45833 12.3958V32.8124C1.45833 33.2149 1.78646 33.5416 2.1875 33.5416H22.6042C23.0052 33.5416 23.3333 33.2149 23.3333 32.8124V12.3958C23.3333 11.9933 23.0052 11.6666 22.6042 11.6666H2.1875Z" fill="white"></path>
@@ -18,8 +18,8 @@
                 </g>
               </svg>
             </span>
-            <p class="mb-8 text-7xl font-bold font-heading text-(--b-heading)">{{ $item['value'] }}</p>
-            <p class="text-lg text-(--b-heading) leading-loose">{{ $item['label'] }}</p>
+            <p class="pb-stat mb-8 text-(--b-heading)">{{ $item['value'] }}</p>
+            <p class="text-(--b-heading)">{{ $item['label'] }}</p>
           </div>
         </div>
         @endforeach

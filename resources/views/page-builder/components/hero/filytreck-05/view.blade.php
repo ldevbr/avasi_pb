@@ -8,17 +8,17 @@
             <div class="w-full md:w-1/2">
                 <div class="py-20 xl:pt-40 xl:pb-64 px-12 md:pr-0">
                     <div class="relative z-10 max-w-3xl mx-auto">
-                        <h1 class="mb-12 font-heading text-4xl md:text-5xl xl:text-6xl text-(--b-heading) font-bold">{{ $data['title'] }}</h1>
+                        <h1 class="pb-display mb-12 text-(--b-heading)">{{ $data['title'] }}</h1>
                         @if ($elements['subtitle'] && filled($data['subtitle']))
-                        <p class="mb-16 text-xl text-(--b-heading) font-medium leading-relaxed">{{ $data['subtitle'] }}</p>
+                        <p class="pb-lead mb-16 text-(--b-heading)">{{ $data['subtitle'] }}</p>
                         @endif
                         <div class="flex flex-wrap items-center -m-4">
                             <div class="w-auto p-4">
-                                @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-flex justify-center items-center text-center h-16 p-8 px-10 font-semibold'])
+                                @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
                             </div>
                             @if ($elements['secondary_button'])
                             <div class="w-auto p-4">
-                                @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'text-(--b-heading) font-medium'])
+                                @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link'])
                             </div>
                             @endif
                         </div>
@@ -31,7 +31,7 @@
             <div class="flex flex-wrap items-end xl:justify-end -m-2 mb-2">
                 @foreach ($data['images'] as $item)
                 <div class="hidden 2xl:block w-full 2xl:w-auto p-2">
-                    @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'object-cover mx-auto rounded-3xl w-full', 'placeholderClass' => 'object-cover mx-auto rounded-3xl w-full aspect-[4/3]'])
+                    @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'mx-auto pb-media w-full aspect-[4/3] max-h-[40rem]'])
                 </div>
                 @endforeach
                 </div>
@@ -39,13 +39,13 @@
             <div class="hidden xl:flex flex-wrap xl:justify-end xl:pr-6 -m-2">
                 @if ($elements['image'])
                 <div class="w-full xl:w-auto p-2">
-                    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'object-cover mx-auto rounded-3xl w-full', 'placeholderClass' => 'object-cover mx-auto rounded-3xl w-full aspect-[4/3]'])
+                    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto pb-media w-full aspect-[4/3] max-h-[40rem]'])
                 </div>
                 @endif
                 @if ($elements['image_2'])
                 <div class="w-full xl:w-auto p-2">
                     <div class="overflow-hidden rounded-3xl">
-                        @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'object-cover mx-auto rounded-3xl transform hover:scale-105 transiiton duration-500 w-full', 'placeholderClass' => 'object-cover mx-auto rounded-3xl transform hover:scale-105 transiiton duration-500 w-full aspect-[4/3]'])
+                        @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:scale-105 duration-500 pb-media w-full aspect-[4/3] max-h-[40rem]'])
                     </div>
                 </div>
                 @endif

@@ -1,12 +1,12 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="flex flex-wrap items-end -mx-4">
       <div class="w-full lg:w-1/2 px-4 mb-20 lg:mb-0">
         <div class="max-w-lg mx-auto lg:mx-0 lg:max-w-none pb-32">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-flex items-center px-3.5 h-7 mb-8 text-xs font-medium text-(--b-heading) leading-6 bg-gradient-tag rounded-full">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow inline-flex items-center px-3.5 h-7 mb-8 text-(--b-heading) rounded-full">{{ $data['badge'] }}</span>
           @endif
-          <h2 class="font-heading text-4xl sm:text-5xl sm:text-6xl xl:text-7xl font-medium text-(--b-heading) tracking-tight mb-18">{{ $data['title'] }}</h2>
+          <h2 class="pb-title text-(--b-heading) mb-18">{{ $data['title'] }}</h2>
           @foreach ($data['benefits'] as $item)
           <div class="flex mb-16 items-start">
             <div class="mr-4">
@@ -15,8 +15,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-2xl text-(--b-heading) font-medium">{{ $item['title'] }}</h4>
-              <p class="text-lg text-(--b-text) tracking-tight">{{ $item['text'] }}</p>
+              <h4 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h4>
+              <p class="text-(--b-text)">{{ $item['text'] }}</p>
             </div>
           </div>
           @endforeach
@@ -25,7 +25,7 @@
       @if ($elements['image'])
       <div class="w-full lg:w-1/2 px-4">
         <div class="relative max-w-md xl:max-w-lg mx-auto xl:mx-0">
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block mx-auto relative w-full', 'placeholderClass' => 'block mx-auto relative w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block mx-auto relative w-full aspect-[4/3] max-h-[40rem]'])
         </div>
       </div>
       @endif

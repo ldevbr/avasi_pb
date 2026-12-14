@@ -2,7 +2,7 @@
   <div class="flex flex-wrap items-center justify-between px-8 pb-6 -mx-2">
     @if ($elements['subtitle'] && filled($data['subtitle']))
     <div class="w-auto px-2">
-      <h2 class="text-lg font-semibold text-(--b-heading)">{{ $data['subtitle'] }}</h2>
+      <h2 class="text-(--b-heading)">{{ $data['subtitle'] }}</h2>
     </div>
     @endif
     <div class="w-auto px-2">
@@ -12,12 +12,13 @@
         </svg>
       </span>
     </div>
-  </div>
+  @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => 'lg:hidden'])
+</div>
   @if ($elements['menu'])
   <ul class="flex flex-wrap px-8 border-b border-(--b-text)/20">
     @foreach ($pb->menu($data['menu']) as $link)
     @continue (! $link['show_desktop'])
-    <li><a href="{{ $link['href'] ?? '#' }}" class="block px-4 pb-4 text-sm font-medium text-(--b-text) hover:text-(--b-accent) border-b-2 border-transparent hover:border-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+    <li><a href="{{ $link['href'] ?? '#' }}" class="pb-nav-link block px-4 pb-4 border-b-2 border-transparent hover:border-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
     @endforeach
     </ul>
   @endif

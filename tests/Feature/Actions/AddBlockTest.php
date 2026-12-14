@@ -3,8 +3,10 @@
 namespace Tests\Feature\Actions;
 
 use App\Actions\AddBlock;
+use App\Actions\CreateMenu;
 use App\Enums\PageVersionStatus;
 use App\Models\SavedBlock;
+use App\Models\Site;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\Concerns\CreatesPages;
 use Tests\TestCase;
@@ -54,5 +56,19 @@ class AddBlockTest extends TestCase
 
         $this->assertSame('Título salvo', $block['data']['title']);
         $this->assertNotSame($savedHero['id'], $block['id']);
+    }
+
+    public function test_navigation_and_footer_start_with_the_site_name_and_its_menus(): void
+    {
+        $site = Site::factory()->create(['name' => 'Loja da Ana']);
+        $page = $this->pageWith(site: $site);
+        $main = app(CreateMenu::class)->handle($site, 'Principal');
+        $footer = app(CreateMenu::class)->handle($site, 'Rodapé');
+
+        $navigation = app(AddBlock::class)->handle($this->variantOf($page), 'navigation.simple');
+        $bottom = app(AddBlock::class)->handle($this->variantOf($page), 'footer.simple');
+
+        $this->assertSame(['Loja da Ana', $main->id], [$navigation['data']['brand'], $navigation['data']['menu']]);
+        $this->assertSame(['Loja da Ana', $footer->id], [$bottom['data']['brand'], $bottom['data']['menu']]);
     }
 }

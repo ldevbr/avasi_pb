@@ -1,15 +1,15 @@
 <div class="relative overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     @if ($elements['image'])
-    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'absolute top-0 left-0 w-full', 'placeholderClass' => 'absolute top-0 left-0 w-full aspect-[4/3]'])
+    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'absolute top-0 left-0 w-full aspect-[4/3] max-h-[40rem]'])
     @endif
     <div class="max-w-3xl mx-auto mb-12 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-sm font-semibold uppercase">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow">{{ $data['badge'] }}</span>
       @endif
-      <h1 class="font-heading text-3xl sm:text-4xl mt-2 mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
+      <h1 class="pb-title mt-2 mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-2xl mx-auto text-lg leading-8">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-2xl mx-auto">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="relative w-full">
@@ -21,7 +21,7 @@
         </span>
       </span>
       @if ($elements['image_2'])
-      @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'block h-100 w-full rounded-sm object-cover object-top', 'placeholderClass' => 'block h-100 w-full rounded-sm object-cover object-top'])
+      @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'block h-100 w-full pb-media'])
       @endif
     </div>
   </div>

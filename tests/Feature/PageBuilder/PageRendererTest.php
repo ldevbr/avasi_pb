@@ -14,6 +14,7 @@ use App\PageBuilder\PageRenderer;
 use App\PageBuilder\RenderContext;
 use App\Support\CurrentAccount;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PageRendererTest extends TestCase
@@ -132,6 +133,36 @@ class PageRendererTest extends TestCase
         $this->assertStringContainsString('href="/oferta"', $html);
         $this->assertStringContainsString('href="#depoimentos"', $html);
         $this->assertStringContainsString('Oferta &lt;b&gt;já&lt;/b&gt;', $html);
+        $this->assertStringNotContainsString(__('components.samples.menu_2'), $html);
+    }
+
+    public function test_navigation_without_menu_items_shows_placeholder_links(): void
+    {
+        $site = $this->site();
+        $empty = app(CreateMenu::class)->handle($site, 'Principal');
+
+        foreach ([null, $empty->id] as $menu) {
+            $html = $this->render($site, [$this->block('navigation.simple', ['data' => ['menu' => $menu]])]);
+
+            $this->assertStringContainsString(__('components.samples.menu_1'), $html);
+            $this->assertStringContainsString(__('components.samples.menu_4'), $html);
+        }
+    }
+
+    public function test_image_keeps_the_same_frame_with_or_without_an_uploaded_picture(): void
+    {
+        Storage::fake('s3-public');
+        $site = $this->site();
+        $frame = 'class="pb-frame pb-media aspect-[4/3] w-full" data-pb-image="photo"';
+
+        $placeholder = $this->render($site, [$this->block('hero.image-right')]);
+        $picture = $this->render($site, [$this->block('hero.image-right', ['data' => ['image' => ['path' => 'sites/1/images/foto.jpg', 'alt' => 'Foto']]])]);
+
+        $this->assertStringContainsString($frame, $placeholder);
+        $this->assertStringContainsString('class="pb-placeholder"', $placeholder);
+        $this->assertStringContainsString($frame, $picture);
+        $this->assertStringContainsString('foto.jpg" alt="Foto"', $picture);
+        $this->assertStringNotContainsString('class="pb-placeholder"', $picture);
     }
 
     public function test_form_block_renders_the_form_fields_with_honeypot_and_script(): void

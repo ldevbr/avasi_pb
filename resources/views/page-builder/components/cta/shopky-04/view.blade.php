@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="flex flex-wrap -m-4">
             <div class="w-full md:w-1/2 p-4">
                 <div class="group relative overflow-hidden rounded-2xl">
@@ -10,15 +10,15 @@
                 </div>
             </div>
             <div class="w-full md:w-1/2 p-4">
-                 <div class="p-8 flex flex-col justify-between h-full border border-(--b-text)/20 rounded-2xl">
+                 <div class="pb-card p-8 flex flex-col justify-between h-full border border-(--b-text)/20">
                     <div class="w-full mb-16">
-                        <h3 class="mb-4 font-heading text-6xl text-(--b-heading)">{{ $data['title'] }}</h3>
+                        <h3 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h3>
                         @if ($elements['subtitle'] && filled($data['subtitle']))
-                        <p class="text-lg text-(--b-heading) font-semibold">{{ $data['subtitle'] }}</p>
+                        <p class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</p>
                         @endif
                     </div>
                     <div class="w-full">
-                        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn text-sm font-semibold px-8 h-12 inline-flex items-center'])
+                        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
                     </div>
                 </div>
             </div>

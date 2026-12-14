@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="pb-10 mb-8 border-b border-(--b-accent)">
       <div class="flex flex-wrap items-start justify-between">
         <div class="w-full lg:w-1/5 mb-6 lg:mb-0">
           @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-7">
+          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-7 w-auto max-w-44 object-contain">
           @else
           <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
           @endif

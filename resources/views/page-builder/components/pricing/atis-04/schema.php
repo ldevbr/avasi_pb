@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.pricing_atis_04',
-    'tags' => ['text', 'button'],
+    'tags' => ['text', 'button', 'colored'],
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
@@ -36,18 +36,18 @@ return [
                     'name' => 'components.samples.plan_basic',
                     'text' => 'components.samples.list_item',
                     'price' => 'components.samples.plan_basic_price',
-                    'extra_text' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
                     'period' => 'components.samples.plan_period',
-                    'extra_text_2' => 'components.samples.extra_text',
+                    'extra_text_2' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
                 [
                     'name' => 'components.samples.plan_pro',
                     'text' => 'components.samples.list_item',
                     'price' => 'components.samples.plan_pro_price',
-                    'extra_text' => 'components.samples.extra_text',
+                    'extra_text' => 'components.samples.short_text',
                     'period' => 'components.samples.plan_period',
-                    'extra_text_2' => 'components.samples.extra_text',
+                    'extra_text_2' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
             ],
@@ -58,5 +58,5 @@ return [
         'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

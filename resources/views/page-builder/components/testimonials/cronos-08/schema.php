@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.testimonials_title'],
         'testimonials' => [
             'type' => 'repeater',
@@ -44,8 +44,8 @@ return [
                 'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
             ],
             'default' => [
-                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.list_item', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.list_item', 'text' => 'components.samples.short_text', 'extra_text' => 'components.samples.extra_text'],
             ],
         ],
     ],

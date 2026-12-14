@@ -3,7 +3,7 @@
         <div class="flex justify-center gap-6">
             @foreach ($data['logos'] as $item)
             <div class="shrink-0 p-4">
-                @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-10 mx-auto opacity-30', 'placeholderClass' => 'h-10 mx-auto opacity-30 h-8 w-28'])
+                @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-10 mx-auto opacity-30 w-32'])
             </div>
             @endforeach
             </div>

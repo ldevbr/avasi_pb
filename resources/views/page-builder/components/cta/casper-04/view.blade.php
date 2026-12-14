@@ -1,9 +1,9 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="max-w-sm md:max-w-xl mx-auto text-center mb-18">
-      <h2 class="font-heading text-4xl sm:text-5xl sm:text-6xl font-medium text-(--b-heading) tracking-tight mb-8">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading) mb-8">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="max-w-xl lg:max-w-none mx-auto">
@@ -11,7 +11,7 @@
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
         <div class="shrink-0 flex mx-2 mb-8 items-center justify-center w-62 h-27 px-6 py-4 text-center border-2 border-(--b-text)/20 rounded-full">
-          <span class="text-xl sm:text-2xl font-medium text-(--b-heading)">{{ $item['text'] }}</span>
+          <span class="text-(--b-heading)">{{ $item['text'] }}</span>
         </div>
         @endforeach
         @endif
@@ -26,7 +26,7 @@
         @if ($elements['items_2'] && filled($data['items_2']))
         @foreach ($data['items_2'] as $item)
         <div class="shrink-0 flex mx-2 mb-8 items-center justify-center w-62 h-27 px-6 py-4 text-center border-2 border-(--b-text)/20 rounded-full">
-          <span class="text-xl sm:text-2xl font-medium text-(--b-heading)">{{ $item['text'] }}</span>
+          <span class="text-(--b-heading)">{{ $item['text'] }}</span>
         </div>
         @endforeach
         @endif
@@ -38,7 +38,7 @@
         </div>
         @if ($elements['extra_text'] && filled($data['extra_text']))
         <div class="shrink-0 flex mx-2 mb-8 items-center justify-center w-62 h-27 px-6 py-4 text-center border-2 border-(--b-text)/20 rounded-full">
-          <span class="text-xl sm:text-2xl font-medium text-(--b-heading)">{{ $data['extra_text'] }}</span>
+          <span class="text-(--b-heading)">{{ $data['extra_text'] }}</span>
         </div>
         @endif
         <div class="shrink-0 relative block mx-2 mb-8 w-74 h-27 rounded-full overflow-hidden">

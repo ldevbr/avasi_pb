@@ -8,20 +8,20 @@
       </g>
     </svg>
   </div>
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="max-w-2xl mb-16 mx-auto text-center">
-      <h2 class="mb-6 text-4xl font-bold text-(--b-accent)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-6 text-(--b-accent)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="mb-10 text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead mb-10 text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="flex flex-wrap -mx-4 -mb-6">
       @foreach ($data['benefits'] as $item)
       <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-6">
-        @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full h-64 lg:h-72 object-cover', 'placeholderClass' => 'w-full h-64 lg:h-72 object-cover'])
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full h-64 lg:h-72'])
         <div class="py-16 px-10 text-center bg-(--b-background)">
-          <h3 class="mb-4 text-lg text-(--b-accent) font-bold uppercase font-heading">{{ $item['title'] }}</h3>
-          <p class="text-base text-(--b-text)">{{ $item['text'] }}</p>
+          <h3 class="pb-heading mb-4 text-(--b-accent) uppercase">{{ $item['title'] }}</h3>
+          <p class="text-(--b-text)">{{ $item['text'] }}</p>
         </div>
       </div>
       @endforeach

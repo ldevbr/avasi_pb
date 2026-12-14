@@ -1,24 +1,24 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -m-8">
       <div class="w-full md:w-1/2 p-8">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="inline-block max-w-max mb-6 px-3 py-1.5 text-sm text-(--b-background) uppercase tracking-tight font-semibold bg-(--b-heading) rounded-full relative">
+        <span class="pb-eyebrow inline-block max-w-max mb-6 px-3 py-1.5 text-(--b-background) bg-(--b-heading) rounded-full relative">
 @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
 <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
 <div class="absolute inset-0 bg-(--b-background)/70" aria-hidden="true"></div>
 @endif{{ $data['badge'] }}</span>
         @endif
-        <h2 class="font-heading text-6xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
       </div>
       <div class="w-full md:w-1/2 p-8">
         <div class="flex flex-wrap -m-1.5">
           @foreach ($data['questions'] as $item)
           <div class="w-full p-1.5">
-            <div class="cursor-pointer block p-6 border border-(--b-text)/20 hover:border-(--b-text)/20 rounded-lg transition duration-200">
+            <div class="pb-card cursor-pointer block p-6 border border-(--b-text)/20 hover:border-(--b-text)/20 transition duration-200">
               <div class="flex flex-wrap items-center justify-between -m-2">
                 <div class="w-auto p-2">
-                  <h3 class="font-semibold tracking-tight text-(--b-heading)">{{ $item['question'] }}</h3>
+                  <h3 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h3>
                 </div>
                 <div class="w-auto p-2">
                     <span class="inline-block transform">
@@ -28,8 +28,8 @@
                     </span>
                 </div>
               </div>
-              <div class="overflow-hidden h-0 duration-500">
-                  <p class="mt-6 tracking-tight">{{ $item['answer'] }}</p>
+              <div class="duration-500">
+                  <p class="mt-6">{{ $item['answer'] }}</p>
               </div>
             </div>
           </div>

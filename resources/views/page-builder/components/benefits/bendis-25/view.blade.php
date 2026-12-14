@@ -1,5 +1,5 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="absolute inset-0">
       <svg class="mx-auto mt-10" width="628" height="628" viewbox="0 0 628 628" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g opacity="0.15">
@@ -13,33 +13,18 @@
       <div class="relative w-full lg:w-1/2 px-10 pb-12 lg:pb-0">
         <div>
             <div class="overflow-hidden">
-                <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                    <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                    @foreach ($data['benefits'] as $item)
                     <div class="shrink-0 w-full p-5 snap-start">
-                        <h2 class="mb-6 text-4xl font-bold text-(--b-accent)">{{ $data['title'] }}</h2>
-                        @if ($elements['subtitle'] && filled($data['subtitle']))
-                        <p class="mb-10 text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
-                        @endif
+                        <h2 class="pb-heading mb-6 text-(--b-accent)">{{ $item['title'] }}</h2>
+                        <p class="mb-10 text-(--b-text)">{{ $item['text'] }}</p>
                     </div>
-                    <div class="shrink-0 w-full p-5 snap-start">
-                        @if ($elements['extra_text'] && filled($data['extra_text']))
-                        <h2 class="mb-6 text-4xl font-bold text-(--b-accent)">{{ $data['extra_text'] }}</h2>
-                        @endif
-                        @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                        <p class="mb-10 text-lg text-(--b-text)">{{ $data['extra_text_2'] }}</p>
-                        @endif
+                    @endforeach
                     </div>
-                    <div class="shrink-0 w-full p-5 snap-start">
-                        @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                        <h2 class="mb-6 text-4xl font-bold text-(--b-accent)">{{ $data['extra_text_3'] }}</h2>
-                        @endif
-                        @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                        <p class="mb-10 text-lg text-(--b-text)">{{ $data['extra_text_4'] }}</p>
-                        @endif
-                    </div>
-                </div>
             </div>
           <div class="flex flex-wrap justify-between">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block w-full md:w-auto mb-8 md:mb-0 py-5 px-8 text-center text-sm font-bold uppercase'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full md:w-auto mb-8 md:mb-0'])
             <div class="flex mx-auto border-2 border-(--b-accent)">
               <span class="py-5 px-6 hover:bg-(--b-accent)/10 text-(--b-accent)">
                 <svg width="12" height="16" viewbox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +39,7 @@
       <div class="w-full lg:w-1/2 px-10">
         <div class="flex flex-wrap lg:flex-nowrap">
           @foreach ($data['images'] as $item)
-          @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-1/2 lg:w-96 h-96 px-px mx-auto mb-6 lg:mb-0 object-cover', 'placeholderClass' => 'w-1/2 lg:w-96 h-96 px-px mx-auto mb-6 lg:mb-0 object-cover'])
+          @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-1/2 lg:w-96 h-96 px-px mx-auto mb-6 lg:mb-0'])
           @endforeach
           </div>
       </div>

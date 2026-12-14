@@ -1,15 +1,15 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="md:max-w-2xl">
-      <h2 class="mb-9 text-6xl md:text-8xl xl:text-9xl text-(--b-heading) font-bold tracking-px-n leading-none">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-9 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="mb-36 text-(--b-heading)/70">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead mb-36 text-(--b-heading)/70">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="flex flex-wrap -m-3">
       @foreach ($data['benefits'] as $item)
       <div class="w-full md:w-1/2 p-3">
-        <div class="p-7 bg-(--b-heading) border border-(--b-background)/20 rounded-3xl text-(--b-background)">
+        <div class="pb-card p-7 bg-(--b-heading) border border-(--b-text)/20 text-(--b-background)">
           <div class="flex flex-wrap -m-4">
             <div class="w-auto p-4">
               <svg width="28" height="28" viewbox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,8 +19,8 @@
               </svg>
             </div>
             <div class="flex-1 p-4">
-              <h3 class="mb-3 text-lg font-semibold text-(--b-heading)">{{ $item['title'] }}</h3>
-              <p class="text-(--b-background) font-medium">{{ $item['text'] }}</p>
+              <h3 class="pb-heading mb-3 text-(--b-background)">{{ $item['title'] }}</h3>
+              <p class="text-(--b-background)">{{ $item['text'] }}</p>
             </div>
           </div>
         </div>

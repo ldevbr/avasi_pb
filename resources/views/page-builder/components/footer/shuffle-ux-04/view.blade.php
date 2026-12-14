@@ -1,9 +1,9 @@
 <footer class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center justify-between">
       <div class="w-full lg:w-1/5 mb-6 lg:mb-0">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
@@ -20,16 +20,16 @@
     </div>
   </div>
   <div class="mt-16 mb-8 border-b border-(--b-text)/20"></div>
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap justify-between items-center">
       @if ($elements['copyright'] && filled($data['copyright']))
-      <p class="w-full lg:w-auto mt-4 lg:mt-0 order-last lg:order-first text-sm text-(--b-text)">{{ $data['copyright'] }}</p>
+      <p class="text-sm w-full lg:w-auto mt-4 lg:mt-0 order-last lg:order-first text-(--b-text)">{{ $data['copyright'] }}</p>
       @endif
       @if ($elements['avatars'] && filled($data['avatars']))
       <div class="order-first lg:order-last">
         @foreach ($data['avatars'] as $item)
         <span class="inline-block mr-8">
-          @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+          @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
         </span>
         @endforeach
         </div>

@@ -1,5 +1,5 @@
 <div class="relative overflow-x-clip">
-  <div class="relative container px-4 h-full mx-auto">
+  <div class="pb-container relative h-full">
     <div class="relative flex flex-wrap items-center justify-center -mx-4">
       <div class="relative w-full md:w-auto lg:w-1/5 px-4">
         <div class="max-w-max mx-auto lg:mx-0">
@@ -20,43 +20,22 @@
       <div class="relative z-10 w-full md:w-auto lg:w-3/5 px-4">
         <div class="mx-auto text-center">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="text-(--b-accent) font-semibold">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
           @endif
           <div class="overflow-hidden">
-            <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                @if ($elements['items'] && filled($data['items']))
+                <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                @foreach ($data['items'] as $item)
                 <div class="shrink-0 w-full p-5 snap-start">
-                    <h2 class="mt-8 mb-6 lg:mb-10 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
-                    @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <p class="mb-8 lg:mb-12 text-(--b-text)">{{ $data['subtitle'] }}</p>
-                    @endif
+                    <h2 class="pb-heading mt-8 mb-6 lg:mb-10 text-(--b-heading)">{{ $item['title'] }}</h2>
+                    <p class="mb-8 lg:mb-12 text-(--b-text)">{{ $item['text'] }}</p>
                 </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    @if ($elements['extra_text'] && filled($data['extra_text']))
-                    <h2 class="mt-8 mb-6 lg:mb-10 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['extra_text'] }}</h2>
-                    @endif
-                    @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                    <p class="mb-8 lg:mb-12 text-(--b-text)">{{ $data['extra_text_2'] }}</p>
-                    @endif
+                @endforeach
                 </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                    <h2 class="mt-8 mb-6 lg:mb-10 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
-                    @endif
-                    @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                    <p class="mb-8 lg:mb-12 text-(--b-text)">{{ $data['extra_text_4'] }}</p>
-                    @endif
-                </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                    <h2 class="mt-8 mb-6 lg:mb-10 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['extra_text_5'] }}</h2>
-                    @endif
-                    @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                    <p class="mb-8 lg:mb-12 text-(--b-text)">{{ $data['extra_text_6'] }}</p>
-                    @endif
-                </div>
-            </div>
+                @endif
           </div>
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn px-10 py-4 text-sm font-medium leading-normal'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
         </div>
       </div>
       <div class="relative z-10 w-full md:w-auto lg:w-1/5 px-4">

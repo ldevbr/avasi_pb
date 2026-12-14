@@ -1,5 +1,5 @@
 @php($items = $elements['menu'] ? $pb->menu($data['menu']) : [])
-<div class="mx-auto max-w-6xl px-5 md:px-8">
+<div class="pb-container">
     <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div class="max-w-md">
             <p class="font-heading text-lg font-bold text-(--b-heading)">{{ $data['brand'] }}</p>

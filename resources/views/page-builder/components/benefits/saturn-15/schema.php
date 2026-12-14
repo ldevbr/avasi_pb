@@ -15,7 +15,7 @@ return [
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.benefits_subtitle'],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
         'image_2' => ['type' => 'image', 'label' => 'components.fields.images'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'benefits' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',

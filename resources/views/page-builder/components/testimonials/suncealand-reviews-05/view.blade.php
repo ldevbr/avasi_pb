@@ -1,41 +1,41 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-md mx-auto mb-20 text-center">
       <div class="inline-flex items-center px-5 py-2 bg-(--b-background) rounded-full mb-8">
         <span class="block w-2 h-2 mr-2 rounded-full bg-(--b-accent)"></span>
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="uppercase text-sm font-medium tracking-tight">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow">{{ $data['badge'] }}</span>
         @endif
       </div>
-      <h1 class="font-heading text-6xl font-semibold mb-10 text-(--b-heading)">{{ $data['title'] }}</h1>
+      <h1 class="pb-title mb-10 text-(--b-heading)">{{ $data['title'] }}</h1>
     </div>
     <div class="flex flex-wrap md:flex-nowrap justify-center -mx-4">
       <div class="w-full md:w-1/4 xl:w-auto px-4 mb-12 md:mb-0">
         <div class="flex flex-wrap md:flex-col items-center justify-center">
           @if ($elements['image'])
           <span class="inline-flex items-center justify-center transform hover:scale-125 w-20 h-20 rounded-full border border-(--b-text)/20 transition duration-300">
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'rounded-full object-cover w-16 h-16', 'placeholderClass' => 'rounded-full object-cover w-16 h-16'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'rounded-full w-16 h-16'])
           </span>
           @endif
-          <div class="inline-block md:hidden mx-1 sm:mx-2 h-1 w-4 sm:w-5 bg-(--b-surface) rounded-md"></div>
-          <div class="hidden md:inline-block my-2 w-1 h-5 bg-(--b-surface) rounded-md"></div>
+          <div class="pb-card inline-block md:hidden mx-1 sm:mx-2 h-1 w-4 sm:w-5 bg-(--b-surface)"></div>
+          <div class="pb-card hidden md:inline-block my-2 w-1 h-5 bg-(--b-surface)"></div>
           <span class="inline-flex items-center justify-center transform hover:scale-125 transition duration-300">
           </span>
-          <div class="inline-block md:hidden mx-1 sm:mx-2 h-1 w-4 sm:w-5 bg-(--b-surface) rounded-md"></div>
-          <div class="hidden md:inline-block my-2 w-1 h-5 bg-(--b-surface) rounded-md"></div>
+          <div class="pb-card inline-block md:hidden mx-1 sm:mx-2 h-1 w-4 sm:w-5 bg-(--b-surface)"></div>
+          <div class="pb-card hidden md:inline-block my-2 w-1 h-5 bg-(--b-surface)"></div>
           <span class="inline-flex items-center justify-center transform hover:scale-125 transition duration-300">
           </span>
-          <div class="hidden md:inline-block mx-1 sm:mx-2 h-1 w-4 sm:w-5 bg-(--b-surface) rounded-md"></div>
+          <div class="pb-card hidden md:inline-block mx-1 sm:mx-2 h-1 w-4 sm:w-5 bg-(--b-surface)"></div>
         </div>
       </div>
       <div class="w-full md:w-3/4 xl:w-auto px-4">
-        <div class="bg-(--b-background) rounded-3xl">
+        <div class="pb-card bg-(--b-background)">
           @if ($elements['items'] && filled($data['items']))
           <div class="pt-10 pb-4 px-6 sm:px-16 border-b border-(--b-text)/20">
             @foreach ($data['items'] as $item)
             <div class="flex items-center">
-              <h4 class="mr-6 text-2xl font-medium text-(--b-heading)">{{ $item['title'] }}</h4>
-              <span class="text-xs">{{ $item['text'] }}</span>
+              <h4 class="pb-heading mr-6 text-(--b-heading)">{{ $item['title'] }}</h4>
+              <span class="text-sm">{{ $item['text'] }}</span>
             </div>
             @endforeach
             </div>
@@ -54,8 +54,8 @@
                                 </svg>
                               </span>
                               <div class="max-w-lg">
-                                <p class="text-2xl leading-9 mb-8">{{ $item['name'] }}</p>
-                                <p class="text-xs">{{ $item['quote'] }}</p>
+                                <p class="pb-heading mb-8">{{ $item['name'] }}</p>
+                                <p class="pb-quote">{{ $item['quote'] }}</p>
                               </div>
                             </div>
                           </div>
@@ -81,7 +81,7 @@
                                 <path d="M22 8.70844H13.6583L11 0.458435L8.34166 8.70844H0L6.80168 13.5484L4.19835 21.5418L11 16.5918L17.8017 21.5418L15.1983 13.5484L22 8.70844Z" fill="currentColor"></path>
                                 <defs><rect width="22" height="22" fill="white"></rect></defs>
                               </svg>
-                              <span class="ml-6 text-2xl font-semibold">{{ $item['role'] }}</span>
+                              <span class="ml-6">{{ $item['role'] }}</span>
                             </div>
                           </div>
                         </div>

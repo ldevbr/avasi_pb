@@ -4,13 +4,13 @@
     <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
     <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
     @endif
-    <div class="container px-4 mx-auto relative">
+    <div class="pb-container relative">
       <div class="max-w-xl mx-auto text-center">
-        <h2 class="font-heading mb-6 text-6xl text-(--b-heading) tracking-tighter">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="mb-8 text-xl text-(--b-heading) tracking-tight">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead mb-8 text-(--b-heading)">{{ $data['subtitle'] }}</p>
         @endif
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-block px-5 py-4 font-semibold tracking-tight'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
       </div>
     </div>
   </div>

@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.logos_title'],
         'stats' => [
             'type' => 'repeater',
@@ -19,16 +19,12 @@ return [
             'item_label' => 'value',
             'min' => 0,
             'max' => 12,
-            'fields' => [
-                'value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160],
-                'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160],
-                'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
-            ],
+            'fields' => ['value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160], 'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160]],
             'default' => [
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
+                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
             ],
         ],
     ],

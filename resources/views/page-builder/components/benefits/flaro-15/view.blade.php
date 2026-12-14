@@ -1,9 +1,9 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap xl:items-center -m-8">
       @if ($elements['image'])
       <div class="w-full md:w-1/2 p-8">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'transform hover:translate-x-16 transition ease-in-out duration-1000 w-full', 'placeholderClass' => 'transform hover:translate-x-16 transition ease-in-out duration-1000 w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'transform hover:translate-x-16 transition ease-in-out duration-1000 w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
       <div class="w-full md:w-1/2 p-8">
@@ -19,12 +19,12 @@
                   </svg>
                 </div>
                 <div class="flex-1 p-2">
-                  <h3 class="text-lg font-semibold text-(--b-heading)">{{ $data['title'] }}</h3>
+                  <h3 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h3>
                 </div>
                 @if ($elements['subtitle'] && filled($data['subtitle']))
                 <div class="w-full p-2">
                   <div class="pb-8 border-b">
-                    <p class="text-(--b-text) font-medium leading-relaxed">{{ $data['subtitle'] }}</p>
+                    <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
                   </div>
                 </div>
                 @endif
@@ -39,13 +39,13 @@
                 </div>
                 @if ($elements['extra_text'] && filled($data['extra_text']))
                 <div class="flex-1 p-2">
-                  <h3 class="text-lg font-semibold text-(--b-heading)">{{ $data['extra_text'] }}</h3>
+                  <h3 class="text-(--b-heading)">{{ $data['extra_text'] }}</h3>
                 </div>
                 @endif
                 @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
                 <div class="w-full p-2">
                   <div class="pb-8 border-b">
-                    <p class="text-(--b-text) font-medium leading-relaxed">{{ $data['extra_text_2'] }}</p>
+                    <p class="text-(--b-text)">{{ $data['extra_text_2'] }}</p>
                   </div>
                 </div>
                 @endif
@@ -60,12 +60,12 @@
                 </div>
                 @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
                 <div class="flex-1 p-2">
-                  <h3 class="text-lg font-semibold text-(--b-heading)">{{ $data['extra_text_3'] }}</h3>
+                  <h3 class="text-(--b-heading)">{{ $data['extra_text_3'] }}</h3>
                 </div>
                 @endif
                 @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
                 <div class="w-full p-2">
-                  <p class="text-(--b-text) font-medium leading-relaxed">{{ $data['extra_text_4'] }}</p>
+                  <p class="text-(--b-text)">{{ $data['extra_text_4'] }}</p>
                 </div>
                 @endif
               </div>

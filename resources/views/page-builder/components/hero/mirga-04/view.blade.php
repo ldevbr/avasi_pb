@@ -6,11 +6,11 @@
       <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
       @endif
       <div class="absolute left-5 sm:left-10 right-5 sm:right-10 bottom-10">
-        <h1 class="font-heading mb-8 text-6xl sm:text-9xl xl:text-9xl text-(--b-heading) font-semibold max-w-4xl">{{ $data['title'] }}</h1>
+        <h1 class="pb-display mb-8 text-(--b-heading) max-w-4xl">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-xl font-medium text-(--b-heading) mb-10 tracking-tight">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-heading) mb-10">{{ $data['subtitle'] }}</p>
         @endif
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-flex justify-center items-center text-center h-20 p-5 font-semibold tracking-tight text-2xl'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
       </div>
     </div>
     <div class="w-full md:w-1/2 relative">
@@ -33,34 +33,34 @@
               </div>
             </div>
             @if ($elements['note'] && filled($data['note']))
-            <h6 class="font-heading text-(--b-heading) text-2xl sm:text-4xl tracking-tight font-semibold w-56 sm:w-auto sm:max-w-xs">{{ $data['note'] }}</h6>
+            <h6 class="text-(--b-heading) w-56 sm:w-auto sm:max-w-xs">{{ $data['note'] }}</h6>
             @endif
           </div>
-          <span class="flex items-center flex-wrap gap-3 group">
+          <div class="flex items-center flex-wrap gap-3 group">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewbox="0 0 24 27" fill="none">
               <path d="M22.5 10.9019C24.5 12.0566 24.5 14.9434 22.5 16.0981L5.24999 26.0574C3.24999 27.2121 0.749999 25.7687 0.749999 23.4593L0.75 3.5407C0.75 1.2313 3.25 -0.212069 5.25 0.942631L22.5 10.9019Z" fill="currentColor"></path>
             </svg>
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <h6 class="font-heading text-(--b-heading) text-xl font-semibold tracking-tight transition duration-200">{{ $data['extra_text'] }}</h6>
+            <h6 class="text-(--b-heading) transition duration-200">{{ $data['extra_text'] }}</h6>
             @endif
-          </span>
+          </div>
         </div>
       </div>
     </div>
   </div>
   <div class="pt-14 pb-24">
-    <div class="container mx-auto px-4">
-      <div class="flex flex-wrap max-w-7xl mx-auto -m-3">
+    <div class="pb-container">
+      <div class="pb-container flex flex-wrap -m-3">
         <div class="w-full md:w-1/2 p-3">
-          <div class="bg-(--b-heading) rounded-4xl p-10 h-full lg:h-60 text-(--b-background)">
+          <div class="pb-card bg-(--b-heading) p-10 h-full lg:h-60 text-(--b-background)">
             <div class="flex flex-wrap -m-3">
               <div class="w-full lg:w-1/2 p-3">
                 <div class="flex flex-col justify-between gap-6 xl:gap-12">
                   @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                  <h6 class="font-heading text-4xl font-semibold max-w-xs tracking-tight text-(--b-heading)">{{ $data['extra_text_2'] }}</h6>
+                  <h6 class="max-w-xs text-(--b-background)">{{ $data['extra_text_2'] }}</h6>
                   @endif
                   @if ($elements['secondary_button'])
-                  <x-pb::button :pb="$pb" :button="$data['secondary_button']" class="inline-flex items-center gap-3 group mr-auto"><x-slot:after><div class="w-6 h-6 rounded-full border border-(--b-text)/20 group-hover:border-(--b-text)/20 transition duration-200 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewbox="0 0 12 12" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 1L5.2825 1.6965L9.086 5.5H1V6.5H9.086L5.293 10.293L6 11L11 6L6 1Z" fill="currentColor"></path></svg></div></x-slot:after></x-pb::button>
+                  <x-pb::button :pb="$pb" :button="$data['secondary_button']" class="pb-link inline-flex items-center gap-3 group mr-auto"><x-slot:after><div class="w-6 h-6 rounded-full border border-(--b-text)/20 group-hover:border-(--b-text)/20 transition duration-200 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewbox="0 0 12 12" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 1L5.2825 1.6965L9.086 5.5H1V6.5H9.086L5.293 10.293L6 11L11 6L6 1Z" fill="currentColor"></path></svg></div></x-slot:after></x-pb::button>
                   @endif
                 </div>
               </div>
@@ -70,21 +70,21 @@
           </div>
         </div>
         <div class="w-full md:w-1/2 p-3">
-          <div class="bg-(--b-heading) rounded-4xl p-10 h-full lg:h-60 text-(--b-background)">
+          <div class="pb-card bg-(--b-heading) p-10 h-full lg:h-60 text-(--b-background)">
             <div class="flex flex-wrap -m-3">
               <div class="w-full lg:w-1/2 p-3">
                 <div class="flex flex-col justify-between gap-6 xl:gap-12">
                   @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                  <h6 class="font-heading text-4xl font-semibold max-w-xs tracking-tight text-(--b-heading)">{{ $data['extra_text_3'] }}</h6>
+                  <h6 class="max-w-xs text-(--b-background)">{{ $data['extra_text_3'] }}</h6>
                   @endif
                   @if ($elements['link'])
-                  <x-pb::button :pb="$pb" :button="$data['link']" class="inline-flex items-center gap-3 group mr-auto"><x-slot:after><div class="w-6 h-6 rounded-full border border-(--b-text)/20 group-hover:border-(--b-text)/20 transition duration-200 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewbox="0 0 12 12" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 1L5.2825 1.6965L9.086 5.5H1V6.5H9.086L5.293 10.293L6 11L11 6L6 1Z" fill="currentColor"></path></svg></div></x-slot:after></x-pb::button>
+                  <x-pb::button :pb="$pb" :button="$data['link']" class="pb-link inline-flex items-center gap-3 group mr-auto"><x-slot:after><div class="w-6 h-6 rounded-full border border-(--b-text)/20 group-hover:border-(--b-text)/20 transition duration-200 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewbox="0 0 12 12" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 1L5.2825 1.6965L9.086 5.5H1V6.5H9.086L5.293 10.293L6 11L11 6L6 1Z" fill="currentColor"></path></svg></div></x-slot:after></x-pb::button>
                   @endif
                 </div>
               </div>
               @if ($elements['image'])
               <div class="w-full lg:w-1/2 p-3">
-                @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto object-cover lg:mr-0 h-44', 'placeholderClass' => 'mx-auto object-cover lg:mr-0 h-44 w-full'])
+                @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto lg:mr-0 h-44 w-full'])
               </div>
               @endif
             </div>

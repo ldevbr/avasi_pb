@@ -1,12 +1,12 @@
 <div class="overflow-hidden overflow-x-clip">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="max-w-xs sm:max-w-md md:max-w-none mx-auto text-center mb-20">
-                <h1 class="font-heading text-5xl sm:text-6xl tracking-tight mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
+                <h1 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <p class="text-(--b-text)">{{ $data['subtitle'] }}</p>
+                <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
                 @endif
             </div>
-            <div class="max-w-md md:max-w-2xl lg:max-w-6xl mx-auto">
+            <div class="pb-container max-w-md md:max-w-2xl">
                 <div class="flex flex-wrap items-center justify-center md:justify-between -mx-4">
                     <div class="px-4 order-last md:order-first">
                         <span class="inline-block mr-4 text-(--b-text) hover:text-(--b-accent)">
@@ -18,7 +18,7 @@
                     </div>
                     <div class="w-full md:w-2/3 lg:w-auto px-4 mb-12 md:mb-0">
                         <div class="relative px-6">
-                            <div class="relative py-12 px-16 text-center bg-(--b-background) shadow-md rounded-2xl">
+                            <div class="pb-card relative py-12 px-16 text-center bg-(--b-background) shadow-md">
                                <div class="max-w-2xl mx-auto">
                                     <div class="mb-4 inline-block mx-auto">
                                         <svg width="120" height="24" viewbox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -33,9 +33,9 @@
                                         <div class="flex -mx-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
                                             @foreach ($data['testimonials'] as $item)
                                             <div class="shrink-0 px-4 w-full snap-start">
-                                                <h4 class="text-2xl lg:text-3xl font-medium mb-10 text-(--b-heading)">{{ $item['quote'] }}</h4>
-                                                <span class="block text-xl font-medium">{{ $item['name'] }}</span>
-                                                <span class="block text-lg text-(--b-text)">{{ $item['role'] }}</span>
+                                                <h4 class="pb-quote mb-10 text-(--b-heading)">{{ $item['quote'] }}</h4>
+                                                <span class="pb-heading block">{{ $item['name'] }}</span>
+                                                <span class="block text-(--b-text)">{{ $item['role'] }}</span>
                                             </div>
                                             @endforeach
                                             </div>

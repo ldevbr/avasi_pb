@@ -1,36 +1,36 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h1 class="font-heading text-(--b-heading) text-center text-5xl font-bold mb-4">{{ $data['title'] }}</h1>
+    <div class="pb-container">
+        <h1 class="pb-title text-(--b-heading) text-center mb-4">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-heading)/70 text-center mb-10">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-heading)/70 text-center mb-10">{{ $data['subtitle'] }}</p>
         @endif
         <div class="p-1 mb-16 rounded-full border border-(--b-background)/20 bg-(--b-heading)/5 flex items-center w-60 mx-auto gap-4">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'py-1 px-3 text-(--b-heading) text-sm font-medium'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link py-1 px-3'])
             @if ($elements['note'] && filled($data['note']))
             <span class="flex-1 py-1 px-3 flex items-center justify-center gap-2">{{ $data['note'] }}</span>
             @endif
         </div>
-        <div class="max-w-7xl mx-auto mb-24">
+        <div class="pb-container mb-24">
             <div class="flex flex-wrap -m-4">
                 <div class="w-full lg:w-1/2 p-4">
                     <div class="p-10">
                         @if ($elements['extra_text'] && filled($data['extra_text']))
-                        <p class="text-(--b-heading) text-center text-2xl font-semibold mb-6">{{ $data['extra_text'] }}</p>
+                        <p class="text-(--b-heading) text-center mb-6">{{ $data['extra_text'] }}</p>
                         @endif
                         <div class="flex items-end justify-center gap-1 flex-wrap mb-8">
                             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                            <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $data['extra_text_2'] }}</h2>
+                            <h2 class="text-(--b-heading)">{{ $data['extra_text_2'] }}</h2>
                             @endif
                             @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
                             <span class="text-(--b-heading)/50 mb-1">{{ $data['extra_text_3'] }}</span>
                             @endif
                         </div>
                         @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                        <span class="group relative inline-block w-full mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
+                        <div class="group relative inline-block w-full mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
                             <div class="relative z-50 flex justify-center items-center py-2 px-4 bg-(--b-accent)/80 rounded-full transition duration-200">
                                 <p class="text-(--b-heading)">{{ $data['extra_text_4'] }}</p>
                             </div>
-                        </span>
+                        </div>
                         @endif
                         <div class="w-full h-px bg-(--b-heading)/10 mb-8"></div>
                         @if ($elements['items'] && filled($data['items']))
@@ -52,22 +52,22 @@
                 <div class="w-full lg:w-1/2 p-4">
                     <div class="rounded-2xl bg-linear-to-t from-(--b-accent) via-(--b-accent) to-(--b-accent) p-10">
                         @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                        <p class="text-(--b-heading) text-center text-2xl font-semibold mb-6">{{ $data['extra_text_5'] }}</p>
+                        <p class="text-(--b-heading) text-center mb-6">{{ $data['extra_text_5'] }}</p>
                         @endif
                         <div class="flex items-end justify-center gap-1 flex-wrap mb-8">
                             @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                            <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $data['extra_text_6'] }}</h2>
+                            <h2 class="text-(--b-heading)">{{ $data['extra_text_6'] }}</h2>
                             @endif
                             @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
                             <span class="text-(--b-heading)/50 mb-1">{{ $data['extra_text_7'] }}</span>
                             @endif
                         </div>
                         @if ($elements['extra_text_8'] && filled($data['extra_text_8']))
-                        <span class="group relative inline-block w-full mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
+                        <div class="group relative inline-block w-full mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
                             <div class="relative z-50 flex justify-center items-center py-2 px-4 bg-(--b-heading) rounded-full transition duration-200 text-(--b-background)">
                                 <p class="text-(--b-accent)">{{ $data['extra_text_8'] }}</p>
                             </div>
-                        </span>
+                        </div>
                         @endif
                         <div class="w-full h-px bg-(--b-heading)/10 mb-8"></div>
                         @if ($elements['items_2'] && filled($data['items_2']))
@@ -87,7 +87,7 @@
             </div>
         </div>
         @if ($elements['extra_text_9'] && filled($data['extra_text_9']))
-        <h2 class="text-(--b-heading) text-center text-4xl font-semibold">{{ $data['extra_text_9'] }}</h2>
+        <h2 class="text-(--b-heading) text-center">{{ $data['extra_text_9'] }}</h2>
         @endif
     </div>
 </div>

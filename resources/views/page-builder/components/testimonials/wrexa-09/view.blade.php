@@ -1,22 +1,20 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex items-center mb-18">
-      @if ($elements['badge'] && filled($data['badge']))
-      <span class="font-heading text-xl">{{ $data['badge'] }}</span>
-      @endif
+      <span class="font-heading text-xl">08</span>
       <div class="mx-4 rounded-full bg-(--b-surface) h-1 w-1"></div>
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <span class="font-heading text-xl">{{ $data['extra_text'] }}</span>
+      <span>{{ $data['extra_text'] }}</span>
       @endif
     </div>
     <div class="max-w-4xl mx-auto text-center mb-24 sm:mb-52">
-      <h2 class="font-heading text-5xl sm:text-6xl text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
-    <div class="flex flex-wrap -mx-4 3xl:-mx-20 mb-36">
-      <div class="w-full lg:w-1/2 px-4 3xl:px-20 mb-36 lg:mb-0">
-        <div class="relative pt-14 pb-20 px-8 sm:pl-14 sm:pr-24 bg-(--b-background) rounded-md">
+    <div class="flex flex-wrap -mx-4 mb-36">
+      <div class="w-full lg:w-1/2 px-4 mb-36 lg:mb-0">
+        <div class="pb-card relative pt-14 pb-20 px-8 sm:pl-14 sm:pr-24 bg-(--b-background)">
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="max-w-lg font-light mb-6">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead max-w-lg mb-6">{{ $data['subtitle'] }}</p>
           @endif
           <svg width="107" height="18" viewbox="0 0 107 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18.6328 7.12501H11.8078L9.63284 0.375L7.45781 7.12501H0.632812L6.19782 11.085L4.06783 17.625L9.63284 13.575L15.1979 17.625L13.0678 11.085L18.6328 7.12501Z" fill="currentColor"></path>
@@ -28,7 +26,7 @@
           <div class="absolute bottom-0 left-0 ml-8 sm:ml-14 -mb-16">
             @if ($elements['image'])
             <div class="shrink-0 relative mb-4">
-              @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-12 h-12 rounded-full object-cover', 'placeholderClass' => 'w-12 h-12 rounded-full object-cover'])
+              @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-12 h-12 rounded-full'])
             </div>
             @endif
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
@@ -37,10 +35,10 @@
           </div>
         </div>
       </div>
-      <div class="w-full lg:w-1/2 px-4 3xl:px-20 lg:-mt-24">
+      <div class="w-full lg:w-1/2 px-4 lg:-mt-24">
         @foreach ($data['testimonials'] as $item)
-        <div class="relative pt-14 pb-20 px-8 sm:pl-14 sm:pr-24 mb-36 bg-(--b-background) rounded-md">
-          <p class="max-w-lg font-light mb-6">{{ $item['quote'] }}</p>
+        <div class="pb-card relative pt-14 pb-20 px-8 sm:pl-14 sm:pr-24 mb-36 bg-(--b-background)">
+          <p class="pb-quote max-w-lg mb-6">{{ $item['quote'] }}</p>
           <svg width="107" height="18" viewbox="0 0 107 18" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18.6328 7.12501H11.8078L9.63284 0.375L7.45781 7.12501H0.632812L6.19782 11.085L4.06783 17.625L9.63284 13.575L15.1979 17.625L13.0678 11.085L18.6328 7.12501Z" fill="currentColor"></path>
             <path d="M40.7236 7.12501H33.8986L31.7237 0.375L29.5486 7.12501H22.7236L28.2886 11.085L26.1586 17.625L31.7237 13.575L37.2887 17.625L35.1586 11.085L40.7236 7.12501Z" fill="currentColor"></path>
@@ -50,14 +48,14 @@
           </svg>
           <div class="absolute bottom-0 left-0 ml-8 sm:ml-14 -mb-16">
             <div class="shrink-0 relative mb-4">
-              @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'w-12 h-12 rounded-full object-cover', 'placeholderClass' => 'w-12 h-12 rounded-full object-cover size-10'])
+              @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'w-12 h-12 rounded-full'])
             </div>
-            <div class="flex items-center">{{ $item['name'] }}</div>
+            <div class="pb-heading flex items-center">{{ $item['name'] }}</div>
           </div>
         </div>
         @endforeach
         </div>
     </div>
-    <div class="text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block w-full sm:w-auto px-7 py-4 text-center font-medium'])</div>
+    <div class="text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto'])</div>
   </div>
 </div>

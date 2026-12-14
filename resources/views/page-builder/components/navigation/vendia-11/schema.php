@@ -19,7 +19,6 @@ return [
         'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_3' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_4' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
     ],
     'elements' => [
         'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
@@ -28,7 +27,6 @@ return [
         'link' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link']],
         'link_2' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_2']],
         'link_3' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_3']],
-        'link_4' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_4']],
     ],
-    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

@@ -1,25 +1,25 @@
 <div class="px-8 md:px-32 overflow-x-clip">
-    <h1 class="font-heading tracking-tight text-4xl md:text-6xl font-medium text-center mb-6 max-w-sm md:max-w-2xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h1>
+    <h1 class="pb-title text-center mb-6 max-w-sm md:max-w-2xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h1>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="tracking-tight text-(--b-text) text-lg mb-16 text-center max-w-xl mx-auto">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead text-(--b-text) mb-16 text-center max-w-xl mx-auto">{{ $data['subtitle'] }}</p>
     @endif
     <div class="flex justify-center">
         <div class="overflow-x-auto">
-            <div class="flex gap-9">
+            <div class="flex gap-9 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
                 @if ($elements['items'] && filled($data['items']))
-                <div class="w-80 shrink-0">
+                <div class="w-80 shrink-0 snap-start">
                     @foreach ($data['items'] as $item)
-                    <div class="bg-(--b-surface) rounded-tl-2xl rounded-tr-2xl px-8 pb-8 pt-20 h-36">
-                        <p class="text-xl font-medium tracking-tight">{{ $item['text'] }}</p>
+                    <div class="pb-card bg-(--b-surface) px-8 pb-8 pt-20 h-36">
+                        <p>{{ $item['text'] }}</p>
                     </div>
                     @endforeach
                     </div>
                 @endif
                 @foreach ($data['plans'] as $item)
-                <div class="w-80 border border-(--b-text)/20 rounded-2xl shrink-0">
-                    <div class="bg-(--b-surface) rounded-tl-2xl rounded-tr-2xl p-8 h-36">
-                        <p class="text-lg font-semibold tracking-tight text-center mb-1">{{ $item['name'] }}</p>
-                        <h2 class="font-heading tracking-tight font-medium text-4xl text-center text-(--b-heading)">{{ $item['price'] }}</h2>
+                <div class="pb-card w-80 border border-(--b-text)/20 shrink-0 snap-start">
+                    <div class="pb-card bg-(--b-surface) p-8 h-36">
+                        <p class="pb-heading text-center mb-1">{{ $item['name'] }}</p>
+                        <h2 class="pb-price text-center text-(--b-heading)">{{ $item['price'] }}</h2>
                     </div>
                     <div class="px-4 pb-7">
                         <div class="py-4 px-6 border-b border-(--b-text)/20 h-16 flex flex-col justify-center">
@@ -30,7 +30,7 @@
                             </div>
                         </div>
                         <div class="py-4 px-6 border-b border-(--b-text)/20 h-16 flex flex-col justify-center">
-                            <p class="font-medium tracking-tight text-(--b-text) text-center">{{ $item['text'] }}</p>
+                            <p class="text-(--b-text) text-center">{{ $item['text'] }}</p>
                         </div>
                         <div class="py-4 px-6 border-b border-(--b-text)/20 h-16 flex flex-col justify-center">
                             <div class="flex justify-center">
@@ -54,7 +54,7 @@
                             </div>
                         </div>
                         <div class="py-4 px-6 border-b border-(--b-text)/20 h-16 flex flex-col justify-center">
-                            <p class="font-medium tracking-tight text-(--b-text) text-center">{{ $item['extra_text'] }}</p>
+                            <p class="text-(--b-text) text-center">{{ $item['extra_text'] }}</p>
                         </div>
                         <div class="py-4 px-6 border-b border-(--b-text)/20 h-16 flex flex-col justify-center mb-8">
                             <div class="flex justify-center">
@@ -63,7 +63,7 @@
                                 </svg>
                             </div>
                         </div>
-                        @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary h-16 w-full border px-5 py-4 inline-flex items-center justify-center tracking-tight font-bold'])
+                        @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary w-full'])
                     </div>
                 </div>
                 @endforeach

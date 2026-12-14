@@ -1,16 +1,16 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative z-10 container px-4 mx-auto">
+  <div class="pb-container relative z-10">
     <div class="pb-24 border-b border-(--b-text)/20">
       <div class="flex flex-wrap -m-8">
         <div class="w-full sm:w-1/2 lg:w-6/12 p-8">
           <div class="lg:max-w-sm">
             @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
             @else
             <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
             @endif
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="mb-20 text-(--b-text) font-medium leading-relaxed md:max-w-xs">{{ $data['subtitle'] }}</p>
+            <p class="mb-20 text-(--b-text) md:max-w-xs">{{ $data['subtitle'] }}</p>
             @endif
             <div class="flex flex-wrap -m-1.5">
               <div class="w-auto p-1.5">
@@ -46,11 +46,11 @@
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
         <div class="w-full sm:w-1/2 lg:w-2/12 p-8">
-          <h3 class="mb-8 text-sm text-(--b-text) uppercase font-semibold leading-normal tracking-px">{{ $item['text'] }}</h3>
+          <h3 class="text-sm mb-8 text-(--b-text) uppercase">{{ $item['text'] }}</h3>
           @if ($elements['menu'])
           <ul>
             @foreach ($pb->menu($data['menu']) as $link)
-            <li class="mb-5"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-heading) font-medium leading-relaxed" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+            <li class="mb-5"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
             @endforeach
             </ul>
           @endif
@@ -60,7 +60,7 @@
         </div>
     </div>
     @if ($elements['copyright'] && filled($data['copyright']))
-    <p class="py-5 text-sm text-(--b-text) font-medium text-center leading-normal">{{ $data['copyright'] }}</p>
+    <p class="text-sm py-5 text-(--b-text) text-center">{{ $data['copyright'] }}</p>
     @endif
   </div>
 </div>

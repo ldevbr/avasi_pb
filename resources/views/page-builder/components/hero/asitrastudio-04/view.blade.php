@@ -1,19 +1,19 @@
 <div class="relative overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'hidden sm:block absolute top-1/2 left-0 w-28 sm:w-40 lg:w-auto transform -translate-y-1/2', 'placeholderClass' => 'hidden sm:block absolute top-1/2 left-0 w-28 sm:w-40 lg:w-auto transform -translate-y-1/2 aspect-[4/3]'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'hidden sm:block absolute top-1/2 left-0 w-28 sm:w-40 transform -translate-y-1/2 h-full aspect-[4/3] max-h-[40rem]'])
   @endif
-  <div class="relative container mx-auto px-4 pt-14 pb-64 lg:pb-28">
-    <div class="relative max-w-sm md:max-w-xl xl:max-w-5xl mx-auto">
+  <div class="pb-container relative pt-14 pb-64 lg:pb-28">
+    <div class="pb-container relative max-w-sm md:max-w-xl">
       <div class="text-center">
-        <h1 class="font-heading text-6xl md:text-9xl xl:text-9xl tracking-tightest text-(--b-heading)">{{ $data['title'] }}</h1>
+        <h1 class="pb-display text-(--b-heading)">{{ $data['title'] }}</h1>
       </div>
     </div>
     <div class="max-w-sm mt-10 ml-auto text-right">
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <span class="block mb-1 text-xs">{{ $data['subtitle'] }}</span>
+      <span class="pb-lead block mb-1">{{ $data['subtitle'] }}</span>
       @endif
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <span class="block mb-3 text-xs">{{ $data['extra_text'] }}</span>
+      <span class="text-sm block mb-3">{{ $data['extra_text'] }}</span>
       @endif
       <p>
         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
@@ -30,15 +30,15 @@
     <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2">
       @if ($elements['image_2'])
       <div class="absolute top-0 right-0 -mt-24 w-40 h-40 mr-5 flex items-center justify-center">
-        @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'relative w-full', 'placeholderClass' => 'relative w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'relative w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
       @if ($elements['image_3'])
-      @include('page-builder.partials.image', ['image' => $data['image_3'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+      @include('page-builder.partials.image', ['image' => $data['image_3'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
       @endif
     </div>
     @if ($elements['image_4'])
-    @include('page-builder.partials.image', ['image' => $data['image_4'], 'class' => 'hidden md:block absolute top-0 right-0 w-40 lg:w-52 xl:w-auto mt-20 xl:mt-24', 'placeholderClass' => 'hidden md:block absolute top-0 right-0 w-40 lg:w-52 xl:w-auto mt-20 xl:mt-24 aspect-[4/3]'])
+    @include('page-builder.partials.image', ['image' => $data['image_4'], 'role' => 'photo', 'frame' => 'hidden md:block absolute top-0 right-0 w-40 lg:w-52 mt-20 xl:mt-24 h-full aspect-[4/3] max-h-[40rem]'])
     @endif
   </div>
 </div>

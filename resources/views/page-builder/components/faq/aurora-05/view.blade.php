@@ -1,22 +1,22 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="text-center mb-20">
-      <h1 class="font-heading tracking-tight text-4xl sm:text-5xl font-semibold text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-(--b-heading)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="flex flex-wrap -mx-4 lg:-mx-12 -mb-16">
       @foreach ($data['questions'] as $item)
       <div class="w-full sm:w-1/2 md:w-1/3 px-4 lg:px-12 mb-16">
         <div class="max-w-sm">
-          <h6 class="text-xl font-semibold text-(--b-heading) mb-1">{{ $item['question'] }}</h6>
+          <h6 class="pb-heading text-(--b-heading) mb-1">{{ $item['question'] }}</h6>
           <p class="text-(--b-heading)">{{ $item['answer'] }}</p>
         </div>
       </div>
       @endforeach
       </div>
-    <div class="mt-16 py-4 px-6 bg-(--b-heading)/10 rounded-xl">
+    <div class="pb-card mt-16 py-4 px-6 bg-(--b-heading)/10">
       <div class="sm:flex items-center">
         <div class="sm:flex mb-6 md:mb-0 items-center">
           <div class="shrink-0 flex items-center">
@@ -31,21 +31,21 @@
             </div>
             @if ($elements['image'])
             <div class="-ml-4 inline-flex items-center justify-center p-1 bg-(--b-accent) rounded-full">
-              @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block w-14 h-14', 'placeholderClass' => 'block w-14 h-14'])
+              @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block w-14 h-14'])
             </div>
             @endif
           </div>
           <div class="mt-6 md:mt-0 sm:ml-6">
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <h6 class="font-semibold text-(--b-background)/50 mb-1">{{ $data['extra_text'] }}</h6>
+            <h6 class="text-(--b-heading) mb-1">{{ $data['extra_text'] }}</h6>
             @endif
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-            <p class="text-sm text-(--b-background)/70">{{ $data['extra_text_2'] }}</p>
+            <p class="text-sm text-(--b-heading)/70">{{ $data['extra_text_2'] }}</p>
             @endif
           </div>
         </div>
         <div class="shrink-0 ml-auto sm:pl-4 text-right">
-          <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary sm:shrink-0 group relative h-12 inline-flex w-full sm:w-auto items-center justify-center px-4 text-center text-base font-bold"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-200"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.00033 10H15.417M15.417 10L10.417 5M15.417 10L10.417 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
+          <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary sm:shrink-0 group relative w-full sm:w-auto"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-200"><svg width="20" height="20" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.00033 10H15.417M15.417 10L10.417 5M15.417 10L10.417 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
         </div>
       </div>
     </div>

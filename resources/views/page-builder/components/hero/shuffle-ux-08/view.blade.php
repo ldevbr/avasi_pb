@@ -1,11 +1,11 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-4xl mx-auto text-center mt-16 mb-24">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-lg text-(--b-heading)">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mb-8 mt-2 text-5xl lg:text-6xl text-(--b-heading) font-bold font-heading">{{ $data['title'] }}</h2>
-      @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-block w-full lg:w-auto py-3 px-6 font-semibold'])
+      <h2 class="pb-display mb-8 mt-2 text-(--b-heading)">{{ $data['title'] }}</h2>
+      @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary w-full lg:w-auto'])
     </div>
     @if ($elements['items'] && filled($data['items']))
     <div class="flex flex-wrap -mx-4">
@@ -18,8 +18,8 @@
           </svg>
         </div>
         <div class="w-2/3 mb-4">
-          <h3 class="mb-2 text-2xl text-(--b-heading) font-bold font-heading">{{ $item['title'] }}</h3>
-          <p class="text-lg text-(--b-heading)">{{ $item['text'] }}</p>
+          <h3 class="pb-heading mb-2 text-(--b-heading)">{{ $item['title'] }}</h3>
+          <p class="text-(--b-heading)">{{ $item['text'] }}</p>
         </div>
       </div>
       @endforeach

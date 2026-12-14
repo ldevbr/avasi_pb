@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-3xl mx-auto mb-20 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-xs text-(--b-accent) font-semibold">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mt-8 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mt-8 text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
     <div class="flex flex-wrap -mx-4 -mb-12 lg:-mb-20">
       @foreach ($data['questions'] as $item)
@@ -16,7 +16,7 @@
               <path d="M6.38599 9.87463L8.27799 11.7696L12.176 7.86963" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </span>
-          <h3 class="mb-6 text-2xl font-semibold font-heading text-(--b-heading)">{{ $item['question'] }}</h3>
+          <h3 class="pb-heading mb-6 text-(--b-heading)">{{ $item['question'] }}</h3>
           <ul class="list-inside list-disc text-(--b-text)">
             @foreach ($pb->lines($item['features']) as $line)
             <li class="mb-4">{{ $line }}</li>

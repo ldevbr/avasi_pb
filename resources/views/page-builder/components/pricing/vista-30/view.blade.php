@@ -1,38 +1,38 @@
 <div class="from-(--b-accent) via-(--b-accent) to-(--b-accent) overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h1 class="font-heading text-(--b-heading) text-center text-5xl font-bold mb-4">{{ $data['title'] }}</h1>
+    <div class="pb-container">
+        <h1 class="pb-title text-(--b-heading) text-center mb-4">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-heading)/70 text-center mb-10">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-heading)/70 text-center mb-10">{{ $data['subtitle'] }}</p>
         @endif
         <div class="p-1 mb-20 rounded-full border border-(--b-background)/20 bg-(--b-heading)/5 flex items-center w-60 mx-auto gap-4">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'py-1 px-3 text-(--b-heading) text-sm font-medium'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link py-1 px-3'])
             @if ($elements['note'] && filled($data['note']))
             <span class="flex-1 py-1 px-3 flex items-center justify-center gap-2">{{ $data['note'] }}</span>
             @endif
         </div>
-        <div class="max-w-5xl mx-auto">
-            <div class="rounded-2xl border border-(--b-text)/30 bg-(--b-accent) p-10 mb-8">
+        <div class="pb-container">
+            <div class="pb-card border border-(--b-text)/30 bg-(--b-accent) p-10 mb-8">
                 @if ($elements['items'] && filled($data['items']))
                 @foreach ($data['items'] as $item)
-                <p class="text-(--b-heading) text-center text-3xl font-semibold mb-2">{{ $item['text'] }}</p>
+                <p class="text-(--b-heading) text-center mb-2">{{ $item['text'] }}</p>
                 @endforeach
                 @endif
                 <div class="w-full h-px bg-(--b-heading)/10 mb-6"></div>
                 <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
                     <div class="flex items-end justify-center gap-1 flex-wrap">
                         @if ($elements['extra_text'] && filled($data['extra_text']))
-                        <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $data['extra_text'] }}</h2>
+                        <h2 class="text-(--b-heading)">{{ $data['extra_text'] }}</h2>
                         @endif
                         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
                         <span class="text-(--b-heading)/50 mb-1">{{ $data['extra_text_2'] }}</span>
                         @endif
                     </div>
                     @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                    <span class="group relative inline-block p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
+                    <div class="group relative inline-block p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
                         <div class="relative z-50 flex items-center py-2 px-4 bg-(--b-accent) group-hover:bg-(--b-accent) group-focus:bg-(--b-accent) rounded-full transition duration-200">
                             <p class="text-(--b-button-text)">{{ $data['extra_text_3'] }}</p>
                         </div>
-                    </span>
+                    </div>
                     @endif
                 </div>
                 <div class="w-full h-px bg-(--b-heading)/10 mb-10"></div>
@@ -52,34 +52,34 @@
                     </div>
                 @endif
             </div>
-            <div class="rounded-2xl border border-(--b-text)/30 bg-(--b-accent) p-10">
+            <div class="pb-card border border-(--b-text)/30 bg-(--b-accent) p-10">
                 @if ($elements['items_3'] && filled($data['items_3']))
                 @foreach ($data['items_3'] as $item)
-                <p class="text-(--b-heading) text-center text-3xl font-semibold mb-2">{{ $item['text'] }}</p>
+                <p class="text-(--b-heading) text-center mb-2">{{ $item['text'] }}</p>
                 @endforeach
                 @endif
                 <div class="w-full h-px bg-(--b-heading)/10 mb-6"></div>
                 <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
                     <div class="flex items-end justify-center gap-1 flex-wrap">
                         @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                        <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $data['extra_text_4'] }}</h2>
+                        <h2 class="text-(--b-heading)">{{ $data['extra_text_4'] }}</h2>
                         @endif
                         @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
                         <span class="text-(--b-heading)/50 mb-1">{{ $data['extra_text_5'] }}</span>
                         @endif
                     </div>
                     @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                    <span class="group relative inline-block p-0.5 font-semibold overflow-hidden rounded-full">
+                    <div class="group relative inline-block p-0.5 font-semibold overflow-hidden rounded-full">
                         <div class="relative z-50 flex items-center py-2 px-4 bg-(--b-heading) rounded-full transition duration-200 text-(--b-background)">
                             <p class="text-(--b-accent)">{{ $data['extra_text_6'] }}</p>
                         </div>
-                    </span>
+                    </div>
                     @endif
                 </div>
                 <div class="relative h-3 mb-5">
                     <div class="flex h-full">
-                        <div class="w-1/3 bg-(--b-accent) rounded-tl-3xl rounded-bl-3xl"></div>
-                        <div class="w-2/3 bg-(--b-heading)/20 rounded-tr-3xl rounded-br-3xl"></div>
+                        <div class="pb-card w-1/3 bg-(--b-accent)"></div>
+                        <div class="pb-card w-2/3 bg-(--b-heading)/20"></div>
                     </div>
                     <div class="absolute left-1/3 top-1/2 transform -translate-y-1/2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">

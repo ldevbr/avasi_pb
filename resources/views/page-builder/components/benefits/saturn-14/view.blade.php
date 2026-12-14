@@ -1,22 +1,22 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="max-w-2xl mx-auto mb-20 text-center">
-      <h1 class="font-heading text-5xl sm:text-6xl md:text-7xl font-bold text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-md mx-auto text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-md mx-auto text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
-    <div class="max-w-7xl mx-auto px-8 py-18 sm:px-12 sm:p-24 bg-(--b-accent)/10 rounded-4xl">
+    <div class="pb-card pb-container py-18 sm:p-24 bg-(--b-accent)/10">
       <div class="flex flex-wrap -mx-4">
         <div class="w-full lg:w-1/2 px-4 order-last lg:order-first">
           <div class="lg:max-w-sm">
             @foreach ($data['benefits'] as $item)
-            <div class="flex items-center pb-12 mb-12 border-b border-(--b-text)/50">
-              <div class="flex shrink-0 w-15 h-15 mr-6 items-center justify-center bg-(--b-accent)/10 rounded-full">
-                @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+            <div class="flex items-center pb-12 mb-12 border-b border-(--b-text)/50 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
+              <div class="flex shrink-0 w-15 h-15 mr-6 items-center justify-center bg-(--b-accent)/10 rounded-full snap-start">
+                @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
               </div>
-              <div>
-                <h3 class="text-xl font-semibold text-(--b-heading)">{{ $item['title'] }}</h3>
+              <div class="snap-start">
+                <h3 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h3>
                 <span class="text-sm text-(--b-text)">{{ $item['text'] }}</span>
               </div>
             </div>
@@ -26,7 +26,7 @@
         <div class="w-full lg:w-1/2 px-4 mb-20 lg:mb-0">
           <div class="flex flex-col h-full justify-between lg:max-w-md ml-auto">
             <div class="mb-12">
-              <h3 class="text-3xl md:text-5xl font-bold mb-5 text-(--b-heading)">
+              <h3 class="pb-heading mb-5 text-(--b-heading)">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
                 <span>{{ $data['extra_text'] }}</span>
                 @endif
@@ -41,13 +41,13 @@
             <div class="flex flex-wrap items-center justify-between">
               <div class="w-full sm:w-auto mb-8 sm:mb-0 mr-4">
                 @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                <span class="block text-3xl font-bold text-(--b-heading) leading-tight">{{ $data['extra_text_4'] }}</span>
+                <span class="block text-(--b-heading)">{{ $data['extra_text_4'] }}</span>
                 @endif
                 @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
                 <span class="text-sm text-(--b-text)">{{ $data['extra_text_5'] }}</span>
                 @endif
               </div>
-              <span class="relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-full overflow-hidden">
+              <div class="relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-full overflow-hidden">
                 <div class="relative flex items-center justify-center">
                   @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
                   <span class="mr-2">{{ $data['extra_text_6'] }}</span>
@@ -58,7 +58,7 @@
                     </svg>
                   </span>
                 </div>
-              </span>
+              </div>
             </div>
           </div>
         </div>

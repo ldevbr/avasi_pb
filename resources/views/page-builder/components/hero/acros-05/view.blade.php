@@ -1,11 +1,11 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4 pt-10 pb-16 items-end">
       <div class="w-full lg:w-2/3 px-4 mb-12 lg:mb-0">
         <div class="max-w-lg md:max-w-2xl">
-          <h1 class="font-heading text-4xl sm:text-5xl mb-10 text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
+          <h1 class="pb-display mb-10 text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-lg leading-8">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead">{{ $data['subtitle'] }}</p>
           @endif
         </div>
       </div>
@@ -27,7 +27,7 @@
       </span>
     </span>
     @if ($elements['image'])
-    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block h-full w-full object-cover', 'placeholderClass' => 'block h-full w-full object-cover'])
+    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block h-full w-full'])
     @endif
   </div>
 </div>

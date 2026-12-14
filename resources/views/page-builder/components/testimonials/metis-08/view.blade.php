@@ -1,5 +1,5 @@
 <div class="overflow-x-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap mb-24">
       <div class="relative w-full lg:w-1/2 h-128 mb-20 lg:mb-0">
         @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
@@ -9,12 +9,12 @@
       </div>
       <div class="w-full lg:w-1/2 lg:pl-24 my-auto">
         @if ($elements['image'])
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
         @endif
-        <h2 class="my-4 text-4xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title my-4 text-(--b-heading)">{{ $data['title'] }}</h2>
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
-        <p class="mb-1 text-xl">{{ $item['text'] }}</p>
+        <p class="mb-1">{{ $item['text'] }}</p>
         @endforeach
         @endif
         </div>

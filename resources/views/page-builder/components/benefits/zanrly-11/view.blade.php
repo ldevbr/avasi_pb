@@ -1,13 +1,13 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="px-8 md:px-16 rounded-3xl relative">
       @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
       <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
       <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
       @endif
-      <h2 class="font-heading mb-6 text-4xl md:text-5xl text-(--b-heading) font-black tracking-tight md:max-w-lg relative">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-6 text-(--b-heading) md:max-w-lg relative">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="mb-14 text-lg text-(--b-heading) font-bold md:max-w-4xl relative">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead mb-14 text-(--b-heading) md:max-w-4xl relative">{{ $data['subtitle'] }}</p>
       @endif
       <div class="flex flex-wrap -m-2 relative">
         @foreach ($data['benefits'] as $item)
@@ -19,7 +19,7 @@
               </svg>
             </div>
             <div class="flex-1">
-              <p class="text-sm text-(--b-background) font-bold">{{ $item['title'] }}</p>
+              <p class="pb-heading text-(--b-background)">{{ $item['title'] }}</p>
             </div>
           </div>
         </div>

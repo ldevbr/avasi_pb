@@ -1,14 +1,14 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -m-8">
       <div class="w-full md:w-1/2 p-8">
         <div class="md:max-w-md">
-          <h2 class="mb-7 text-6xl md:text-7xl font-bold font-heading tracking-px-n leading-tight text-(--b-heading)">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-7 text-(--b-heading)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="mb-11 text-(--b-text) font-medium leading-relaxed">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead mb-11 text-(--b-text)">{{ $data['subtitle'] }}</p>
           @endif
           <div class="md:inline-block">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn py-4 px-6 w-full font-semibold border shadow-2xl ease-in-out'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full shadow-2xl ease-in-out'])
           </div>
         </div>
       </div>
@@ -17,7 +17,7 @@
           <div class="flex flex-wrap">
             @foreach ($data['questions'] as $item)
             <div class="w-full">
-              <span class="block border-b border-(--b-text)/20">
+              <div class="block border-b border-(--b-text)/20">
                 <div class="flex flex-wrap justify-between py-7 -m-1.5">
                   <div class="flex-1 p-1.5">
                     <div class="flex flex-wrap -m-1.5">
@@ -27,16 +27,16 @@
                         </svg>
                       </div>
                       <div class="flex-1 p-1.5">
-                        <h3 class="font-semibold leading-normal text-(--b-heading)">{{ $item['question'] }}</h3>
-                        <div class="overflow-hidden h-0 duration-500">
-                          <p class="mt-4 mb-5 text-(--b-text) font-medium leading-relaxed">{{ $item['answer'] }}</p>
-                          <p class="text-(--b-text) font-medium leading-relaxed">{{ $item['extra_text'] }}</p>
+                        <h3 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h3>
+                        <div class="duration-500">
+                          <p class="mt-4 mb-5 text-(--b-text)">{{ $item['answer'] }}</p>
+                          <p class="text-(--b-text)">{{ $item['extra_text'] }}</p>
                         </div>
                       </div>
                     </div>
                   </div>
                   <div class="w-auto p-1.5">
-                    <div class="hidden">
+                    <div>
                       <svg class="relative top-1" width="15" height="15" viewbox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M3.21967 3.21967C3.51256 2.92678 3.98744 2.92678 4.28033 3.21967L7.5 6.43934L10.7197 3.21967C11.0126 2.92678 11.4874 2.92678 11.7803 3.21967C12.0732 3.51256 12.0732 3.98744 11.7803 4.28033L8.56066 7.5L11.7803 10.7197C12.0732 11.0126 12.0732 11.4874 11.7803 11.7803C11.4874 12.0732 11.0126 12.0732 10.7197 11.7803L7.5 8.56066L4.28033 11.7803C3.98744 12.0732 3.51256 12.0732 3.21967 11.7803C2.92678 11.4874 2.92678 11.0126 3.21967 10.7197L6.43934 7.5L3.21967 4.28033C2.92678 3.98744 2.92678 3.51256 3.21967 3.21967Z" fill="black"></path>
                       </svg>
@@ -48,7 +48,7 @@
                     </div>
                   </div>
                 </div>
-              </span>
+              </div>
             </div>
             @endforeach
             </div>

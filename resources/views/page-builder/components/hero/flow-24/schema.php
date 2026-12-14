@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.hero_flow_24',
-    'tags' => ['text', 'button', 'photos'],
+    'tags' => ['text', 'button', 'photos', 'colored'],
     'spacing' => 'lg',
     'status' => 'review',
     'fields' => [
@@ -31,5 +31,5 @@ return [
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
         'avatars' => ['label' => 'components.elements.avatars', 'default' => true, 'fields' => ['avatars']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

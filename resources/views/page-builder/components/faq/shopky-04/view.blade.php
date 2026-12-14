@@ -1,22 +1,22 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="mb-2 inline-block text-lg font-semibold text-(--b-accent)">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow mb-2 inline-block text-(--b-accent)">{{ $data['badge'] }}</span>
         @endif
-        <h4 class="font-heading text-6xl text-(--b-heading)">{{ $data['title'] }}</h4>
+        <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="mb-36 text-lg text-(--b-text) font-semibold">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead mb-36 text-(--b-text)">{{ $data['subtitle'] }}</p>
         @endif
         <div class="flex flex-wrap -m-6">
             <div class="w-full md:w-1/2 p-6">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <span class="mb-2 inline-block text-lg font-semibold text-(--b-accent)">{{ $data['extra_text'] }}</span>
+                <span class="mb-2 inline-block text-(--b-accent)">{{ $data['extra_text'] }}</span>
                 @endif
                 @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                <h4 class="font-heading text-6xl text-(--b-heading)">{{ $data['extra_text_2'] }}</h4>
+                <h4 class="text-(--b-heading)">{{ $data['extra_text_2'] }}</h4>
                 @endif
                 @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                <p class="text-lg text-(--b-text) font-semibold">{{ $data['extra_text_3'] }}</p>
+                <p class="text-(--b-text)">{{ $data['extra_text_3'] }}</p>
                 @endif
             </div>
             <div class="w-full md:w-1/2 p-6">
@@ -24,7 +24,7 @@
                 <div class="mb-10">
                     <div class="flex flex-wrap items-center justify-between -m-2 cursor-pointer">
                         <div class="w-auto p-2">
-                            <h6 class="font-heading text-3xl text-(--b-heading)">{{ $item['question'] }}</h6>
+                            <h6 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h6>
                         </div>
                         <div class="w-auto p-2">
                             <span>
@@ -39,8 +39,8 @@
                             </span>
                         </div>
                     </div>
-                    <div class="overflow-hidden max-h-0 duration-500">
-                        <p class="mt-2 text-lg text-(--b-text) font-semibold">{{ $item['answer'] }}</p>
+                    <div class="duration-500">
+                        <p class="mt-2 text-(--b-text)">{{ $item['answer'] }}</p>
                     </div>
                 </div>
                 @endforeach

@@ -1,9 +1,9 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="relative flex flex-wrap items-center -mx-4">
       <div class="relative w-full lg:w-1/2 px-4 pb-12 lg:pb-0">
         <div class="max-w-max">
-          <h2 class="mb-10 lg:mb-16 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-10 lg:mb-16 text-(--b-heading)">{{ $data['title'] }}</h2>
           @foreach ($data['benefits'] as $item)
           <div class="flex items-start mb-10">
             <div class="mt-2 mr-4">
@@ -12,8 +12,8 @@
               </svg>
             </div>
             <div class="max-w-sm">
-              <h3 class="mb-6 text-2xl font-semibold font-heading text-(--b-heading)">{{ $item['title'] }}</h3>
-              <p class="text-xl text-(--b-text)">{{ $item['text'] }}</p>
+              <h3 class="pb-heading mb-6 text-(--b-heading)">{{ $item['title'] }}</h3>
+              <p class="text-(--b-text)">{{ $item['text'] }}</p>
             </div>
           </div>
           @endforeach
@@ -21,7 +21,7 @@
       </div>
       @if ($elements['image'])
       <div class="w-full lg:w-1/2 px-4">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full h-96 lg:h-128 mx-auto mb-6 md:mb-0 rounded-xl object-cover', 'placeholderClass' => 'w-full h-96 lg:h-128 mx-auto mb-6 md:mb-0 rounded-xl object-cover'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full h-96 lg:h-128 mx-auto mb-6 md:mb-0 pb-media'])
       </div>
       @endif
     </div>

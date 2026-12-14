@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.cta_flaro_18',
-    'tags' => ['text', 'button', 'logos'],
+    'tags' => ['text', 'button', 'logos', 'colored'],
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
@@ -27,5 +27,5 @@ return [
         'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
         'logos' => ['label' => 'components.elements.logos', 'default' => true, 'fields' => ['logos']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

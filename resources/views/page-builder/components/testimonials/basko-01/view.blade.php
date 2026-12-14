@@ -1,25 +1,25 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="relative max-w-xl text-center mx-auto mb-16">
-      <h2 class="font-heading mb-4 text-6xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-xl tracking-tight">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="max-w-4xl mx-auto">
-      <div class="flex flex-nowrap justify-center -m-3 mb-3">
+      <div class="flex flex-nowrap -m-3 mb-3 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
         @foreach ($data['testimonials'] as $item)
-        <div class="shrink-0 w-96 p-3">
-          <div class="p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 rounded-xl transition duration-200">
+        <div class="shrink-0 w-96 p-3 snap-start">
+          <div class="pb-card p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 transition duration-200">
             <div class="flex flex-wrap justify-between -m-2 mb-6">
               <div class="w-auto p-2">
                 <div class="flex flex-wrap items-center -m-1.5">
                   <div class="w-auto p-1.5">
-                    @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                    @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                   </div>
                   <div class="w-auto p-1.5">
-                    <h3 class="font-semibold tracking-tight text-(--b-heading)">{{ $item['name'] }}</h3>
-                    <span class="text-sm tracking-tight">{{ $item['role'] }}</span>
+                    <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                    <span class="text-sm">{{ $item['role'] }}</span>
                   </div>
                 </div>
               </div>
@@ -29,25 +29,25 @@
                 </svg>
               </div>
             </div>
-            <p>{{ $item['quote'] }}</p>
+            <p class="pb-quote">{{ $item['quote'] }}</p>
           </div>
         </div>
         @endforeach
         </div>
       @if ($elements['items'] && filled($data['items']))
-      <div class="flex flex-nowrap justify-center -m-3">
+      <div class="flex flex-nowrap -m-3 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
         @foreach ($data['items'] as $item)
-        <div class="shrink-0 w-96 p-3">
-          <div class="p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 rounded-xl transition duration-200">
+        <div class="shrink-0 w-96 p-3 snap-start">
+          <div class="pb-card p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 transition duration-200">
             <div class="flex flex-wrap justify-between -m-2 mb-6">
               <div class="w-auto p-2">
                 <div class="flex flex-wrap items-center -m-1.5">
                   <div class="w-auto p-1.5">
-                    @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                    @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                   </div>
                   <div class="w-auto p-1.5">
-                    <h3 class="font-semibold tracking-tight text-(--b-heading)">{{ $item['title'] }}</h3>
-                    <span class="text-sm tracking-tight">{{ $item['text'] }}</span>
+                    <h3 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h3>
+                    <span class="text-sm">{{ $item['text'] }}</span>
                   </div>
                 </div>
               </div>

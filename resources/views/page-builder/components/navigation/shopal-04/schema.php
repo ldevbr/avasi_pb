@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.navigation_shopal_04',
-    'tags' => ['text', 'button', 'image'],
+    'tags' => ['text', 'button', 'image', 'colored'],
     'spacing' => 'sm',
     'status' => 'review',
     'fields' => [
@@ -16,15 +16,9 @@ return [
         'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.nav_button', 'link' => ['type' => 'none']]],
         'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
         'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_3' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_4' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_5' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_6' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_7' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'link_8' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -39,16 +33,10 @@ return [
         'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
         'menu' => ['label' => 'components.elements.menu', 'default' => true, 'fields' => ['menu']],
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
-        'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
         'link' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link']],
         'link_2' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_2']],
         'link_3' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_3']],
-        'link_4' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_4']],
-        'link_5' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_5']],
-        'link_6' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_6']],
-        'link_7' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_7']],
-        'link_8' => ['label' => 'components.elements.link', 'default' => true, 'fields' => ['link_8']],
         'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
     ],
-    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

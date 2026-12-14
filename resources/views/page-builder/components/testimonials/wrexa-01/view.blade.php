@@ -1,25 +1,23 @@
 <div class="relative overflow-hidden overflow-x-clip">
   <div class="bg-(--b-heading) h-16 mb-32 sm:mb-52 text-(--b-background)">
   </div>
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex items-center mb-20">
-      @if ($elements['badge'] && filled($data['badge']))
-      <span class="font-heading text-xl text-(--b-heading)">{{ $data['badge'] }}</span>
-      @endif
+      <span class="font-heading text-xl text-(--b-heading)">08</span>
       <div class="mx-4 rounded-full bg-(--b-heading) h-1 w-1 text-(--b-background)"></div>
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <span class="font-heading text-xl text-(--b-heading)">{{ $data['extra_text'] }}</span>
+      <span class="text-(--b-heading)">{{ $data['extra_text'] }}</span>
       @endif
     </div>
-    <div class="max-w-4xl 3xl:max-w-6xl mx-auto">
+    <div class="pb-container max-w-4xl">
       @if ($elements['items'] && filled($data['items']))
       @foreach ($data['items'] as $item)
       <div class="sm:flex mb-12 items-center">
         <div class="shrink-0 relative mr-5 mb-6 sm:mb-0">
-          @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-16 h-16 rounded-full object-cover', 'placeholderClass' => 'w-16 h-16 rounded-full object-cover'])
+          @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-16 h-16 rounded-full'])
         </div>
         <div class="sm:flex items-center sm:mr-20 mb-5 sm:mb-0">
-          <h5 class="text-xl text-(--b-heading) font-mono">{{ $item['title'] }}</h5>
+          <h5 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h5>
           <div class="ml-4 pl-4 border-l border-(--b-text)/20">
             <span class="text-(--b-text)">{{ $item['text'] }}</span>
           </div>
@@ -44,9 +42,9 @@
         </div>
         <div class="w-3/4 px-4">
           <div class="pl-8 sm:pl-20">
-            <h2 class="font-heading text-3xl sm:text-5xl 3xl:text-7xl text-(--b-heading) mb-14">{{ $data['title'] }}</h2>
+            <h2 class="pb-title text-(--b-heading) mb-14">{{ $data['title'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="text-(--b-text) font-light">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
             @endif
           </div>
         </div>

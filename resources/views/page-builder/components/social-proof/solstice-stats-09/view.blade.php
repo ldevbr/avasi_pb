@@ -1,36 +1,18 @@
-<div class="overflow-x-clip">
+  @if ($elements['stats'] && filled($data['stats']))
+  <div class="overflow-x-clip">
   <div class="border-t border-b border-(--b-accent)/30">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
       <div class="flex flex-wrap -mx-4">
+        @foreach ($data['stats'] as $item)
         <div class="w-full lg:w-1/3 p-4">
           <div class="lg:pr-12 pb-6 lg:pb-0 border-b lg:border-b-0 lg:border-r border-(--b-accent)/30">
-            <h2 class="text-(--b-accent) text-center text-6xl font-bold font-heading mb-2">{{ $data['title'] }}</h2>
-            @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="text-(--b-accent) text-center font-medium">{{ $data['subtitle'] }}</p>
-            @endif
+            <h2 class="pb-stat text-(--b-accent) text-center mb-2">{{ $item['value'] }}</h2>
+            <p class="text-(--b-accent) text-center">{{ $item['label'] }}</p>
           </div>
         </div>
-        <div class="w-full lg:w-1/3 p-4">
-          <div class="lg:pr-12 pb-6 lg:pb-0 border-b lg:border-b-0 lg:border-r border-(--b-accent)/30">
-            @if ($elements['extra_text'] && filled($data['extra_text']))
-            <h2 class="text-(--b-accent) text-center text-6xl font-bold font-heading mb-2">{{ $data['extra_text'] }}</h2>
-            @endif
-            @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-            <p class="text-(--b-accent) text-center font-medium">{{ $data['extra_text_2'] }}</p>
-            @endif
-          </div>
+        @endforeach
         </div>
-        <div class="w-full lg:w-1/3 p-4">
-          <div class="lg:pl-12">
-            @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-            <h2 class="text-(--b-accent) text-center text-6xl font-bold font-heading mb-2">{{ $data['extra_text_3'] }}</h2>
-            @endif
-            @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-            <p class="text-(--b-accent) text-center font-medium">{{ $data['extra_text_4'] }}</p>
-            @endif
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </div>
+  @endif

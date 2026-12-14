@@ -1,24 +1,22 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="mb-20 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-lg font-bold text-(--b-accent)">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mt-8 text-7xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mt-8 text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
     <div class="max-w-4xl mx-auto">
       <ul>
-        <li class="mb-4 px-4 lg:px-12 py-8 bg-(--b-background) rounded-2xl">
-          <span class="flex w-full text-left">
-            @if ($elements['subtitle'] && filled($data['subtitle']))
+        <li class="pb-card mb-4 px-4 lg:px-12 py-8 bg-(--b-background)">
+          <div class="flex w-full text-left">
             <div class="w-auto mr-8">
-              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold bg-(--b-accent)/10 rounded-full">{{ $data['subtitle'] }}</span>
+              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold bg-(--b-accent)/10 rounded-full">1</span>
             </div>
-            @endif
             <div class="w-full mt-3">
               <div class="flex items-center justify-between">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <h3 class="text-xl font-bold text-(--b-heading)">{{ $data['extra_text'] }}</h3>
+                <h3 class="text-(--b-heading)">{{ $data['extra_text'] }}</h3>
                 @endif
                 <span class="ml-4">
                     <span class="inline-block transform">
@@ -28,10 +26,10 @@
                     </span>
                 </span>
               </div>
-              <div class="overflow-hidden h-0 duration-500">
+              <div class="duration-500">
                   <div class="mt-6 border-l-2 border-(--b-text)/20 pl-10">
                     @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                    <p class="mb-5 text-xl">{{ $data['extra_text_2'] }}</p>
+                    <p class="mb-5">{{ $data['extra_text_2'] }}</p>
                     @endif
                     @if ($elements['items'] && filled($data['items']))
                     @foreach ($data['items'] as $item)
@@ -44,17 +42,17 @@
                     </div>
               </div>
             </div>
-          </span>
+          </div>
         </li>
         @foreach ($data['questions'] as $item)
-        <li class="mb-4 px-4 lg:px-12 py-8 bg-(--b-background) rounded-2xl">
-          <span class="flex w-full text-left">
+        <li class="pb-card mb-4 px-4 lg:px-12 py-8 bg-(--b-background)">
+          <div class="flex w-full text-left">
             <div class="w-auto mr-8">
-              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold bg-(--b-accent)/10 rounded-full">{{ $item['question'] }}</span>
+              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold bg-(--b-accent)/10 rounded-full">{{ $loop->iteration }}</span>
             </div>
             <div class="w-full mt-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-xl font-bold text-(--b-heading)">{{ $item['extra_text'] }}</h3>
+                <h3 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h3>
                 <span class="ml-4">
                     <span class="inline-block transform">
                         <svg class="w-4 h-4" width="18" height="10" viewbox="0 0 18 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -63,13 +61,13 @@
                     </span>
                 </span>
               </div>
-              <div class="overflow-hidden h-0 duration-500">
+              <div class="duration-500">
                   <div class="mt-6 border-l-2 border-(--b-text)/20 pl-10">
-                    <p class="text-xl">{{ $item['answer'] }}</p>
+                    <p>{{ $item['answer'] }}</p>
                   </div>
               </div>
             </div>
-          </span>
+          </div>
         </li>
         @endforeach
         </ul>

@@ -1,10 +1,10 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <h2 class="font-heading mb-4 text-6xl text-(--b-heading) tracking-tighter">{{ $data['title'] }}</h2>
+  <div class="pb-container">
+    <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
     <div class="flex flex-wrap items-center justify-between -m-2 mb-16">
       @if ($elements['subtitle'] && filled($data['subtitle']))
       <div class="w-auto p-2">
-        <p class="max-w-xl text-xl text-(--b-text) tracking-tight">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead max-w-xl text-(--b-text)">{{ $data['subtitle'] }}</p>
       </div>
       @endif
       <div class="w-auto p-2">
@@ -27,7 +27,7 @@
             <div class="shrink-0 w-full p-5 snap-start">
                 <div class="flex flex-wrap -m-3">
                     <div class="w-full md:w-1/3 p-3">
-                      <div class="p-6 bg-(--b-surface) hover:bg-(--b-surface) rounded-lg transition duration-200">
+                      <div class="pb-card p-6 bg-(--b-surface) hover:bg-(--b-surface) transition duration-200">
                         <div class="flex flex-wrap -m-0.5 mb-6">
                           <div class="w-auto p-0.5">
                             <svg width="18" height="19" viewbox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -55,20 +55,20 @@
                             </svg>
                           </div>
                         </div>
-                        <p class="mb-6 text-(--b-heading) tracking-tight">{{ $item['quote'] }}</p>
+                        <p class="pb-quote mb-6 text-(--b-heading)">{{ $item['quote'] }}</p>
                         <div class="flex flex-wrap items-center -m-1.5">
                           <div class="w-auto p-1.5">
-                            @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                           </div>
                           <div class="w-auto p-1.5">
-                            <h3 class="text-(--b-heading) font-semibold tracking-tight">{{ $item['name'] }}</h3>
-                            <span class="text-(--b-text) text-sm tracking-tight">{{ $item['role'] }}</span>
+                            <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                            <span class="text-sm text-(--b-text)">{{ $item['role'] }}</span>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div class="w-full md:w-1/3 p-3">
-                      <div class="p-6 bg-(--b-surface) hover:bg-(--b-surface) rounded-lg transition duration-200">
+                      <div class="pb-card p-6 bg-(--b-surface) hover:bg-(--b-surface) transition duration-200">
                         <div class="flex flex-wrap -m-0.5 mb-6">
                           <div class="w-auto p-0.5">
                             <svg width="18" height="19" viewbox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -96,20 +96,20 @@
                             </svg>
                           </div>
                         </div>
-                        <p class="mb-6 text-(--b-heading) tracking-tight">{{ $item['text'] }}</p>
+                        <p class="mb-6 text-(--b-heading)">{{ $item['text'] }}</p>
                         <div class="flex flex-wrap items-center -m-1.5">
                           <div class="w-auto p-1.5">
-                            @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'size-12'])
                           </div>
                           <div class="w-auto p-1.5">
-                            <h3 class="text-(--b-heading) font-semibold tracking-tight">{{ $item['text_2'] }}</h3>
-                            <span class="text-(--b-text) text-sm tracking-tight">{{ $item['text_3'] }}</span>
+                            <h3 class="text-(--b-heading)">{{ $item['text_2'] }}</h3>
+                            <span class="text-sm text-(--b-text)">{{ $item['text_3'] }}</span>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div class="w-full md:w-1/3 p-3">
-                      <div class="p-6 bg-(--b-surface) hover:bg-(--b-surface) rounded-lg transition duration-500">
+                      <div class="pb-card p-6 bg-(--b-surface) hover:bg-(--b-surface) transition duration-500">
                         <div class="flex flex-wrap -m-0.5 mb-6">
                           <div class="w-auto p-0.5">
                             <svg width="18" height="19" viewbox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -137,14 +137,14 @@
                             </svg>
                           </div>
                         </div>
-                        <p class="mb-6 text-(--b-heading) tracking-tight">{{ $item['text_4'] }}</p>
+                        <p class="mb-6 text-(--b-heading)">{{ $item['text_4'] }}</p>
                         <div class="flex flex-wrap items-center -m-1.5">
                           <div class="w-auto p-1.5">
-                            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'role' => 'avatar', 'frame' => 'size-12'])
                           </div>
                           <div class="w-auto p-1.5">
-                            <h3 class="text-(--b-heading) font-semibold tracking-tight">{{ $item['text_5'] }}</h3>
-                            <span class="text-(--b-text) text-sm tracking-tight">{{ $item['text_6'] }}</span>
+                            <h3 class="text-(--b-heading)">{{ $item['text_5'] }}</h3>
+                            <span class="text-sm text-(--b-text)">{{ $item['text_6'] }}</span>
                           </div>
                         </div>
                       </div>

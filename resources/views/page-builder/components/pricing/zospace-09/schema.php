@@ -13,8 +13,8 @@ return [
     'fields' => [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.pricing_title'],
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.pricing_subtitle'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
-        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.social_proof'],
         'plans' => [
             'type' => 'repeater',
@@ -36,7 +36,7 @@ return [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
                     'price' => 'components.samples.plan_basic_price',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'extra_text' => 'components.samples.extra_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
@@ -44,7 +44,7 @@ return [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_pro',
                     'price' => 'components.samples.plan_pro_price',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'extra_text' => 'components.samples.extra_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],

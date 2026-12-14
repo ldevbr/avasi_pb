@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4">
       <div class="w-full lg:w-1/2 px-4 mb-16 lg:mb-0">
         <div class="max-w-md mx-auto lg:mx-0">
-          <h4 class="font-heading text-2xl text-(--b-heading) font-bold mb-3">{{ $data['title'] }}</h4>
+          <h2 class="pb-title text-(--b-heading) mb-3">{{ $data['title'] }}</h2>
           <div class="flex items-start mb-8">
             <div class="flex items-center">
               <svg width="116" height="23" viewbox="0 0 116 23" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -15,16 +15,16 @@
               </svg>
             </div>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <span class="ml-2 text-sm text-(--b-text)">{{ $data['subtitle'] }}</span>
+            <span class="pb-lead ml-2 text-(--b-text)">{{ $data['subtitle'] }}</span>
             @endif
           </div>
-          @if ($elements['stats'] && filled($data['stats']))
+          @if ($elements['items'] && filled($data['items']))
           <div class="mb-12">
-            @foreach ($data['stats'] as $item)
+            @foreach ($data['items'] as $item)
             <div class="flex -mx-2 mb-4 items-center">
               <div class="w-2/12 md:w-1/12 px-2">
                 <div class="flex items-center">
-                  <span class="mr-2 text-sm font-bold text-(--b-heading)">{{ $item['value'] }}</span>
+                  <span class="mr-2 text-sm font-bold text-(--b-heading)">{{ $loop->iteration }}</span>
                   <span>
                     <svg width="16" height="15" viewbox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M7.04917 0.927067C7.34853 0.00575608 8.65193 0.00575656 8.95129 0.927067L10.0209 4.21886C10.1547 4.63089 10.5387 4.90985 10.9719 4.90985H14.4331C15.4018 4.90985 15.8046 6.14946 15.0209 6.71886L12.2207 8.75331C11.8702 9.00795 11.7236 9.45932 11.8575 9.87134L12.927 13.1631C13.2264 14.0844 12.1719 14.8506 11.3882 14.2812L8.58801 12.2467C8.23753 11.9921 7.76293 11.9921 7.41244 12.2467L4.61227 14.2812C3.82856 14.8506 2.77408 14.0844 3.07343 13.1631L4.143 9.87134C4.27688 9.45932 4.13022 9.00795 3.77973 8.75331L0.979561 6.71886C0.195848 6.14946 0.598623 4.90985 1.56735 4.90985H5.02855C5.46177 4.90985 5.84573 4.63089 5.9796 4.21886L7.04917 0.927067Z" fill="currentColor"></path>
@@ -37,7 +37,7 @@
                 </div>
               </div>
               <div class="w-2/12 sm:w-1/12 px-2">
-                <span class="text-sm font-medium text-(--b-heading)">{{ $item['label'] }}</span>
+                <span class="text-sm text-(--b-heading)">{{ $item['text'] }}</span>
               </div>
             </div>
             @endforeach
@@ -45,12 +45,12 @@
           @endif
           <div>
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <h5 class="text-xl text-(--b-heading) font-medium mb-2">{{ $data['extra_text'] }}</h5>
+            <h5 class="text-(--b-heading) mb-2">{{ $data['extra_text'] }}</h5>
             @endif
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-            <p class="max-w-xs font-sm text-(--b-text) mb-8">{{ $data['extra_text_2'] }}</p>
+            <p class="max-w-xs text-(--b-text) mb-8">{{ $data['extra_text_2'] }}</p>
             @endif
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'relative group block h-12 px-8 py-3 text-center font-bold text-(--b-background) transition duration-200 overflow-hidden'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link relative group block h-12 px-8 py-3 text-center transition duration-200 overflow-hidden'])
           </div>
         </div>
       </div>
@@ -61,10 +61,10 @@
             <div class="max-w-xl">
               <div class="flex mb-6 items-center">
                 <div class="mr-4">
-                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                 </div>
                 <div>
-                  <span class="block mb-1 font-bold text-(--b-heading)">{{ $item['name'] }}</span>
+                  <span class="pb-heading block mb-1 text-(--b-heading)">{{ $item['name'] }}</span>
                   <span>
                     <svg width="100" height="20" viewbox="0 0 100 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M9.04917 3.92707C9.34853 3.00576 10.6519 3.00576 10.9513 3.92707L12.0209 7.21886C12.1547 7.63089 12.5387 7.90985 12.9719 7.90985H16.4331C17.4018 7.90985 17.8046 9.14946 17.0209 9.71886L14.2207 11.7533C13.8702 12.0079 13.7236 12.4593 13.8575 12.8713L14.927 16.1631C15.2264 17.0844 14.1719 17.8506 13.3882 17.2812L10.588 15.2467C10.2375 14.9921 9.76293 14.9921 9.41244 15.2467L6.61227 17.2812C5.82856 17.8506 4.77408 17.0844 5.07343 16.1631L6.143 12.8713C6.27688 12.4593 6.13022 12.0079 5.77973 11.7533L2.97956 9.71886C2.19585 9.14946 2.59862 7.90985 3.56735 7.90985H7.02855C7.46177 7.90985 7.84573 7.63089 7.9796 7.21886L9.04917 3.92707Z" fill="currentColor"></path>
@@ -76,7 +76,7 @@
                   </span>
                 </div>
               </div>
-              <p class="text-(--b-text)">{{ $item['quote'] }}</p>
+              <p class="pb-quote text-(--b-text)">{{ $item['quote'] }}</p>
             </div>
           </div>
           @endforeach

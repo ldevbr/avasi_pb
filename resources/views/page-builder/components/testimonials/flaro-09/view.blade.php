@@ -1,12 +1,12 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <h2 class="mb-5 text-6xl md:text-7xl font-bold font-heading text-center tracking-px-n leading-tight text-(--b-heading)">{{ $data['title'] }}</h2>
+  <div class="pb-container">
+    <h2 class="pb-title mb-5 text-center text-(--b-heading)">{{ $data['title'] }}</h2>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="mb-16 text-lg text-(--b-text) font-medium text-center mx-auto md:max-w-xl">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead mb-16 text-(--b-text) text-center mx-auto md:max-w-xl">{{ $data['subtitle'] }}</p>
     @endif
-    <div class="flex flex-nowrap justify-center -m-1.5 mb-1.5">
+    <div class="flex flex-nowrap -m-1.5 mb-1.5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
       @foreach ($data['testimonials'] as $item)
-      <div class="shrink-0 max-w-xs p-1.5">
+      <div class="shrink-0 max-w-xs p-1.5 snap-start">
         <div class="p-6 h-full bg-(--b-background)">
           <div class="flex flex-col justify-between h-full">
             <div class="pb-6">
@@ -37,15 +37,15 @@
                   </svg>
                 </div>
               </div>
-              <p class="text-lg font-medium">{{ $item['quote'] }}</p>
+              <p class="pb-quote">{{ $item['quote'] }}</p>
             </div>
             <div>
               <div class="flex flex-wrap items-center -m-2">
                 <div class="w-auto p-2">
-                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                 </div>
                 <div class="w-auto p-2">
-                  <h3 class="text-base font-semibold text-(--b-heading)">{{ $item['name'] }}</h3>
+                  <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
                   <p class="text-(--b-text)">{{ $item['role'] }}</p>
                 </div>
               </div>
@@ -56,9 +56,9 @@
       @endforeach
       </div>
     @if ($elements['items'] && filled($data['items']))
-    <div class="flex flex-nowrap justify-center -m-1.5">
+    <div class="flex flex-nowrap -m-1.5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
       @foreach ($data['items'] as $item)
-      <div class="shrink-0 max-w-xs p-1.5">
+      <div class="shrink-0 max-w-xs p-1.5 snap-start">
         <div class="p-6 h-full bg-(--b-background)">
           <div class="flex flex-col justify-between h-full">
             <div class="pb-6">
@@ -89,15 +89,15 @@
                   </svg>
                 </div>
               </div>
-              <p class="text-lg font-medium">{{ $item['title'] }}</p>
+              <p class="pb-heading">{{ $item['title'] }}</p>
             </div>
             <div>
               <div class="flex flex-wrap items-center -m-2">
                 <div class="w-auto p-2">
-                  @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                 </div>
                 <div class="w-auto p-2">
-                  <h3 class="text-base font-semibold text-(--b-heading)">{{ $item['text'] }}</h3>
+                  <h3 class="text-(--b-heading)">{{ $item['text'] }}</h3>
                   <p class="text-(--b-text)">{{ $item['extra_text'] }}</p>
                 </div>
               </div>

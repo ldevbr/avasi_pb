@@ -1,6 +1,6 @@
 <div class="p-6 overflow-x-clip">
   <div class="relative px-4 sm:px-8 rounded-md shadow-sm overflow-hidden">
-    <div class="container px-4 mx-auto relative">
+    <div class="pb-container relative">
       <div class="flex flex-wrap -mx-4 items-center justify-center md:justify-between">
         <div class="w-auto px-4 order-last md:order-first">
           <span class="inline-block text-(--b-accent) hover:text-(--b-accent)">
@@ -12,51 +12,31 @@
         <div class="w-full md:w-2/3 lg:w-1/2 px-4 mb-24 md:mb-0">
           <div class="max-w-lg md:max-w-xl mx-auto text-center">
             <div class="overflow-hidden">
-                <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                <h1 class="pb-display mb-12 text-(--b-heading)">{{ $data['title'] }}</h1>
+                    @if ($elements['items'] && filled($data['items']))
+                    <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                    @foreach ($data['items'] as $item)
                     <div class="shrink-0 w-full p-3 snap-start">
-                        <h1 class="font-heading text-3xl sm:text-4xl 2xl:text-5xl font-black text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
-                        @if ($elements['subtitle'] && filled($data['subtitle']))
-                        <p class="max-w-md mx-auto text-lg font-bold text-(--b-heading) mb-12">{{ $data['subtitle'] }}</p>
-                        @endif
+                        <h1 class="pb-heading text-(--b-heading) mb-6">{{ $item['title'] }}</h1>
+                        <p class="max-w-md mx-auto text-(--b-heading) mb-12">{{ $item['text'] }}</p>
                     </div>
-                    <div class="shrink-0 w-full p-3 snap-start">
-                        @if ($elements['extra_text'] && filled($data['extra_text']))
-                        <h1 class="font-heading text-3xl sm:text-4xl 2xl:text-5xl font-black text-(--b-heading) mb-6">{{ $data['extra_text'] }}</h1>
-                        @endif
-                        @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                        <p class="max-w-md mx-auto text-lg font-bold text-(--b-heading) mb-12">{{ $data['extra_text_2'] }}</p>
-                        @endif
+                    @endforeach
                     </div>
-                    <div class="shrink-0 w-full p-3 snap-start">
-                        @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                        <h1 class="font-heading text-3xl sm:text-4xl 2xl:text-5xl font-black text-(--b-heading) mb-6">{{ $data['extra_text_3'] }}</h1>
-                        @endif
-                        @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                        <p class="max-w-md mx-auto text-lg font-bold text-(--b-heading) mb-12">{{ $data['extra_text_4'] }}</p>
-                        @endif
-                    </div>
-                </div>
+                    @endif
             </div>
+            @if ($elements['items_2'] && filled($data['items_2']))
             <div class="sm:flex items-center justify-center">
-              @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-              <span class="group relative inline-block h-12 w-full sm:w-48 mb-2 sm:mb-0 sm:mr-6 bg-(--b-background) rounded-md">
+              @foreach ($data['items_2'] as $item)
+              <div class="pb-card group relative inline-block h-12 w-full sm:w-48 mb-2 sm:mb-0 sm:mr-6 bg-(--b-heading) text-(--b-background)">
                 <div class="absolute top-0 left-0 transform -translate-y-1 -translate-x-1 w-full h-full group-hover:translate-y-0 group-hover:translate-x-0 transition duration-300">
-                  <div class="flex h-full w-full items-center justify-center bg-(--b-accent) border-2 border-(--b-button-text)/20 rounded-md">
-                    <span class="text-base font-black text-(--b-button-text)">{{ $data['extra_text_5'] }}</span>
+                  <div class="pb-card flex h-full w-full items-center justify-center bg-(--b-accent) border-2 border-(--b-button-text)/20">
+                    <span class="text-(--b-button-text)">{{ $item['text'] }}</span>
                   </div>
                 </div>
-              </span>
-              @endif
-              @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-              <span class="group relative inline-block h-12 w-full sm:w-36 bg-(--b-background) rounded-md">
-                <div class="absolute top-0 left-0 transform -translate-y-1 -translate-x-1 w-full h-full group-hover:translate-y-0 group-hover:translate-x-0 transition duration-300">
-                  <div class="flex h-full w-full items-center justify-center bg-(--b-accent) border-2 border-(--b-button-text)/20 rounded-md">
-                    <span class="text-base font-black text-(--b-button-text)">{{ $data['extra_text_6'] }}</span>
-                  </div>
-                </div>
-              </span>
-              @endif
-            </div>
+              </div>
+              @endforeach
+              </div>
+            @endif
           </div>
         </div>
         <div class="w-auto px-4 order-last md:order-none">

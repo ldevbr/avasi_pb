@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-6xl px-5 md:px-8">
+<div class="pb-container">
     @if ($elements['title'] && filled($data['title']))
         <p class="text-center text-sm font-semibold tracking-wide text-(--b-heading) uppercase">{{ $data['title'] }}</p>
     @endif

@@ -1,23 +1,23 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-3xl mx-auto mb-12 lg:mb-20 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-xs text-(--b-accent) font-semibold">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mt-8 mb-10 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mt-8 mb-10 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="mb-16 text-xl text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead mb-16 text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     @foreach ($data['plans'] as $item)
-    <div class="mb-6 py-6 px-6 lg:pl-12 lg:pr-6 bg-(--b-surface) rounded-xl">
+    <div class="pb-card mb-6 py-6 px-6 lg:pl-12 lg:pr-6 bg-(--b-surface)">
       <div class="flex flex-wrap -mx-4">
         <div class="w-full lg:w-2/3 px-4 mb-4 lg:mb-0">
           <div class="max-w-xl lg:pt-6">
             <div class="max-w-md mb-10">
-              <h2 class="text-3xl md:text-4xl font-semibold font-heading text-(--b-heading)">{{ $item['name'] }}</h2>
+              <h2 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h2>
             </div>
-            <p class="mb-10 text-xl text-(--b-text)">{{ $item['text'] }}</p>
+            <p class="mb-10 text-(--b-text)">{{ $item['text'] }}</p>
             <ul class="flex flex-wrap text-left text-base lg:text-lg">
               @foreach ($pb->lines($item['features']) as $line)
               <li class="w-full lg:w-1/2 mb-6 flex items-center">
@@ -31,16 +31,16 @@
           </div>
         </div>
         <div class="w-full lg:w-1/3 px-4">
-          <div class="bg-(--b-background) p-12 h-full rounded-xl text-center">
-            <span class="inline-block mb-4 px-3 py-1 bg-(--b-accent)/10 rounded-sm">
-              <h3 class="text-xs font-semibold text-(--b-accent)">{{ $item['extra_text'] }}</h3>
+          <div class="pb-card bg-(--b-background) p-12 h-full text-center">
+            <span class="pb-card inline-block mb-4 px-3 py-1 bg-(--b-accent)/10">
+              <h3 class="text-sm text-(--b-accent)">{{ $item['extra_text'] }}</h3>
             </span>
             <p class="mb-6 lg:mb-12 text-(--b-text)">{{ $item['extra_text_2'] }}</p>
             <div class="flex justify-center mb-12">
-              <span class="self-start inline-block mr-1 text-xl font-semibold text-(--b-text)">{{ $item['extra_text_3'] }}</span>
-              <p class="self-end text-5xl font-semibold font-heading">{{ $item['price'] }}</p>
+              <span class="self-start inline-block mr-1 text-(--b-text)">{{ $item['extra_text_3'] }}</span>
+              <p class="pb-price self-end">{{ $item['price'] }}</p>
             </div>
-            @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn block mb-4 py-4 text-sm text-center font-medium leading-normal'])
+            @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn mb-4'])
             <p class="text-(--b-text)">{{ $item['extra_text_4'] }}</p>
           </div>
         </div>

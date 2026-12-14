@@ -1,23 +1,23 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="max-w-xl mx-auto mb-16">
-      <h2 class="font-heading font-bold text-6xl sm:text-7xl text-(--b-heading) text-center">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading) text-center">{{ $data['title'] }}</h2>
     </div>
     <div class="flex flex-wrap -m-3">
       <div class="w-full md:w-1/3 p-3">
-        <div class="mb-9 p-9 text-center border border-(--b-text)/20 rounded-sm">
+        <div class="pb-card mb-9 p-9 text-center border border-(--b-text)/20">
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <div class="mb-11 p-px bg-gradient-cyan max-w-max mx-auto rounded-full">
-            <p class="font-heading font-semibold px-5 py-1.5 text-xs text-(--b-heading) tracking-px uppercase bg-(--b-background) rounded-full">{{ $data['subtitle'] }}</p>
+          <div class="mb-11 p-px max-w-max mx-auto rounded-full">
+            <p class="pb-lead px-5 py-1.5 text-(--b-heading) uppercase bg-(--b-background) rounded-full">{{ $data['subtitle'] }}</p>
           </div>
           @endif
           @if ($elements['extra_text'] && filled($data['extra_text']))
-          <h3 class="font-heading font-bold sm:text-6xl text-7xl text-(--b-heading)">{{ $data['extra_text'] }}</h3>
+          <h3 class="text-(--b-heading)">{{ $data['extra_text'] }}</h3>
           @endif
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
           <p class="mb-12 text-(--b-text)">{{ $data['extra_text_2'] }}</p>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn font-heading px-12 py-4 text-base font-bold'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
         </div>
         @if ($elements['items'] && filled($data['items']))
         <div class="px-7">
@@ -35,25 +35,25 @@
         @endif
       </div>
       <div class="w-full md:w-1/3 p-3">
-        <div class="mb-9 p-9 text-center border border-(--b-text)/20 rounded-sm">
+        <div class="pb-card mb-9 p-9 text-center border border-(--b-text)/20">
           @if ($elements['note'] && filled($data['note']))
-          <div class="mb-11 p-px bg-gradient-cyan max-w-max mx-auto rounded-full">
-            <p class="font-heading font-semibold px-5 py-1.5 text-xs text-(--b-heading) tracking-px uppercase bg-(--b-background) rounded-full">{{ $data['note'] }}</p>
+          <div class="mb-11 p-px max-w-max mx-auto rounded-full">
+            <p class="text-sm px-5 py-1.5 text-(--b-heading) uppercase bg-(--b-background) rounded-full">{{ $data['note'] }}</p>
           </div>
           @endif
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-          <h3 class="font-heading font-bold sm:text-6xl text-7xl text-(--b-heading)">{{ $data['extra_text_3'] }}</h3>
+          <h3 class="text-(--b-heading)">{{ $data['extra_text_3'] }}</h3>
           @endif
           @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
           <p class="mb-12 text-(--b-text)">{{ $data['extra_text_4'] }}</p>
           @endif
           @if ($elements['secondary_button'])
-          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary font-heading px-12 py-4 text-base font-bold border'])
+          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary'])
           @endif
         </div>
         <div class="px-7">
           @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-          <p class="mb-6 font-heading font-semibold text-(--b-text)">{{ $data['extra_text_5'] }}</p>
+          <p class="mb-6 text-(--b-text)">{{ $data['extra_text_5'] }}</p>
           @endif
           @if ($elements['items_2'] && filled($data['items_2']))
           <ul>
@@ -70,25 +70,25 @@
         </div>
       </div>
       <div class="w-full md:w-1/3 p-3">
-        <div class="mb-9 p-9 text-center border border-(--b-text)/20 rounded-sm">
+        <div class="pb-card mb-9 p-9 text-center border border-(--b-text)/20">
           @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-          <div class="mb-11 p-px bg-gradient-cyan max-w-max mx-auto rounded-full">
-            <p class="font-heading font-semibold px-5 py-1.5 text-xs text-(--b-heading) tracking-px uppercase bg-(--b-background) rounded-full">{{ $data['extra_text_6'] }}</p>
+          <div class="mb-11 p-px max-w-max mx-auto rounded-full">
+            <p class="text-sm px-5 py-1.5 text-(--b-heading) uppercase bg-(--b-background) rounded-full">{{ $data['extra_text_6'] }}</p>
           </div>
           @endif
           @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
-          <h3 class="font-heading font-bold sm:text-6xl text-7xl text-(--b-heading)">{{ $data['extra_text_7'] }}</h3>
+          <h3 class="text-(--b-heading)">{{ $data['extra_text_7'] }}</h3>
           @endif
           @if ($elements['extra_text_8'] && filled($data['extra_text_8']))
           <p class="mb-12 text-(--b-text)">{{ $data['extra_text_8'] }}</p>
           @endif
           @if ($elements['link'])
-          @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn font-heading px-12 py-4 text-base font-bold'])
+          @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn'])
           @endif
         </div>
         <div class="px-7">
           @if ($elements['extra_text_9'] && filled($data['extra_text_9']))
-          <p class="mb-6 font-heading font-semibold text-(--b-text)">{{ $data['extra_text_9'] }}</p>
+          <p class="mb-6 text-(--b-text)">{{ $data['extra_text_9'] }}</p>
           @endif
           @if ($elements['items_3'] && filled($data['items_3']))
           <ul>

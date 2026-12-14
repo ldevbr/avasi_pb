@@ -1,13 +1,13 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h1 class="font-heading text-(--b-heading) text-center text-5xl font-bold mb-4">{{ $data['title'] }}</h1>
+    <div class="pb-container">
+        <h1 class="pb-title text-(--b-heading) text-center mb-4">{{ $data['title'] }}</h1>
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
         <p class="text-(--b-heading)/70 text-center mb-10">{{ $item['text'] }}</p>
         @endforeach
         @endif
         <div class="p-1 mb-4 rounded-full border border-(--b-background)/20 bg-(--b-heading)/5 flex items-center w-60 mx-auto gap-4">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'py-1 px-3 text-(--b-heading) text-sm font-medium'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link py-1 px-3'])
             @if ($elements['note'] && filled($data['note']))
             <span class="flex-1 py-1 px-3 flex items-center justify-center gap-2">{{ $data['note'] }}</span>
             @endif
@@ -15,17 +15,17 @@
         <div class="overflow-x-auto">
             <div class="flex items-end lg:justify-center gap-8">
                 @foreach ($data['plans'] as $item)
-                <div class="shrink-0 rounded-2xl border border-(--b-text)/30 p-8">
-                    <p class="text-(--b-heading) text-2xl font-semibold mb-6">{{ $item['name'] }}</p>
+                <div class="pb-card shrink-0 border border-(--b-text)/30 p-8">
+                    <p class="pb-heading text-(--b-heading) mb-6">{{ $item['name'] }}</p>
                     <div class="flex items-end gap-1 flex-wrap mb-8">
-                        <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $item['price'] }}</h2>
+                        <h2 class="pb-price text-(--b-heading)">{{ $item['price'] }}</h2>
                         <span class="text-(--b-heading)/50 mb-1">{{ $item['period'] }}</span>
                     </div>
-                    <span class="group relative inline-block mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
+                    <div class="group relative inline-block mb-8 p-0.5 font-semibold overflow-hidden rounded-full">
                         <div class="relative z-50 flex items-center py-2 px-4 bg-(--b-heading) rounded-full transition duration-200 text-(--b-background)">
                             <p class="text-(--b-accent)">{{ $item['text'] }}</p>
                         </div>
-                    </span>
+                    </div>
                     <div class="w-full h-px bg-(--b-heading)/10 mb-8"></div>
                     <ul class="flex flex-col gap-3">
                         @foreach ($pb->lines($item['features']) as $line)
@@ -40,33 +40,33 @@
                         </ul>
                 </div>
                 @endforeach
-                <div class="shrink-0 rounded-2xl px-1 pb-1 pt-2 bg-(--b-accent)">
+                <div class="pb-card shrink-0 px-1 pb-1 pt-2 bg-(--b-accent)">
                     <div class="flex items-center justify-center gap-2 mb-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M6.00001 3C6.10865 3.00002 6.21433 3.03543 6.30105 3.10087C6.38778 3.1663 6.45083 3.2582 6.48067 3.36267L7.02267 5.26C7.13937 5.66861 7.3583 6.04073 7.65879 6.34122C7.95927 6.6417 8.33139 6.86063 8.74001 6.97733L10.6373 7.51933C10.7417 7.54924 10.8336 7.61232 10.8989 7.69904C10.9643 7.78576 10.9996 7.8914 10.9996 8C10.9996 8.1086 10.9643 8.21424 10.8989 8.30096C10.8336 8.38768 10.7417 8.45076 10.6373 8.48067L8.74001 9.02267C8.33139 9.13937 7.95927 9.3583 7.65879 9.65878C7.3583 9.95927 7.13937 10.3314 7.02267 10.74L6.48067 12.6373C6.45077 12.7417 6.38769 12.8336 6.30097 12.8989C6.21425 12.9643 6.1086 12.9996 6.00001 12.9996C5.89141 12.9996 5.78577 12.9643 5.69905 12.8989C5.61233 12.8336 5.54925 12.7417 5.51934 12.6373L4.97734 10.74C4.86064 10.3314 4.64171 9.95927 4.34122 9.65878C4.04074 9.3583 3.66862 9.13937 3.26001 9.02267L1.36267 8.48067C1.25828 8.45076 1.16645 8.38768 1.10109 8.30096C1.03572 8.21424 1.00037 8.1086 1.00037 8C1.00037 7.8914 1.03572 7.78576 1.10109 7.69904C1.16645 7.61232 1.25828 7.54924 1.36267 7.51933L3.26001 6.97733C3.66862 6.86063 4.04074 6.6417 4.34122 6.34122C4.64171 6.04073 4.86064 5.66861 4.97734 5.26L5.51934 3.36267C5.54918 3.2582 5.61223 3.1663 5.69896 3.10087C5.78568 3.03543 5.89136 3.00002 6.00001 3ZM12 1C12.1116 0.999938 12.2199 1.03718 12.3079 1.10579C12.3958 1.17441 12.4583 1.27046 12.4853 1.37867L12.6573 2.06933C12.8147 2.696 13.304 3.18533 13.9307 3.34267L14.6213 3.51467C14.7298 3.54152 14.8261 3.6039 14.8949 3.69187C14.9637 3.77983 15.0011 3.88831 15.0011 4C15.0011 4.11169 14.9637 4.22017 14.8949 4.30813C14.8261 4.3961 14.7298 4.45848 14.6213 4.48533L13.9307 4.65733C13.304 4.81467 12.8147 5.304 12.6573 5.93067L12.4853 6.62133C12.4585 6.72975 12.3961 6.82605 12.3081 6.89489C12.2202 6.96372 12.1117 7.00112 12 7.00112C11.8883 7.00112 11.7798 6.96372 11.6919 6.89489C11.6039 6.82605 11.5415 6.72975 11.5147 6.62133L11.3427 5.93067C11.2657 5.62295 11.1066 5.34193 10.8824 5.11765C10.6581 4.89337 10.3771 4.73426 10.0693 4.65733L9.37867 4.48533C9.27026 4.45848 9.17395 4.3961 9.10512 4.30813C9.03629 4.22017 8.99889 4.11169 8.99889 4C8.99889 3.88831 9.03629 3.77983 9.10512 3.69187C9.17395 3.6039 9.27026 3.54152 9.37867 3.51467L10.0693 3.34267C10.3771 3.26574 10.6581 3.10663 10.8824 2.88235C11.1066 2.65807 11.2657 2.37705 11.3427 2.06933L11.5147 1.37867C11.5417 1.27046 11.6042 1.17441 11.6922 1.10579C11.7801 1.03718 11.8885 0.999938 12 1ZM11 10C11.105 9.99994 11.2074 10.0329 11.2926 10.0943C11.3778 10.1557 11.4415 10.2424 11.4747 10.342L11.7373 11.1307C11.8373 11.4287 12.0707 11.6633 12.3693 11.7627L13.158 12.026C13.2573 12.0593 13.3436 12.123 13.4048 12.2081C13.466 12.2931 13.4989 12.3952 13.4989 12.5C13.4989 12.6048 13.466 12.7069 13.4048 12.7919C13.3436 12.877 13.2573 12.9407 13.158 12.974L12.3693 13.2373C12.0713 13.3373 11.8367 13.5707 11.7373 13.8693L11.474 14.658C11.4407 14.7573 11.377 14.8436 11.2919 14.9048C11.2069 14.966 11.1048 14.9989 11 14.9989C10.8952 14.9989 10.7931 14.966 10.7081 14.9048C10.623 14.8436 10.5593 14.7573 10.526 14.658L10.2627 13.8693C10.2136 13.7222 10.1309 13.5885 10.0212 13.4788C9.91152 13.3691 9.77782 13.2864 9.63067 13.2373L8.84201 12.974C8.7427 12.9407 8.65637 12.877 8.59521 12.7919C8.53404 12.7069 8.50114 12.6048 8.50114 12.5C8.50114 12.3952 8.53404 12.2931 8.59521 12.2081C8.65637 12.123 8.7427 12.0593 8.84201 12.026L9.63067 11.7627C9.92867 11.6627 10.1633 11.4293 10.2627 11.1307L10.526 10.342C10.5592 10.2425 10.6228 10.1559 10.7078 10.0945C10.7929 10.0331 10.8951 10.0001 11 10Z" fill="white"></path>
                         </svg>
                         @if ($elements['extra_text'] && filled($data['extra_text']))
-                        <p class="text-(--b-button-text) uppercase text-xs font-semibold">{{ $data['extra_text'] }}</p>
+                        <p class="text-sm text-(--b-button-text) uppercase">{{ $data['extra_text'] }}</p>
                         @endif
                     </div>
-                    <div class="rounded-2xl bg-(--b-background) border border-(--b-text)/30 p-8">
+                    <div class="pb-card bg-(--b-background) border border-(--b-text)/30 p-8">
                         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                        <p class="text-(--b-heading) text-2xl font-semibold mb-6">{{ $data['extra_text_2'] }}</p>
+                        <p class="text-(--b-heading) mb-6">{{ $data['extra_text_2'] }}</p>
                         @endif
                     <div class="flex items-end gap-1 flex-wrap mb-8">
                         @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                        <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $data['extra_text_3'] }}</h2>
+                        <h2 class="text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
                         @endif
                         @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
                         <span class="text-(--b-heading)/50 mb-1">{{ $data['extra_text_4'] }}</span>
                         @endif
                     </div>
                     @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                    <span class="group relative inline-block mb-8 p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
+                    <div class="group relative inline-block mb-8 p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
                         <div class="relative z-50 flex items-center py-2 px-4 bg-(--b-accent) group-hover:bg-(--b-accent) group-focus:bg-(--b-accent) rounded-full transition duration-200">
                             <p class="text-(--b-button-text)">{{ $data['extra_text_5'] }}</p>
                         </div>
-                    </span>
+                    </div>
                     @endif
                     <div class="w-full h-px bg-(--b-heading)/10 mb-8"></div>
                     @if ($elements['items_2'] && filled($data['items_2']))

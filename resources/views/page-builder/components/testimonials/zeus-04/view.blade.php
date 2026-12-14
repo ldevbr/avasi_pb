@@ -1,38 +1,20 @@
 <div class="relative overflow-x-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="flex flex-wrap -mx-4">
       <div class="w-full lg:w-1/2 px-4 my-auto">
         <div class="overflow-hidden">
-            <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                @if ($elements['items'] && filled($data['items']))
+                <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                @foreach ($data['items'] as $item)
                 <div class="shrink-0 w-full p-5 snap-start">
-                    @if ($elements['items'] && filled($data['items']))
-                    @foreach ($data['items'] as $item)
-                    <p class="mb-3 text-2xl font-semibold font-heading">{{ $item['text'] }}</p>
-                    @endforeach
-                    @endif
-                    <h2 class="mb-12 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+                    <p class="pb-heading mb-3">{{ $item['title'] }}</p>
+                    <p class="mb-12 text-(--b-text)">{{ $item['text'] }}</p>
+                    <h2 class="mb-12 text-(--b-heading)">{{ $item['extra_text'] }}</h2>
                 </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    @if ($elements['items_2'] && filled($data['items_2']))
-                    @foreach ($data['items_2'] as $item)
-                    <p class="mb-3 text-2xl font-semibold font-heading">{{ $item['text'] }}</p>
-                    @endforeach
-                    @endif
-                    @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <h2 class="mb-12 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['subtitle'] }}</h2>
-                    @endif
+                @endforeach
                 </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    @if ($elements['items_3'] && filled($data['items_3']))
-                    @foreach ($data['items_3'] as $item)
-                    <p class="mb-3 text-2xl font-semibold font-heading">{{ $item['text'] }}</p>
-                    @endforeach
-                    @endif
-                    @if ($elements['extra_text'] && filled($data['extra_text']))
-                    <h2 class="mb-12 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['extra_text'] }}</h2>
-                    @endif
-                </div>
-            </div>
+                @endif
         </div>
         <div class="flex items-center">
           <span class="hidden lg:block w-14 h-14 mr-4 rounded-full border hover:bg-(--b-surface)">
@@ -66,7 +48,7 @@
         </div>
         @if ($elements['images'] && filled($data['images']))
         @foreach ($data['images'] as $item)
-        @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'relative w-full mx-auto object-cover', 'placeholderClass' => 'relative w-full mx-auto object-cover aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'relative w-full mx-auto aspect-[4/3] max-h-[40rem]'])
         @endforeach
         @endif
         </div>

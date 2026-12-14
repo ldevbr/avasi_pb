@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
     <nav class="relative shadow-lg">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="flex items-center justify-between">
                 @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-                <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-18">
+                <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-18 w-auto max-w-44 object-contain">
                 @else
                 <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
                 @endif
@@ -13,7 +13,7 @@
                         @foreach ($pb->menu($data['menu']) as $link)
                         @continue (! $link['show_desktop'])
                         <li>
-                            <a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) text-sm font-medium transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+                            <a href="{{ $link['href'] ?? '#' }}" class="pb-nav-link transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
                         </li>
                         @endforeach
                         </ul>
@@ -37,7 +37,8 @@
                         </svg>
                     </span>
                 </div>
-            </div>
+                @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => 'lg:hidden'])
+</div>
         </div>
     </nav>
 </div>

@@ -1,15 +1,15 @@
 <div class="relative overflow-x-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="relative max-w-xs mb-32 mx-auto text-center">
-      <h2 class="text-2xl text-(--b-heading) uppercase font-heading">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading) uppercase">{{ $data['title'] }}</h2>
     </div>
     <div>
       @foreach ($data['plans'] as $item)
       <div class="md:mx-8 px-8 md:px-16 py-8 border">
         <div class="flex flex-wrap items-center -mx-4">
           <div class="w-full md:w-1/3 lg:w-2/5 px-4 mb-8 md:mb-0">
-            <h3 class="mb-1 text-2xl text-(--b-heading) font-heading">{{ $item['name'] }}</h3>
-            <p class="text-lg text-(--b-text) font-heading">{{ $item['price'] }}</p>
+            <h3 class="pb-heading mb-1 text-(--b-heading)">{{ $item['name'] }}</h3>
+            <p class="pb-price text-(--b-text)">{{ $item['price'] }}</p>
           </div>
           <div class="w-full md:w-1/3 lg:w-2/5 px-4 mb-8 md:mb-0">
             <ul>
@@ -24,7 +24,7 @@
               </ul>
           </div>
           <div class="w-full md:w-1/3 lg:w-1/5 px-4">
-            <x-pb::button :pb="$pb" :button="$item['button']" class="pb-btn inline-flex w-full md:w-auto items-center justify-center py-4 px-6 transform"><x-slot:before><svg class="text-(--b-background) mr-3" width="16" height="9" viewbox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.01 3.16553H0V5.24886H12.01V8.37386L16 4.20719L12.01 0.0405273V3.16553Z" fill="currentColor"></path></svg></x-slot:before></x-pb::button>
+            <x-pb::button :pb="$pb" :button="$item['button']" class="pb-btn w-full md:w-auto transform"><x-slot:before><svg class="text-(--b-background) mr-3" width="16" height="9" viewbox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.01 3.16553H0V5.24886H12.01V8.37386L16 4.20719L12.01 0.0405273V3.16553Z" fill="currentColor"></path></svg></x-slot:before></x-pb::button>
           </div>
         </div>
       </div>
@@ -35,10 +35,10 @@
             <div class="flex items-center">
               <div class="mr-10">
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <h3 class="mb-1 text-2xl text-(--b-accent) font-heading">{{ $data['subtitle'] }}</h3>
+                <h3 class="pb-lead mb-1 text-(--b-accent)">{{ $data['subtitle'] }}</h3>
                 @endif
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <p class="text-lg text-(--b-text) font-heading">{{ $data['extra_text'] }}</p>
+                <p class="text-(--b-text)">{{ $data['extra_text'] }}</p>
                 @endif
               </div>
             </div>
@@ -58,7 +58,7 @@
           </div>
           @endif
           <div class="w-full md:w-1/3 lg:w-1/5 px-4">
-            <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn inline-flex w-full md:w-auto items-center justify-center py-4 px-6 transform"><x-slot:before><svg class="text-(--b-background) mr-3" width="16" height="9" viewbox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.01 3.16553H0V5.24886H12.01V8.37386L16 4.20719L12.01 0.0405273V3.16553Z" fill="currentColor"></path></svg></x-slot:before></x-pb::button>
+            <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn w-full md:w-auto transform"><x-slot:before><svg class="text-(--b-background) mr-3" width="16" height="9" viewbox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.01 3.16553H0V5.24886H12.01V8.37386L16 4.20719L12.01 0.0405273V3.16553Z" fill="currentColor"></path></svg></x-slot:before></x-pb::button>
           </div>
         </div>
       </div>

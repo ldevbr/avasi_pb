@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center -mx-4 -mb-8">
       <div class="w-full md:w-1/2 lg:w-1/4 px-4 mb-8 text-center">
         <div class="max-w-max mx-auto relative">
@@ -8,9 +8,9 @@
             <path fill-rule="evenodd" clip-rule="evenodd" d="M125.612 -3.05176e-05L255 129.388L254.997 129.391L254.998 129.393L125.655 258.736L119.396 252.477L119.438 252.435L58.4137 191.41L64.5922 185.232L125.617 246.256L242.529 129.344L125.619 12.4341L125.612 -3.05176e-05Z"></path>
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <h3 class="text-3xl font-bold text-(--b-accent)">{{ $data['title'] }}</h3>
+            <h3 class="pb-title text-(--b-accent)">{{ $data['title'] }}</h3>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="text-sm uppercase text-(--b-text)">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead uppercase text-(--b-text)">{{ $data['subtitle'] }}</p>
             @endif
           </div>
         </div>

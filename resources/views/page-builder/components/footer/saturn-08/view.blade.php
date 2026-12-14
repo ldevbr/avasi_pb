@@ -1,11 +1,11 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container">
+    <div class="pb-container">
       <div class="pb-8 mb-15 border-b border-(--b-text)/20 items-center">
         <div class="flex flex-wrap -mx-4 items-center">
           <div class="w-full lg:w-1/2 px-4 mb-4 lg:mb-0">
             @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-15">
+            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-15 w-auto max-w-44 object-contain">
             @else
             <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
             @endif
@@ -15,7 +15,7 @@
               @if ($elements['subtitle'] && filled($data['subtitle']))
               <span class="inline-block text-(--b-heading) mb-4 mr-8">{{ $data['subtitle'] }}</span>
               @endif
-              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn relative group inline-block w-full sm:w-auto py-3 px-5 mb-4 text-center text-sm font-semibold overflow-hidden'])
+              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn relative group w-full sm:w-auto mb-4 overflow-hidden'])
             </div>
           </div>
         </div>

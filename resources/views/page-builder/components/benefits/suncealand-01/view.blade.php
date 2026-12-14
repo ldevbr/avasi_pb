@@ -1,29 +1,29 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto mb-20">
+  <div class="pb-container mb-20">
     <div class="text-center mb-24 md:mb-32">
       <div class="inline-flex items-center mb-8">
         <span class="block w-2 h-2 mr-2 rounded-full bg-(--b-accent)"></span>
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="uppercase text-sm text-(--b-heading) font-medium">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</span>
         @endif
       </div>
-      <h1 class="text-5xl sm:text-7xl md:text-8xl font-heading font-semibold text-(--b-heading)">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
     </div>
     <div class="flex flex-wrap -mx-4">
       @if ($elements['image'])
       <div class="w-full lg:w-1/2 px-4 mb-20 lg:mb-0">
         <div>
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full max-w-lg 2xl:max-w-2xl mx-auto', 'placeholderClass' => 'w-full max-w-lg 2xl:max-w-2xl mx-auto aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full max-w-lg 2xl:max-w-2xl mx-auto aspect-[4/3] max-h-[40rem]'])
         </div>
       </div>
       @endif
       <div class="w-full lg:w-1/2 px-4 2xl:pt-16">
-        <div class="relative max-w-lg mx-auto 2xl:mx-0 2xl:max-w-2xl mb-12 md:mb-16 px-7 pb-12 pt-9 border border-(--b-text)/20 rounded-xl">
-          <div class="flex">
-            <span class="shrink-0 inline-block mt-4 mr-8 w-3 h-3 bg-(--b-accent) rounded-full"></span>
-            <div>
+        <div class="pb-card relative max-w-lg mx-auto 2xl:mx-0 2xl:max-w-2xl mb-12 md:mb-16 px-7 pb-12 pt-9 border border-(--b-text)/20">
+          <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
+            <span class="shrink-0 inline-block mt-4 mr-8 w-3 h-3 bg-(--b-accent) rounded-full snap-start"></span>
+            <div class="snap-start">
               @if ($elements['subtitle'] && filled($data['subtitle']))
-              <h4 class="font-heading text-3xl sm:text-4xl text-(--b-heading) font-semibold mb-6">{{ $data['subtitle'] }}</h4>
+              <h4 class="pb-lead text-(--b-heading) mb-6">{{ $data['subtitle'] }}</h4>
               @endif
               @if ($elements['extra_text'] && filled($data['extra_text']))
               <p class="text-(--b-heading)">{{ $data['extra_text'] }}</p>
@@ -33,10 +33,10 @@
         </div>
         @foreach ($data['benefits'] as $item)
         <div class="max-w-lg mx-auto 2xl:mx-0 2xl:max-w-2xl mb-12 md:mb-20 px-7">
-          <div class="flex">
-            <span class="shrink-0 inline-block mt-4 mr-8 w-3 h-3 bg-(--b-accent) rounded-full"></span>
-            <div>
-              <h4 class="font-heading text-3xl sm:text-4xl text-(--b-heading) font-semibold">{{ $item['title'] }}</h4>
+          <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
+            <span class="shrink-0 inline-block mt-4 mr-8 w-3 h-3 bg-(--b-accent) rounded-full snap-start"></span>
+            <div class="snap-start">
+              <h4 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h4>
             </div>
           </div>
         </div>
@@ -45,7 +45,7 @@
     </div>
   </div>
   <div class="relative pt-16 pb-18">
-    <div class="container px-4 mx-auto">
+    <div class="pb-container">
       <div class="relative flex items-center justify-between">
         <span class="relative shrink-0 inline-block mr-8 md:mr-20 lg:mr-40 uppercase text-sm font-medium">
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))

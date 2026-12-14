@@ -1,9 +1,9 @@
 <div class="relative overflow-hidden overflow-x-clip">
-        <div class="container px-4 mx-auto relative">
+        <div class="pb-container relative">
             <div class="flex flex-wrap mb-12 md:mb-24 xl:mb-40 -mx-4">
                 <div class="w-full lg:w-2/12 xl:w-3/12 px-4 mb-16 lg:mb-0">
                     @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-                    <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+                    <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
                     @else
                     <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
                     @endif
@@ -13,11 +13,11 @@
                     <div class="flex flex-wrap -mx-4">
                         @foreach ($data['items'] as $item)
                         <div class="w-1/2 sm:w-1/3 px-4 mb-8 sm:mb-0">
-                            <h3 class="mb-6 font-bold text-(--b-heading)">{{ $item['text'] }}</h3>
+                            <h3 class="mb-6 text-(--b-heading)">{{ $item['text'] }}</h3>
                             @if ($elements['menu'])
                             <ul>
                                 @foreach ($pb->menu($data['menu']) as $link)
-                                <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-text) hover:text-(--b-accent) font-medium" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                                <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-(--b-heading) hover:text-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                                 @endforeach
                                 </ul>
                             @endif
@@ -40,7 +40,7 @@
             </div>
             @if ($elements['copyright'] && filled($data['copyright']))
             <div class="md:text-right">
-                <p class="text-sm text-(--b-text)">{{ $data['copyright'] }}</p>
+                <p class="text-sm text-(--b-heading)">{{ $data['copyright'] }}</p>
             </div>
             @endif
         </div>

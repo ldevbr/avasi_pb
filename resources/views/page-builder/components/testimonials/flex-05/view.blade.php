@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center justify-center lg:justify-between -mx-4">
       <div class="w-auto px-4 order-last lg:order-first">
         <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-(--b-surface) hover:bg-(--b-surface)">
@@ -11,14 +11,14 @@
       <div class="w-full lg:w-2/6 px-4 mb-12 lg:mb-0">
         <div class="flex items-center">
           @if ($elements['image'])
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-20 md:w-24 h-20 md:h-24 mr-6 rounded-full', 'placeholderClass' => 'w-20 md:w-24 h-20 md:h-24 mr-6 rounded-full'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-20 md:w-24 h-20 md:h-24 mr-6 rounded-full'])
           @endif
           <div>
             @if ($elements['badge'] && filled($data['badge']))
-            <h3 class="mb-2 text-xl md:text-2xl font-semibold text-(--b-heading)">{{ $data['badge'] }}</h3>
+            <h3 class="pb-eyebrow mb-2 text-(--b-heading)">{{ $data['badge'] }}</h3>
             @endif
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <span class="text-lg text-(--b-text) font-medium">{{ $data['extra_text'] }}</span>
+            <span class="text-(--b-text)">{{ $data['extra_text'] }}</span>
             @endif
           </div>
         </div>
@@ -26,7 +26,7 @@
       <div class="w-full lg:w-2/6 px-4 mb-12 lg:mb-0">
         <div class="relative pt-12 pb-6 sm:p-6">
           <div class="relative">
-            <h2 class="text-2xl font-semibold tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+            <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
           </div>
         </div>
       </div>

@@ -1,17 +1,17 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative z-10 container mx-auto px-4">
+  <div class="pb-container relative z-10">
     <div class="flex flex-wrap -m-6">
       <div class="w-full md:w-1/2 lg:w-5/12 p-6">
         <div class="flex flex-col justify-between h-full max-w-sm">
           <div class="mb-11">@if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-<img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+<img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
 @else
 <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
 @endif</div>
           @if ($elements['items_2'] && filled($data['items_2']))
           <div>
             @foreach ($data['items_2'] as $item)
-            <p class="mb-14 text-(--b-heading) text-sm">{{ $item['text'] }}</p>
+            <p class="text-sm mb-14 text-(--b-heading)">{{ $item['text'] }}</p>
             @endforeach
             </div>
           @endif
@@ -21,11 +21,11 @@
       @foreach ($data['items'] as $item)
       <div class="w-full md:w-1/2 lg:w-2/12 p-6">
         <div class="h-full">
-          <h3 class="mb-7 font-heading font-medium text-base text-(--b-text) tracking-px">{{ $item['text'] }}</h3>
+          <h3 class="mb-7 text-(--b-text)">{{ $item['text'] }}</h3>
           @if ($elements['menu'])
           <ul>
             @foreach ($pb->menu($data['menu']) as $link)
-            <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="font-heading font-medium text-base text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+            <li class="mb-4"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
             @endforeach
             </ul>
           @endif
@@ -37,12 +37,12 @@
         <div class="flex flex-col justify-between h-full">
           <div>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <h3 class="mb-7 font-heading font-medium text-base text-(--b-text) tracking-px">{{ $data['subtitle'] }}</h3>
+            <h3 class="mb-7 text-(--b-text)">{{ $data['subtitle'] }}</h3>
             @endif
             @if ($elements['items_3'] && filled($data['items_3']))
             <ul class="mb-6">
               @foreach ($data['items_3'] as $item)
-              <li class="mb-4 font-heading font-medium text-base text-(--b-heading)">{{ $item['text'] }}</li>
+              <li class="mb-4 text-(--b-heading)">{{ $item['text'] }}</li>
               @endforeach
               </ul>
             @endif

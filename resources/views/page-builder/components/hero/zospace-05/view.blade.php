@@ -1,35 +1,22 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="relative flex flex-wrap -mx-4">
-      <div class="w-full lg:w-1/2 2xl:w-2/5 px-4 mb-16 mb:mb-0 lg:pb-20">
+      <div class="w-full lg:w-1/2 2xl:w-2/5 px-4 mb-16 lg:pb-20">
         <div class="overflow-hidden">
-            <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            <h1 class="pb-display mb-12 text-(--b-heading)">{{ $data['title'] }}</h1>
+                @if ($elements['items'] && filled($data['items']))
+                <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                @foreach ($data['items'] as $item)
                 <div class="shrink-0 w-full snap-start">
-                    @if ($elements['badge'] && filled($data['badge']))
-                    <span class="text-xl lg:text-2xl font-bold text-transparent bg-clip-text bg-linear-to-br from-(--b-accent) to-(--b-accent)">{{ $data['badge'] }}</span>
-                    @endif
-                    <h2 class="max-w-lg lg:max-w-md mt-7 mb-12 lg:mb-24 text-6xl 2xl:text-7xl text-(--b-heading) font-bold font-heading">{{ $data['title'] }}</h2>
+                    <span class="pb-heading text-transparent bg-clip-text bg-linear-to-br from-(--b-accent) to-(--b-accent)">{{ $item['title'] }}</span>
+                    <h2 class="max-w-lg lg:max-w-md mt-7 mb-12 lg:mb-24 text-(--b-heading)">{{ $item['text'] }}</h2>
                 </div>
-                <div class="shrink-0 w-full snap-start">
-                    @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <span class="text-xl lg:text-2xl font-bold text-transparent bg-clip-text bg-linear-to-br from-(--b-accent) to-(--b-accent)">{{ $data['subtitle'] }}</span>
-                    @endif
-                    @if ($elements['extra_text'] && filled($data['extra_text']))
-                    <h2 class="max-w-lg lg:max-w-md mt-7 mb-12 lg:mb-24 text-6xl 2xl:text-7xl text-(--b-heading) font-bold font-heading">{{ $data['extra_text'] }}</h2>
-                    @endif
+                @endforeach
                 </div>
-                <div class="shrink-0 w-full snap-start">
-                    @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                    <span class="text-xl lg:text-2xl font-bold text-transparent bg-clip-text bg-linear-to-br from-(--b-accent) to-(--b-accent)">{{ $data['extra_text_2'] }}</span>
-                    @endif
-                    @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                    <h2 class="max-w-lg lg:max-w-md mt-7 mb-12 lg:mb-24 text-6xl 2xl:text-7xl text-(--b-heading) font-bold font-heading">{{ $data['extra_text_3'] }}</h2>
-                    @endif
-                </div>
-            </div>
+                @endif
         </div>
         <div class="flex flex-wrap items-center">
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block mr-14 px-12 py-5 text-lg font-bold'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn mr-14'])
           <div class="w-full sm:w-auto mt-8 sm:mt-0 flex">
             <span class="p-2">
               <svg width="11" height="20" viewbox="0 0 11 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +40,7 @@
       </div>
       @if ($elements['image'])
       <div class="lg:hidden w-full">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'md:max-w-lg mx-auto w-full', 'placeholderClass' => 'md:max-w-lg mx-auto w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'md:max-w-lg mx-auto w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
     </div>

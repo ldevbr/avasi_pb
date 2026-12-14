@@ -1,10 +1,10 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="relative">
       @if ($elements['images'] && filled($data['images']))
       @foreach ($data['images'] as $item)
-      <div class="hidden sm:block absolute top-6 left-0 bg-(--b-accent)/10 rounded-xl px-6 pt-4">
-        @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-16 sm:h-20 md:h-auto', 'placeholderClass' => 'h-16 sm:h-20 md:h-auto w-full'])
+      <div class="pb-card hidden sm:block absolute top-6 left-0 bg-(--b-heading)/10 px-6 pt-4">
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-16 sm:h-20 w-full'])
       </div>
       @endforeach
       @endif
@@ -16,8 +16,8 @@
             <path d="M16.1339 34C16.1339 29.2617 18.0162 24.7174 21.3667 21.3669C24.7173 18.0163 29.2616 16.134 33.9999 16.134C38.7383 16.134 43.2826 18.0163 46.6331 21.3669C49.9836 24.7174 51.8659 29.2617 51.8659 34" stroke="currentColor" stroke-width="4" stroke-miterlimit="10"></path>
           </svg>
         </div>
-        <h1 class="text-(--b-heading) text-4xl lg:text-5xl mb-10 font-bold font-heading text-center max-w-lg lg:max-w-3xl mx-auto">{{ $data['title'] }}</h1>
-        <div class="flex justify-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary w-full sm:w-auto text-center h-16 inline-flex items-center justify-center py-3 px-5 border shadow-sm font-bold font-heading'])</div>
+        <h1 class="pb-title text-(--b-heading) mb-10 text-center max-w-lg lg:max-w-3xl mx-auto">{{ $data['title'] }}</h1>
+        <div class="flex justify-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary w-full sm:w-auto shadow-sm'])</div>
       </div>
     </div>
   </div>

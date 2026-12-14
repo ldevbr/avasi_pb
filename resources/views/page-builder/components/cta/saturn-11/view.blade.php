@@ -1,13 +1,13 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container">
+    <div class="pb-container">
       <div class="flex flex-wrap mb-22 -mx-4 items-center">
         <div class="w-full lg:w-1/2 px-4 mb-12 lg:mb-0">
           <div class="max-w-xl mx-auto lg:max-w-none">
             @if ($elements['badge'] && filled($data['badge']))
-            <span class="inline-block py-1 px-3 mb-6 text-xs font-semibold uppercase text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
+            <span class="pb-eyebrow inline-block py-1 px-3 mb-6 text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
             @endif
-            <h1 class="font-heading text-5xl sm:text-6xl font-bold text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
+            <h1 class="pb-title text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
           </div>
         </div>
         <div class="w-full lg:w-1/2 px-4">
@@ -20,16 +20,16 @@
                 @if ($elements['images'] && filled($data['images']))
                 <div class="flex mb-3 items-center">
                   @foreach ($data['images'] as $item)
-                  @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'mr-1.5 w-full', 'placeholderClass' => 'mr-1.5 w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'mr-1.5 w-full aspect-[4/3] max-h-[40rem]'])
                   @endforeach
                   </div>
                 @endif
                 @if ($elements['subtitle'] && filled($data['subtitle']))
                 <div class="mb-6">
-                  <span class="text-lg">{{ $data['subtitle'] }}</span>
+                  <span class="pb-lead">{{ $data['subtitle'] }}</span>
                 </div>
                 @endif
-                <span class="relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+                <div class="pb-card relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
                   <div class="relative flex items-center justify-center">
                     @if ($elements['extra_text'] && filled($data['extra_text']))
                     <span class="mr-4">{{ $data['extra_text'] }}</span>
@@ -40,15 +40,15 @@
                       </svg>
                     </span>
                   </div>
-                </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
       @if ($elements['image'])
-      <div class="max-w-5xl mx-auto">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+      <div class="pb-container">
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
     </div>

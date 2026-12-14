@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.benefits_solstice_15',
-    'tags' => ['text', 'button', 'image'],
+    'tags' => ['text', 'button', 'image', 'colored'],
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
@@ -27,5 +27,5 @@ return [
     'elements' => [
         'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

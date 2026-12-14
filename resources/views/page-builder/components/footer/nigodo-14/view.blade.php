@@ -1,16 +1,16 @@
 <div class="overflow-x-clip">
   <div class="border-3 border-l-0 border-r-0 border-(--b-accent)">
     <div class="pb-16 border-b-3 border-(--b-accent)">
-      <div class="container px-4 mx-auto">
+      <div class="pb-container">
         <div class="flex flex-wrap justify-between items-center">
           <div class="w-full md:w-1/3 mb-12">
             @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-12">
+            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-12 w-auto max-w-44 object-contain">
             @else
             <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
             @endif
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="max-w-xs text-lg font-extrabold leading-8">{{ $data['subtitle'] }}</p>
+            <p class="max-w-xs">{{ $data['subtitle'] }}</p>
             @endif
           </div>
           @if ($elements['images'] && filled($data['images']))
@@ -18,7 +18,7 @@
             @foreach ($data['images'] as $item)
             <div class="mb-4">
               <span class="inline-block w-auto">
-                @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
               </span>
             </div>
             @endforeach
@@ -27,18 +27,18 @@
           @if ($elements['menu'])
           <div class="w-full">
             <div class="flex flex-wrap items-center -mb-6">@foreach ($pb->menu($data['menu']) as $link)
-<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-4 sm:mr-8 lg:mr-16 mb-6 text-lg font-extrabold hover:text-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-4 sm:mr-8 lg:mr-16 mb-6 hover:text-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
 @endforeach</div>
           </div>
           @endif
         </div>
       </div>
     </div>
-    <div class="container px-4 pt-16 pb-24 mx-auto">
+    <div class="pb-container pt-16 pb-24">
       <div class="flex flex-wrap justify-between">
         @if ($elements['copyright'] && filled($data['copyright']))
         <div class="w-full lg:w-auto mb-12 lg:mb-0">
-          <p class="text-center text-lg font-extrabold">{{ $data['copyright'] }}</p>
+          <p class="text-center">{{ $data['copyright'] }}</p>
         </div>
         @endif
         <div class="w-full lg:w-auto flex items-center justify-center">

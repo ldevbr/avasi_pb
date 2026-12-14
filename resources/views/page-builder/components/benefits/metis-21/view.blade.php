@@ -1,12 +1,12 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-3">
       <div class="w-full lg:w-1/3 mb-12 md:mb-16 px-3">
         <div class="max-w-md lg:max-w-xs">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-block text-xs py-1 px-3 text-(--b-accent) font-semibold bg-(--b-accent)/10 rounded-xl">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow pb-card inline-block py-1 px-3 text-(--b-accent) bg-(--b-accent)/10">{{ $data['badge'] }}</span>
           @endif
-          <h2 class="mt-3 text-3xl md:text-4xl text-(--b-heading) font-bold font-heading">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mt-3 text-(--b-heading)">{{ $data['title'] }}</h2>
         </div>
       </div>
       <div class="flex flex-wrap w-full lg:w-2/3 px-3">
@@ -19,8 +19,8 @@
               </svg>
             </div>
             <div class="mt-6">
-              <h3 class="mb-3 text-xl font-semibold font-heading text-(--b-heading)">{{ $item['title'] }}</h3>
-              <p class="text-(--b-text) leading-loose">{{ $item['text'] }}</p>
+              <h3 class="pb-heading mb-3 text-(--b-heading)">{{ $item['title'] }}</h3>
+              <p class="text-(--b-text)">{{ $item['text'] }}</p>
             </div>
           </div>
         </div>

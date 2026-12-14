@@ -1,18 +1,18 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative z-10 container px-4 mx-auto">
+  <div class="pb-container relative z-10">
     <div class="flex flex-wrap -m-8">
       @if ($elements['image'])
       <div class="w-full md:w-auto p-8">
         <span>
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto transform hover:translate-y-4 transition ease-in-out duration-1000 w-full', 'placeholderClass' => 'mx-auto transform hover:translate-y-4 transition ease-in-out duration-1000 w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:translate-y-4 transition ease-in-out duration-1000 w-full aspect-[4/3] max-h-[40rem]'])
         </span>
       </div>
       @endif
       <div class="w-full md:flex-1 p-8">
         <div class="md:max-w-2xl mx-auto text-center">
-          <h2 class="mb-10 text-6xl md:text-7xl font-bold font-heading text-center tracking-px-n leading-tight text-(--b-heading)">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-10 text-center text-(--b-heading)">{{ $data['title'] }}</h2>
           <div class="mb-12 md:inline-block">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn py-4 px-6 w-full font-semibold border shadow-2xl ease-in-out'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full shadow-2xl ease-in-out'])
           </div>
           <div class="md:max-w-sm mx-auto">
             <div class="flex flex-wrap -m-2">
@@ -23,10 +23,10 @@
               </div>
               <div class="flex-1 p-2">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <p class="mb-4 text-lg font-medium leading-normal text-left">{{ $data['extra_text'] }}</p>
+                <p class="mb-4 text-left">{{ $data['extra_text'] }}</p>
                 @endif
                 @if ($elements['note'] && filled($data['note']))
-                <h3 class="font-bold text-left text-(--b-heading)">{{ $data['note'] }}</h3>
+                <h3 class="text-left text-(--b-heading)">{{ $data['note'] }}</h3>
                 @endif
               </div>
             </div>
@@ -35,7 +35,7 @@
       </div>
       @if ($elements['image_2'])
       <div class="w-full md:w-auto self-end p-8">
-        @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'mx-auto transform hover:-translate-y-4 transition ease-in-out duration-1000 w-full', 'placeholderClass' => 'mx-auto transform hover:-translate-y-4 transition ease-in-out duration-1000 w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:-translate-y-4 transition ease-in-out duration-1000 w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
     </div>

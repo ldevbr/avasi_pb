@@ -1,20 +1,20 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto relative">
+  <div class="pb-container relative">
     <div class="sm:flex mb-32">
       @if ($elements['link'])
-      @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'inline-block w-full sm:w-auto sm:mr-24 md:mr-40 mb-2 sm:mb-0'])
+      @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-link inline-block w-full sm:w-auto sm:mr-24 md:mr-40 mb-2 sm:mb-0'])
       @endif
       @if ($elements['link_2'])
-      @include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'inline-block w-full sm:w-auto sm:mr-auto mb-2 sm:mb-0'])
+      @include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'pb-link inline-block w-full sm:w-auto sm:mr-auto mb-2 sm:mb-0'])
       @endif
       @if ($elements['link_3'])
-      @include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'inline-block w-full sm:w-auto'])
+      @include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'pb-link inline-block w-full sm:w-auto'])
       @endif
     </div>
-    <div class="max-w-5xl mx-auto mb-32 text-center">
-      <h2 class="font-heading text-4xl md:text-5xl xl:text-6xl mb-10 text-(--b-heading)">{{ $data['title'] }}</h2>
+    <div class="pb-container mb-32 text-center">
+      <h2 class="pb-title mb-10 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['note'] && filled($data['note']))
-      <p class="text-(--b-background) font-light">{{ $data['note'] }}</p>
+      <p class="text-(--b-heading)">{{ $data['note'] }}</p>
       @endif
     </div>
     @if ($elements['items'] && filled($data['items']))
@@ -22,7 +22,7 @@
       @foreach ($data['items'] as $item)
       <div class="w-full sm:w-auto px-4 mb-16">
         <div class="max-w-xs mx-auto px-10">
-          @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'block mx-auto mb-16 w-full', 'placeholderClass' => 'block mx-auto mb-16 w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'block mx-auto mb-16 w-full aspect-[4/3] max-h-[40rem]'])
           <div class="relative h-10 text-center">
             <div class="absolute top-0 right-1/2 transform translate-x-1/2 -mt-3 text-(--b-heading)">
               <svg width="14" height="12" viewbox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">

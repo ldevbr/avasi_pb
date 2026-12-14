@@ -13,10 +13,10 @@ return [
     'fields' => [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.pricing_title'],
         'subtitle' => ['type' => 'textarea', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.pricing_subtitle'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
-        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
-        'extra_text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_4' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'extra_text_5' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'plans' => [
             'type' => 'repeater',
@@ -38,7 +38,7 @@ return [
                     'name' => 'components.samples.plan_basic',
                     'price' => 'components.samples.plan_basic_price',
                     'period' => 'components.samples.plan_period',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'extra_text' => 'components.samples.extra_text',
                 ],
                 [
@@ -46,7 +46,7 @@ return [
                     'name' => 'components.samples.plan_pro',
                     'price' => 'components.samples.plan_pro_price',
                     'period' => 'components.samples.plan_period',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'extra_text' => 'components.samples.extra_text',
                 ],
             ],

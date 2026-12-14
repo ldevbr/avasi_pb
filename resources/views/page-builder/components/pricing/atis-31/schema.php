@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.pricing_atis_31',
-    'tags' => ['text'],
+    'tags' => ['text', 'colored'],
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
@@ -30,19 +30,19 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_pro',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
                 ],
             ],
@@ -52,5 +52,5 @@ return [
         'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
         'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

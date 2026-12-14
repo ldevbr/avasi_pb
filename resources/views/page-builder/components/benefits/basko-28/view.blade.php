@@ -8,7 +8,7 @@
     <div class="w-full md:w-5/12 p-8">
       <div class="relative h-full overflow-hidden">
         @foreach ($data['images'] as $item)
-        @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'absolute bottom-0 left-0 z-50 w-full', 'placeholderClass' => 'absolute bottom-0 left-0 z-50 w-full aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'absolute bottom-0 left-0 z-50 w-full aspect-[4/3] max-h-[40rem]'])
         @endforeach
         </div>
     </div>
@@ -16,11 +16,11 @@
     <div class="w-full md:flex-1 p-8">
       <div class="flex flex-col justify-center pb-16 md:pb-0 h-full">
         <div class="p-4 max-w-xl mx-auto">
-          <h3 class="font-heading mb-6 text-6xl text-(--b-heading) tracking-tighter">{{ $data['title'] }}</h3>
+          <h3 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h3>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="mb-8 text-xl text-(--b-heading) tracking-tight">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead mb-8 text-(--b-heading)">{{ $data['subtitle'] }}</p>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-block px-5 py-4 font-semibold tracking-tight'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
         </div>
       </div>
     </div>

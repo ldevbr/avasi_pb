@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="flex flex-wrap items-center justify-center">
             <div class="hidden lg:block">
             </div>
@@ -8,37 +8,24 @@
             <div class="flex-1 w-full">
                 @if ($elements['badge'] && filled($data['badge']))
                 <div class="flex justify-center mb-6">
-                    <div class="bg-(--b-accent) py-1 px-2 text-xs text-(--b-button-text) font-bold inline-block">{{ $data['badge'] }}</div>
+                    <div class="pb-eyebrow bg-(--b-heading)/10 py-1 px-2 text-(--b-heading) inline-block">{{ $data['badge'] }}</div>
                 </div>
                 @endif
                 <div class="overflow-hidden">
-                    <div class="flex -mx-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                    <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                        @if ($elements['items'] && filled($data['items']))
+                        <div class="flex -mx-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                        @foreach ($data['items'] as $item)
                         <div class="shrink-0 px-4 w-full snap-start">
-                            <h1 class="font-heading text-(--b-heading) text-center text-4xl lg:text-5xl font-bold max-w-2xl lg:max-w-5xl mx-auto mb-4">{{ $data['title'] }}</h1>
-                            @if ($elements['subtitle'] && filled($data['subtitle']))
-                            <p class="text-(--b-accent) text-center max-w-xl mx-auto mb-6">{{ $data['subtitle'] }}</p>
-                            @endif
+                            <h1 class="pb-heading pb-container text-(--b-heading) text-center max-w-2xl mb-4">{{ $item['title'] }}</h1>
+                            <p class="text-(--b-accent) text-center max-w-xl mx-auto mb-6">{{ $item['text'] }}</p>
                         </div>
-                        <div class="shrink-0 px-4 w-full snap-start">
-                            @if ($elements['extra_text'] && filled($data['extra_text']))
-                            <h1 class="font-heading text-(--b-heading) text-center text-4xl lg:text-5xl font-bold max-w-2xl lg:max-w-5xl mx-auto mb-4">{{ $data['extra_text'] }}</h1>
-                            @endif
-                            @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                            <p class="text-(--b-accent) text-center max-w-xl mx-auto mb-6">{{ $data['extra_text_2'] }}</p>
-                            @endif
+                        @endforeach
                         </div>
-                        <div class="shrink-0 px-4 w-full snap-start">
-                            @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                            <h1 class="font-heading text-(--b-heading) text-center text-4xl lg:text-5xl font-bold max-w-2xl lg:max-w-5xl mx-auto mb-4">{{ $data['extra_text_3'] }}</h1>
-                            @endif
-                            @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                            <p class="text-(--b-accent) text-center max-w-xl mx-auto mb-6">{{ $data['extra_text_4'] }}</p>
-                            @endif
-                        </div>
-                    </div>
+                        @endif
                 </div>
                 <div class="flex justify-center">
-                    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn px-6 py-3 block text-center w-full sm:w-auto text-sm font-bold'])
+                    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto'])
                 </div>
             </div>
             <div class="hidden lg:block">

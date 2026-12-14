@@ -1,21 +1,21 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-2xl mx-auto mb-16">
       <div class="relative max-w-xl text-center mx-auto mb-16">
-        <h2 class="font-heading mb-4 text-6xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-xl tracking-tight">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead">{{ $data['subtitle'] }}</p>
         @endif
       </div>
     </div>
-    <div class="max-w-6xl mx-auto">
+    <div class="pb-container">
       <div class="flex flex-wrap -m-4">
         @foreach ($data['testimonials'] as $item)
         <div class="w-full md:w-1/2 p-4">
-          <div class="p-4 border border-(--b-text)/20 rounded-lg">
+          <div class="pb-card p-4 border border-(--b-text)/20">
             <div class="flex flex-wrap items-center justify-between -m-2 mb-6">
               <div class="w-auto p-2">
-                @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
               </div>
               <div class="w-auto p-2">
                 <div class="flex flex-wrap -m-0.5">
@@ -47,16 +47,16 @@
                 </div>
               </div>
             </div>
-            <p class="pb-6 text-xl font-medium tracking-tight border-b border-(--b-text)/20">{{ $item['quote'] }}</p>
+            <p class="pb-quote pb-6 border-b border-(--b-text)/20">{{ $item['quote'] }}</p>
             <div class="pt-4">
               <div class="flex flex-wrap justify-between -m-2">
                 <div class="w-auto p-2">
-                  <h3 class="text-3xl text-(--b-heading) font-semibold">{{ $item['name'] }}</h3>
-                  <p class="tracking-tight">{{ $item['role'] }}</p>
+                  <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                  <p>{{ $item['role'] }}</p>
                 </div>
                 <div class="w-auto p-2">
-                  <h3 class="text-3xl text-(--b-heading) font-semibold">{{ $item['text'] }}</h3>
-                  <p class="tracking-tight">{{ $item['text_2'] }}</p>
+                  <h3 class="text-(--b-heading)">{{ $item['text'] }}</h3>
+                  <p>{{ $item['text_2'] }}</p>
                 </div>
               </div>
             </div>

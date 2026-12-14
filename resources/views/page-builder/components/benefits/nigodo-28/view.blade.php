@@ -1,12 +1,12 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto relative">
+  <div class="pb-container relative">
     <div class="max-w-6xl mb-16">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-lg font-extrabold text-(--b-accent)">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h1 class="text-3xl md:text-4xl font-extrabold font-heading mt-4 mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
+      <h1 class="pb-title mt-4 mb-6 text-(--b-heading)">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-xl font-extrabold leading-8">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="flex flex-wrap -mx-4 items-center">
@@ -22,8 +22,8 @@
               </svg>
             </div>
             <div class="mt-8 md:mt-0 md:ml-8">
-              <h4 class="text-2xl font-extrabold mb-4 text-(--b-heading)">{{ $item['title'] }}</h4>
-              <p class="text-lg font-extrabold leading-8">{{ $item['text'] }}</p>
+              <h4 class="pb-heading mb-4 text-(--b-heading)">{{ $item['title'] }}</h4>
+              <p>{{ $item['text'] }}</p>
             </div>
           </div>
           @endforeach
@@ -31,7 +31,7 @@
       </div>
       @if ($elements['image'])
       <div class="w-full lg:w-1/2 px-4">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block mx-auto w-full h-156 object-cover border-3 border-(--b-accent) rounded-2xl shadow-lg', 'placeholderClass' => 'block mx-auto w-full h-156 object-cover border-3 border-(--b-accent) rounded-2xl shadow-lg'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block mx-auto w-full h-156 border-3 border-(--b-accent) shadow-lg pb-media'])
       </div>
       @endif
     </div>

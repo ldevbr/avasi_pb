@@ -1,5 +1,5 @@
-<div class="mx-auto max-w-3xl px-5 text-center md:px-8">
-    <h2 class="font-heading text-3xl font-bold tracking-tight text-(--b-heading) md:text-4xl">{{ $data['title'] }}</h2>
+<div class="pb-container max-w-3xl text-center">
+    <h2 class="pb-title">{{ $data['title'] }}</h2>
     @if ($elements['text'] && filled($data['text']))
         <p class="mt-4 text-lg leading-relaxed opacity-90">{{ $data['text'] }}</p>
     @endif

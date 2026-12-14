@@ -96,4 +96,156 @@
     .pb-media {
         border-radius: min(var(--pb-radius), 1.5rem);
     }
+
+    /*
+     * Unified design: components from different kits share one container,
+     * one type scale, one button size and one image frame, so any of them
+     * can sit next to any other on the same page. The component operator
+     * maps each kit's own sizes onto these classes.
+     */
+    .pb-container {
+        width: 100%;
+        max-width: 80rem;
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+    }
+
+    @media (width >= 48rem) {
+        .pb-container {
+            padding-inline: 2rem;
+        }
+    }
+
+    .pb-display,
+    .pb-title,
+    .pb-heading {
+        font-family: var(--pb-font-heading);
+        font-weight: var(--pb-heading-weight, 700);
+        color: var(--b-heading);
+        text-wrap: balance;
+    }
+
+    .pb-display {
+        font-size: clamp(2.25rem, 1.55rem + 2.8vw, 3.75rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+    }
+
+    .pb-title {
+        font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
+
+    .pb-heading {
+        font-size: 1.125rem;
+        line-height: 1.35;
+        font-weight: 600;
+    }
+
+    .pb-eyebrow {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .pb-lead {
+        font-size: 1.125rem;
+        line-height: 1.65;
+    }
+
+    .pb-quote {
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--b-heading);
+    }
+
+    .pb-stat,
+    .pb-price {
+        font-family: var(--pb-font-heading);
+        font-weight: var(--pb-heading-weight, 700);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--b-heading);
+    }
+
+    .pb-stat {
+        font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+    }
+
+    .pb-price {
+        font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem);
+    }
+
+    .pb-btn,
+    .pb-btn-secondary {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .pb-btn-sm {
+        padding: 0.55rem 1.1rem;
+        font-size: 0.875rem;
+    }
+
+    .pb-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        color: var(--b-accent);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .pb-link:hover {
+        text-decoration: underline;
+    }
+
+    .pb-nav-link {
+        color: var(--b-heading);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .pb-nav-link:hover {
+        color: var(--b-accent);
+    }
+
+    /* Image frame: the same box with or without an uploaded picture. */
+    .pb-frame {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        max-width: 100%;
+    }
+
+    .pb-frame > img,
+    .pb-frame > .pb-placeholder {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pb-frame[data-pb-image='logo'] > img {
+        object-fit: contain;
+    }
+
+    .pb-frame[data-pb-image='logo'] > .pb-placeholder {
+        background: transparent;
+    }
+
+    .pb-placeholder {
+        --pb-ph-0: color-mix(in srgb, var(--b-accent, rgb(var(--c-primary))) 10%, var(--b-background, rgb(var(--c-bg))));
+        --pb-ph-1: color-mix(in srgb, var(--b-accent, rgb(var(--c-primary))) 22%, var(--b-background, rgb(var(--c-bg))));
+        --pb-ph-2: color-mix(in srgb, var(--b-accent, rgb(var(--c-primary))) 38%, var(--b-background, rgb(var(--c-bg))));
+        --pb-ph-3: color-mix(in srgb, var(--b-accent, rgb(var(--c-primary))) 60%, var(--b-background, rgb(var(--c-bg))));
+        display: block;
+        background: var(--pb-ph-0);
+    }
 }

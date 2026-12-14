@@ -1,11 +1,11 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="relative border-b border-(--b-accent) overflow-hidden">
       <div class="max-w-2xl mx-auto mb-24 text-center">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="inline-flex items-center h-6 mb-6 px-2 text-xs uppercase font-medium text-(--b-heading) bg-(--b-surface) rounded-full">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow inline-flex items-center h-6 mb-6 px-2 text-(--b-heading) bg-(--b-surface) rounded-full">{{ $data['badge'] }}</span>
         @endif
-        <h1 class="font-heading tracking-tight text-4xl sm:text-5xl font-bold text-(--b-heading)">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
       </div>
       <div class="flex flex-wrap -mx-4 -mb-16">
         @foreach ($data['benefits'] as $item)
@@ -17,8 +17,8 @@
               </svg>
             </div>
             <div class="mt-4 sm:mt-0 sm:ml-3">
-              <h5 class="text-xl font-bold text-(--b-heading) mb-1">{{ $item['title'] }}</h5>
-              <p class="text-lg text-(--b-heading)">{{ $item['text'] }}</p>
+              <h5 class="pb-heading text-(--b-heading) mb-1">{{ $item['title'] }}</h5>
+              <p class="text-(--b-heading)">{{ $item['text'] }}</p>
             </div>
           </div>
         </div>

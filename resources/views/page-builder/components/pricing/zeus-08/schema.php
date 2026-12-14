@@ -32,7 +32,7 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'price' => 'components.samples.plan_basic_price',
                     'period' => 'components.samples.plan_period',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
@@ -40,7 +40,7 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_pro',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'price' => 'components.samples.plan_pro_price',
                     'period' => 'components.samples.plan_period',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
@@ -48,7 +48,7 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'price' => 'components.samples.plan_basic_price',
                     'period' => 'components.samples.plan_period',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],

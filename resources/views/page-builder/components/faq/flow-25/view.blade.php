@@ -1,18 +1,18 @@
 <div class="overflow-x-clip">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="flex mb-4 items-center">
                 <svg width="8" height="8" viewbox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="4" cy="4" r="4" fill="currentColor"></circle>
                 </svg>
                 @if ($elements['badge'] && filled($data['badge']))
-                <span class="inline-block ml-2 text-sm font-medium text-(--b-accent)">{{ $data['badge'] }}</span>
+                <span class="pb-eyebrow inline-block ml-2 text-(--b-accent)">{{ $data['badge'] }}</span>
                 @endif
             </div>
             <div class="border-t pt-16">
                 <div class="flex flex-wrap -mx-4">
                     <div class="w-full lg:w-1/2 px-4 mb-16 lg:mb-0">
                         <div class="flex flex-col h-full max-w-sm sm:max-w-lg">
-                            <h1 class="font-heading text-4xl sm:text-6xl mb-16 text-(--b-heading)">{{ $data['title'] }}</h1>
+                            <h1 class="pb-title mb-16 text-(--b-heading)">{{ $data['title'] }}</h1>
                             <div class="mt-auto">
                                 <div class="mb-8">
                                     <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,18 +25,18 @@
                                 </div>
                                 <div>
                                     @if ($elements['subtitle'] && filled($data['subtitle']))
-                                    <h5 class="text-xl font-medium mb-4 text-(--b-heading)">{{ $data['subtitle'] }}</h5>
+                                    <h5 class="pb-lead mb-4 text-(--b-heading)">{{ $data['subtitle'] }}</h5>
                                     @endif
                                     <p class="text-(--b-text)">
                                         @if ($elements['extra_text'] && filled($data['extra_text']))
                                         <span>{{ $data['extra_text'] }}</span>
                                         @endif
-                                        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'inline-block text-(--b-heading) font-medium underline'])
+                                        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link inline-block'])
                                         @if ($elements['note'] && filled($data['note']))
                                         <span>{{ $data['note'] }}</span>
                                         @endif
                                         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                                        <span class="text-(--b-heading) font-medium">{{ $data['extra_text_2'] }}</span>
+                                        <span class="text-(--b-heading)">{{ $data['extra_text_2'] }}</span>
                                         @endif
                                         @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
                                         <span>{{ $data['extra_text_3'] }}</span>
@@ -48,16 +48,13 @@
                     </div>
                     <div class="w-full lg:w-1/2 px-4">
                         <div>
-                            <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left bg-(--b-background) shadow-md rounded-2xl">
+                            @foreach ($data['questions'] as $item)
+                            <div class="pb-card flex w-full py-6 px-8 mb-4 items-start justify-between text-left bg-(--b-background) shadow-md">
                                 <div class="pr-5">
-                                    @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                                    <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_4'] }}</h5>
-                                    @endif
-                                    @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                                    <div class="overflow-hidden h-0 duration-500">
-                                        <p class="text-(--b-text) mt-4">{{ $data['extra_text_5'] }}</p>
+                                    <h5 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h5>
+                                    <div class="duration-500">
+                                        <p class="text-(--b-text) mt-4">{{ $item['answer'] }}</p>
                                     </div>
-                                    @endif
                                 </div>
                                 <span class="shrink-0">
                                     <div>
@@ -66,114 +63,15 @@
                                             <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                                         </svg>
                                       </div>
-                                      <div class="hidden">
+                                      <div>
                                         <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                                         </svg>
                                       </div>
                                 </span>
-                            </span>
-                            <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left bg-(--b-background) shadow-md rounded-2xl">
-                                <div class="pr-5">
-                                    @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                                    <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_6'] }}</h5>
-                                    @endif
-                                    @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
-                                    <div class="overflow-hidden h-0 duration-500">
-                                        <p class="text-(--b-text) mt-4">{{ $data['extra_text_7'] }}</p>
-                                    </div>
-                                    @endif
-                                </div>
-                                <span class="shrink-0">
-                                    <div>
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                      <div class="hidden">
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                </span>
-                            </span>
-                            <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left bg-(--b-background) shadow-md rounded-2xl">
-                                <div class="pr-5">
-                                    @if ($elements['extra_text_8'] && filled($data['extra_text_8']))
-                                    <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_8'] }}</h5>
-                                    @endif
-                                    @if ($elements['extra_text_9'] && filled($data['extra_text_9']))
-                                    <div class="overflow-hidden h-0 duration-500">
-                                        <p class="text-(--b-text) mt-4">{{ $data['extra_text_9'] }}</p>
-                                    </div>
-                                    @endif
-                                </div>
-                                <span class="shrink-0">
-                                    <div>
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                      <div class="hidden">
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                </span>
-                            </span>
-                            <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left bg-(--b-background) shadow-md rounded-2xl">
-                                <div class="pr-5">
-                                    @if ($elements['extra_text_10'] && filled($data['extra_text_10']))
-                                    <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_10'] }}</h5>
-                                    @endif
-                                    @if ($elements['extra_text_11'] && filled($data['extra_text_11']))
-                                    <div class="overflow-hidden h-0 duration-500">
-                                        <p class="text-(--b-text) mt-4">{{ $data['extra_text_11'] }}</p>
-                                    </div>
-                                    @endif
-                                </div>
-                                <span class="shrink-0">
-                                    <div>
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                      <div class="hidden">
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                </span>
-                            </span>
-                            <span class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left bg-(--b-background) shadow-md rounded-2xl">
-                                <div class="pr-5">
-                                    @if ($elements['extra_text_12'] && filled($data['extra_text_12']))
-                                    <h5 class="text-lg font-medium text-(--b-heading)">{{ $data['extra_text_12'] }}</h5>
-                                    @endif
-                                    @if ($elements['extra_text_13'] && filled($data['extra_text_13']))
-                                    <div class="overflow-hidden h-0 duration-500">
-                                        <p class="text-(--b-text) mt-4">{{ $data['extra_text_13'] }}</p>
-                                    </div>
-                                    @endif
-                                </div>
-                                <span class="shrink-0">
-                                    <div>
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M12 5.69995V18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                      <div class="hidden">
-                                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M5.69995 12H18.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                      </div>
-                                </span>
-                            </span>
-                        </div>
+                            </div>
+                            @endforeach
+                            </div>
                     </div>
                 </div>
             </div>

@@ -1,21 +1,21 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-3xl mx-auto mb-18 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="inline-block py-1 px-3 mb-4 text-xs font-semibold bg-(--b-accent) text-(--b-button-text) rounded-full">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow inline-block py-1 px-3 mb-4 bg-(--b-accent) text-(--b-button-text) rounded-full">{{ $data['badge'] }}</span>
       @endif
-      <h1 class="font-heading text-5xl sm:text-6xl md:text-7xl font-bold text-(--b-heading)">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
     </div>
-    <div class="max-w-7xl mx-auto">
+    <div class="pb-container">
       <div class="flex flex-wrap -mx-4">
         @foreach ($data['plans'] as $item)
         <div class="w-full lg:w-1/3 px-4 mb-10 lg:mb-0">
-          <div class="relative max-w-sm lg:max-w-none mx-auto bg-(--b-background) rounded-4xl">
+          <div class="pb-card relative max-w-sm lg:max-w-none mx-auto bg-(--b-background)">
             <div class="pt-2 px-2">
-              <div class="relative pt-12 pb-10 px-6 h-52 rounded-4xl bg-(--b-accent)/10 overflow-hidden">
+              <div class="pb-card relative pt-12 pb-10 px-6 h-52 bg-(--b-accent)/10 overflow-hidden">
                 <div class="relative text-center">
-                  <span class="inline-block py-1.5 px-5 mb-6 font-semibold text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $item['name'] }}</span>
-                  <span class="block text-5xl font-bold">{{ $item['price'] }}</span>
+                  <span class="pb-heading inline-block py-1.5 px-5 mb-6 text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $item['name'] }}</span>
+                  <span class="pb-price block">{{ $item['price'] }}</span>
                 </div>
               </div>
             </div>
@@ -24,28 +24,28 @@
             <div class="px-6 pb-12">
               <ul class="mb-12">
                 <li class="flex mb-5 items-center">
-                  @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                   <span class="ml-3 text-(--b-heading)">{{ $item['text'] }}</span>
                 </li>
                 <li class="flex mb-5 items-center">
-                  @include('page-builder.partials.image', ['image' => $item['image_2'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image_2'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                   <span class="ml-3 text-(--b-heading)">{{ $item['extra_text'] }}</span>
                 </li>
                 <li class="flex mb-5 items-center">
-                  @include('page-builder.partials.image', ['image' => $item['image_3'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image_3'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                   <span class="ml-3 text-(--b-heading)">{{ $item['extra_text_2'] }}</span>
                 </li>
                 <li class="flex mb-5 items-center">
-                  @include('page-builder.partials.image', ['image' => $item['image_4'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image_4'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                   <span class="ml-3 text-(--b-text)">{{ $item['extra_text_3'] }}</span>
                 </li>
                 <li class="flex mb-5 items-center">
-                  @include('page-builder.partials.image', ['image' => $item['image_5'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $item['image_5'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                   <span class="ml-3 text-(--b-text)">{{ $item['extra_text_4'] }}</span>
                 </li>
               </ul>
               <div class="text-center">
-                <span class="relative group inline-block py-4 px-5 items-center text-(--b-button-text) font-semibold bg-(--b-accent) rounded-full overflow-hidden">
+                <div class="relative group inline-block py-4 px-5 items-center text-(--b-button-text) font-semibold bg-(--b-accent) rounded-full overflow-hidden">
                   <div class="relative flex items-center justify-center">
                     <span class="mr-2">{{ $item['extra_text_5'] }}</span>
                     <span>
@@ -54,7 +54,7 @@
                       </svg>
                     </span>
                   </div>
-                </span>
+                </div>
               </div>
             </div>
           </div>

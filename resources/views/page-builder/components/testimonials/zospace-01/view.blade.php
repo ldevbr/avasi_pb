@@ -1,11 +1,11 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
-    <div class="max-w-5xl mx-auto">
+  <div class="pb-container relative">
+    <div class="pb-container">
       <div class="text-center mb-20 lg:mb-32">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="text-lg text-(--b-accent) font-bold">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
         @endif
-        <h2 class="mt-12 text-5xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mt-12 text-(--b-heading)">{{ $data['title'] }}</h2>
       </div>
       <div class="overflow-hidden">
         <div class="flex -m-10 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
@@ -15,19 +15,19 @@
                   <div class="w-full lg:w-1/2 px-5 mb-12 lg:mb-0">
                     <div class="flex -mx-4 lg:mx-0">
                       <div class="w-1/3 px-4">
-                        @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'w-30 h-40 mx-auto rounded-full object-cover', 'placeholderClass' => 'w-30 h-40 mx-auto rounded-full object-cover size-10'])
+                        @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'w-30 h-40 mx-auto rounded-full'])
                       </div>
                       <div class="w-2/3 px-4">
-                        <div class="relative inline-block mb-8 p-10 bg-(--b-surface) rounded-lg">
-                          <p class="mb-8 text-lg text-(--b-heading)">{{ $item['quote'] }}</p>
+                        <div class="pb-card relative inline-block mb-8 p-10 bg-(--b-surface)">
+                          <p class="pb-quote mb-8 text-(--b-heading)">{{ $item['quote'] }}</p>
                           <div class="flex mb-4">
-                            @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'role' => 'avatar', 'frame' => 'size-12'])
                           </div>
-                          <h3 class="mb-1 text-2xl text-(--b-heading) font-bold">{{ $item['name'] }}</h3>
+                          <h3 class="pb-heading mb-1 text-(--b-heading)">{{ $item['name'] }}</h3>
                           <p class="text-(--b-heading)">{{ $item['role'] }}</p>
                         </div>
                       </div>
@@ -36,19 +36,19 @@
                   <div class="w-full lg:w-1/2 px-5">
                     <div class="flex -mx-4 lg:mx-0">
                       <div class="w-1/3 px-4">
-                        @include('page-builder.partials.image', ['image' => $item['avatar_7'], 'class' => 'w-30 h-40 mx-auto rounded-full object-cover object-top', 'placeholderClass' => 'w-30 h-40 mx-auto rounded-full object-cover object-top size-10'])
+                        @include('page-builder.partials.image', ['image' => $item['avatar_7'], 'role' => 'avatar', 'frame' => 'w-30 h-40 mx-auto rounded-full'])
                       </div>
                       <div class="w-2/3 px-4">
-                        <div class="relative inline-block mb-8 p-10 bg-(--b-surface) rounded-lg">
-                          <p class="mb-8 text-lg text-(--b-heading)">{{ $item['text'] }}</p>
+                        <div class="pb-card relative inline-block mb-8 p-10 bg-(--b-surface)">
+                          <p class="mb-8 text-(--b-heading)">{{ $item['text'] }}</p>
                           <div class="flex mb-4">
-                            @include('page-builder.partials.image', ['image' => $item['avatar_8'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_9'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_10'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_11'], 'class' => 'mr-1', 'placeholderClass' => 'mr-1 size-10 rounded-full'])
-                            @include('page-builder.partials.image', ['image' => $item['avatar_12'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_8'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_9'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_10'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_11'], 'role' => 'avatar', 'frame' => 'mr-1 size-12'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar_12'], 'role' => 'avatar', 'frame' => 'size-12'])
                           </div>
-                          <h3 class="mb-1 text-2xl text-(--b-heading) font-bold">{{ $item['text_2'] }}</h3>
+                          <h3 class="mb-1 text-(--b-heading)">{{ $item['text_2'] }}</h3>
                           <p class="text-(--b-heading)">{{ $item['text_3'] }}</p>
                         </div>
                       </div>

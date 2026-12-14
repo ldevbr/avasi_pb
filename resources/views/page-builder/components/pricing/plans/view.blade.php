@@ -1,7 +1,7 @@
 @php($count = count($data['plans']))
-<div class="mx-auto max-w-6xl px-5 md:px-8">
+<div class="pb-container">
     <div class="mx-auto max-w-2xl text-center">
-        <h2 class="font-heading text-3xl font-bold tracking-tight text-(--b-heading) md:text-4xl">{{ $data['title'] }}</h2>
+        <h2 class="pb-title">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
             <p class="mt-4 text-lg leading-relaxed">{{ $data['subtitle'] }}</p>
         @endif
@@ -21,7 +21,7 @@
                 @if (filled($plan['badge']))
                     <span class="absolute -top-3 left-7 rounded-full bg-(--b-accent) px-3 py-1 text-xs font-semibold text-on-primary">{{ $plan['badge'] }}</span>
                 @endif
-                <h3 class="font-heading text-lg font-semibold text-(--b-heading)">{{ $plan['name'] }}</h3>
+                <h3 class="pb-heading">{{ $plan['name'] }}</h3>
                 <p class="mt-4 flex items-baseline gap-1">
                     <span class="font-heading text-4xl font-bold text-(--b-heading)">{{ $plan['price'] }}</span>
                     @if (filled($plan['period']))

@@ -1,13 +1,13 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center items-end justify-center mb-8 -mx-4">
       <div class="w-full lg:w-1/2 px-4 mb-4 lg:mb-0">
-        <h2 class="max-w-md text-4xl font-bold font-heading text-(--b-accent)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title max-w-md text-(--b-accent)">{{ $data['title'] }}</h2>
       </div>
       @if ($elements['subtitle'] && filled($data['subtitle']))
       <div class="w-full lg:w-1/2 px-4">
         <div class="lg:ml-auto max-w-md">
-          <p class="text-base text-(--b-text) leading-relaxed">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
         </div>
       </div>
       @endif
@@ -16,7 +16,7 @@
     <div class="p-6 lg:py-12 lg:px-16 mb-2 bg-(--b-background)">
       <div class="flex flex-wrap items-center -mx-4">
         <div class="w-full lg:w-1/5 px-4 mb-10 lg:mb-0">
-          <h3 class="text-3xl font-bold font-heading text-(--b-accent)">{{ $item['name'] }}</h3>
+          <h3 class="pb-heading text-(--b-accent)">{{ $item['name'] }}</h3>
         </div>
         <div class="w-full md:w-1/2 lg:w-2/5 px-4 mb-10 lg:mb-0">
           <ul class="text-base md:border-r border-(--b-text)/20">
@@ -32,11 +32,11 @@
         </div>
         <div class="w-full md:w-1/2 lg:w-1/5 px-4 mb-10 lg:mb-0">
           <div class="flex justify-center mb-2">
-            <span class="inline-block text-4xl font-semibold text-(--b-accent)">{{ $item['price'] }}</span>
+            <span class="pb-price inline-block text-(--b-accent)">{{ $item['price'] }}</span>
           </div>
-          <p class="text-center text-sm text-(--b-accent)">{{ $item['period'] }}</p>
+          <p class="text-sm text-center text-(--b-accent)">{{ $item['period'] }}</p>
         </div>
-        <div class="w-full lg:w-1/5 px-4 text-center lg:text-right">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn block lg:inline-block py-5 lg:px-12 text-sm text-center uppercase font-bold'])</div>
+        <div class="w-full lg:w-1/5 px-4 text-center lg:text-right">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn lg:inline-block'])</div>
       </div>
     </div>
     @endforeach

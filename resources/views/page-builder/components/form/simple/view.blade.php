@@ -3,11 +3,11 @@
     $inline = $data['layout'] === 'inline';
     $inputClass = 'w-full rounded-[min(var(--pb-radius),0.75rem)] border border-border bg-(--b-surface) px-4 py-3 text-(--b-heading) outline-none focus:border-(--b-accent) focus:ring-2 focus:ring-(--b-accent)/20';
 @endphp
-<div @class(['mx-auto px-5 md:px-8', 'max-w-5xl' => $inline, 'max-w-xl' => ! $inline])>
+<div @class(['pb-container', 'max-w-5xl' => $inline, 'max-w-xl' => ! $inline])>
     @if (($elements['title'] && filled($data['title'])) || ($elements['subtitle'] && filled($data['subtitle'])))
         <div class="mb-8 text-center">
             @if ($elements['title'] && filled($data['title']))
-                <h2 class="font-heading text-3xl font-bold tracking-tight text-(--b-heading)">{{ $data['title'] }}</h2>
+                <h2 class="pb-title">{{ $data['title'] }}</h2>
             @endif
             @if ($elements['subtitle'] && filled($data['subtitle']))
                 <p class="mt-3 text-lg leading-relaxed">{{ $data['subtitle'] }}</p>

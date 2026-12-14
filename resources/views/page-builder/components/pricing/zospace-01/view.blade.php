@@ -1,20 +1,20 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="mb-16 md:mb-24 text-center">
-      <h2 class="mb-8 md:mb-14 text-5xl lg:text-6xl 2xl:text-7xl text-(--b-heading) font-bold font-heading">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-8 md:mb-14 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-lg text-(--b-heading)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
-    <div class="max-w-6xl mx-auto">
+    <div class="pb-container">
       <div class="flex flex-wrap items-center -mx-3">
         @foreach ($data['plans'] as $item)
         <div class="w-full lg:w-1/3 px-3 mb-8 lg:mb-0">
-          <div class="px-12 py-16 bg-(--b-surface) rounded-3xl">
+          <div class="pb-card px-12 py-16 bg-(--b-surface)">
             <div class="pb-8 mb-14 border-b border-(--b-text)/20">
               <div class="flex justify-between items-center px-3">
-                <h3 class="text-4xl text-(--b-heading) font-bold font-heading">{{ $item['name'] }}</h3>
-                <p class="text-lg text-(--b-heading) font-bold">{{ $item['price'] }}</p>
+                <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                <p class="pb-price text-(--b-heading)">{{ $item['price'] }}</p>
               </div>
             </div>
             <ul class="text-lg text-(--b-heading) mb-16">
@@ -29,19 +29,19 @@
               </li>
               @endforeach
               </ul>
-            <div class="text-center">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary inline-block px-10 py-4 border font-bold'])</div>
+            <div class="text-center">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary'])</div>
           </div>
         </div>
         @endforeach
         <div class="w-full lg:w-1/3 px-3 mb-8 lg:mb-0">
-          <div class="px-12 py-16 bg-(--b-accent) rounded-3xl">
+          <div class="pb-card px-12 py-16 bg-(--b-accent)">
             <div class="pb-8 mb-14 border-b border-(--b-button-text)/20">
               <div class="flex justify-between items-center px-3">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <h3 class="text-4xl text-(--b-button-text) font-bold font-heading">{{ $data['extra_text'] }}</h3>
+                <h3 class="text-(--b-button-text)">{{ $data['extra_text'] }}</h3>
                 @endif
                 @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                <p class="text-lg text-(--b-button-text) font-bold">{{ $data['extra_text_2'] }}</p>
+                <p class="text-(--b-button-text)">{{ $data['extra_text_2'] }}</p>
                 @endif
               </div>
             </div>
@@ -59,7 +59,7 @@
               @endforeach
               </ul>
             @endif
-            <div class="text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-block px-10 py-4 border font-bold'])</div>
+            <div class="text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])</div>
           </div>
         </div>
         </div>

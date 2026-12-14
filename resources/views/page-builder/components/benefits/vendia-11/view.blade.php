@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4">
       <div class="w-full lg:w-1/2 px-4 mb-12 lg:mb-0">
         <div class="max-w-lg mx-auto">
@@ -9,11 +9,11 @@
               <defs><lineargradient x1="6.6665" y1="5" x2="39.8826" y2="17.2701" gradientunits="userSpaceOnUse"><stop stop-color="#FBFF25"><stop offset="0.21875" stop-color="#E7E542"><stop offset="0.453125" stop-color="#AAEA5E"><stop offset="0.697917" stop-color="#51D9C6"><stop offset="1" stop-color="#4AA8FF"></stop></stop></stop></stop></stop></lineargradient></defs>
             </svg>
           </div>
-          <h4 class="font-heading font-bold text-2xl text-(--b-heading) mb-4">{{ $data['title'] }}</h4>
+          <h2 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-flex items-center font-bold text-transparent bg-clip-text'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn text-transparent bg-clip-text'])
         </div>
       </div>
       <div class="w-full lg:w-1/2 px-4">
@@ -25,13 +25,13 @@
             </svg>
           </div>
           @if ($elements['note'] && filled($data['note']))
-          <h4 class="font-heading font-bold text-2xl text-(--b-heading) mb-4">{{ $data['note'] }}</h4>
+          <h4 class="text-(--b-heading) mb-4">{{ $data['note'] }}</h4>
           @endif
           @if ($elements['extra_text'] && filled($data['extra_text']))
           <p class="text-(--b-text) mb-10">{{ $data['extra_text'] }}</p>
           @endif
           @if ($elements['secondary_button'])
-          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn inline-flex items-center font-bold text-transparent bg-clip-text'])
+          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn text-transparent bg-clip-text'])
           @endif
         </div>
       </div>

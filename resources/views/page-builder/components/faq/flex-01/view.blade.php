@@ -1,19 +1,19 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-4xl mx-auto text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="inline-block py-px px-2 mb-4 text-xs leading-5 text-(--b-accent) bg-(--b-accent)/10 font-medium rounded-full shadow-xs">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow inline-block py-px px-2 mb-4 text-(--b-accent) bg-(--b-accent)/10 rounded-full shadow-xs">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mb-4 text-4xl md:text-5xl leading-tight text-(--b-heading) font-bold tracking-tighter">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="mb-24 text-lg md:text-xl text-(--b-text) font-medium">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead mb-24 text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="flex flex-wrap -mx-4">
       @foreach ($data['questions'] as $item)
       <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-16">
         <div class="group h-full">
-          <div class="group relative h-full px-8 pt-16 pb-8 bg-(--b-surface) group-hover:bg-(--b-background) rounded-md shadow-md hover:shadow-xl transition duration-200">
+          <div class="pb-card group relative h-full px-8 pt-16 pb-8 bg-(--b-surface) group-hover:bg-(--b-background) shadow-md hover:shadow-xl transition duration-200">
             <div class="absolute top-0 left-1/2 transform -translate-y-1/2 -translate-x-1/2 inline-flex h-16 w-16 items-center justify-center bg-(--b-background) rounded-full transition duration-200">
               <div class="inline-flex items-center justify-center w-12 h-12 text-(--b-button-text) bg-(--b-accent) rounded-full">
                 <svg width="16" height="20" viewbox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,8 +21,8 @@
                 </svg>
               </div>
             </div>
-            <h3 class="mb-4 text-xl leading-7 text-(--b-heading) font-bold max-w-xs">{{ $item['question'] }}</h3>
-            <p class="text-(--b-text) group-hover:text-(--b-text) font-medium transition duration-200">{{ $item['answer'] }}</p>
+            <h3 class="pb-heading mb-4 text-(--b-heading) max-w-xs">{{ $item['question'] }}</h3>
+            <p class="text-(--b-text) group-hover:text-(--b-text) transition duration-200">{{ $item['answer'] }}</p>
           </div>
         </div>
       </div>

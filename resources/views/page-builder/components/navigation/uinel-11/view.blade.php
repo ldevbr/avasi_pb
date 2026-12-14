@@ -4,7 +4,7 @@
       <div class="flex items-center">
         <div class="hidden lg:block w-px h-8 bg-(--b-surface)/50 mx-8 md:ml-14 md:mr-12"></div>
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-12">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-12 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
@@ -18,11 +18,12 @@
           </svg>
         </span>
         <div class="w-px h-12 bg-(--b-surface) ml-9 mr-11"></div>
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'flex items-center mr-12'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link flex items-center mr-12'])
         @if ($elements['secondary_button'])
-        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary uppercase text-sm font-bold font-body border-2 py-3 px-5 tracking-wide'])
+        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary pb-btn-sm'])
         @endif
       </div>
     </div>
-  </nav>
+  @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
+</nav>
 </div>

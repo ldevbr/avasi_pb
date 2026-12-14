@@ -1,43 +1,16 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <div class="flex flex-wrap -mx-4 -mb-6">
+  <div class="pb-container">
+    <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+      <div class="flex flex-wrap -mx-4 -mb-6">
+      @foreach ($data['benefits'] as $item)
       <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-6">
-        @if ($elements['image'])
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full h-64 lg:h-72 object-cover', 'placeholderClass' => 'w-full h-64 lg:h-72 object-cover'])
-        @endif
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full h-64 lg:h-72'])
         <div class="py-16 px-10 text-center bg-(--b-background)">
-          <h3 class="mb-4 text-lg text-(--b-accent) font-bold uppercase font-heading">{{ $data['title'] }}</h3>
-          @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-base text-(--b-text)">{{ $data['subtitle'] }}</p>
-          @endif
+          <h3 class="pb-heading mb-4 text-(--b-accent) uppercase">{{ $item['title'] }}</h3>
+          <p class="text-(--b-text)">{{ $item['text'] }}</p>
         </div>
       </div>
-      <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-6">
-        @if ($elements['image_2'])
-        @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-full h-64 lg:h-72 object-cover', 'placeholderClass' => 'w-full h-64 lg:h-72 object-cover'])
-        @endif
-        <div class="py-16 px-10 text-center bg-(--b-background)">
-          @if ($elements['extra_text'] && filled($data['extra_text']))
-          <h3 class="mb-4 text-lg text-(--b-accent) font-bold uppercase font-heading">{{ $data['extra_text'] }}</h3>
-          @endif
-          @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <p class="text-base text-(--b-text)">{{ $data['extra_text_2'] }}</p>
-          @endif
-        </div>
+      @endforeach
       </div>
-      <div class="w-full md:w-1/2 lg:w-1/3 px-4 mb-6">
-        @if ($elements['image_3'])
-        @include('page-builder.partials.image', ['image' => $data['image_3'], 'class' => 'w-full h-64 lg:h-72 object-cover', 'placeholderClass' => 'w-full h-64 lg:h-72 object-cover'])
-        @endif
-        <div class="py-16 px-10 text-center bg-(--b-background)">
-          @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-          <h3 class="mb-4 text-lg text-(--b-accent) font-bold uppercase font-heading">{{ $data['extra_text_3'] }}</h3>
-          @endif
-          @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-          <p class="text-base text-(--b-text)">{{ $data['extra_text_4'] }}</p>
-          @endif
-        </div>
-      </div>
-    </div>
   </div>
 </div>

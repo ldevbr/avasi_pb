@@ -1,16 +1,16 @@
 <div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'absolute top-0 right-0 w-40 md:w-52 xl:w-auto mt-16 xl:mt-24 lg:mr-24', 'placeholderClass' => 'absolute top-0 right-0 w-40 md:w-52 xl:w-auto mt-16 xl:mt-24 lg:mr-24 aspect-[4/3]'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'absolute top-0 right-0 w-40 md:w-52 mt-16 xl:mt-24 lg:mr-24 h-full aspect-[4/3] max-h-[40rem]'])
   @endif
-  <div class="relative container mx-auto px-4">
+  <div class="pb-container relative">
     <div class="max-w-4xl xl:max-w-6xl mb-20">
       @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block mb-20">
+      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block mb-20 h-8 w-auto max-w-44 object-contain">
       @else
       <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
       @endif
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <h3 class="font-heading text-4xl sm:text-5xl sm:text-6xl font-medium text-(--b-background) tracking-tight mb-20">{{ $data['subtitle'] }}</h3>
+      <h3 class="text-(--b-heading) mb-20">{{ $data['subtitle'] }}</h3>
       @endif
       <div class="-mb-6">
         <div class="inline-flex mb-6 mr-12 items-center">
@@ -22,10 +22,10 @@
           </div>
           <div class="ml-3">
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <span class="block text-(--b-background) tracking-tight">{{ $data['extra_text'] }}</span>
+            <span class="block text-(--b-heading)">{{ $data['extra_text'] }}</span>
             @endif
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-            <span class="block text-(--b-background) tracking-tight">{{ $data['extra_text_2'] }}</span>
+            <span class="block text-(--b-heading)">{{ $data['extra_text_2'] }}</span>
             @endif
           </div>
         </div>
@@ -37,7 +37,7 @@
           </div>
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
           <div class="ml-3">
-            <span class="block text-(--b-background) tracking-tight">{{ $data['extra_text_3'] }}</span>
+            <span class="block text-(--b-heading)">{{ $data['extra_text_3'] }}</span>
           </div>
           @endif
         </div>
@@ -47,12 +47,12 @@
       <div class="md:flex items-center justify-between">
         @if ($elements['copyright'] && filled($data['copyright']))
         <div class="mb-6 md:mb-0">
-          <span class="text-(--b-text) tracking-tight">{{ $data['copyright'] }}</span>
+          <span class="text-(--b-text)">{{ $data['copyright'] }}</span>
         </div>
         @endif
         @if ($elements['menu'])
         <div>@foreach ($pb->menu($data['menu']) as $link)
-<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-10 text-(--b-background) hover:underline tracking-tight" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-10 text-(--b-heading) hover:underline" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
 @endforeach</div>
         @endif
       </div>

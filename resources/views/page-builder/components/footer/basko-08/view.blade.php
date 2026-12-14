@@ -1,16 +1,16 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="pb-28 border-b">
       <div class="flex flex-wrap -m-8">
         <div class="w-full md:w-1/2 p-8">
           <div class="max-w-xs">
             @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
             @else
             <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
             @endif
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="tracking-tight">{{ $data['subtitle'] }}</p>
+            <p>{{ $data['subtitle'] }}</p>
             @endif
           </div>
         </div>
@@ -19,11 +19,11 @@
           <div class="flex flex-wrap justify-between -m-8">
             @foreach ($data['items'] as $item)
             <div class="w-auto p-8">
-              <h3 class="mb-12 text-(--b-text) font-semibold tracking-tight">{{ $item['text'] }}</h3>
+              <h3 class="mb-12 text-(--b-text)">{{ $item['text'] }}</h3>
               @if ($elements['menu'])
               <ul>
                 @foreach ($pb->menu($data['menu']) as $link)
-                <li class="mb-6 text-(--b-background) tracking-tight"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-text) hover:text-(--b-text) font-medium tracking-tight transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                <li class="mb-6 text-(--b-heading) tracking-tight"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-text) hover:text-(--b-text) transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                 @endforeach
                 </ul>
               @endif
@@ -38,7 +38,7 @@
       <div class="flex flex-wrap items-center justify-between -m-4">
         @if ($elements['copyright'] && filled($data['copyright']))
         <div class="w-auto p-4">
-          <p class="tracking-tight">{{ $data['copyright'] }}</p>
+          <p>{{ $data['copyright'] }}</p>
         </div>
         @endif
         <div class="w-auto p-4">

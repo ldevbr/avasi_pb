@@ -1,7 +1,7 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="mb-14 max-w-xl">
-      <h2 class="font-heading text-6xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
     <div class="flex flex-wrap -m-8">
       @foreach ($data['benefits'] as $item)
@@ -14,8 +14,8 @@
               </svg>
             </div>
             <div class="flex-1 p-1.5">
-              <h3 class="mb-2 text-xl font-semibold tracking-tight text-(--b-heading)">{{ $item['title'] }}</h3>
-              <p class="tracking-tight">{{ $item['text'] }}</p>
+              <h3 class="pb-heading mb-2 text-(--b-heading)">{{ $item['title'] }}</h3>
+              <p>{{ $item['text'] }}</p>
             </div>
           </div>
         </div>

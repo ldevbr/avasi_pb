@@ -1,5 +1,5 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap md:flex-nowrap items-center justify-center -mx-4">
       <div class="w-auto px-4 order-first">
       </div>
@@ -11,22 +11,22 @@
                     <div class="flex flex-wrap -mx-4">
                       <div class="w-full sm:w-1/2 xl:w-64 px-4">
                         <div class="relative h-64 w-full flex items-center justify-center">
-                          @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-6', 'placeholderClass' => 'h-6 h-8 w-28'])
+                          @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-6 w-32'])
                         </div>
                       </div>
                       <div class="w-full sm:w-1/2 xl:w-64 px-4">
                         <div class="relative h-64 w-full flex items-center justify-center">
-                          @include('page-builder.partials.image', ['image' => $item['logo_2'], 'class' => 'h-6', 'placeholderClass' => 'h-6 h-8 w-28'])
+                          @include('page-builder.partials.image', ['image' => $item['logo_2'], 'role' => 'logo', 'frame' => 'h-6 w-32'])
                         </div>
                       </div>
                       <div class="w-full sm:w-1/2 xl:w-64 px-4">
                         <div class="relative h-64 w-full flex items-center justify-center">
-                          @include('page-builder.partials.image', ['image' => $item['logo_3'], 'class' => 'h-6', 'placeholderClass' => 'h-6 h-8 w-28'])
+                          @include('page-builder.partials.image', ['image' => $item['logo_3'], 'role' => 'logo', 'frame' => 'h-6 w-32'])
                         </div>
                       </div>
                       <div class="w-full sm:w-1/2 xl:w-64 px-4">
                         <div class="relative h-64 w-full flex items-center justify-center">
-                          @include('page-builder.partials.image', ['image' => $item['logo_4'], 'class' => 'h-6', 'placeholderClass' => 'h-6 h-8 w-28'])
+                          @include('page-builder.partials.image', ['image' => $item['logo_4'], 'role' => 'logo', 'frame' => 'h-6 w-32'])
                         </div>
                       </div>
                     </div>

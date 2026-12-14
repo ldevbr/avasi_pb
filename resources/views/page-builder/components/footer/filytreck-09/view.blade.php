@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
     @if ($elements['items'] && filled($data['items']))
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="flex flex-wrap -m-10 pb-16">
             @foreach ($data['items'] as $item)
             <div class="w-full sm:w-1/2 lg:w-1/4 p-10">
-                <h3 class="mb-8 font-heading text-2xl text-(--b-background) font-bold text-center">{{ $item['text'] }}</h3>
+                <h3 class="mb-8 text-(--b-heading) text-center">{{ $item['text'] }}</h3>
                 @if ($elements['menu'])
                 <ul class="text-center">
                     @foreach ($pb->menu($data['menu']) as $link)
-                    <li class="mb-6"><a href="{{ $link['href'] ?? '#' }}" class="text-lg text-(--b-background) hover:text-(--b-background) font-medium transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                    <li class="mb-6"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-background) transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                     @endforeach
                     </ul>
                 @endif
@@ -18,12 +18,12 @@
     </div>
     @endif
     <div class="bg-(--b-accent)">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="py-6">
                 <div class="flex flex-wrap items-center justify-between -m-2">
                     @if ($elements['copyright'] && filled($data['copyright']))
                     <div class="w-auto p-2">
-                        <p class="text-(--b-background) font-medium">{{ $data['copyright'] }}</p>
+                        <p class="text-(--b-background)">{{ $data['copyright'] }}</p>
                     </div>
                     @endif
                     <div class="w-auto p-2">
@@ -32,7 +32,7 @@
                             <div class="w-auto p-2">
                                 <ul class="flex flex-wrap gap-4">
                                     @foreach ($pb->menu($data['menu_5']) as $link)
-                                    <li><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-background) hover:text-(--b-background) font-medium transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                                    <li><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-background) hover:text-(--b-background) transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                                     @endforeach
                                     </ul>
                             </div>

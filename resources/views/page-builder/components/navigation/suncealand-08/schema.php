@@ -13,14 +13,14 @@ return [
     'fields' => [
         'brand' => ['type' => 'text', 'label' => 'components.fields.brand', 'max' => 60, 'required' => true, 'default' => 'components.samples.brand'],
         'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
-        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
+        'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
         'image' => ['type' => 'image', 'label' => 'components.fields.image'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.nav_button', 'link' => ['type' => 'none']]],
     ],
     'elements' => [
         'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
-        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+        'menu' => ['label' => 'components.elements.menu', 'default' => true, 'fields' => ['menu']],
         'image' => ['label' => 'components.elements.image', 'default' => true, 'fields' => ['image']],
         'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
     ],

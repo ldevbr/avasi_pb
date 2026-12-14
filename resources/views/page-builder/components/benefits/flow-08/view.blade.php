@@ -1,16 +1,16 @@
 <div class="p-4 overflow-x-clip">
         <div class="px-5 sm:px-8 xl:px-12 rounded-3xl">
-            <div class="container mx-auto px-4">
+            <div class="pb-container">
                 <div class="flex mb-4 items-center">
                     <svg width="8" height="8" viewbox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="4" cy="4" r="4" fill="currentColor"></circle>
                     </svg>
                     @if ($elements['badge'] && filled($data['badge']))
-                    <span class="inline-block ml-2 text-sm font-medium">{{ $data['badge'] }}</span>
+                    <span class="pb-eyebrow inline-block ml-2">{{ $data['badge'] }}</span>
                     @endif
                 </div>
                 <div class="border-t border-(--b-button-text)/20 pt-14">
-                    <h1 class="font-heading text-4xl sm:text-6xl mb-24 text-(--b-heading)">{{ $data['title'] }}</h1>
+                    <h1 class="pb-title mb-24 text-(--b-heading)">{{ $data['title'] }}</h1>
                     <div class="flex flex-wrap -mx-4">
                         @foreach ($data['benefits'] as $item)
                         <div class="w-full sm:w-1/2 px-4 mb-16">
@@ -22,9 +22,9 @@
                                     <circle cx="32" cy="16" r="4" fill="currentColor"></circle>
                                 </svg>
                                 <div class="mt-6">
-                                    <h5 class="text-2xl font-medium mb-3 text-(--b-heading)">{{ $item['title'] }}</h5>
+                                    <h5 class="pb-heading mb-3 text-(--b-heading)">{{ $item['title'] }}</h5>
                                     <p class="mb-6">{{ $item['text'] }}</p>
-                                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'inline-block text-lg font-medium hover:text-(--b-accent)'])
+                                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-link inline-block'])
                                 </div>
                             </div>
                         </div>

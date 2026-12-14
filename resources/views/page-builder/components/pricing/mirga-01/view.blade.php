@@ -1,12 +1,12 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="mb-12 md:mb-20 max-w-3xl">
-      <h1 class="mb-10 text-6xl sm:text-9xl xl:text-9xl text-(--b-heading) font-semibold font-heading">{{ $data['title'] }}</h1>
+      <h1 class="pb-title mb-10 text-(--b-heading)">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-2xl text-(--b-text) font-semibold tracking-tight">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
-    <div class="max-w-8xl mx-auto">
+    <div class="pb-container">
       <div class="mx-auto overflow-x-auto overflow-y-hidden">
         <div class="min-w-max">
           <div class="flex flex-wrap">
@@ -19,10 +19,10 @@
                   <div>
                     <div class="w-64">
                       @if ($elements['extra_text'] && filled($data['extra_text']))
-                      <h5 class="mb-4 text-5xl sm:text-6xl text-(--b-heading) font-semibold font-heading">{{ $data['extra_text'] }}</h5>
+                      <h5 class="mb-4 text-(--b-heading)">{{ $data['extra_text'] }}</h5>
                       @endif
                       @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                      <p class="text-lg text-(--b-text) font-medium tracking-tight">{{ $data['extra_text_2'] }}</p>
+                      <p class="text-(--b-text)">{{ $data['extra_text_2'] }}</p>
                       @endif
                     </div>
                   </div>
@@ -31,7 +31,7 @@
                 @foreach ($data['items'] as $item)
                 <div class="w-full">
                   <div class="py-6 flex flex-col justify-end">
-                    <p class="text-lg text-(--b-heading) font-medium tracking-tight">{{ $item['text'] }}</p>
+                    <p class="text-(--b-heading)">{{ $item['text'] }}</p>
                   </div>
                 </div>
                 @endforeach
@@ -42,13 +42,13 @@
             @foreach ($data['plans'] as $item)
             <div class="w-1/3 p-3">
               <div class="w-full">
-                <div class="flex items-center px-10 bg-(--b-surface) rounded-t-4xl border-b border-(--b-text)/20">
-                  <h5 class="text-2xl text-(--b-heading) font-semibold tracking-tight font-heading">{{ $item['name'] }}</h5>
+                <div class="pb-card flex items-center px-10 bg-(--b-surface) border-b border-(--b-text)/20">
+                  <h5 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h5>
                 </div>
               </div>
               <div class="w-full">
                 <div class="px-10 pt-14 flex flex-col justify-center bg-(--b-surface)">
-                  <h5 class="text-5xl text-(--b-heading) font-semibold tracking-tight font-heading">{{ $item['price'] }}</h5>
+                  <h5 class="pb-price text-(--b-heading)">{{ $item['price'] }}</h5>
                 </div>
               </div>
               @foreach ($pb->lines($item['features']) as $line)
@@ -67,7 +67,7 @@
               @endforeach
               <div class="w-full">
                 <div>
-                  <div class="bg-(--b-surface) w-full h-full rounded-b-4xl"></div>
+                  <div class="pb-card bg-(--b-surface) w-full h-full"></div>
                 </div>
               </div>
             </div>

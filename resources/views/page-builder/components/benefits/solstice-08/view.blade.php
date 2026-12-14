@@ -1,8 +1,8 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <h1 class="text-center text-4xl lg:text-5xl font-bold font-heading mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
+  <div class="pb-container">
+    <h1 class="pb-title text-center mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="text-center text-(--b-text) mb-28">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead text-center text-(--b-text) mb-28">{{ $data['subtitle'] }}</p>
     @endif
     <div class="flex flex-wrap -mx-4">
       @foreach ($data['benefits'] as $item)
@@ -15,7 +15,7 @@
           </svg>
         </div>
         <div class="relative pl-4">
-          <h2 class="text-lg font-bold font-heading mb-4 text-(--b-heading)">{{ $item['title'] }}</h2>
+          <h2 class="pb-heading mb-4 text-(--b-heading)">{{ $item['title'] }}</h2>
           <p class="text-(--b-text)">{{ $item['text'] }}</p>
         </div>
       </div>

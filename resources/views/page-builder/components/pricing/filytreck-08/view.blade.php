@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="mb-20 max-w-3xl mx-auto text-center">
-            <h2 class="mb-10 font-heading text-4xl md:text-5xl font-bold text-center text-(--b-heading)">{{ $data['title'] }}</h2>
+            <h2 class="pb-title mb-10 text-center text-(--b-heading)">{{ $data['title'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="text-xl text-(--b-text) font-medium leading-relaxed">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
             @endif
         </div>
         <div class="mb-24 w-full overflow-x-auto">
@@ -17,7 +17,7 @@
                         @foreach ($data['items'] as $item)
                         <th class="p-0 border-b border-(--b-text)/20">
                             <div class="pb-6 px-4 text-center">
-                                <span class="text-xl font-bold">{{ $item['text'] }}</span>
+                                <span>{{ $item['text'] }}</span>
                             </div>
                         </th>
                         @endforeach
@@ -29,7 +29,7 @@
                     @foreach ($data['items_2'] as $item)
                     <tr>
                         <td class="py-6 px-10 border-b border-(--b-text)/20">
-                            <span class="text-lg text-(--b-text) font-medium">{{ $item['text'] }}</span>
+                            <span class="text-(--b-text)">{{ $item['text'] }}</span>
                         </td>
                         <td class="py-6 px-10 border-b border-(--b-text)/20">
                             <div class="flex items-center justify-center w-7 h-7 mx-auto bg-(--b-surface) rounded-full">
@@ -59,7 +59,7 @@
                     @foreach ($data['items_3'] as $item)
                     <tr>
                         <td class="py-6 px-10 border-b border-(--b-text)/20">
-                            <span class="text-lg text-(--b-text) font-medium">{{ $item['text'] }}</span>
+                            <span class="text-(--b-text)">{{ $item['text'] }}</span>
                         </td>
                         <td class="py-6 px-10 border-b border-(--b-text)/20"></td>
                         <td class="py-6 px-10 border-b border-(--b-text)/20">
@@ -83,7 +83,7 @@
             </table>
         </div>
         <div class="flex justify-center">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-flex justify-center items-center text-center h-18 py-8 px-10 font-semibold'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
         </div>
     </div>
 </div>

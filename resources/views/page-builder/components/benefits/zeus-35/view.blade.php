@@ -1,11 +1,11 @@
 <div class="relative overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'lg:absolute lg:top-0 lg:left-0 h-full w-full lg:w-5/12 mb-12 lg:mb-0 object-cover', 'placeholderClass' => 'lg:absolute lg:top-0 lg:left-0 h-full w-full lg:w-5/12 mb-12 lg:mb-0 object-cover'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'lg:absolute lg:top-0 lg:left-0 h-full w-full lg:w-5/12 mb-12 lg:mb-0'])
   @endif
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="w-full lg:w-7/12 lg:ml-auto">
       <div class="max-w-md lg:mx-auto">
-        <h2 class="mb-10 lg:mb-16 text-4xl font-semibold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mb-10 lg:mb-16 text-(--b-heading)">{{ $data['title'] }}</h2>
         @foreach ($data['benefits'] as $item)
         <div class="flex items-start mb-10">
           <div class="mt-2 mr-4">
@@ -14,8 +14,8 @@
             </svg>
           </div>
           <div class="max-w-sm">
-            <h3 class="mb-6 text-2xl font-semibold font-heading text-(--b-heading)">{{ $item['title'] }}</h3>
-            <p class="text-xl text-(--b-text)">{{ $item['text'] }}</p>
+            <h3 class="pb-heading mb-6 text-(--b-heading)">{{ $item['title'] }}</h3>
+            <p class="text-(--b-text)">{{ $item['text'] }}</p>
           </div>
         </div>
         @endforeach

@@ -4,11 +4,11 @@
     <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
     @endif
     <div class="relative z-10">
-        <div class="container mx-auto mt-12">
+        <div class="pb-container mt-12">
             @if ($elements['badge'] && filled($data['badge']))
-            <p class="text-(--b-heading)/60 text-sm text-center mb-2">{{ $data['badge'] }}</p>
+            <p class="pb-eyebrow text-(--b-heading)/60 text-center mb-2">{{ $data['badge'] }}</p>
             @endif
-            <h1 class="text-center text-(--b-heading) text-5xl lg:text-6xl font-bold max-w-sm lg:max-w-lg mx-auto mb-32">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
+            <h1 class="pb-display text-center text-(--b-heading) max-w-sm lg:max-w-lg mx-auto mb-32">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
             @if ($elements['items'] && filled($data['items']))
             <div class="flex flex-wrap justify-center -m-4">
                 @foreach ($data['items'] as $item)
@@ -21,7 +21,7 @@
                             </svg>
                         </span>
                         <div>
-                            <h5 class="text-(--b-heading) text-2xl font-bold mb-3">{{ $item['title'] }}</h5>
+                            <h5 class="pb-heading text-(--b-heading) mb-3">{{ $item['title'] }}</h5>
                             <p class="text-(--b-text)">{{ $item['text'] }}</p>
                         </div>
                     </div>

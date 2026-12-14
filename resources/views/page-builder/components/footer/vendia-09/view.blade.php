@@ -1,26 +1,26 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4 mb-9">
       <div class="w-full lg:w-1/2 px-4 mb-10 lg:mb-0">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block h-7">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block h-7 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
       </div>
       <div class="w-full lg:w-1/2 px-4">
-        <div class="flex -mb-2 flex-wrap items-center xl:justify-end">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-block mb-2 mr-8 xl:mr-12 font-bold text-transparent bg-clip-text'])
+        <div class="flex -mb-2 flex-wrap items-center xl:justify-end">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary mb-2 mr-8 xl:mr-12 text-transparent bg-clip-text'])
           @if ($elements['secondary_button'])
-          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary inline-block mb-2 mr-8 xl:mr-12 font-bold text-transparent bg-clip-text'])
+          @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary mb-2 mr-8 xl:mr-12 text-transparent bg-clip-text'])
           @endif
           @if ($elements['link'])
-          @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn-secondary inline-block mb-2 mr-8 xl:mr-12 font-bold text-transparent bg-clip-text'])
+          @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn-secondary mb-2 mr-8 xl:mr-12 text-transparent bg-clip-text'])
           @endif
           @if ($elements['link_2'])
-          @include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'pb-btn-secondary inline-block mb-2 mr-8 xl:mr-12 font-bold text-transparent bg-clip-text'])
+          @include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'pb-btn-secondary mb-2 mr-8 xl:mr-12 text-transparent bg-clip-text'])
           @endif
           @if ($elements['link_3'])
-          @include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'pb-btn-secondary inline-block mb-2 font-bold text-transparent bg-clip-text'])
+          @include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'pb-btn-secondary mb-2 text-transparent bg-clip-text'])
           @endif</div>
       </div>
     </div>

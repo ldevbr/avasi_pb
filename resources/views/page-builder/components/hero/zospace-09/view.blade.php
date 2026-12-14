@@ -1,20 +1,20 @@
 <div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['image'])
   <div class="absolute inset-0">
-    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto h-full lg:w-1/2 object-cover', 'placeholderClass' => 'mx-auto h-full lg:w-1/2 object-cover'])
+    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto h-full lg:w-1/2 w-full'])
   </div>
   @endif
-  <div class="relative container px-4 pt-24 md:pt-40 pb-32 mx-auto">
+  <div class="pb-container relative pt-24 md:pt-40 pb-32">
     @if ($elements['link'])
-    <div class="absolute bottom-0 right-0 mb-12 2xl:mb-32 text-center w-full lg:w-auto">@include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn-secondary text-lg font-bold pb-2 border-b'])</div>
+    <div class="absolute bottom-0 right-0 mb-12 2xl:mb-32 text-center w-full lg:w-auto">@include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn-secondary'])</div>
     @endif
     <div class="flex flex-wrap items-center -mx-4 mb-12 md:mb-24">
       <div class="w-full lg:w-1/3 px-4 mb-20 lg:mb-0">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="text-lg lg:text-2xl font-bold text-(--b-heading)">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</span>
         @endif
-        <h2 class="mt-8 mb-12 lg:mb-16 text-6xl md:text-9xl text-(--b-heading) font-bold font-heading">{{ $data['title'] }}</h2>
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block px-12 py-5 text-lg font-bold'])
+        <h2 class="pb-display mt-8 mb-12 lg:mb-16 text-(--b-heading)">{{ $data['title'] }}</h2>
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
       </div>
       <div class="hidden lg:block lg:w-2/3 px-4">
         <div class="flex justify-end">
@@ -37,7 +37,7 @@
     <div class="max-w-4xl mx-auto -mb-12 flex flex-wrap items-center justify-center">
       @foreach ($data['logos'] as $item)
       <div class="w-1/2 md:w-1/3 lg:w-1/5 px-2 mb-12">
-        @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-8 mx-auto', 'placeholderClass' => 'h-8 mx-auto w-28'])
+        @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-8 mx-auto w-32'])
       </div>
       @endforeach
       </div>

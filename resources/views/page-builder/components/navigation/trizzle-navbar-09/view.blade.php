@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-center justify-between -mx-2">
       @if ($elements['subtitle'] && filled($data['subtitle']))
       <div class="w-full md:w-auto px-2 mb-6 md:mb-0">
-        <h4 class="text-2xl font-bold text-(--b-background) tracking-wide leading-3">{{ $data['subtitle'] }}</h4>
+        <h4 class="text-(--b-heading)">{{ $data['subtitle'] }}</h4>
       </div>
       @endif
       <div class="w-full md:w-auto px-2">
@@ -28,22 +28,23 @@
             </div>
           </div>
           <div class="w-full sm:w-auto">
-            <span class="inline-flex items-center justify-center py-2 pl-2 pr-3 bg-(--b-surface) hover:bg-(--b-surface) transition duration-150 rounded-full">
+            <div class="inline-flex items-center justify-center py-2 pl-2 pr-3 bg-(--b-surface) hover:bg-(--b-surface) transition duration-150 rounded-full">
               @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-              <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-8 mr-3 rounded-full object-cover">
+              <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 mr-3 rounded-full w-auto max-w-44 object-contain">
               @else
               <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
               @endif
               @if ($elements['extra_text'] && filled($data['extra_text']))
-              <h4 class="text-(--b-background) font-extrabold tracking-wide mr-5">{{ $data['extra_text'] }}</h4>
+              <h4 class="text-(--b-heading) mr-5">{{ $data['extra_text'] }}</h4>
               @endif
               <svg width="10" height="6" viewbox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
-            </span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
+</div>
   </div>
 </div>

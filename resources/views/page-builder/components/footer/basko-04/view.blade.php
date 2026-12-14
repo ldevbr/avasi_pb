@@ -1,18 +1,18 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center justify-between -m-4">
       <div class="w-auto p-4">
         <div class="flex flex-wrap items-center -m-7">
           <div class="w-auto p-7">
             @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+            <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
             @else
             <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
             @endif
           </div>
           @if ($elements['copyright'] && filled($data['copyright']))
           <div class="w-auto p-7">
-            <p class="text-sm text-(--b-heading) tracking-tight">{{ $data['copyright'] }}</p>
+            <p class="text-sm text-(--b-heading)">{{ $data['copyright'] }}</p>
           </div>
           @endif
         </div>
@@ -23,7 +23,7 @@
           <div class="w-auto p-4">
             <ul class="flex flex-wrap -m-4">
               @foreach ($pb->menu($data['menu']) as $link)
-              <li class="p-4"><a href="{{ $link['href'] ?? '#' }}" class="text-sm text-(--b-heading) hover:text-(--b-text) tracking-tight transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+              <li class="p-4"><a href="{{ $link['href'] ?? '#' }}" class="text-sm text-(--b-heading) hover:text-(--b-text) transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
               @endforeach
               </ul>
           </div>

@@ -1,22 +1,22 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="relative max-w-xl text-center mx-auto mb-12">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="inline-block mb-6 px-3 py-1.5 text-sm text-(--b-background) uppercase tracking-tight font-semibold bg-(--b-heading) rounded-full relative">
+      <span class="pb-eyebrow inline-block mb-6 px-3 py-1.5 text-(--b-background) bg-(--b-heading) rounded-full relative">
 @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
 <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
 <div class="absolute inset-0 bg-(--b-background)/70" aria-hidden="true"></div>
 @endif{{ $data['badge'] }}</span>
       @endif
-      <h2 class="font-heading mb-4 text-6xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-xl tracking-tight">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead">{{ $data['subtitle'] }}</p>
       @endif
     </div>
     <div class="relative overflow-hidden">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach ($data['testimonials'] as $item)
-        <div class="p-6 bg-(--b-background) rounded-lg transform hover:-translate-y-5 transition duration-500">
+        <div class="pb-card p-6 bg-(--b-background) transform hover:-translate-y-5 transition duration-500">
           <div class="flex flex-wrap -m-0.5 mb-6">
             <div class="w-auto p-0.5">
               <svg width="18" height="19" viewbox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -44,10 +44,10 @@
               </svg>
             </div>
           </div>
-          <h3 class="mb-4 font-semibold tracking-tight text-(--b-heading)">{{ $item['name'] }}</h3>
-          <p class="mb-6 tracking-tight">{{ $item['quote'] }}</p>
-          <h3 class="font-semibold tracking-tight text-(--b-heading)">{{ $item['role'] }}</h3>
-          <span class="text-(--b-text) text-sm tracking-tight">{{ $item['text'] }}</span>
+          <h3 class="pb-heading mb-4 text-(--b-heading)">{{ $item['name'] }}</h3>
+          <p class="pb-quote mb-6">{{ $item['quote'] }}</p>
+          <h3 class="text-(--b-heading)">{{ $item['role'] }}</h3>
+          <span class="text-sm text-(--b-text)">{{ $item['text'] }}</span>
         </div>
         @endforeach
         </div>

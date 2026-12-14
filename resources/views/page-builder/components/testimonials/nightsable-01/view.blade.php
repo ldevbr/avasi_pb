@@ -1,16 +1,16 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="mb-20 md:max-w-3xl text-center mx-auto">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="inline-block mb-2.5 text-sm text-(--b-accent) font-medium tracking-tighter">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow inline-block mb-2.5 text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="font-heading text-7xl lg:text-8xl text-(--b-heading) tracking-tighter-xl">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
-    <div class="relative p-3 bg-gradient-radial-dark overflow-hidden border border-(--b-text)/30 rounded-4xl">
+    <div class="pb-card relative p-3 overflow-hidden border border-(--b-text)/30">
       <div class="relative z-10 flex flex-wrap lg:items-center -m-10">
         @if ($elements['image'])
         <div class="w-auto mx-auto md:ml-0 p-10">
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
         </div>
         @endif
         <div class="flex-1 p-10">
@@ -18,9 +18,9 @@
             <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
               @foreach ($data['testimonials'] as $item)
               <div class="shrink-0 w-full snap-start">
-                <h3 class="mb-20 text-3xl text-(--b-heading) tracking-tighter leading-snug md:max-w-2xl">{{ $item['quote'] }}</h3>
-                <h4 class="text-(--b-heading) font-medium tracking-tighter">{{ $item['name'] }}</h4>
-                <span class="mb-8 lg:mb-0 inline-block text-sm text-(--b-heading)">{{ $item['role'] }}</span>
+                <h3 class="pb-quote mb-20 text-(--b-heading) md:max-w-2xl">{{ $item['quote'] }}</h3>
+                <h4 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h4>
+                <span class="text-sm mb-8 lg:mb-0 inline-block text-(--b-heading)">{{ $item['role'] }}</span>
               </div>
               @endforeach
               </div>

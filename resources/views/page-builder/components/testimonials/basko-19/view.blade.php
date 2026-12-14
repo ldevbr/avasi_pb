@@ -1,16 +1,16 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -m-8">
       <div class="w-full md:w-1/2 p-8">
         <div class="md:max-w-lg pt-24 md:pb-24 lg:py-32 h-full">
           <div class="flex flex-col justify-between h-full">
             <div class="mb-12 md:mb-96">
-              <h2 class="font-heading mb-5 text-6xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h2>
+              <h2 class="pb-title mb-5 text-(--b-heading)">{{ $data['title'] }}</h2>
               @if ($elements['subtitle'] && filled($data['subtitle']))
-              <p class="text-xl tracking-tight">{{ $data['subtitle'] }}</p>
+              <p class="pb-lead">{{ $data['subtitle'] }}</p>
               @endif
             </div>
-            <x-pb::button :pb="$pb" :button="$data['button']" class="flex items-center font-semibold hover:text-(--b-accent) tracking-tight transition duration-200"><x-slot:after><div class="inline-block"><svg width="23" height="24" viewbox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.95693 7.75693L15.5566 7.75693M15.5566 7.75693L15.5566 14.3566M15.5566 7.75693L7.07132 16.2422" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></x-slot:after></x-pb::button>
+            <x-pb::button :pb="$pb" :button="$data['button']" class="pb-link flex items-center transition duration-200"><x-slot:after><div class="inline-block"><svg width="23" height="24" viewbox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.95693 7.75693L15.5566 7.75693M15.5566 7.75693L15.5566 14.3566M15.5566 7.75693L7.07132 16.2422" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></x-slot:after></x-pb::button>
           </div>
         </div>
       </div>
@@ -21,16 +21,16 @@
               <div class="flex flex-col flex-nowrap -m-3">
                 @foreach ($data['testimonials'] as $item)
                 <div class="shrink-0 max-w-sm mx-auto p-3">
-                  <div class="p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 transform hover:-translate-y-2 rounded-xl transition duration-500">
+                  <div class="pb-card p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 transform hover:-translate-y-2 transition duration-500">
                     <div class="flex flex-wrap justify-between -m-2 mb-6">
                       <div class="w-auto p-2">
                         <div class="flex flex-wrap items-center -m-1.5">
                           <div class="w-auto p-1.5">
-                            @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+                            @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                           </div>
                           <div class="w-auto p-1.5">
-                            <h3 class="font-semibold tracking-tight leading-tight text-(--b-heading)">{{ $item['name'] }}</h3>
-                            <span class="text-sm text-(--b-text) tracking-tight">{{ $item['role'] }}</span>
+                            <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                            <span class="text-sm text-(--b-text)">{{ $item['role'] }}</span>
                           </div>
                         </div>
                       </div>
@@ -40,7 +40,7 @@
                         </svg>
                       </div>
                     </div>
-                    <p class="tracking-tight">{{ $item['quote'] }}</p>
+                    <p class="pb-quote">{{ $item['quote'] }}</p>
                   </div>
                 </div>
                 @endforeach
@@ -51,16 +51,16 @@
               <div class="flex flex-col flex-nowrap -m-3">
                 @foreach ($data['items'] as $item)
                 <div class="shrink-0 max-w-sm mx-auto p-3">
-                  <div class="p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 transform hover:-translate-y-2 rounded-xl transition duration-500">
+                  <div class="pb-card p-6 bg-(--b-background) border border-(--b-text)/20 hover:border-(--b-text)/20 transform hover:-translate-y-2 transition duration-500">
                     <div class="flex flex-wrap justify-between -m-2 mb-6">
                       <div class="w-auto p-2">
                         <div class="flex flex-wrap items-center -m-1.5">
                           <div class="w-auto p-1.5">
-                            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                            @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                           </div>
                           <div class="w-auto p-1.5">
-                            <h3 class="font-semibold tracking-tight leading-tight text-(--b-heading)">{{ $item['title'] }}</h3>
-                            <span class="text-sm text-(--b-text) tracking-tight">{{ $item['text'] }}</span>
+                            <h3 class="pb-heading text-(--b-heading)">{{ $item['title'] }}</h3>
+                            <span class="text-sm text-(--b-text)">{{ $item['text'] }}</span>
                           </div>
                         </div>
                       </div>
@@ -70,7 +70,7 @@
                         </svg>
                       </div>
                     </div>
-                    <p class="tracking-tight">{{ $item['extra_text'] }}</p>
+                    <p>{{ $item['extra_text'] }}</p>
                   </div>
                 </div>
                 @endforeach

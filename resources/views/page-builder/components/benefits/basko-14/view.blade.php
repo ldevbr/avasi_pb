@@ -3,10 +3,10 @@
   <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
   <div class="absolute inset-0 bg-(--b-background)/60" aria-hidden="true"></div>
   @endif
-  <div class="container px-4 mx-auto relative">
-    <h2 class="font-heading mb-4 text-6xl text-(--b-heading) tracking-tighter">{{ $data['title'] }}</h2>
+  <div class="pb-container relative">
+    <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="mb-20 text-xl text-(--b-heading) tracking-tight">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead mb-20 text-(--b-heading)">{{ $data['subtitle'] }}</p>
     @endif
     <div class="max-w-5xl">
       <div class="flex flex-wrap justify-between -m-6">

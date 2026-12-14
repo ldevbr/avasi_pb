@@ -1,17 +1,17 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="mb-16 md:mb-24 text-center">
-      <h2 class="mb-8 md:mb-14 text-5xl lg:text-6xl 2xl:text-7xl text-(--b-heading) font-bold font-heading">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-8 md:mb-14 text-(--b-heading)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-lg text-(--b-heading)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
-    <div class="max-w-7xl mx-auto">
+    <div class="pb-container">
       @foreach ($data['plans'] as $item)
-      <div class="p-6 lg:p-12 mb-8 bg-(--b-surface) rounded-3xl">
+      <div class="pb-card p-6 lg:p-12 mb-8 bg-(--b-surface)">
         <div class="flex flex-wrap items-center -mx-4">
           <div class="w-full lg:w-1/6 px-4 mb-10 lg:mb-0">
-            <h3 class="text-3xl font-bold font-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+            <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
           </div>
           <div class="w-full md:w-1/2 lg:w-2/6 px-4 mb-10 lg:mb-0">
             <ul class="text-base lg:text-lg text-(--b-heading)">
@@ -26,14 +26,14 @@
               </ul>
           </div>
           <div class="w-full md:w-1/2 lg:w-2/6 px-4 mb-10 lg:mb-0 text-center lg:border-l border-(--b-text)/20">
-            <h3 class="mb-3 text-lg font-bold text-(--b-accent)">{{ $item['text'] }}</h3>
+            <h3 class="mb-3 text-(--b-accent)">{{ $item['text'] }}</h3>
             <div class="mb-1 flex justify-center font-bold text-(--b-heading)">
-              <span class="self-start inline-block mr-1 text-xl">{{ $item['extra_text'] }}</span>
-              <p class="self-end text-5xl">{{ $item['price'] }}</p>
+              <span class="self-start inline-block mr-1">{{ $item['extra_text'] }}</span>
+              <p class="pb-price self-end">{{ $item['price'] }}</p>
             </div>
-            <p class="mb-10 text-lg text-(--b-heading)">{{ $item['period'] }}</p>
+            <p class="mb-10 text-(--b-heading)">{{ $item['period'] }}</p>
           </div>
-          <div class="w-full lg:w-1/6 px-4 text-center lg:text-right">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn inline-block w-full py-4 px-6 text-center font-bold'])</div>
+          <div class="w-full lg:w-1/6 px-4 text-center lg:text-right">@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn w-full'])</div>
         </div>
       </div>
       @endforeach

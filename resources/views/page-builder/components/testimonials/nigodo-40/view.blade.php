@@ -1,6 +1,6 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <div class="relative px-6 sm:px-20 sm:mx-4 border-3 border-(--b-accent) rounded-2xl shadow-md">
+  <div class="pb-container">
+    <div class="pb-card relative px-6 sm:px-20 sm:mx-4 border-3 border-(--b-accent) shadow-md">
       <div class="absolute top-1/2 left-0 transform -translate-y-1/2 -translate-x-1/2 hidden sm:block px-4">
         <span class="inline-flex items-center justify-center w-16 h-16 bg-(--b-background) text-(--b-accent) hover:text-(--b-accent) rounded-full border-3 border-(--b-accent) hover:border-(--b-accent)">
           <svg width="20" height="22" viewbox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -16,78 +16,27 @@
         </span>
       </div>
       <div class="overflow-hidden">
-          <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+          <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+            <div class="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            @foreach ($data['testimonials'] as $item)
             <div class="shrink-0 w-full snap-start">
                 <div class="flex flex-wrap -mx-4 justify-between items-center relative">
                   <div class="w-full sm:w-auto px-4 mb-6 xl:mb-0">
                     <div class="flex items-center">
-                      @if ($elements['image'])
-                      @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
-                      @endif
+                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
                       <div class="pl-8">
-                        <h4 class="text-xl font-extrabold text-(--b-heading)">{{ $data['title'] }}</h4>
-                        @if ($elements['subtitle'] && filled($data['subtitle']))
-                        <span class="block text-(--b-text) font-bold">{{ $data['subtitle'] }}</span>
-                        @endif
+                        <h4 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h4>
+                        <span class="block text-(--b-text)">{{ $item['role'] }}</span>
                       </div>
                     </div>
                   </div>
-                  @if ($elements['extra_text'] && filled($data['extra_text']))
                   <div class="w-full sm:w-auto px-4">
-                    <p class="max-w-xl text-2xl font-extrabold">{{ $data['extra_text'] }}</p>
+                    <p class="pb-quote max-w-xl">{{ $item['quote'] }}</p>
                   </div>
-                  @endif
                 </div>
             </div>
-            <div class="shrink-0 w-full snap-start">
-                <div class="flex flex-wrap -mx-4 justify-between items-center relative">
-                  <div class="w-full sm:w-auto px-4 mb-6 xl:mb-0">
-                    <div class="flex items-center">
-                      @if ($elements['image_2'])
-                      @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
-                      @endif
-                      <div class="pl-8">
-                        @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                        <h4 class="text-xl font-extrabold text-(--b-heading)">{{ $data['extra_text_2'] }}</h4>
-                        @endif
-                        @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                        <span class="block text-(--b-text) font-bold">{{ $data['extra_text_3'] }}</span>
-                        @endif
-                      </div>
-                    </div>
-                  </div>
-                  @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                  <div class="w-full sm:w-auto px-4">
-                    <p class="max-w-xl text-2xl font-extrabold">{{ $data['extra_text_4'] }}</p>
-                  </div>
-                  @endif
-                </div>
+            @endforeach
             </div>
-            <div class="shrink-0 w-full snap-start">
-                <div class="flex flex-wrap -mx-4 justify-between items-center relative">
-                  <div class="w-full sm:w-auto px-4 mb-6 xl:mb-0">
-                    <div class="flex items-center">
-                      @if ($elements['image_3'])
-                      @include('page-builder.partials.image', ['image' => $data['image_3'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
-                      @endif
-                      <div class="pl-8">
-                        @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                        <h4 class="text-xl font-extrabold text-(--b-heading)">{{ $data['extra_text_5'] }}</h4>
-                        @endif
-                        @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                        <span class="block text-(--b-text) font-bold">{{ $data['extra_text_6'] }}</span>
-                        @endif
-                      </div>
-                    </div>
-                  </div>
-                  @if ($elements['extra_text_7'] && filled($data['extra_text_7']))
-                  <div class="w-full sm:w-auto px-4">
-                    <p class="max-w-xl text-2xl font-extrabold">{{ $data['extra_text_7'] }}</p>
-                  </div>
-                  @endif
-                </div>
-            </div>
-        </div>
       </div>
       <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 sm:hidden w-full mt-12 px-4 flex justify-center items-center">
         <span class="inline-flex mr-4 items-center justify-center w-16 h-16 bg-(--b-background) text-(--b-accent) hover:text-(--b-accent) rounded-full border-3 border-(--b-accent) hover:border-(--b-accent)">

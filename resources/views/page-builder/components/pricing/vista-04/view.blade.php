@@ -1,8 +1,8 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h1 class="font-heading text-(--b-heading) text-center text-5xl font-bold mb-4">{{ $data['title'] }}</h1>
+    <div class="pb-container">
+        <h1 class="pb-title text-(--b-heading) text-center mb-4">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-heading)/70 text-center mb-16">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-heading)/70 text-center mb-16">{{ $data['subtitle'] }}</p>
         @endif
     </div>
     @if ($elements['logos'] && filled($data['logos']))
@@ -10,24 +10,24 @@
         <div class="flex flex-wrap items-center justify-center -m-4">
             @foreach ($data['logos'] as $item)
             <div class="w-full md:w-1/6 p-4">
-                @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'mx-auto', 'placeholderClass' => 'mx-auto h-8 w-28'])
+                @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'mx-auto h-10 w-32'])
             </div>
             @endforeach
             </div>
     </div>
     @endif
-    <div class="container mx-auto px-4">
-        <div class="rounded-2xl border border-(--b-text)/30 p-10 max-w-2xl mx-auto bg-transparent relative z-50">
+    <div class="pb-container">
+        <div class="pb-card border border-(--b-text)/30 p-10 max-w-2xl mx-auto bg-transparent relative z-50">
             <div class="flex items-start justify-between mb-10">
                 @if ($elements['items'] && filled($data['items']))
                 <div>
                     @foreach ($data['items'] as $item)
-                    <p class="text-(--b-heading) text-3xl font-semibold mb-2">{{ $item['text'] }}</p>
+                    <p class="text-(--b-heading) mb-2">{{ $item['text'] }}</p>
                     @endforeach
                     </div>
                 @endif
                 <div class="p-1 rounded-full border border-(--b-background)/20 bg-(--b-heading)/5 flex items-center gap-4">
-                    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'py-1 px-3 text-(--b-heading) text-sm font-medium'])
+                    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link py-1 px-3'])
                     @if ($elements['note'] && filled($data['note']))
                     <span class="flex-1 py-1 px-3 flex items-center justify-center gap-2">{{ $data['note'] }}</span>
                     @endif
@@ -35,7 +35,7 @@
             </div>
             <div class="flex items-end gap-1 flex-wrap mb-5">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <h2 class="text-(--b-heading) text-5xl font-semibold">{{ $data['extra_text'] }}</h2>
+                <h2 class="text-(--b-heading)">{{ $data['extra_text'] }}</h2>
                 @endif
                 @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
                 <span class="text-(--b-heading)/50 mb-1">{{ $data['extra_text_2'] }}</span>
@@ -43,8 +43,8 @@
             </div>
             <div class="relative h-3 mb-5">
                 <div class="flex h-full">
-                    <div class="w-1/3 bg-(--b-accent) rounded-tl-3xl rounded-bl-3xl"></div>
-                    <div class="w-2/3 bg-(--b-heading)/20 rounded-tr-3xl rounded-br-3xl"></div>
+                    <div class="pb-card w-1/3 bg-(--b-accent)"></div>
+                    <div class="pb-card w-2/3 bg-(--b-heading)/20"></div>
                 </div>
                 <div class="absolute left-1/3 top-1/2 transform -translate-y-1/2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none">
@@ -54,14 +54,14 @@
                 </div>
             </div>
             @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-            <p class="text-(--b-heading) text-sm mb-10">{{ $data['extra_text_3'] }}</p>
+            <p class="text-sm text-(--b-heading) mb-10">{{ $data['extra_text_3'] }}</p>
             @endif
             @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-            <span class="group relative inline-block mb-8 p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
+            <div class="group relative inline-block mb-8 p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
                 <div class="relative z-50 flex items-center py-2 px-4 bg-(--b-accent) group-hover:bg-(--b-accent) group-focus:bg-(--b-accent) rounded-full transition duration-200">
                     <p class="text-(--b-button-text)">{{ $data['extra_text_4'] }}</p>
                 </div>
-            </span>
+            </div>
             @endif
             <div class="w-full h-px bg-(--b-heading)/10 mb-10"></div>
             @if ($elements['items_2'] && filled($data['items_2']))

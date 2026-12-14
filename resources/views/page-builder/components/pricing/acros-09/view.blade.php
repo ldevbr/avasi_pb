@@ -1,17 +1,17 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-xl mb-12">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-sm font-semibold uppercase">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="font-heading text-3xl sm:text-4xl text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
-    <div class="max-w-md lg:max-w-4xl xl:max-w-5xl px-4 mx-auto">
+    <div class="pb-container max-w-md lg:max-w-4xl">
       @foreach ($data['plans'] as $item)
-      <div class="pt-8 pb-7 px-6 sm:px-8 bg-(--b-background) rounded-md">
+      <div class="pb-card pt-8 pb-7 px-6 sm:px-8 bg-(--b-background)">
         <div class="flex flex-wrap justify-between -mx-4">
           <div class="w-full lg:w-1/6 px-4 mb-8 lg:mb-0">
-            <h4 class="font-heading text-3xl text-(--b-heading)">{{ $item['name'] }}</h4>
+            <h4 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h4>
           </div>
           <div class="w-full lg:w-auto px-4 mb-8 lg:mb-0">
             <ul>
@@ -27,10 +27,10 @@
               </ul>
           </div>
           <div class="w-full lg:w-auto px-4">
-            <div class="p-4 text-center bg-(--b-accent)/10 rounded-sm">
-              <div class="flex items-start justify-center mb-2">{{ $item['price'] }}</div>
+            <div class="pb-card p-4 text-center bg-(--b-accent)/10">
+              <div class="pb-price flex items-start justify-center mb-2">{{ $item['price'] }}</div>
               <span>{{ $item['period'] }}</span>
-              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary block py-4 px-12 mt-4 text-center font-heading font-medium text-base'])
+              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary mt-4'])
             </div>
           </div>
         </div>

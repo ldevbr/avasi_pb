@@ -1,7 +1,7 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="max-w-lg mb-20">
-      <h3 class="font-heading text-4xl sm:text-5xl font-bold text-(--b-heading)">{{ $data['title'] }}</h3>
+      <h3 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h3>
     </div>
     <div class="flex flex-wrap items-end -mx-4 -mb-12">
       @foreach ($data['benefits'] as $item)
@@ -13,7 +13,7 @@
               <defs><lineargradient x1="5.88379" y1="8.33325" x2="49.9843" y2="29.3535" gradientunits="userSpaceOnUse"><stop stop-color="#FBFF25"><stop offset="0.21875" stop-color="#E7E542"><stop offset="0.453125" stop-color="#AAEA5E"><stop offset="0.697917" stop-color="#51D9C6"><stop offset="1" stop-color="#4AA8FF"></stop></stop></stop></stop></stop></lineargradient></defs>
             </svg>
           </div>
-          <h4 class="text-2xl font-bold text-(--b-heading) mb-4">{{ $item['title'] }}</h4>
+          <h4 class="pb-heading text-(--b-heading) mb-4">{{ $item['title'] }}</h4>
           <p class="text-(--b-text)">{{ $item['text'] }}</p>
         </div>
       </div>

@@ -12,14 +12,17 @@ return [
     'status' => 'review',
     'fields' => [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.benefits_title'],
-        'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.benefits_subtitle'],
-        'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.social_proof'],
-        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'benefits' => [
+            'type' => 'repeater',
+            'label' => 'components.fields.items',
+            'item_label' => 'title',
+            'min' => 1,
+            'max' => 12,
+            'fields' => ['title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 160]],
+            'default' => [['title' => 'components.samples.benefit_1'], ['title' => 'components.samples.benefit_2'], ['title' => 'components.samples.benefit_3'], ['title' => 'components.samples.benefit_1']],
+        ],
     ],
     'elements' => [
-        'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
-        'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
-        'extra_text_2' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_2']],
     ],
     'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

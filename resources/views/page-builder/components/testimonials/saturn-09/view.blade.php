@@ -1,14 +1,14 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container relative">
+    <div class="pb-container">
       <div class="flex flex-wrap -mx-4 items-center mb-20">
         <div class="w-full lg:w-2/3 px-4 mb-12 lg:mb-0">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-block py-1 px-3 mb-4 text-xs font-semibold text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow inline-block py-1 px-3 mb-4 text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
           @endif
-          <h1 class="font-heading text-5xl sm:text-6xl font-bold text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
+          <h1 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-text)">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
           @endif
         </div>
         <div class="w-full lg:w-1/3 px-4">
@@ -21,24 +21,24 @@
           </div>
         </div>
       </div>
-      <div class="max-w-5xl mx-auto">
+      <div class="pb-container">
         <div class="overflow-hidden">
             <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
                 @foreach ($data['testimonials'] as $item)
                 <div class="shrink-0 h-full w-full p-5 snap-start">
                     <div class="flex mb-8 items-center">
-                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'block h-5 w-5 mr-1.5', 'placeholderClass' => 'block h-5 w-5 mr-1.5 size-10 rounded-full'])
-                      @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'class' => 'block h-5 w-5 mr-1.5', 'placeholderClass' => 'block h-5 w-5 mr-1.5 size-10 rounded-full'])
-                      @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'class' => 'block h-5 w-5 mr-1.5', 'placeholderClass' => 'block h-5 w-5 mr-1.5 size-10 rounded-full'])
-                      @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'class' => 'block h-5 w-5 mr-1.5', 'placeholderClass' => 'block h-5 w-5 mr-1.5 size-10 rounded-full'])
-                      @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'class' => 'block h-5 w-5', 'placeholderClass' => 'block h-5 w-5 size-10 rounded-full'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'block h-5 w-5 mr-1.5'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'block h-5 w-5 mr-1.5'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'role' => 'avatar', 'frame' => 'block h-5 w-5 mr-1.5'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'role' => 'avatar', 'frame' => 'block h-5 w-5 mr-1.5'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'role' => 'avatar', 'frame' => 'block h-5 w-5'])
                     </div>
-                    <p class="text-xl sm:text-2xl md:text-4xl text-(--b-heading) font-semibold mb-10">{{ $item['quote'] }}</p>
+                    <p class="pb-quote text-(--b-heading) mb-10">{{ $item['quote'] }}</p>
                     <div class="flex items-center">
-                      @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'class' => 'block w-14 h-14 rounded-full', 'placeholderClass' => 'block w-14 h-14 rounded-full size-10'])
+                      @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'role' => 'avatar', 'frame' => 'block w-14 h-14 rounded-full'])
                       <div class="ml-5">
-                        <span class="block text-lg font-semibold leading-none mb-1">{{ $item['name'] }}</span>
-                        <span class="block text-sm text-(--b-text)">{{ $item['role'] }}</span>
+                        <span class="pb-heading block mb-1">{{ $item['name'] }}</span>
+                        <span class="text-sm block text-(--b-text)">{{ $item['role'] }}</span>
                       </div>
                     </div>
                 </div>

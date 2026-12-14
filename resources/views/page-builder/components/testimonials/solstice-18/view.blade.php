@@ -1,44 +1,44 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <h1 class="text-(--b-heading) text-center text-4xl lg:text-5xl font-bold font-heading mb-6">{{ $data['title'] }}</h1>
+  <div class="pb-container">
+    <h1 class="pb-title text-(--b-heading) text-center mb-6">{{ $data['title'] }}</h1>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="text-center text-(--b-accent) mb-20">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead text-center text-(--b-accent) mb-20">{{ $data['subtitle'] }}</p>
     @endif
-    <div class="bg-(--b-accent) rounded-4xl overflow-hidden px-4 lg:px-10 pt-8 lg:pt-16">
+    <div class="pb-card bg-(--b-heading)/10 overflow-hidden px-4 lg:px-10 pt-8 lg:pt-16">
       <div class="flex flex-wrap items-end transform translate-y-14 -mx-4">
         @if ($elements['items'] && filled($data['items']))
         @foreach ($data['items'] as $item)
         <div class="w-full lg:w-1/3 p-4">
-          <div class="border border-(--b-background)/20 py-14 px-8 bg-(--b-heading) rounded-3xl overflow-hidden text-(--b-background)">
-            <h2 class="text-2xl font-semibold mb-8 text-(--b-heading)">{{ $item['text'] }}</h2>
-            <div class="bg-(--b-heading) rounded-xs h-3 w-40 mb-3 text-(--b-background)"></div>
-            <div class="bg-(--b-heading) rounded-xs h-3 w-full lg:w-full sm:w-72 mb-3 text-(--b-background)"></div>
-            <div class="bg-(--b-heading) rounded-xs h-3 w-full lg:w-full sm:w-72 mb-3 text-(--b-background)"></div>
-            <div class="bg-(--b-heading) rounded-xs h-3 w-52 text-(--b-background)"></div>
+          <div class="pb-card border border-(--b-text)/20 py-14 px-8 bg-(--b-heading) overflow-hidden text-(--b-background)">
+            <h2 class="mb-8 text-(--b-background)">{{ $item['text'] }}</h2>
+            <div class="pb-card bg-(--b-heading) h-3 w-40 mb-3 text-(--b-background)"></div>
+            <div class="pb-card bg-(--b-heading) h-3 w-full lg:w-full sm:w-72 mb-3 text-(--b-background)"></div>
+            <div class="pb-card bg-(--b-heading) h-3 w-full lg:w-full sm:w-72 mb-3 text-(--b-background)"></div>
+            <div class="pb-card bg-(--b-heading) h-3 w-52 text-(--b-background)"></div>
           </div>
         </div>
         @endforeach
         @endif
         <div class="w-full lg:w-1/3 p-4">
-          <div class="border border-(--b-button-text)/20 py-14 px-8 bg-(--b-accent)/10 rounded-3xl relative">
+          <div class="pb-card border border-(--b-text)/20 py-14 px-8 bg-(--b-heading)/10 relative">
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <h2 class="text-2xl font-semibold mb-8 text-(--b-heading)">{{ $data['extra_text'] }}</h2>
+            <h2 class="mb-8 text-(--b-heading)">{{ $data['extra_text'] }}</h2>
             @endif
             @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
             <p class="mb-16">{{ $data['extra_text_2'] }}</p>
             @endif
             <div class="flex items-center gap-4 flex-wrap">
               @if ($elements['image'])
-              <div class="rounded-full bg-(--b-accent)/10 overflow-hidden">
-                @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+              <div class="rounded-full bg-(--b-heading)/10 overflow-hidden">
+                @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
               </div>
               @endif
               <div>
                 @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                <h2 class="font-semibold mb-1 text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
+                <h2 class="mb-1 text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
                 @endif
                 @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                <p class="text-(--b-button-text)/80 text-sm">{{ $data['extra_text_4'] }}</p>
+                <p class="text-sm text-(--b-heading)">{{ $data['extra_text_4'] }}</p>
                 @endif
               </div>
             </div>

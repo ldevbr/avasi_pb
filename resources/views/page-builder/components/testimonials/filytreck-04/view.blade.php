@@ -1,21 +1,21 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h2 class="mb-24 font-heading text-4xl md:text-5xl text-center font-bold text-(--b-heading)">{{ $data['title'] }}</h2>
-        <div class="max-w-6xl mx-auto">
-            <div class="py-16 px-10 md:px-20 bg-(--b-surface) rounded-3xl">
-                <div class="mb-12 p-2.5 pr-5 bg-(--b-background) rounded-4xl">
+    <div class="pb-container">
+        <h2 class="pb-title mb-24 text-center text-(--b-heading)">{{ $data['title'] }}</h2>
+        <div class="pb-container">
+            <div class="pb-card py-16 px-10 md:px-20 bg-(--b-surface)">
+                <div class="pb-card mb-12 p-2.5 pr-5 bg-(--b-background)">
                     <div class="flex flex-wrap items-center -m-2.5">
                         @if ($elements['image'])
                         <div class="w-auto p-2.5">
-                            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'h-16', 'placeholderClass' => 'h-16 w-full'])
+                            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'h-16 w-full'])
                         </div>
                         @endif
                         <div class="flex-1 p-2.5">
                             @if ($elements['subtitle'] && filled($data['subtitle']))
-                            <h3 class="font-heading text-lg font-medium text-(--b-heading)">{{ $data['subtitle'] }}</h3>
+                            <h3 class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</h3>
                             @endif
                             @if ($elements['extra_text'] && filled($data['extra_text']))
-                            <span class="text-sm text-(--b-accent) font-medium">{{ $data['extra_text'] }}</span>
+                            <span class="text-sm text-(--b-accent)">{{ $data['extra_text'] }}</span>
                             @endif
                         </div>
                     </div>
@@ -24,7 +24,7 @@
                     <div class="flex -mx-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
                         @foreach ($data['testimonials'] as $item)
                         <div class="shrink-0 w-full px-4 snap-start">
-                            <p class="mb-12 text-3xl font-light leading-tight">{{ $item['quote'] }}</p>
+                            <p class="pb-quote mb-12">{{ $item['quote'] }}</p>
                         </div>
                         @endforeach
                         </div>

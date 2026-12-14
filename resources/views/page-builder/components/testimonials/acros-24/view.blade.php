@@ -1,16 +1,16 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-xl mb-12">
       @if ($elements['badge'] && filled($data['badge']))
-      <div class="text-sm mb-2 font-semibold text-(--b-heading) uppercase">{{ $data['badge'] }}</div>
+      <div class="pb-eyebrow mb-2 text-(--b-heading)">{{ $data['badge'] }}</div>
       @endif
-      <h1 class="font-heading text-3xl sm:text-4xl text-(--b-heading)">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
     </div>
-    <div class="max-w-5xl mx-auto">
+    <div class="pb-container">
       <div class="flex flex-wrap -mx-4 -mb-8">
         @foreach ($data['testimonials'] as $item)
         <div class="w-full md:w-1/2 px-4 mb-8">
-          <div class="max-w-lg mx-auto pt-10 px-4 sm:px-10 pb-6 bg-(--b-surface) rounded-md">
+          <div class="pb-card max-w-lg mx-auto pt-10 px-4 sm:px-10 pb-6 bg-(--b-surface)">
             <div class="flex">
               <div class="shrink-0 mr-5">
                 <svg width="24" height="16" viewbox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -18,11 +18,11 @@
                 </svg>
               </div>
               <div>
-                <h3 class="font-heading text-lg mb-6 text-(--b-heading)">{{ $item['quote'] }}</h3>
+                <h3 class="pb-quote mb-6 text-(--b-heading)">{{ $item['quote'] }}</h3>
                 <div class="flex items-center">
-                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'h-10 w-10 rounded-full mr-4', 'placeholderClass' => 'h-10 w-10 rounded-full mr-4 size-10'])
+                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'h-10 w-10 rounded-full mr-4'])
                   <div>
-                    <h4 class="text-sm font-medium text-(--b-heading)">{{ $item['name'] }}</h4>
+                    <h4 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h4>
                     <span class="text-sm text-(--b-text)">{{ $item['role'] }}</span>
                   </div>
                 </div>

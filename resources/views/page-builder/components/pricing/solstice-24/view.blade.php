@@ -1,20 +1,20 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap mb-24 -mx-4">
       <div class="w-full lg:w-1/2 p-4">
-        <div class="p-10 bg-(--b-accent) rounded-3xl">
-          <h2 class="text-(--b-button-text) text-4xl lg:text-6xl font-bold font-heading mb-6">{{ $data['title'] }}</h2>
+        <div class="pb-card p-10 bg-(--b-heading)/10">
+          <h2 class="pb-title text-(--b-heading) mb-6">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-button-text) mb-10">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-heading) mb-10">{{ $data['subtitle'] }}</p>
           @endif
-          <div class="p-4 bg-(--b-accent) rounded-3xl flex items-center justify-between flex-wrap gap-4 mb-10">
+          <div class="pb-card p-4 bg-(--b-heading)/10 flex items-center justify-between flex-wrap gap-4 mb-10">
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <p class="text-(--b-button-text) text-lg font-medium">{{ $data['extra_text'] }}</p>
+            <p class="text-(--b-heading)">{{ $data['extra_text'] }}</p>
             @endif
-            <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary w-full sm:w-auto text-center h-14 py-4 px-6 border shadow-sm flex items-center justify-center gap-2"><x-slot:after><svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewbox="0 0 21 20" fill="none"><path d="M5.50002 10H15.9167M15.9167 10L10.9167 5M15.9167 10L10.9167 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
+            <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn-secondary w-full sm:w-auto shadow-sm gap-2"><x-slot:after><svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewbox="0 0 21 20" fill="none"><path d="M5.50002 10H15.9167M15.9167 10L10.9167 5M15.9167 10L10.9167 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
           </div>
           @if ($elements['note'] && filled($data['note']))
-          <h2 class="text-(--b-button-text) text-lg font-bold font-heading mb-4">{{ $data['note'] }}</h2>
+          <h2 class="text-(--b-heading) mb-4">{{ $data['note'] }}</h2>
           @endif
           @if ($elements['items_2'] && filled($data['items_2']))
           <ul class="flex flex-col gap-4">
@@ -28,7 +28,7 @@
                   <defs><clippath><rect width="8" height="8" fill="white" transform="translate(8) rotate(90)"></rect></clippath></defs>
                 </svg>
               </div>
-              <span class="text-(--b-button-text)">{{ $item['text'] }}</span>
+              <span class="text-(--b-heading)">{{ $item['text'] }}</span>
             </li>
             @endforeach
             </ul>
@@ -38,19 +38,19 @@
       <div class="w-full lg:w-1/2 p-4">
         <div class="lg:px-8">
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <div class="inline-block px-3 py-1 rounded-lg border border-(--b-accent)/30 bg-(--b-accent)/10 text-(--b-accent) text-sm font-medium mb-4">{{ $data['extra_text_2'] }}</div>
+          <div class="text-sm pb-card inline-block px-3 py-1 border border-(--b-accent)/30 bg-(--b-heading)/10 text-(--b-accent) mb-4">{{ $data['extra_text_2'] }}</div>
           @endif
           @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-          <h2 class="text-4xl lg:text-5xl font-bold font-heading mb-4 max-w-xs text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
+          <h2 class="mb-4 max-w-xs text-(--b-heading)">{{ $data['extra_text_3'] }}</h2>
           @endif
           @if ($elements['items_3'] && filled($data['items_3']))
           @foreach ($data['items_3'] as $item)
-          <p class="text-(--b-text) text-lg mb-4 max-w-md">{{ $item['text'] }}</p>
+          <p class="text-(--b-heading) mb-4 max-w-md">{{ $item['text'] }}</p>
           @endforeach
           @endif
           <div class="w-full h-px bg-(--b-heading) mb-10 text-(--b-background)"></div>
           <div class="flex items-center flex-wrap gap-4">
-            <div class="p-2 flex items-center justify-center bg-(--b-heading) border border-(--b-background)/20 shadow-xs rounded-xl text-(--b-background)">
+            <div class="pb-card p-2 flex items-center justify-center bg-(--b-heading) border border-(--b-accent)/30 shadow-xs text-(--b-background)">
               <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewbox="0 0 32 32" fill="none">
                 <path d="M0 10.82H32C32 19.66 24.84 26.82 16 26.82C7.16 26.82 0 19.66 0 10.82Z" fill="url(#paint0_linear_199_2333)"></path>
                 <path d="M32 10.82C32 13.03 30.51 15.47 26.59 15.47C23.17 15.47 19.32 13.1 16 10.82C19.52 8.39003 23.39 5.19003 26.59 5.19003C29.86 5.18003 32 8.17003 32 10.82Z" fill="url(#paint1_linear_199_2333)"></path>
@@ -59,28 +59,28 @@
               </svg>
             </div>
             @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-            <p class="text-(--b-text) text-sm max-w-sm">{{ $data['extra_text_4'] }}</p>
+            <p class="text-sm text-(--b-heading) max-w-sm">{{ $data['extra_text_4'] }}</p>
             @endif
           </div>
         </div>
       </div>
     </div>
     @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-    <h2 class="text-4xl font-bold font-heading mb-14 text-(--b-heading)">{{ $data['extra_text_5'] }}</h2>
+    <h2 class="mb-14 text-(--b-heading)">{{ $data['extra_text_5'] }}</h2>
     @endif
     @if ($elements['items'] && filled($data['items']))
     @foreach ($data['items'] as $item)
     <div class="flex flex-wrap -mx-4">
       <div class="w-full lg:w-1/2 px-4">
         <div class="py-12 border-b border-(--b-accent)/30 h-full">
-          <h2 class="text-xl font-bold font-heading mb-2 text-(--b-heading)">{{ $item['title'] }}</h2>
-          <p class="text-(--b-text)">{{ $item['text'] }}</p>
+          <h2 class="pb-heading mb-2 text-(--b-heading)">{{ $item['title'] }}</h2>
+          <p class="text-(--b-heading)">{{ $item['text'] }}</p>
         </div>
       </div>
       <div class="w-full lg:w-1/2 px-4">
         <div class="py-12 border-b border-(--b-accent)/30 h-full">
-          <h2 class="text-xl font-bold font-heading mb-2 text-(--b-heading)">{{ $item['extra_text'] }}</h2>
-          <p class="text-(--b-text)">{{ $item['extra_text_2'] }}</p>
+          <h2 class="mb-2 text-(--b-heading)">{{ $item['extra_text'] }}</h2>
+          <p class="text-(--b-heading)">{{ $item['extra_text_2'] }}</p>
         </div>
       </div>
     </div>

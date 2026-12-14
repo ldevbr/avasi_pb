@@ -1,16 +1,16 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         @if ($elements['badge'] && filled($data['badge']))
-        <p class="tracking-tight text-(--b-text) font-medium text-center mb-4">{{ $data['badge'] }}</p>
+        <p class="pb-eyebrow text-(--b-text) text-center mb-4">{{ $data['badge'] }}</p>
         @endif
-        <h1 class="font-heading tracking-tight text-4xl md:text-6xl font-medium text-center mb-16 text-(--b-heading)">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-center mb-16 text-(--b-heading)">{{ $data['title'] }}</h1>
         <div class="flex flex-wrap -m-4 mb-16">
             @foreach ($data['plans'] as $item)
             <div class="w-full lg:w-1/3 p-4">
-                <div class="border border-(--b-text)/20 rounded-2xl h-full">
-                    <div class="p-10 bg-(--b-accent)/10 rounded-tl-2xl rounded-tr-2xl">
-                        <p class="text-2xl tracking-tight font-semibold mb-1">{{ $item['name'] }}</p>
-                        <p class="text-(--b-text) tracking-tight">{{ $item['text'] }}</p>
+                <div class="pb-card border border-(--b-text)/20 h-full">
+                    <div class="pb-card p-10 bg-(--b-accent)/10">
+                        <p class="pb-heading mb-1">{{ $item['name'] }}</p>
+                        <p class="text-(--b-text)">{{ $item['text'] }}</p>
                     </div>
                     <div class="p-10">
                         <ul class="flex flex-col gap-4 mb-10">
@@ -23,8 +23,8 @@
                             </li>
                             @endforeach
                             </ul>
-                        <h2 class="tracking-tight mb-8 text-(--b-heading)">{{ $item['price'] }}</h2>
-                        <x-pb::button :pb="$pb" :button="$item['button']" class="pb-btn-secondary h-16 w-full border px-5 py-4 inline-flex items-center justify-center gap-2"><x-slot:after><svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewbox="0 0 17 16" fill="none"><path d="M14.5 6.66666H7.83333C4.88781 6.66666 2.5 9.05447 2.5 12V13.3333M14.5 6.66666L10.5 10.6667M14.5 6.66666L10.5 2.66666" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
+                        <h2 class="pb-price mb-8 text-(--b-heading)">{{ $item['price'] }}</h2>
+                        <x-pb::button :pb="$pb" :button="$item['button']" class="pb-btn-secondary w-full gap-2"><x-slot:after><svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewbox="0 0 17 16" fill="none"><path d="M14.5 6.66666H7.83333C4.88781 6.66666 2.5 9.05447 2.5 12V13.3333M14.5 6.66666L10.5 10.6667M14.5 6.66666L10.5 2.66666" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></x-slot:after></x-pb::button>
                     </div>
                 </div>
             </div>
@@ -37,7 +37,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewbox="0 0 25 24" fill="none">
                     <path d="M12.5 15V17M6.5 21H18.5C19.6046 21 20.5 20.1046 20.5 19V13C20.5 11.8954 19.6046 11 18.5 11H6.5C5.39543 11 4.5 11.8954 4.5 13V19C4.5 20.1046 5.39543 21 6.5 21ZM16.5 11V7C16.5 4.79086 14.7091 3 12.5 3C10.2909 3 8.5 4.79086 8.5 7V11H16.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
                 </svg>
-                <span class="tracking-tight">{{ $item['text'] }}</span>
+                <span>{{ $item['text'] }}</span>
             </div>
             @endforeach
             </div>

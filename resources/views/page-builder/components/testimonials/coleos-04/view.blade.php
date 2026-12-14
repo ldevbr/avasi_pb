@@ -2,54 +2,29 @@
   @if ($elements['images'] && filled($data['images']))
   @foreach ($data['images'] as $item)
   <div class="hidden lg:flex absolute top-1/2 right-0 transform -translate-y-1/2 -mr-64 items-center">
-    @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'shadow-md rounded-2xl object-cover h-80 xl:h-96 mr-8', 'placeholderClass' => 'shadow-md rounded-2xl object-cover h-80 xl:h-96 mr-8 w-full'])
-    @include('page-builder.partials.image', ['image' => $item['image_2'], 'class' => 'shadow-md rounded-2xl object-cover h-80 xl:h-96 opacity-50', 'placeholderClass' => 'shadow-md rounded-2xl object-cover h-80 xl:h-96 opacity-50 w-full'])
+    @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'shadow-md h-80 xl:h-96 mr-8 pb-media w-full'])
+    @include('page-builder.partials.image', ['image' => $item['image_2'], 'role' => 'photo', 'frame' => 'shadow-md h-80 xl:h-96 opacity-50 pb-media w-full'])
   </div>
   @endforeach
   @endif
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="flex flex-col xl:flex-row gap-8 justify-between">
       <div class="max-w-lg lg:max-w-md xl:max-w-lg">
         <div class="overflow-hidden">
-            <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                @if ($elements['items'] && filled($data['items']))
+                <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                @foreach ($data['items'] as $item)
                 <div class="shrink-0 w-full p-5 snap-start">
                     <div class="mb-16">
-                      @if ($elements['badge'] && filled($data['badge']))
-                      <h2 class="text-(--b-heading) text-2xl font-semibold mb-1">{{ $data['badge'] }}</h2>
-                      @endif
-                      @if ($elements['extra_text'] && filled($data['extra_text']))
-                      <p class="text-(--b-text) text-lg">{{ $data['extra_text'] }}</p>
-                      @endif
+                      <h2 class="pb-heading text-(--b-heading) mb-1">{{ $item['title'] }}</h2>
+                      <p class="text-(--b-text)">{{ $item['text'] }}</p>
                     </div>
-                    <h1 class="text-4xl md:text-5xl text-(--b-heading) font-semibold mb-16 leading-none font-heading">{{ $data['title'] }}</h1>
+                    <h1 class="text-(--b-heading) mb-16">{{ $item['extra_text'] }}</h1>
                 </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    <div class="mb-16">
-                      @if ($elements['subtitle'] && filled($data['subtitle']))
-                      <h2 class="text-(--b-heading) text-2xl font-semibold mb-1">{{ $data['subtitle'] }}</h2>
-                      @endif
-                      @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                      <p class="text-(--b-text) text-lg">{{ $data['extra_text_2'] }}</p>
-                      @endif
-                    </div>
-                    @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                    <h1 class="text-4xl md:text-5xl text-(--b-heading) font-semibold mb-16 leading-none font-heading">{{ $data['extra_text_3'] }}</h1>
-                    @endif
+                @endforeach
                 </div>
-                <div class="shrink-0 w-full p-5 snap-start">
-                    <div class="mb-16">
-                      @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-                      <h2 class="text-(--b-heading) text-2xl font-semibold mb-1">{{ $data['extra_text_4'] }}</h2>
-                      @endif
-                      @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
-                      <p class="text-(--b-text) text-lg">{{ $data['extra_text_5'] }}</p>
-                      @endif
-                    </div>
-                    @if ($elements['extra_text_6'] && filled($data['extra_text_6']))
-                    <h1 class="text-4xl md:text-5xl text-(--b-heading) font-semibold mb-16 leading-none font-heading">{{ $data['extra_text_6'] }}</h1>
-                    @endif
-                </div>
-            </div>
+                @endif
         </div>
         <div class="flex gap-6">
           <span class="rounded-full w-16 h-16 border-2 border-(--b-accent) flex items-center justify-center text-(--b-text) hover:bg-(--b-accent) hover:text-(--b-background) transition duration-200">

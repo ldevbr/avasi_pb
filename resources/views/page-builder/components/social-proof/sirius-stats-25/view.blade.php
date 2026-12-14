@@ -1,17 +1,17 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <div class="p-8 border border-(--b-text)/20 rounded-2xl">
+    <div class="pb-container">
+        <div class="pb-card p-8 border border-(--b-text)/20">
             @if ($elements['badge'] && filled($data['badge']))
-            <h6 class="mb-8 text-(--b-accent) font-semibold">{{ $data['badge'] }}</h6>
+            <h6 class="pb-eyebrow mb-8 text-(--b-accent)">{{ $data['badge'] }}</h6>
             @endif
-            <div class="chart"></div>
+            <div class=""></div>
             <div class="text-center -mt-12">
                 @if ($elements['items'] && filled($data['items']))
                 @foreach ($data['items'] as $item)
-                <p class="text-(--b-text) text-xs font-medium mb-4">{{ $item['text'] }}</p>
+                <p class="text-sm text-(--b-text) mb-4">{{ $item['text'] }}</p>
                 @endforeach
                 @endif
-                <h3 class="text-(--b-accent) text-2xl font-semibold mb-4">{{ $data['title'] }}</h3>
+                <h3 class="pb-title text-(--b-accent) mb-4">{{ $data['title'] }}</h3>
                 <div class="flex items-center justify-center">
                     <span class="mr-1">
                         <svg width="8" height="6" viewbox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,7 +19,7 @@
                         </svg>
                     </span>
                     @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <span class="text-(--b-accent) text-xs font-medium">{{ $data['subtitle'] }}</span>
+                    <span class="pb-lead text-(--b-accent)">{{ $data['subtitle'] }}</span>
                     @endif
                 </div>
             </div>

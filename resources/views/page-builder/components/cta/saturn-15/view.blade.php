@@ -1,15 +1,15 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <div class="relative max-w-7xl mx-auto px-6 md:px-12 rounded-4xl overflow-hidden">
+  <div class="pb-container">
+    <div class="pb-container relative rounded-4xl overflow-hidden">
       <div class="relative text-center">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="block text-2xl sm:text-3xl md:text-4xl font-semibold text-(--b-button-text) mb-6">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow block text-(--b-accent) mb-6">{{ $data['badge'] }}</span>
         @endif
-        <h2 class="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-(--b-button-text) mb-8">{{ $data['title'] }}</h2>
-        <span class="relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-accent) hover:text-(--b-background)/50 font-semibold bg-(--b-heading) rounded-md overflow-hidden transition duration-300">
+        <h2 class="pb-title text-(--b-heading) mb-8">{{ $data['title'] }}</h2>
+        <div class="pb-card relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-background) hover:text-(--b-heading) font-semibold bg-(--b-heading) overflow-hidden transition duration-300">
           <div class="relative flex items-center justify-center">
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <span class="mr-4">{{ $data['subtitle'] }}</span>
+            <span class="pb-lead mr-4">{{ $data['subtitle'] }}</span>
             @endif
             <span>
               <svg width="8" height="12" viewbox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -17,7 +17,7 @@
               </svg>
             </span>
           </div>
-        </span>
+        </div>
       </div>
     </div>
   </div>

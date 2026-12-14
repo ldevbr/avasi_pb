@@ -1,27 +1,27 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         @if ($elements['badge'] && filled($data['badge']))
         <div class="flex justify-center mb-6">
-            <div class="bg-(--b-accent)/10 px-2 py-1 text-xs font-bold inline-block">{{ $data['badge'] }}</div>
+            <div class="pb-eyebrow bg-(--b-accent)/10 px-2 py-1 inline-block">{{ $data['badge'] }}</div>
         </div>
         @endif
-        <h1 class="font-heading text-center text-4xl lg:text-5xl font-bold max-w-md lg:max-w-xl mx-auto mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-center max-w-md lg:max-w-xl mx-auto mb-4 text-(--b-heading)">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-text) text-center max-w-xl mx-auto mb-6">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-text) text-center max-w-xl mx-auto mb-6">{{ $data['subtitle'] }}</p>
         @endif
         <div class="flex flex-wrap justify-center mb-12">
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'w-full md:w-auto py-4 text-center px-14 font-bold text-sm hover:underline'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link w-full md:w-auto py-4 text-center px-14'])
             @if ($elements['secondary_button'])
-            @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'w-full md:w-auto py-4 text-center px-14 font-bold text-sm hover:underline'])
+            @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link w-full md:w-auto py-4 text-center px-14'])
             @endif
         </div>
         <div class="flex flex-wrap items-center -m-4">
             @foreach ($data['plans'] as $item)
             <div class="w-full lg:w-1/3 p-4">
                 <div class="bg-(--b-surface) p-6">
-                    <p class="text-center text-xl font-bold mb-4">{{ $item['name'] }}</p>
-                    <h2 class="font-heading text-(--b-accent) text-center text-5xl font-bold mb-6">{{ $item['price'] }}</h2>
-                    <h2 class="font-heading text-(--b-accent) text-center text-5xl font-bold mb-6">{{ $item['text'] }}</h2>
+                    <p class="pb-heading text-center mb-4">{{ $item['name'] }}</p>
+                    <h2 class="pb-price text-(--b-accent) text-center mb-6">{{ $item['price'] }}</h2>
+                    <h2 class="text-(--b-accent) text-center mb-6">{{ $item['text'] }}</h2>
                     <ul class="mb-6">
                         @foreach ($pb->lines($item['features']) as $line)
                         <li class="flex gap-2 items-center mb-3">
@@ -35,18 +35,18 @@
                         </li>
                         @endforeach
                         </ul>
-                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn px-6 py-3 block text-center w-full sm:w-auto text-sm font-bold'])
+                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn w-full sm:w-auto'])
                 </div>
             </div>
             @endforeach
             <div class="w-full lg:w-1/3 p-4">
                 <div class="bg-(--b-accent) p-6">
                     @if ($elements['note'] && filled($data['note']))
-                    <p class="text-center text-(--b-button-text) text-xl font-bold mb-4">{{ $data['note'] }}</p>
+                    <p class="text-center text-(--b-button-text) mb-4">{{ $data['note'] }}</p>
                     @endif
                     @if ($elements['items'] && filled($data['items']))
                     @foreach ($data['items'] as $item)
-                    <h2 class="font-heading text-(--b-button-text) text-center text-5xl font-bold mb-6">{{ $item['text'] }}</h2>
+                    <h2 class="text-(--b-button-text) text-center mb-6">{{ $item['text'] }}</h2>
                     @endforeach
                     @endif
                     @if ($elements['items_2'] && filled($data['items_2']))
@@ -65,7 +65,7 @@
                         </ul>
                     @endif
                     @if ($elements['link'])
-                    @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn-secondary px-6 py-3 block text-center w-full sm:w-auto text-sm font-bold'])
+                    @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-btn-secondary w-full sm:w-auto'])
                     @endif
                 </div>
             </div>

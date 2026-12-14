@@ -6,13 +6,13 @@
     @endif
     <div class="relative max-w-4xl mb-20 mx-auto px-4 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-lg text-(--b-heading) font-semibold tracking-widest uppercase">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mt-8 mb-8 text-(--b-heading) text-4xl lg:text-6xl font-bold uppercase">{{ $data['title'] }}</h2>
-      @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block w-full md:w-auto px-8 py-5 text-sm font-bold uppercase'])
+      <h2 class="pb-display mt-8 mb-8 text-(--b-heading) uppercase">{{ $data['title'] }}</h2>
+      @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full md:w-auto'])
     </div>
     @if ($elements['items'] && filled($data['items']))
-    <div class="max-w-5xl px-4 mx-auto relative">
+    <div class="pb-container relative">
       <div class="flex flex-wrap -mx-5">
         @foreach ($data['items'] as $item)
         <div class="w-full md:w-1/3 px-5 mb-8 md:mb-0">
@@ -23,8 +23,8 @@
               </svg>
             </div>
             <div>
-              <h3 class="text-lg text-(--b-heading) font-bold uppercase">{{ $item['title'] }}</h3>
-              <p class="text-base text-(--b-heading)">{{ $item['text'] }}</p>
+              <h3 class="pb-heading text-(--b-heading) uppercase">{{ $item['title'] }}</h3>
+              <p class="text-(--b-heading)">{{ $item['text'] }}</p>
             </div>
           </div>
         </div>

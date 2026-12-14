@@ -21,7 +21,7 @@ return [
         'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_3' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'link_4' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.short_text'],
         'copyright' => ['type' => 'text', 'label' => 'components.fields.copyright', 'max' => 160, 'default' => 'components.samples.footer_copyright'],
         'items' => [
             'type' => 'repeater',
@@ -30,7 +30,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
         'logos' => [
             'type' => 'repeater',
@@ -47,7 +47,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
         'items_3' => [
             'type' => 'repeater',
@@ -57,9 +57,9 @@ return [
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160], 'button' => ['type' => 'button', 'label' => 'components.fields.button']],
             'default' => [
-                ['text' => 'components.samples.list_item', 'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-                ['text' => 'components.samples.list_item', 'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-                ['text' => 'components.samples.list_item', 'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+                ['text' => 'components.samples.short_text', 'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+                ['text' => 'components.samples.short_text', 'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
+                ['text' => 'components.samples.short_text', 'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
             ],
         ],
     ],

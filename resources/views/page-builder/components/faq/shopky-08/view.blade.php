@@ -1,13 +1,13 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="flex flex-wrap -m-8">
             <div class="w-full md:w-1/2 p-8">
                 @if ($elements['badge'] && filled($data['badge']))
-                <span class="inline-block mb-3 py-1 px-5 text-xs font-semibold bg-(--b-accent) rounded-4xl">{{ $data['badge'] }}</span>
+                <span class="pb-eyebrow pb-card inline-block mb-3 py-1 px-5 bg-(--b-accent)">{{ $data['badge'] }}</span>
                 @endif
-                <h4 class="font-heading mb-4 text-6xl text-(--b-heading)">{{ $data['title'] }}</h4>
+                <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }}</h2>
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <p class="text-sm font-semibold text-(--b-text) max-w-md">{{ $data['subtitle'] }}</p>
+                <p class="pb-lead text-(--b-text) max-w-md">{{ $data['subtitle'] }}</p>
                 @endif
             </div>
             <div class="w-full md:w-1/2 p-8">
@@ -15,7 +15,7 @@
                 <div class="mb-10 pb-6 border-b border-(--b-text)/20">
                     <div class="flex flex-wrap items-center justify-between -m-2 cursor-pointer">
                         <div class="w-auto p-2">
-                            <h6 class="font-heading text-3xl text-(--b-heading)">{{ $item['question'] }}</h6>
+                            <h6 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h6>
                         </div>
                         <div class="w-auto p-2">
                             <span class="inline-block transform">
@@ -25,8 +25,8 @@
                             </span>
                         </div>
                     </div>
-                    <div class="overflow-hidden max-h-0 duration-500">
-                        <p class="mt-2 text-lg text-(--b-text)">{{ $item['answer'] }}</p>
+                    <div class="duration-500">
+                        <p class="mt-2 text-(--b-text)">{{ $item['answer'] }}</p>
                     </div>
                 </div>
                 @endforeach

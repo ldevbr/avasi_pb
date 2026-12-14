@@ -26,11 +26,13 @@ class ReplaceBlockComponent
     {
         $component = $this->registry->get($componentKey);
 
-        return $this->editor->change($variant, function (array $blocks, mixed &$result) use ($blockId, $component): array {
+        $site = $variant->page->site;
+
+        return $this->editor->change($variant, function (array $blocks, mixed &$result) use ($blockId, $component, $site): array {
             $index = $this->editor->indexOf($blocks, $blockId);
             $old = $blocks[$index];
             $oldComponent = $this->registry->find((string) ($old['component'] ?? ''));
-            $new = BlockData::create($component);
+            $new = BlockData::create($component, $site);
 
             foreach ($component->fields as $name => $field) {
                 if (($oldComponent?->fields[$name]['type'] ?? null) === $field['type'] && array_key_exists($name, $old['data'] ?? [])) {

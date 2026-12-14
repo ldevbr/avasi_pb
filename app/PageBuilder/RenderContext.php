@@ -98,20 +98,21 @@ final class RenderContext
 
     /**
      * Items of a menu of this site, ready to render: label, href, new_tab,
-     * style, show_desktop, show_mobile and children.
+     * style, show_desktop, show_mobile and children. Without a menu, or with
+     * an empty one, placeholder links stand in (like the sample texts), so a
+     * new navigation or footer looks like its store thumbnail.
      *
      * @return list<array<string, mixed>>
      */
     public function menu(?int $menuId): array
     {
-        if ($menuId === null) {
-            return [];
+        if ($menuId !== null) {
+            $this->menus[$menuId] ??= $this->loadMenu($menuId);
         }
 
-        return $this->menus[$menuId] ??= ($menu = Menu::withoutGlobalScope(Menu::ACCOUNT_SCOPE)
-            ->where('site_id', $this->site->id)
-            ->with('rootItems')
-            ->find($menuId)) === null ? [] : $menu->rootItems->map(fn (MenuItem $item): array => $this->menuItem($item, withChildren: true))->all();
+        $items = $menuId === null ? [] : $this->menus[$menuId];
+
+        return $items !== [] ? $items : $this->sampleMenu();
     }
 
     /**
@@ -131,6 +132,35 @@ final class RenderContext
     public function usesForms(): bool
     {
         return $this->usesForms;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function loadMenu(int $menuId): array
+    {
+        $menu = Menu::withoutGlobalScope(Menu::ACCOUNT_SCOPE)
+            ->where('site_id', $this->site->id)
+            ->with('rootItems')
+            ->find($menuId);
+
+        return $menu === null ? [] : $menu->rootItems->map(fn (MenuItem $item): array => $this->menuItem($item, withChildren: true))->all();
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function sampleMenu(): array
+    {
+        return array_map(fn (int $number): array => [
+            'label' => __("components.samples.menu_{$number}"),
+            'href' => null,
+            'new_tab' => false,
+            'style' => 'link',
+            'show_desktop' => true,
+            'show_mobile' => true,
+            'children' => [],
+        ], range(1, 4));
     }
 
     /**

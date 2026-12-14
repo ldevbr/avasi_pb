@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.pricing_title'],
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.pricing_subtitle'],
         'plans' => [
@@ -25,7 +25,6 @@ return [
                 'name' => ['type' => 'text', 'label' => 'components.fields.plan_name', 'max' => 160],
                 'text' => ['type' => 'textarea', 'label' => 'components.fields.text', 'max' => 1000],
                 'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
-                'price' => ['type' => 'text', 'label' => 'components.fields.price', 'max' => 160],
                 'period' => ['type' => 'text', 'label' => 'components.fields.period', 'max' => 160],
                 'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
                 'button' => ['type' => 'button', 'label' => 'components.fields.button'],
@@ -34,9 +33,8 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
-                    'extra_text' => 'components.samples.extra_text',
-                    'price' => 'components.samples.plan_basic_price',
+                    'text' => 'components.samples.short_text',
+                    'extra_text' => 'components.samples.short_text',
                     'period' => 'components.samples.plan_period',
                     'extra_text_2' => 'components.samples.extra_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
@@ -44,9 +42,8 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_pro',
-                    'text' => 'components.samples.list_item',
-                    'extra_text' => 'components.samples.extra_text',
-                    'price' => 'components.samples.plan_pro_price',
+                    'text' => 'components.samples.short_text',
+                    'extra_text' => 'components.samples.short_text',
                     'period' => 'components.samples.plan_period',
                     'extra_text_2' => 'components.samples.extra_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],
@@ -54,9 +51,8 @@ return [
                 [
                     'features' => 'components.samples.plan_features',
                     'name' => 'components.samples.plan_basic',
-                    'text' => 'components.samples.list_item',
-                    'extra_text' => 'components.samples.extra_text',
-                    'price' => 'components.samples.plan_basic_price',
+                    'text' => 'components.samples.short_text',
+                    'extra_text' => 'components.samples.short_text',
                     'period' => 'components.samples.plan_period',
                     'extra_text_2' => 'components.samples.extra_text',
                     'button' => ['text' => 'components.samples.plan_button', 'link' => ['type' => 'none']],

@@ -1,8 +1,8 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap lg:items-center -m-6">
       <div class="w-full md:w-auto p-6">@if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-<img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+<img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
 @else
 <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
 @endif</div>
@@ -10,7 +10,7 @@
       <div class="w-full md:w-1/2 p-6">
         <ul class="flex flex-wrap -m-5">
           @foreach ($pb->menu($data['menu']) as $link)
-          <li class="p-5"><a href="{{ $link['href'] ?? '#' }}" class="font-heading text-base text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+          <li class="p-5"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
           @endforeach
           </ul>
       </div>
@@ -24,7 +24,7 @@
           </div>
           @if ($elements['subtitle'] && filled($data['subtitle']))
           <div class="w-auto p-1.5">
-            <h3 class="font-heading font-medium text-base text-(--b-heading)">{{ $data['subtitle'] }}</h3>
+            <h3 class="text-(--b-heading)">{{ $data['subtitle'] }}</h3>
           </div>
           @endif
         </div>
@@ -43,7 +43,7 @@
       <div class="w-auto p-6">
         <div class="flex flex-wrap -m-6">
           @foreach ($pb->menu($data['menu_2']) as $link)
-          <div class="w-auto p-6"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-text) hover:text-(--b-text) text-sm" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></div>
+          <div class="w-auto p-6"><a href="{{ $link['href'] ?? '#' }}" class="text-sm text-(--b-text) hover:text-(--b-text)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></div>
           @endforeach
           </div>
       </div>

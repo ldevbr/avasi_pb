@@ -1,16 +1,16 @@
 <div class="font-medium overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     @if ($elements['badge'] && filled($data['badge']))
-    <span class="block mb-9 uppercase tracking-widest text-xs leading-4">{{ $data['badge'] }}</span>
+    <span class="pb-eyebrow block mb-9">{{ $data['badge'] }}</span>
     @endif
-    <h2 class="mb-20 xl:mb-44 font-heading text-9xl md:text-9xl xl:text-9xl leading-tight text-(--b-heading)">{{ $data['title'] }}</h2>
+    <h2 class="pb-title mb-20 xl:mb-44 text-(--b-heading)">{{ $data['title'] }}</h2>
     <div class="flex mb-20 xl:mb-40 -m-1 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
       @foreach ($data['questions'] as $item)
       <div class="shrink-0 md:max-w-sm w-full p-1 snap-start">
-          <div class="relative py-9 px-16 h-full bg-(--b-heading) rounded-3xl text-(--b-background)">
-              <h3 class="font-heading text-3xl xl:text-6xl leading-tighter text-(--b-heading)">{{ $item['question'] }}</h3>
-              <div class="overflow-hidden max-h-0 duration-500">
-                  <p class="text-lg text-left font-normal leading-6 mt-5">{{ $item['answer'] }}</p>
+          <div class="pb-card relative py-9 px-16 h-full bg-(--b-heading) text-(--b-background)">
+              <h3 class="pb-heading text-(--b-background)">{{ $item['question'] }}</h3>
+              <div class="duration-500">
+                  <p class="text-left mt-5">{{ $item['answer'] }}</p>
               </div>
           </div>
       </div>
@@ -27,11 +27,11 @@
         </span>
       </div>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <span class="xl:absolute xl:top-0 xl:right-0 xl:transform xl:-translate-y-1/2 inline-block mt-10 sm:mt-0 hover:text-(--b-background)">
+      <div class="xl:absolute xl:top-0 xl:right-0 xl:transform xl:-translate-y-1/2 inline-block mt-10 sm:mt-0 hover:text-(--b-background)">
         <div class="relative py-5 px-16">
-          <span class="relative z-10 font-heading text-xl">{{ $data['subtitle'] }}</span>
+          <span class="pb-lead relative z-10">{{ $data['subtitle'] }}</span>
         </div>
-      </span>
+      </div>
       @endif
     </div>
   </div>

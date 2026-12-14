@@ -3,6 +3,7 @@
 use App\Http\Controllers\AutomationCallbackController;
 use App\Http\Controllers\ComponentPreviewController;
 use App\Http\Controllers\ComponentSnapshotController;
+use App\Http\Controllers\ComponentTestPageController;
 use App\Http\Controllers\ComponentThumbnailController;
 use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\OpenMediaController;
@@ -56,6 +57,17 @@ Route::domain(PlatformHosts::panelHost())->group(function (): void {
         ->middleware('signed')
         ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
         ->name('components.snapshot');
+
+    /*
+     * Local test page: one or more components (`hero.flex-01,footer.zeus-02`)
+     * rendered together on the audit site. Never registered outside local.
+     */
+    if (app()->isLocal()) {
+        Route::get('/teste/componentes/{components}', ComponentTestPageController::class)
+            ->where('components', '[a-z0-9-]+\.[a-z0-9-]+(,[a-z0-9-]+\.[a-z0-9-]+)*')
+            ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
+            ->name('components.test-page');
+    }
 
     /*
      * Ploi calls this signed URL when a tenant certificate is issued. On the

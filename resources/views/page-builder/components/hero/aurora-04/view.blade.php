@@ -1,15 +1,15 @@
 <div class="relative overflow-x-clip">
   <div class="relative">
-    <div class="container px-4 mx-auto">
+    <div class="pb-container">
       <div class="max-w-2xl mb-14 mx-auto text-center">
-        <span class="group relative inline-flex mb-6 items-center rounded-full overflow-hidden shadow-2xl">
+        <div class="group relative inline-flex mb-6 items-center rounded-full overflow-hidden shadow-2xl">
           <div class="flex flex-wrap sm:flex-nowrap items-center px-4 py-4 sm:py-2 bg-(--b-accent) rounded-full transition duration-300">
             @if ($elements['extra_text'] && filled($data['extra_text']))
             <span class="text-sm text-(--b-button-text)">{{ $data['extra_text'] }}</span>
             @endif
             <div class="mt-1 sm:mt-0 mx-auto sm:mr-0 sm:ml-2 flex items-center">
               @if ($elements['badge'] && filled($data['badge']))
-              <span class="text-transparent bg-clip-text bg-linear-to-b font-bold from-(--b-accent) via-(--b-accent) to-(--b-accent) transition duration-300">{{ $data['badge'] }}</span>
+              <span class="pb-eyebrow text-transparent bg-clip-text bg-linear-to-b from-(--b-accent) via-(--b-accent) to-(--b-accent) transition duration-300">{{ $data['badge'] }}</span>
               @endif
               <span class="ml-3">
                 <svg width="11" height="10" viewbox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,17 +19,17 @@
               </span>
             </div>
           </div>
-        </span>
+        </div>
         <div class="max-w-lg sm:max-w-xl lg:max-w-none mx-auto">
-          <h1 class="font-heading tracking-tight text-4xl sm:text-5xl lg:text-6xl font-bold text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
+          <h1 class="pb-display text-(--b-heading) mb-6">{{ $data['title'] }}</h1>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="max-w-lg mx-auto text-lg text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead max-w-lg mx-auto text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
           @endif
-          <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn group relative flex sm:inline-flex items-center justify-center px-5 h-12 font-bold"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-100"><svg width="7" height="12" viewbox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
+          <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn group relative sm:inline-flex"><x-slot:after><span class="transform group-hover:translate-x-1 transition duration-100"><svg width="7" height="12" viewbox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></x-slot:after></x-pb::button>
         </div>
       </div>
       @if ($elements['image'])
-      @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block mx-auto w-full', 'placeholderClass' => 'block mx-auto w-full aspect-[4/3]'])
+      @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block mx-auto w-full aspect-[4/3] max-h-[40rem]'])
       @endif
     </div>
   </div>

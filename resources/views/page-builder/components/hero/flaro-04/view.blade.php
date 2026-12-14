@@ -1,18 +1,18 @@
 <div class="relative overflow-x-clip">
   <div class="overflow-hidden">
-    <div class="relative container px-4 mx-auto">
+    <div class="pb-container relative">
       <div class="flex flex-wrap -m-8">
         <div class="w-full md:w-1/2 lg:w-4/12 xl:w-6/12 p-8">
-          <h1 class="mb-9 text-6xl md:text-8xl lg:text-9xl font-bold font-heading md:max-w-2xl leading-none text-(--b-heading)">{{ $data['title'] }}</h1>
+          <h1 class="pb-display mb-9 md:max-w-2xl text-(--b-heading)">{{ $data['title'] }}</h1>
           <div>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="mb-9 text-xl text-(--b-heading) font-medium md:max-w-sm">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead mb-9 text-(--b-heading) md:max-w-sm">{{ $data['subtitle'] }}</p>
             @endif
             <div class="mb-12 md:inline-block">
-              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn py-4 px-6 w-full font-semibold border ease-in-out'])
+              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full ease-in-out'])
             </div>
             @if ($elements['note'] && filled($data['note']))
-            <h3 class="mb-3 text-(--b-heading) font-semibold">{{ $data['note'] }}</h3>
+            <h3 class="mb-3 text-(--b-heading)">{{ $data['note'] }}</h3>
             @endif
             <div class="flex flex-wrap items-center -m-1">
               <div class="w-auto p-1">
@@ -49,7 +49,7 @@
                 <div class="flex flex-wrap -m-0.5">
                   @foreach ($data['items'] as $item)
                   <div class="w-auto p-0.5">
-                    <p class="text-(--b-heading) font-bold">{{ $item['text'] }}</p>
+                    <p class="text-(--b-heading)">{{ $item['text'] }}</p>
                   </div>
                   @endforeach
                   </div>
@@ -65,7 +65,7 @@
             <div class="w-auto lg:w-1/3 xl:pt-28 p-3">
               <div class="flex flex-wrap justify-end">
                 <div class="w-auto">
-                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000', 'placeholderClass' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 size-10 rounded-full'])
+                  @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 size-12'])
                 </div>
               </div>
             </div>
@@ -76,13 +76,13 @@
                 @if ($elements['image'])
                 <div class="w-auto p-3">
                   <span>
-                    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 w-full', 'placeholderClass' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 w-full aspect-[4/3]'])
+                    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 w-full aspect-[4/3] max-h-[40rem]'])
                   </span>
                 </div>
                 @endif
                 @if ($elements['image_2'])
                 <div class="w-auto p-3">
-                  @include('page-builder.partials.image', ['image' => $data['image_2'], 'class' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 w-full', 'placeholderClass' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 w-full aspect-[4/3]'])
+                  @include('page-builder.partials.image', ['image' => $data['image_2'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:-translate-y-16 transition ease-in-out duration-1000 w-full aspect-[4/3] max-h-[40rem]'])
                 </div>
                 @endif
               </div>

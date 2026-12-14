@@ -1,18 +1,18 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-lg mb-16">
-      <h2 class="mb-4 text-3xl lg:text-4xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h2>
+      <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-base lg:text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
     </div>
-    <div class="bg-(--b-background) border rounded-sm shadow-sm">
+    <div class="pb-card bg-(--b-background) border shadow-sm">
       @foreach ($data['plans'] as $item)
       <div class="border-b">
         <div class="flex flex-wrap p-6 -mx-3">
-          <div class="w-full lg:w-1/6 text-center lg:text-left text-lg lg:text-base font-semibold lg:font-normal mb-2 lg:mb-0 px-3">{{ $item['name'] }}</div>
+          <div class="pb-heading w-full lg:w-1/6 text-center lg:text-left mb-2 lg:mb-0 px-3">{{ $item['name'] }}</div>
           <div class="w-full lg:w-4/6 mb-6 lg:mb-0 px-3">
-            <p class="mb-4 lg:mb-6 leading-loose">{{ $item['text'] }}</p>
+            <p class="mb-4 lg:mb-6">{{ $item['text'] }}</p>
             <ul class="flex flex-col lg:flex-row justify-start space-y-2 lg:space-y-0 lg:space-x-8">
               @foreach ($pb->lines($item['features']) as $line)
               <li class="flex">
@@ -25,7 +25,7 @@
               </ul>
           </div>
           <div class="w-full lg:w-1/6 self-center text-xs px-3">
-            @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary block mb-2 py-4 text-center font-semibold'])
+            @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary mb-2'])
             <p class="text-center text-(--b-text)">{{ $item['period'] }}</p>
           </div>
         </div>

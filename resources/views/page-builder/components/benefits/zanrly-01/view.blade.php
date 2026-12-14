@@ -1,20 +1,20 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="px-8 md:px-16 rounded-3xl">
       <div class="flex flex-wrap -m-8">
         @if ($elements['image'])
         <div class="w-full md:w-1/2 p-8">
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto md:ml-0 rounded-3xl w-full', 'placeholderClass' => 'mx-auto md:ml-0 rounded-3xl w-full aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto md:ml-0 pb-media w-full aspect-[4/3] max-h-[40rem]'])
         </div>
         @endif
         <div class="w-full md:w-1/2 p-8">
           <div class="md:max-w-md">
             @if ($elements['badge'] && filled($data['badge']))
-            <span class="inline-block mb-5 text-sm text-(--b-accent) font-bold uppercase tracking-widest">{{ $data['badge'] }}</span>
+            <span class="pb-eyebrow inline-block mb-5 text-(--b-accent)">{{ $data['badge'] }}</span>
             @endif
-            <h2 class="font-heading mb-4 text-4xl text-(--b-heading) font-black tracking-tight">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h2>
+            <h2 class="pb-title mb-4 text-(--b-heading)">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="mb-16 font-bold">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead mb-16">{{ $data['subtitle'] }}</p>
             @endif
             <div class="flex flex-wrap -m-2">
               @foreach ($data['benefits'] as $item)
@@ -26,7 +26,7 @@
                     </svg>
                   </div>
                   <div class="flex-1">
-                    <p class="text-sm text-(--b-heading) font-bold">{{ $item['title'] }}</p>
+                    <p class="pb-heading text-(--b-heading)">{{ $item['title'] }}</p>
                   </div>
                 </div>
               </div>

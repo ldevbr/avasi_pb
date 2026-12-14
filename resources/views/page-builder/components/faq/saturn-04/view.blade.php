@@ -1,26 +1,26 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container relative">
+    <div class="pb-container">
       <div class="text-center mb-24">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="inline-block py-1 px-3 mb-4 text-xs font-semibold text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow inline-block py-1 px-3 mb-4 text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
         @endif
-        <h1 class="font-heading text-5xl sm:text-6xl md:text-7xl font-bold text-(--b-heading)">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
       </div>
       <div class="flex flex-wrap -mx-4">
         @foreach ($data['questions'] as $item)
         <div class="w-full lg:w-1/2 px-4 mb-6 lg:mb-0">
-          <div class="px-8 py-10 mb-6 bg-(--b-background) rounded-3xl shadow-lg">
+          <div class="pb-card px-8 py-10 mb-6 bg-(--b-background) shadow-lg">
             <div class="flex cursor-pointer group w-full items-start justify-between text-left">
               <div class="max-w-xl pr-5">
-                <h3 class="text-xl font-semibold text-(--b-heading)">{{ $item['question'] }}</h3>
-                <div class="overflow-hidden h-0 duration-500">
-                    <p class="text-lg text-(--b-text) mt-3">{{ $item['answer'] }}</p>
+                <h3 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h3>
+                <div class="duration-500">
+                    <p class="text-(--b-text) mt-3">{{ $item['answer'] }}</p>
                 </div>
               </div>
               <div>
                 <span class="flex h-9 w-9 items-center justify-center rounded-full">
-                    <div class="hidden">
+                    <div>
                       <svg width="17" height="3" viewbox="0 0 17 3" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M15.4619 0.045166H1.46194C1.19673 0.045166 0.942374 0.150523 0.754838 0.338059C0.567302 0.525596 0.461945 0.77995 0.461945 1.04517C0.461945 1.31038 0.567302 1.56474 0.754838 1.75227C0.942374 1.93981 1.19673 2.04517 1.46194 2.04517H15.4619C15.7272 2.04517 15.9815 1.93981 16.1691 1.75227C16.3566 1.56474 16.4619 1.31038 16.4619 1.04517C16.4619 0.77995 16.3566 0.525596 16.1691 0.338059C15.9815 0.150523 15.7272 0.045166 15.4619 0.045166Z" fill="currentColor"></path>
                       </svg>
@@ -34,17 +34,17 @@
               </div>
             </div>
           </div>
-          <div class="px-8 py-10 mb-6 bg-(--b-background) rounded-3xl shadow-lg">
+          <div class="pb-card px-8 py-10 mb-6 bg-(--b-background) shadow-lg">
             <div class="flex cursor-pointer group w-full items-start justify-between text-left">
               <div class="max-w-xl pr-5">
-                <h3 class="text-xl font-semibold text-(--b-heading)">{{ $item['extra_text'] }}</h3>
-                <div class="overflow-hidden h-0 duration-500">
-                    <p class="text-lg text-(--b-text) mt-3">{{ $item['extra_text_2'] }}</p>
+                <h3 class="text-(--b-heading)">{{ $item['extra_text'] }}</h3>
+                <div class="duration-500">
+                    <p class="text-(--b-text) mt-3">{{ $item['extra_text_2'] }}</p>
                 </div>
               </div>
               <div>
                 <span class="flex h-9 w-9 items-center justify-center rounded-full">
-                    <div class="hidden">
+                    <div>
                       <svg width="17" height="3" viewbox="0 0 17 3" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M15.4619 0.045166H1.46194C1.19673 0.045166 0.942374 0.150523 0.754838 0.338059C0.567302 0.525596 0.461945 0.77995 0.461945 1.04517C0.461945 1.31038 0.567302 1.56474 0.754838 1.75227C0.942374 1.93981 1.19673 2.04517 1.46194 2.04517H15.4619C15.7272 2.04517 15.9815 1.93981 16.1691 1.75227C16.3566 1.56474 16.4619 1.31038 16.4619 1.04517C16.4619 0.77995 16.3566 0.525596 16.1691 0.338059C15.9815 0.150523 15.7272 0.045166 15.4619 0.045166Z" fill="currentColor"></path>
                       </svg>
@@ -58,17 +58,17 @@
               </div>
             </div>
           </div>
-          <div class="px-8 py-10 bg-(--b-background) rounded-3xl shadow-lg">
+          <div class="pb-card px-8 py-10 bg-(--b-background) shadow-lg">
             <div class="flex cursor-pointer group w-full items-start justify-between text-left">
               <div class="max-w-xl pr-5">
-                <h3 class="text-xl font-semibold text-(--b-heading)">{{ $item['extra_text_3'] }}</h3>
-                <div class="overflow-hidden h-0 duration-500">
-                    <p class="text-lg text-(--b-text) mt-3">{{ $item['extra_text_4'] }}</p>
+                <h3 class="text-(--b-heading)">{{ $item['extra_text_3'] }}</h3>
+                <div class="duration-500">
+                    <p class="text-(--b-text) mt-3">{{ $item['extra_text_4'] }}</p>
                 </div>
               </div>
               <div>
                 <span class="flex h-9 w-9 items-center justify-center rounded-full">
-                    <div class="hidden">
+                    <div>
                       <svg width="17" height="3" viewbox="0 0 17 3" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M15.4619 0.045166H1.46194C1.19673 0.045166 0.942374 0.150523 0.754838 0.338059C0.567302 0.525596 0.461945 0.77995 0.461945 1.04517C0.461945 1.31038 0.567302 1.56474 0.754838 1.75227C0.942374 1.93981 1.19673 2.04517 1.46194 2.04517H15.4619C15.7272 2.04517 15.9815 1.93981 16.1691 1.75227C16.3566 1.56474 16.4619 1.31038 16.4619 1.04517C16.4619 0.77995 16.3566 0.525596 16.1691 0.338059C15.9815 0.150523 15.7272 0.045166 15.4619 0.045166Z" fill="currentColor"></path>
                       </svg>

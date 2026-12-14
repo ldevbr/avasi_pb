@@ -4,7 +4,7 @@
       <div class="flex items-center justify-between -m-2">
         <div class="flex flex-wrap items-center w-auto p-2">
           @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
           @else
           <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
           @endif
@@ -13,7 +13,7 @@
             @foreach ($pb->menu($data['menu']) as $link)
             @continue (! $link['show_desktop'])
             <li class="mr-8">
-              <a href="{{ $link['href'] ?? '#' }}" class="flex flex-wrap items-center py-8 text-base font-medium text-(--b-text) hover:text-(--b-accent) border-b-2 border-transparent hover:border-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+              <a href="{{ $link['href'] ?? '#' }}" class="pb-nav-link flex flex-wrap items-center py-8 border-b-2 border-transparent hover:border-(--b-accent)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
             </li>
             @endforeach
             </ul>
@@ -41,15 +41,15 @@
                   <div class="flex flex-wrap -m-2">
                     @if ($elements['image'])
                     <div class="w-auto p-2">
-                      @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                      @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                     </div>
                     @endif
                     <div class="w-auto p-2">
                       @if ($elements['subtitle'] && filled($data['subtitle']))
-                      <h2 class="text-sm font-semibold text-(--b-heading)">{{ $data['subtitle'] }}</h2>
+                      <h2 class="text-sm text-(--b-heading)">{{ $data['subtitle'] }}</h2>
                       @endif
                       @if ($elements['extra_text'] && filled($data['extra_text']))
-                      <p class="text-sm font-medium text-(--b-text)">{{ $data['extra_text'] }}</p>
+                      <p class="text-sm text-(--b-text)">{{ $data['extra_text'] }}</p>
                       @endif
                     </div>
                   </div>
@@ -64,14 +64,9 @@
               </div>
             </div>
           </div>
-          <span class="navbar-burger self-center ml-auto block xl:hidden">
-            <svg width="35" height="35" viewbox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect class="text-(--b-background)" width="32" height="32" rx="6" fill="currentColor"></rect>
-              <path class="text-(--b-text)" d="M7 12H25C25.2652 12 25.5196 11.8946 25.7071 11.7071C25.8946 11.5196 26 11.2652 26 11C26 10.7348 25.8946 10.4804 25.7071 10.2929C25.5196 10.1054 25.2652 10 25 10H7C6.73478 10 6.48043 10.1054 6.29289 10.2929C6.10536 10.4804 6 10.7348 6 11C6 11.2652 6.10536 11.5196 6.29289 11.7071C6.48043 11.8946 6.73478 12 7 12ZM25 15H7C6.73478 15 6.48043 15.1054 6.29289 15.2929C6.10536 15.4804 6 15.7348 6 16C6 16.2652 6.10536 16.5196 6.29289 16.7071C6.48043 16.8946 6.73478 17 7 17H25C25.2652 17 25.5196 16.8946 25.7071 16.7071C25.8946 16.5196 26 16.2652 26 16C26 15.7348 25.8946 15.4804 25.7071 15.2929C25.5196 15.1054 25.2652 15 25 15ZM25 20H7C6.73478 20 6.48043 20.1054 6.29289 20.2929C6.10536 20.4804 6 20.7348 6 21C6 21.2652 6.10536 21.5196 6.29289 21.7071C6.48043 21.8946 6.73478 22 7 22H25C25.2652 22 25.5196 21.8946 25.7071 21.7071C25.8946 21.5196 26 21.2652 26 21C26 20.7348 25.8946 20.4804 25.7071 20.2929C25.5196 20.1054 25.2652 20 25 20Z" fill="currentColor"></path>
-            </svg>
-          </span>
-        </div>
-      </div>
+          </div>
+      @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => 'xl:hidden'])
+</div>
     </div>
   </div>
 </div>

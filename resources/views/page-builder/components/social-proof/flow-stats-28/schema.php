@@ -25,9 +25,9 @@ return [
                 'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
             ],
             'default' => [
-                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
-                ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.short_text', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.short_text', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.short_text', 'text' => 'components.samples.list_item', 'extra_text' => 'components.samples.extra_text'],
             ],
         ],
     ],

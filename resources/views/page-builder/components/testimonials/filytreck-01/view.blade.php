@@ -1,6 +1,6 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h2 class="mb-12 md:mb-20 font-heading text-4xl md:text-5xl text-center font-bold text-(--b-heading)">{{ $data['title'] }}</h2>
+    <div class="pb-container">
+        <h2 class="pb-title mb-12 md:mb-20 text-center text-(--b-heading)">{{ $data['title'] }}</h2>
         <div class="md:hidden flex flex-wrap justify-center mb-16">
             <div class="w-auto p-4">
                 <span class="flex items-center justify-center w-14 h-14 text-(--b-text) hover:text-(--b-background) focus:text-(--b-background) bg-(--b-background) hover:bg-(--b-accent) focus:bg-(--b-accent) focus:ring-3 focus:ring-(--b-accent)/30 rounded-full transition duration-200">
@@ -31,7 +31,7 @@
                     <div class="shrink-0 w-full px-6 snap-start">
                         <div class="flex flex-wrap -m-5">
                             <div class="w-full lg:w-1/2 p-5">
-                                <div class="bg-(--b-background) overflow-hidden rounded-3xl">
+                                <div class="pb-card bg-(--b-background) overflow-hidden">
                                     <div class="relative">
                                         @if ($elements['background'] && ($backgroundUrl = $pb->image($data['background'])))
                                         <img src="{{ $backgroundUrl }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
@@ -42,74 +42,74 @@
                                                 <div class="w-full md:flex-1 p-2">
                                                     <div class="flex flex-wrap items-center -m-3">
                                                         <div class="w-auto p-3">
-                                                            @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'h-18 obejct-cover rounded-2xl', 'placeholderClass' => 'h-18 obejct-cover rounded-2xl size-10 rounded-full'])
+                                                            @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'h-18 pb-media aspect-square w-auto'])
                                                         </div>
                                                         <div class="w-auto p-3">
-                                                            <h3 class="font-heading text-xl text-(--b-background) font-bold">{{ $item['name'] }}</h3>
+                                                            <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="w-full md:w-auto p-2">
-                                                    <div class="inline-flex items-center px-2.5 h-8 bg-(--b-background) rounded-xl gap-1">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'class' => 'h-5 mr-1.5', 'placeholderClass' => 'h-5 mr-1.5 size-10 rounded-full'])
-                                                        <span class="font-medium">{{ $item['role'] }}</span>
+                                                    <div class="pb-card inline-flex items-center px-2.5 h-8 bg-(--b-background) gap-1">
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_3'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_4'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_5'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_6'], 'role' => 'avatar', 'frame' => 'h-5 mr-1.5 aspect-square w-auto'])
+                                                        <span>{{ $item['role'] }}</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="py-14 px-10">
-                                        <p class="mb-12 text-xl font-medium leading-relaxed">{{ $item['quote'] }}</p>
-                                        <div class="mb-3 p-8 bg-(--b-accent)/10 rounded-3xl">
-                                            <h3 class="mb-6 font-heading text-xl font-bold text-(--b-heading)">{{ $item['text'] }}</h3>
+                                        <p class="pb-quote mb-12">{{ $item['quote'] }}</p>
+                                        <div class="pb-card mb-3 p-8 bg-(--b-accent)/10">
+                                            <h3 class="mb-6 text-(--b-heading)">{{ $item['text'] }}</h3>
                                             <ul>
                                                 <li class="flex flex-wrap gap-3 mb-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_7'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_7'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_2'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_2'] }}</p>
                                                     </div>
                                                 </li>
                                                 <li class="flex flex-wrap gap-3 mb-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_8'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_8'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_3'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_3'] }}</p>
                                                     </div>
                                                 </li>
                                                 <li class="flex flex-wrap gap-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_9'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_9'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_4'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_4'] }}</p>
                                                     </div>
                                                 </li>
                                             </ul>
                                         </div>
-                                        <div class="p-8 bg-(--b-surface) rounded-3xl">
-                                            <h3 class="mb-6 font-heading text-xl font-bold text-(--b-heading)">{{ $item['text_5'] }}</h3>
+                                        <div class="pb-card p-8 bg-(--b-surface)">
+                                            <h3 class="mb-6 text-(--b-heading)">{{ $item['text_5'] }}</h3>
                                             <ul>
                                                 <li class="flex flex-wrap gap-3 mb-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_10'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_10'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_6'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_6'] }}</p>
                                                     </div>
                                                 </li>
                                                 <li class="flex flex-wrap gap-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_11'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_11'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_7'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_7'] }}</p>
                                                     </div>
                                                 </li>
                                             </ul>
@@ -118,7 +118,7 @@
                                 </div>
                             </div>
                             <div class="w-full lg:w-1/2 p-5">
-                                <div class="bg-(--b-background) overflow-hidden rounded-3xl">
+                                <div class="pb-card bg-(--b-background) overflow-hidden">
                                     <div class="relative">
                                         @if ($elements['background_2'] && ($background2Url = $pb->image($data['background_2'])))
                                         <img src="{{ $background2Url }}" alt="" class="absolute inset-0 size-full object-cover" aria-hidden="true">
@@ -129,74 +129,74 @@
                                                 <div class="w-full md:flex-1 p-2">
                                                     <div class="flex flex-wrap items-center -m-3">
                                                         <div class="w-auto p-3">
-                                                            @include('page-builder.partials.image', ['image' => $item['avatar_12'], 'class' => 'h-18 obejct-cover rounded-2xl', 'placeholderClass' => 'h-18 obejct-cover rounded-2xl size-10 rounded-full'])
+                                                            @include('page-builder.partials.image', ['image' => $item['avatar_12'], 'role' => 'avatar', 'frame' => 'h-18 pb-media aspect-square w-auto'])
                                                         </div>
                                                         <div class="w-auto p-3">
-                                                            <h3 class="font-heading text-xl text-(--b-background) font-bold">{{ $item['text_8'] }}</h3>
+                                                            <h3 class="text-(--b-heading)">{{ $item['text_8'] }}</h3>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="w-full md:w-auto p-2">
-                                                    <div class="inline-flex items-center px-2.5 h-8 bg-(--b-background) rounded-xl gap-1">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_13'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_14'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_15'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_16'], 'class' => 'h-5', 'placeholderClass' => 'h-5 size-10 rounded-full'])
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_17'], 'class' => 'h-5 mr-1.5', 'placeholderClass' => 'h-5 mr-1.5 size-10 rounded-full'])
-                                                        <span class="font-medium">{{ $item['text_9'] }}</span>
+                                                    <div class="pb-card inline-flex items-center px-2.5 h-8 bg-(--b-background) gap-1">
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_13'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_14'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_15'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_16'], 'role' => 'avatar', 'frame' => 'h-5 aspect-square w-auto'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_17'], 'role' => 'avatar', 'frame' => 'h-5 mr-1.5 aspect-square w-auto'])
+                                                        <span>{{ $item['text_9'] }}</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="py-14 px-10">
-                                        <p class="mb-12 text-xl font-medium leading-relaxed">{{ $item['text_10'] }}</p>
-                                        <div class="mb-3 p-8 bg-(--b-accent)/10 rounded-3xl">
-                                            <h3 class="mb-6 font-heading text-xl font-bold text-(--b-heading)">{{ $item['text_11'] }}</h3>
+                                        <p class="mb-12">{{ $item['text_10'] }}</p>
+                                        <div class="pb-card mb-3 p-8 bg-(--b-accent)/10">
+                                            <h3 class="mb-6 text-(--b-heading)">{{ $item['text_11'] }}</h3>
                                             <ul>
                                                 <li class="flex flex-wrap gap-3 mb-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_18'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_18'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_12'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_12'] }}</p>
                                                     </div>
                                                 </li>
                                                 <li class="flex flex-wrap gap-3 mb-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_19'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_19'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_13'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_13'] }}</p>
                                                     </div>
                                                 </li>
                                                 <li class="flex flex-wrap gap-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_20'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_20'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_14'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_14'] }}</p>
                                                     </div>
                                                 </li>
                                             </ul>
                                         </div>
-                                        <div class="p-8 bg-(--b-surface) rounded-3xl">
-                                            <h3 class="mb-6 font-heading text-xl font-bold text-(--b-heading)">{{ $item['text_15'] }}</h3>
+                                        <div class="pb-card p-8 bg-(--b-surface)">
+                                            <h3 class="mb-6 text-(--b-heading)">{{ $item['text_15'] }}</h3>
                                             <ul>
                                                 <li class="flex flex-wrap gap-3 mb-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_21'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_21'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_16'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_16'] }}</p>
                                                     </div>
                                                 </li>
                                                 <li class="flex flex-wrap gap-3">
                                                     <div class="w-auto">
-                                                        @include('page-builder.partials.image', ['image' => $item['avatar_22'], 'class' => 'relative top-0.5 h-5', 'placeholderClass' => 'relative top-0.5 h-5 size-10 rounded-full'])
+                                                        @include('page-builder.partials.image', ['image' => $item['avatar_22'], 'role' => 'avatar', 'frame' => 'relative top-0.5 h-5 aspect-square w-auto'])
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-(--b-text) font-medium">{{ $item['text_17'] }}</p>
+                                                        <p class="text-(--b-text)">{{ $item['text_17'] }}</p>
                                                     </div>
                                                 </li>
                                             </ul>

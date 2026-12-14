@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4 mb-20">
       @foreach ($data['benefits'] as $item)
       <div class="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
         <div class="max-w-md mx-auto h-full flex flex-col px-10 pt-8 pb-12 bg-(--b-surface)">
-          <h4 class="text-4xl text-(--b-heading) font-bold mb-3">
-            <span class="block">{{ $item['title'] }}</span>
+          <h4 class="pb-heading text-(--b-heading) mb-3">
+            <span class="pb-heading block">{{ $item['title'] }}</span>
             <span>{{ $item['text'] }}</span>
           </h4>
-          <span class="font-medium text-(--b-text)">{{ $item['extra_text'] }}</span>
+          <span class="text-(--b-text)">{{ $item['extra_text'] }}</span>
           <div class="mt-auto pt-8 flex justify-end">
             <div class="inline-flex w-32 lg:w-40 h-32 lg:h-40 items-center justify-center bg-linear-to-br from-(--b-accent) via-(--b-accent) to-(--b-accent) rounded-full">
               <svg width="56" height="64" viewbox="0 0 56 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,9 +21,9 @@
       @endforeach
       </div>
     <div class="text-center">
-      <h3 class="text-4xl sm:text-5xl font-bold text-(--b-heading) mb-4">{{ $data['title'] }}</h3>
+      <h3 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h3>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <span class="text-xl text-(--b-text)">{{ $data['subtitle'] }}</span>
+      <span class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</span>
       @endif
       <div class="flex mt-6 items-center justify-center">
         <div class="mr-2 flex items-center">
@@ -39,7 +39,7 @@
         <span class="mr-1 text-(--b-heading)">{{ $data['extra_text'] }}</span>
         @endif
         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-        <span class="font-medium text-(--b-text)">{{ $data['extra_text_2'] }}</span>
+        <span class="text-(--b-text)">{{ $data['extra_text_2'] }}</span>
         @endif
       </div>
     </div>

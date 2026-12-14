@@ -26,7 +26,7 @@ class AddBlock
 
         $block = $saved !== null
             ? BlockData::normalize($component, [...$saved->block, 'id' => (string) Str::uuid()])
-            : BlockData::create($component);
+            : BlockData::create($component, $variant->page->site);
 
         $this->editor->change($variant, function (array $blocks) use ($block, $afterBlockId): array {
             $position = $afterBlockId === null ? count($blocks) : $this->editor->indexOf($blocks, $afterBlockId) + 1;

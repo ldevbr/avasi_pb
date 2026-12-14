@@ -4,7 +4,7 @@
       <div class="hidden lg:flex relative">
         @if ($elements['images'] && filled($data['images']))
         @foreach ($data['images'] as $item)
-        @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-1/2 h-96 object-cover clip-path-right-top', 'placeholderClass' => 'w-1/2 h-96 object-cover clip-path-right-top'])
+        @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-1/2 h-96'])
         @endforeach
         @endif
         <div class="hidden lg:block absolute left-1/2 bottom-0 mb-8">
@@ -17,21 +17,14 @@
     <div class="w-full lg:w-2/5 px-4">
       <div class="max-w-md px-4 lg:px-0 py-10 lg:py-0">
         <div class="overflow-hidden">
-            <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+            <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                <div class="flex -m-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                @foreach ($data['testimonials'] as $item)
                 <div class="shrink-0 w-full p-5 snap-start">
-                    <h2 class="mb-8 text-3xl font-medium text-(--b-heading)">{{ $data['title'] }}</h2>
+                    <h2 class="pb-quote mb-8 text-(--b-heading)">{{ $item['quote'] }}</h2>
                 </div>
-                @if ($elements['subtitle'] && filled($data['subtitle']))
-                <div class="shrink-0 w-full p-5 snap-start">
-                    <h2 class="mb-8 text-3xl font-medium text-(--b-heading)">{{ $data['subtitle'] }}</h2>
+                @endforeach
                 </div>
-                @endif
-                @if ($elements['extra_text'] && filled($data['extra_text']))
-                <div class="shrink-0 w-full p-5 snap-start">
-                    <h2 class="mb-8 text-3xl font-medium text-(--b-heading)">{{ $data['extra_text'] }}</h2>
-                </div>
-                @endif
-            </div>
         </div>
         <div>
           <div class="flex">
@@ -49,7 +42,7 @@
             <div class="self-center inline-block ml-10">
                 @foreach ($data['items'] as $item)
                 <div>
-                    <p class="text-lg font-semibold text-(--b-heading)">{{ $item['title'] }}</p>
+                    <p class="pb-heading text-(--b-heading)">{{ $item['title'] }}</p>
                     <p class="text-sm text-(--b-heading)">{{ $item['text'] }}</p>
                 </div>
                 @endforeach
@@ -61,8 +54,8 @@
     </div>
     @if ($elements['image'])
     <div class="w-full lg:w-1/5 px-4">
-      <div class="bg-(--b-accent) clip-path-left-wide">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'clip-path-left-wide w-full ml-auto -mr-6 h-128 lg:h-96 object-cover', 'placeholderClass' => 'clip-path-left-wide w-full ml-auto -mr-6 h-128 lg:h-96 object-cover'])
+      <div class="bg-(--b-heading)/10">
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full ml-auto -mr-6 h-128 lg:h-96'])
       </div>
     </div>
     @endif

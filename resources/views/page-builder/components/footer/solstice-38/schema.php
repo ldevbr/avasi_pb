@@ -17,7 +17,7 @@ return [
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
         'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
         'link' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.short_text'],
         'link_2' => ['type' => 'button', 'label' => 'components.fields.link', 'default' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']]],
         'copyright' => ['type' => 'text', 'label' => 'components.fields.copyright', 'max' => 160, 'default' => 'components.samples.footer_copyright'],
         'items' => [
@@ -35,21 +35,21 @@ return [
             ],
             'default' => [
                 [
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_4' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                 ],
                 [
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_4' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                 ],
                 [
-                    'text' => 'components.samples.list_item',
+                    'text' => 'components.samples.short_text',
                     'button' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_2' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],
                     'button_3' => ['text' => 'components.samples.link', 'link' => ['type' => 'none']],

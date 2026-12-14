@@ -1,12 +1,12 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
-    <h1 class="mt-12 mb-6 text-center text-5xl lg:text-7xl font-bold font-heading max-w-2xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h1>
+  <div class="pb-container">
+    <h1 class="pb-display mt-12 mb-6 text-center max-w-2xl mx-auto text-(--b-heading)">{{ $data['title'] }}</h1>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="text-(--b-text) text-lg text-center mb-10 max-w-xl mx-auto">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead text-(--b-text) text-center mb-10 max-w-xl mx-auto">{{ $data['subtitle'] }}</p>
     @endif
-    <div class="flex justify-center mb-14">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto h-16 inline-flex items-center justify-center text-center py-4 px-6 border shadow-sm font-bold font-heading'])</div>
+    <div class="flex justify-center mb-14">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn w-full sm:w-auto shadow-sm'])</div>
     @if ($elements['image'])
-    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto w-full', 'placeholderClass' => 'mx-auto w-full aspect-[4/3]'])
+    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto w-full aspect-[4/3] max-h-[40rem]'])
     @endif
   </div>
 </div>

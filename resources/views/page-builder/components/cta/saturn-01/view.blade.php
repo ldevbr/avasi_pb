@@ -1,12 +1,12 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
+  <div class="pb-container relative">
     <div class="max-w-2xl lg:max-w-3xl xl:max-w-5xl xl:pr-20">
-      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-(--b-heading) mb-10">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-10">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="max-w-xl text-base sm:text-xl text-(--b-text) font-semibold mb-10">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead max-w-xl text-(--b-text) mb-10">{{ $data['subtitle'] }}</p>
       @endif
       <div class="lg:flex items-center">
-        <span class="relative group inline-block mb-12 lg:mb-0 md:mr-10 lg:mr-18 py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-full overflow-hidden">
+        <div class="relative group inline-block mb-12 lg:mb-0 md:mr-10 lg:mr-18 py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-full overflow-hidden">
           <div class="relative flex items-center justify-center">
             @if ($elements['extra_text'] && filled($data['extra_text']))
             <span class="mr-4">{{ $data['extra_text'] }}</span>
@@ -17,10 +17,10 @@
               </svg>
             </span>
           </div>
-        </span>
+        </div>
         <div class="flex items-center">
           @if ($elements['image'])
-          @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block w-24 md:w-32 lg:w-auto mr-6', 'placeholderClass' => 'block w-24 md:w-32 lg:w-auto mr-6 aspect-[4/3]'])
+          @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block w-24 md:w-32 mr-6 aspect-[4/3] max-h-[40rem]'])
           @endif
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
           <p class="text-sm text-(--b-text)">{{ $data['extra_text_2'] }}</p>

@@ -16,19 +16,19 @@ return [
         'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
-        'stats' => [
+        'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
-            'item_label' => 'value',
+            'item_label' => 'text',
             'min' => 0,
             'max' => 12,
-            'fields' => ['value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160], 'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160]],
+            'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
             'default' => [
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
             ],
         ],
         'testimonials' => [
@@ -53,7 +53,7 @@ return [
         'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
         'extra_text' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text']],
         'extra_text_2' => ['label' => 'components.elements.extra_text', 'default' => true, 'fields' => ['extra_text_2']],
-        'stats' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats']],
+        'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
     ],
     'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

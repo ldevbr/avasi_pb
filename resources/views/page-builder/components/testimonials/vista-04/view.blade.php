@@ -1,27 +1,20 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="max-w-3xl mx-auto">
             @if ($elements['image'])
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto mb-10 w-full', 'placeholderClass' => 'mx-auto mb-10 w-full aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto mb-10 w-full aspect-[4/3] max-h-[40rem]'])
             @endif
             <div class="overflow-hidden">
-                <div class="whitespace-nowrap flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+                    <div class="whitespace-nowrap flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                    @foreach ($data['testimonials'] as $item)
                     <div class="inline-block w-full whitespace-normal snap-start shrink-0">
-                        <h1 class="font-heading text-center text-(--b-heading) text-3xl md:text-5xl font-semibold mb-10 max-w-md md:max-w-3xl mx-auto">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
+                        <h1 class="pb-quote text-center text-(--b-heading) mb-10 max-w-md md:max-w-3xl mx-auto">{{ $item['quote'] }}</h1>
                     </div>
-                    @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <div class="inline-block w-full whitespace-normal snap-start shrink-0">
-                        <h1 class="font-heading text-center text-(--b-heading) text-3xl md:text-5xl font-semibold mb-10 max-w-md md:max-w-3xl mx-auto">{{ $data['subtitle'] }}</h1>
+                    @endforeach
                     </div>
-                    @endif
-                    @if ($elements['extra_text'] && filled($data['extra_text']))
-                    <div class="inline-block w-full whitespace-normal snap-start shrink-0">
-                        <h1 class="font-heading text-center text-(--b-heading) text-3xl md:text-5xl font-semibold mb-10 max-w-md md:max-w-3xl mx-auto">{{ $data['extra_text'] }}</h1>
-                    </div>
-                    @endif
-                </div>
             </div>
-            <div class="w-px h-20 mx-auto bg-(--b-heading)/20 mb-6"></div>
+            <div class="w-px h-20 mx-auto bg-(--b-background)/20 mb-6"></div>
             <div class="flex justify-between gap-4 mb-8 sm:mb-0">
                 <div class="hidden sm:block">
                     <span class="group relative inline-block p-0.5 font-semibold overflow-hidden rounded-full hover:shadow-none focus:shadow-none">
@@ -37,11 +30,11 @@
                     <div class="whitespace-nowrap flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
                         @foreach ($data['items'] as $item)
                         <div class="inline-block w-full whitespace-normal snap-start shrink-0">
-                            <div class="rounded-full mx-auto bg-(--b-heading)/10 py-2 pl-2 pr-8 flex gap-4 w-60">
-                                @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-12', 'placeholderClass' => 'h-12 w-full'])
+                            <div class="rounded-full mx-auto bg-(--b-background)/10 py-2 pl-2 pr-8 flex gap-4 w-60">
+                                @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-12 w-full'])
                                 <div>
-                                    <p class="text-(--b-background)/50 font-semibold">{{ $item['title'] }}</p>
-                                    <p class="text-(--b-background)/70 text-sm">{{ $item['text'] }}</p>
+                                    <p class="pb-heading text-(--b-heading)">{{ $item['title'] }}</p>
+                                    <p class="text-sm text-(--b-text)">{{ $item['text'] }}</p>
                                 </div>
                             </div>
                         </div>

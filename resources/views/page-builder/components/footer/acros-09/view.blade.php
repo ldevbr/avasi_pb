@@ -1,11 +1,11 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center justify-between -mx-4 pb-16">
       @if ($elements['menu'])
       <div class="w-full lg:w-auto px-4 mb-8 lg:mb-0">
         <ul class="sm:flex flex-wrap items-center -mb-2">
           @foreach ($pb->menu($data['menu']) as $link)
-          <li class="mb-2 sm:mr-6 lg:mr-16"><a href="{{ $link['href'] ?? '#' }}" class="font-heading text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+          <li class="mb-2 sm:mr-6 lg:mr-16"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
           @endforeach
           </ul>
       </div>
@@ -55,7 +55,7 @@
         <span class="mt-6 sm:mt-0 text-(--b-text)">{{ $data['copyright'] }}</span>
       </div>
       @endif
-      <div class="w-full sm:w-auto">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'text-(--b-text)'])</div>
+      <div class="w-full sm:w-auto">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link'])</div>
     </div>
   </div>
 </div>

@@ -1,22 +1,22 @@
 <div class="overflow-hidden overflow-x-clip">
-    <div class="container mx-auto px-4">
-        <h2 class="mb-24 font-heading text-4xl md:text-5xl font-bold text-(--b-heading)">{{ $data['title'] }}</h2>
+    <div class="pb-container">
+        <h2 class="pb-title mb-24 text-(--b-heading)">{{ $data['title'] }}</h2>
         <div class="flex -m-5 mb-14 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
             @foreach ($data['testimonials'] as $item)
             <div class="shrink-0 max-w-xl w-full p-5 snap-start">
-                <div class="relative py-18 px-14 bg-(--b-heading)/5 rounded-3xl">
+                <div class="pb-card relative py-18 px-14 bg-(--b-heading)/5">
                     <div class="mb-12 p-2.5 pr-5 rounded-4xl">
                         <div class="flex flex-wrap items-center -m-2.5">
                             <div class="w-auto p-2.5">
-                                @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'h-16', 'placeholderClass' => 'h-16 size-10 rounded-full'])
+                                @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'h-16 aspect-square w-auto'])
                             </div>
                             <div class="flex-1 p-2.5">
-                                <h3 class="font-heading text-2xl font-bold text-(--b-background)/50">{{ $item['name'] }}</h3>
-                                <span class="text-sm text-(--b-accent) font-medium">{{ $item['role'] }}</span>
+                                <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                                <span class="text-sm text-(--b-accent)">{{ $item['role'] }}</span>
                             </div>
                         </div>
                     </div>
-                    <p class="text-xl font-light text-(--b-background) leading-normal">{{ $item['quote'] }}</p>
+                    <p class="pb-quote text-(--b-heading)">{{ $item['quote'] }}</p>
                 </div>
             </div>
             @endforeach
@@ -29,7 +29,7 @@
             <div class="w-full md:w-auto p-7">
                 <div class="flex flex-wrap justify-center md:justify-end">
                     <div class="w-auto p-2">
-                        <span class="flex items-center justify-center w-14 h-14 text-(--b-background) hover:text-(--b-background)/50 focus:text-(--b-background)/50 bg-(--b-heading)/10 hover:bg-(--b-accent) focus:bg-(--b-accent) focus:ring-3 focus:ring-(--b-background)/20 rounded-full transition duration-200">
+                        <span class="flex items-center justify-center w-14 h-14 text-(--b-heading) hover:text-(--b-background)/50 focus:text-(--b-background)/50 bg-(--b-heading)/10 hover:bg-(--b-accent) focus:bg-(--b-accent) focus:ring-3 focus:ring-(--b-background)/20 rounded-full transition duration-200">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
                                 <path d="M7.31536 13.7141C7.40574 13.6211 7.47747 13.5105 7.52643 13.3886C7.57538 13.2667 7.60059 13.1359 7.60059 13.0039C7.60059 12.8718 7.57538 12.7411 7.52643 12.6192C7.47747 12.4973 7.40574 12.3867 7.31536 12.2937L4.14286 9.00276L13.7857 9.00276C14.0415 9.00276 14.2867 8.89738 14.4676 8.70979C14.6484 8.5222 14.75 8.26777 14.75 8.00248C14.75 7.73719 14.6484 7.48277 14.4676 7.29518C14.2867 7.10759 14.0415 7.0022 13.7857 7.0022L4.14286 7.0022L7.31536 3.71127C7.40574 3.61828 7.47747 3.50765 7.52643 3.38576C7.57539 3.26387 7.60059 3.13312 7.60059 3.00107C7.60059 2.86903 7.57539 2.73828 7.52643 2.61639C7.47747 2.4945 7.40574 2.38386 7.31536 2.29087C7.13469 2.10457 6.89029 2 6.63553 2C6.38078 2 6.13638 2.10457 5.95571 2.29087L1.81893 6.59209C1.45675 6.96554 1.25215 7.47276 1.25 8.00248C1.25469 8.52874 1.4591 9.03187 1.81893 9.40288L5.95571 13.7041C6.13511 13.8917 6.37879 13.9981 6.63355 14C6.8883 14.0018 7.13341 13.8991 7.31536 13.7141Z" fill="currentColor"></path>
                             </svg>

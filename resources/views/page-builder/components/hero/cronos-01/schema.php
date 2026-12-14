@@ -7,7 +7,7 @@
 
 return [
     'label' => 'components-generated.items.hero_cronos_01',
-    'tags' => ['text', 'button'],
+    'tags' => ['text', 'button', 'colored'],
     'spacing' => 'lg',
     'status' => 'review',
     'fields' => [
@@ -17,12 +17,12 @@ return [
         'title_end' => ['type' => 'text', 'label' => 'components.fields.title_end', 'max' => 80, 'default' => 'components.samples.hero_title_end'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
         'secondary_button' => ['type' => 'button', 'label' => 'components.fields.secondary_button', 'default' => ['text' => 'components.samples.secondary_button', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.short_text'],
     ],
     'elements' => [
         'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
         'secondary_button' => ['label' => 'components.elements.secondary_button', 'default' => true, 'fields' => ['secondary_button']],
         'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
     ],
-    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'primary', 'heading' => 'on-primary', 'text' => 'on-primary', 'surface' => 'secondary', 'accent' => 'on-primary', 'button_bg' => 'on-primary', 'button_text' => 'primary'],
 ];

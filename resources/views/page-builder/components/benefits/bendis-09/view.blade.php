@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center -mx-4">
       <div class="w-full lg:w-1/2 px-4 pb-12 lg:pb-0">
         <div class="max-w-md">
-          <h2 class="mb-8 text-4xl font-bold font-heading text-(--b-accent)">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-8 text-(--b-accent)">{{ $data['title'] }}</h2>
           @foreach ($data['benefits'] as $item)
           <div class="flex items-start mb-8">
             <div class="mr-4">
@@ -12,8 +12,8 @@
               </svg>
             </div>
             <div>
-              <h3 class="mb-2 text-lg font-semibold font-heading text-(--b-accent)">{{ $item['title'] }}</h3>
-              <p class="text-base text-(--b-text) leading-loose">{{ $item['text'] }}</p>
+              <h3 class="pb-heading mb-2 text-(--b-accent)">{{ $item['title'] }}</h3>
+              <p class="text-(--b-text)">{{ $item['text'] }}</p>
             </div>
           </div>
           @endforeach
@@ -21,7 +21,7 @@
       </div>
       @if ($elements['image'])
       <div class="w-full lg:w-1/2 px-4">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'w-full -112 object-cover lg:clip-path-left-top', 'placeholderClass' => 'w-full -112 object-cover lg:clip-path-left-top aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
     </div>

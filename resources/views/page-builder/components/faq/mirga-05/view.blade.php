@@ -1,16 +1,16 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <h1 class="text-6xl sm:text-9xl xl:text-9xl font-semibold mb-12 text-center font-heading text-(--b-heading)">{{ $data['title'] }} <span class="bg-(--b-accent)/10 px-4 py-1 rounded-lg">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
+  <div class="pb-container">
+    <h1 class="pb-title mb-12 text-center text-(--b-heading)">{{ $data['title'] }} <span class="pb-card bg-(--b-accent)/10 px-4 py-1">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
     @if ($elements['subtitle'] && filled($data['subtitle']))
-    <p class="text-(--b-text) text-2xl font-semibold mb-16 md:mb-32 text-center tracking-tight">{{ $data['subtitle'] }}</p>
+    <p class="pb-lead text-(--b-text) mb-16 md:mb-32 text-center">{{ $data['subtitle'] }}</p>
     @endif
     <div class="flex flex-wrap -m-3">
       @foreach ($data['questions'] as $item)
       <div class="w-full md:w-1/2 lg:w-1/3 p-3">
-        <div class="bg-(--b-background) rounded-3xl px-10 pt-10 pb-16 h-full">
+        <div class="pb-card bg-(--b-background) px-10 pt-10 pb-16 h-full">
           <div class="mb-4">
             <span class="text-(--b-accent) hover:text-(--b-accent) transition duration-200">
-                <div class="hidden">
+                <div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewbox="0 0 40 40" fill="none">
                         <circle cx="20" cy="20" r="20" fill="currentColor"></circle>
                         <rect x="15" y="18.7" width="10" height="2.6" rx="1.3" fill="currentColor"></rect>
@@ -24,9 +24,9 @@
                 </div>
               </span>
           </div>
-          <h6 class="text-4xl font-semibold mb-6 max-w-xs font-heading text-(--b-heading)">{{ $item['question'] }}</h6>
-          <div class="overflow-hidden h-0 duration-500">
-              <p class="text-(--b-text) text-lg font-medium max-w-sm tracking-tight">{{ $item['answer'] }}</p>
+          <h6 class="pb-heading mb-6 max-w-xs text-(--b-heading)">{{ $item['question'] }}</h6>
+          <div class="duration-500">
+              <p class="text-(--b-text) max-w-sm">{{ $item['answer'] }}</p>
           </div>
         </div>
       </div>

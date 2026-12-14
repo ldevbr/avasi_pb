@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         <div class="flex flex-wrap -m-4">
             @foreach ($data['logos'] as $item)
             <div class="w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-4">
-                @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-10 mx-auto opacity-30', 'placeholderClass' => 'h-10 mx-auto opacity-30 h-8 w-28'])
+                @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-10 mx-auto opacity-30 w-32'])
             </div>
             @endforeach
             </div>

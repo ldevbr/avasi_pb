@@ -1,19 +1,19 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto mb-10">
-    <div class="max-w-xl xl:max-w-6xl mx-auto">
+  <div class="pb-container mb-10">
+    <div class="pb-container max-w-xl">
       <div class="flex flex-wrap -mx-4 mb-12">
         <div class="w-full xl:w-1/2 px-4 mb-16 xl:mb-0">
           <div class="sm:pl-20 xl:pl-0 max-w-xl">
-            <h2 class="font-heading text-4xl font-black mb-8 text-(--b-heading)">{{ $data['title'] }}</h2>
+            <h2 class="pb-title mb-8 text-(--b-heading)">{{ $data['title'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="max-w-md text-lg font-bold">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead max-w-md">{{ $data['subtitle'] }}</p>
             @endif
           </div>
         </div>
         @if ($elements['image'])
         <div class="w-full xl:w-1/2 px-4">
           <div class="pl-20 max-w-lg xl:max-w-none relative">
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'img-fluid w-full h-67 border-2 border-(--b-text)/20 rounded-md shadow-sm', 'placeholderClass' => 'img-fluid w-full h-67 border-2 border-(--b-text)/20 rounded-md shadow-sm'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'w-full h-67 border-2 border-(--b-text)/20 shadow-sm pb-media'])
           </div>
         </div>
         @endif
@@ -21,8 +21,8 @@
     </div>
   </div>
   <div class="pt-10 border-t-2 border-(--b-text)/20">
-    <div class="container px-4 mx-auto">
-      <div class="max-w-xs md:max-w-xl xl:max-w-7xl mx-auto">
+    <div class="pb-container">
+      <div class="pb-container max-w-xs md:max-w-xl">
         <div class="flex flex-wrap items-center -mx-2 -mb-12">
           @foreach ($data['benefits'] as $item)
           <div class="w-full md:w-1/2 xl:w-1/4 px-2 mb-12">
@@ -37,8 +37,8 @@
                 </svg>
               </span>
               <div class="ml-4">
-                <h4 class="text-xl font-black mb-1 text-(--b-heading)">{{ $item['title'] }}</h4>
-                <span class="text-lg font-bold">{{ $item['text'] }}</span>
+                <h4 class="pb-heading mb-1 text-(--b-heading)">{{ $item['title'] }}</h4>
+                <span>{{ $item['text'] }}</span>
               </div>
             </div>
           </div>

@@ -1,10 +1,10 @@
 <div class="p-6 overflow-x-clip">
   <div>
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
       <div class="flex justify-between flex-wrap gap-8 mb-36 h-full">
         <div class="flex flex-col justify-between">
           @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+          <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
           @else
           <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
           @endif
@@ -30,58 +30,58 @@
           @if ($elements['items'] && filled($data['items']))
           @foreach ($data['items'] as $item)
           <ul class="flex flex-col gap-6 p-4">
-            <li class="text-(--b-button-text) font-medium">{{ $item['text'] }}</li>
-            <li>@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'text-(--b-background) transition duration-200'])</li>
-            <li>@include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'text-(--b-background) transition duration-200'])</li>
-            <li>@include('page-builder.partials.button', ['button' => $item['button_3'], 'class' => 'text-(--b-background) transition duration-200'])</li>
-            <li>@include('page-builder.partials.button', ['button' => $item['button_4'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li class="text-(--b-button-text)">{{ $item['text'] }}</li>
+            <li>@include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-link transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $item['button_2'], 'class' => 'pb-link transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $item['button_3'], 'class' => 'pb-link transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $item['button_4'], 'class' => 'pb-link transition duration-200'])</li>
           </ul>
           @endforeach
           @endif
           <ul class="flex flex-col gap-6 p-4">
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <li class="text-(--b-button-text) font-medium">{{ $data['subtitle'] }}</li>
+            <li class="text-(--b-button-text)">{{ $data['subtitle'] }}</li>
             @endif
-            <li>@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link transition duration-200'])</li>
             @if ($elements['secondary_button'])
-            <li>@include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link transition duration-200'])</li>
             @endif
             <li class="flex items-center flex-wrap gap-2">
               @if ($elements['link'])
-              @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'text-(--b-background) transition duration-200'])
+              @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-link transition duration-200'])
               @endif
               @if ($elements['note'] && filled($data['note']))
-              <div class="bg-(--b-accent)/10 border border-(--b-button-text)/20 py-1 px-2 rounded-md text-(--b-button-text) text-xs font-bold font-heading uppercase">{{ $data['note'] }}</div>
+              <div class="text-sm pb-card bg-(--b-accent)/10 border border-(--b-button-text)/20 py-1 px-2 text-(--b-button-text) uppercase">{{ $data['note'] }}</div>
               @endif
             </li>
             @if ($elements['link_2'])
-            <li>@include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'pb-link transition duration-200'])</li>
             @endif
           </ul>
           <ul class="flex flex-col gap-6 p-4">
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <li class="text-(--b-button-text) font-medium">{{ $data['extra_text'] }}</li>
+            <li class="text-(--b-button-text)">{{ $data['extra_text'] }}</li>
             @endif
             @if ($elements['link_3'])
-            <li>@include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'pb-link transition duration-200'])</li>
             @endif
             @if ($elements['link_4'])
-            <li>@include('page-builder.partials.button', ['button' => $data['link_4'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $data['link_4'], 'class' => 'pb-link transition duration-200'])</li>
             @endif
             @if ($elements['link_5'])
-            <li>@include('page-builder.partials.button', ['button' => $data['link_5'], 'class' => 'text-(--b-background) transition duration-200'])</li>
+            <li>@include('page-builder.partials.button', ['button' => $data['link_5'], 'class' => 'pb-link transition duration-200'])</li>
             @endif
           </ul>
         </div>
       </div>
       <div class="flex items-center justify-between flex-wrap gap-4">
         @if ($elements['copyright'] && filled($data['copyright']))
-        <p class="text-(--b-button-text) text-sm text-right">{{ $data['copyright'] }}</p>
+        <p class="text-sm text-(--b-button-text) text-right">{{ $data['copyright'] }}</p>
         @endif
         @if ($elements['menu'])
         <div class="flex items-center gap-4 flex-wrap">
           @foreach ($pb->menu($data['menu']) as $link)
-          <a href="{{ $link['href'] ?? '#' }}" class="text-(--b-background) transition duration-200 text-sm" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+          <a href="{{ $link['href'] ?? '#' }}" class="text-sm text-(--b-heading) transition duration-200" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
           @endforeach
           <svg xmlns="http://www.w3.org/2000/svg" width="3" height="4" viewbox="0 0 3 4" fill="none"><circle cx="1.5" cy="2" r="1.5" fill="white"></circle></svg>
           </div>

@@ -2,23 +2,23 @@
   <nav class="relative px-10">
     <div class="flex items-center justify-between">
       @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-14">
+      <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-14 w-auto max-w-44 object-contain">
       @else
       <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
       @endif
       <div class="hidden xl:absolute xl:top-1/2 xl:left-1/2 xl:transform xl:-translate-y-1/2 xl:-translate-x-1/2 xl:flex lg:justify-center gap-7">
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'flex gap-7 items-center text-lg tracking-tight font-medium transition duration-200'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-link flex gap-7 items-center transition duration-200'])
         @if ($elements['secondary_button'])
-        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'flex gap-7 items-center text-lg tracking-tight font-medium transition duration-200'])
+        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link flex gap-7 items-center transition duration-200'])
         @endif
         @if ($elements['link'])
-        @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'flex gap-7 items-center text-lg tracking-tight font-medium transition duration-200'])
+        @include('page-builder.partials.button', ['button' => $data['link'], 'class' => 'pb-link flex gap-7 items-center transition duration-200'])
         @endif
         @if ($elements['link_2'])
-        @include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'flex gap-7 items-center text-lg tracking-tight font-medium transition duration-200'])
+        @include('page-builder.partials.button', ['button' => $data['link_2'], 'class' => 'pb-link flex gap-7 items-center transition duration-200'])
         @endif
         @if ($elements['link_3'])
-        @include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'flex items-center text-lg tracking-tight font-medium transition duration-200'])
+        @include('page-builder.partials.button', ['button' => $data['link_3'], 'class' => 'pb-link flex items-center transition duration-200'])
         @endif
       </div>
       <div class="hidden xl:flex items-center gap-2">
@@ -31,12 +31,13 @@
           </svg>
         </span>
         @if ($elements['link_4'])
-        @include('page-builder.partials.button', ['button' => $data['link_4'], 'class' => 'pb-btn-secondary inline-flex justify-center items-center text-center h-16 p-5 font-semibold tracking-tight text-xl bg-transparent border'])
+        @include('page-builder.partials.button', ['button' => $data['link_4'], 'class' => 'pb-btn-secondary pb-btn-sm bg-transparent'])
         @endif
         @if ($elements['link_5'])
-        @include('page-builder.partials.button', ['button' => $data['link_5'], 'class' => 'pb-btn-secondary inline-flex justify-center items-center text-center h-16 p-5 font-semibold tracking-tight text-xl bg-transparent border'])
+        @include('page-builder.partials.button', ['button' => $data['link_5'], 'class' => 'pb-btn-secondary pb-btn-sm bg-transparent'])
         @endif
       </div>
-    </div>
+      @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
+</div>
   </nav>
 </div>

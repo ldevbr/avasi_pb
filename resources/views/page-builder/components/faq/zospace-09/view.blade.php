@@ -1,27 +1,25 @@
 <div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['image'])
-  @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'hidden lg:block absolute z-10 top-0 left-0 w-2/6 h-full object-cover', 'placeholderClass' => 'hidden lg:block absolute z-10 top-0 left-0 w-2/6 h-full object-cover'])
+  @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'hidden lg:block absolute z-10 top-0 left-0 w-2/6 h-full'])
   @endif
   <div class="relative w-full lg:w-4/6 ml-auto pl-4 lg:pl-24 pr-4 pt-20">
     <div class="mb-20">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-lg font-bold text-(--b-accent)">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mt-8 text-7xl font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mt-8 text-(--b-heading)">{{ $data['title'] }}</h2>
     </div>
     <div class="max-w-4xl">
       <ul>
         <li class="mb-4 px-4 lg:px-12 py-8">
-          <span class="flex w-full text-left">
-            @if ($elements['subtitle'] && filled($data['subtitle']))
+          <div class="flex w-full text-left">
             <div class="w-auto mr-8">
-              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold rounded-full">{{ $data['subtitle'] }}</span>
+              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold rounded-full">1</span>
             </div>
-            @endif
             <div class="w-full mt-3">
               <div class="flex items-center justify-between">
                 @if ($elements['extra_text'] && filled($data['extra_text']))
-                <h3 class="text-xl font-bold text-(--b-heading)">{{ $data['extra_text'] }}</h3>
+                <h3 class="text-(--b-heading)">{{ $data['extra_text'] }}</h3>
                 @endif
                 <span class="ml-4">
                     <span class="inline-block transform">
@@ -32,26 +30,26 @@
                 </span>
               </div>
               @if ($elements['items'] && filled($data['items']))
-              <div class="overflow-hidden h-0 duration-500">
+              <div class="duration-500">
                   <div class="mt-6 border-l-2 border-(--b-accent) pl-10">
                     @foreach ($data['items'] as $item)
-                    <p class="mb-5 text-xl text-(--b-background) font-bold">{{ $item['text'] }}</p>
+                    <p class="mb-5 text-(--b-heading)">{{ $item['text'] }}</p>
                     @endforeach
                     </div>
               </div>
               @endif
             </div>
-          </span>
+          </div>
         </li>
         @foreach ($data['questions'] as $item)
         <li class="mb-4 px-4 lg:px-12 py-8">
-          <span class="flex w-full text-left">
+          <div class="flex w-full text-left">
             <div class="w-auto mr-8">
-              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold rounded-full">{{ $item['question'] }}</span>
+              <span class="flex items-center justify-center w-12 h-12 text-lg font-bold rounded-full">{{ $loop->iteration }}</span>
             </div>
             <div class="w-full mt-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-xl font-bold text-(--b-heading)">{{ $item['extra_text'] }}</h3>
+                <h3 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h3>
                 <span class="ml-4">
                     <span class="inline-block transform">
                         <svg class="w-4 h-4" width="18" height="10" viewbox="0 0 18 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -60,13 +58,13 @@
                     </span>
                 </span>
               </div>
-              <div class="overflow-hidden h-0 duration-500">
+              <div class="duration-500">
                   <div class="mt-6 border-l-2 border-(--b-accent) pl-10">
-                    <p class="text-xl text-(--b-accent)">{{ $item['answer'] }}</p>
+                    <p class="text-(--b-accent)">{{ $item['answer'] }}</p>
                   </div>
               </div>
             </div>
-          </span>
+          </div>
         </li>
         @endforeach
         </ul>

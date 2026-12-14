@@ -1,17 +1,17 @@
 <div class="overflow-x-clip">
     <div class="mb-80 relative">
-        <div class="container mx-auto p-4 mt-8 pb-12">
-            <h1 class="text-center text-(--b-button-text) text-5xl lg:text-6xl font-bold max-w-xl lg:max-w-4xl mx-auto mb-6">{{ $data['title'] }} <span class="text-(--b-button-text)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
+        <div class="pb-container p-4 mt-8 pb-12">
+            <h1 class="pb-display text-center text-(--b-heading) max-w-xl lg:max-w-4xl mx-auto mb-6">{{ $data['title'] }} <span class="text-(--b-accent)">{{ $data['title_highlight'] }}</span> {{ $data['title_end'] }}</h1>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="text-center text-(--b-button-text) mb-12 max-w-xl mx-auto">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead text-center text-(--b-heading) mb-12 max-w-xl mx-auto">{{ $data['subtitle'] }}</p>
             @endif
             <div class="flex flex-wrap justify-center -m-2 mb-20">
                 <div class="p-2 w-full sm:w-auto">
-                    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn px-6 py-3 text-sm block text-center font-bold'])
+                    @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
                 </div>
                 @if ($elements['secondary_button'])
                 <div class="p-2 w-full sm:w-auto">
-                    @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn px-6 py-3 text-sm block text-center font-bold'])
+                    @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn'])
                 </div>
                 @endif
             </div>
@@ -20,7 +20,7 @@
             <div class="absolute left-0 right-0 flex">
                 <div class="relative w-full">
                     @if ($elements['image'])
-                    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mt-4 w-full object-cover', 'placeholderClass' => 'mt-4 w-full object-cover aspect-[4/3]'])
+                    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mt-4 w-full aspect-[4/3] max-h-[40rem]'])
                     @endif
                     <span class="absolute left-1/2 top-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2">
                       <svg width="74" height="74" viewbox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg">

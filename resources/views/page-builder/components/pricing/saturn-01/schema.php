@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.pricing_title'],
         'plans' => [
             'type' => 'repeater',
@@ -43,7 +43,7 @@ return [
                     'extra_text_2' => 'components.samples.extra_text',
                     'extra_text_3' => 'components.samples.extra_text',
                     'extra_text_4' => 'components.samples.extra_text',
-                    'extra_text_5' => 'components.samples.extra_text',
+                    'extra_text_5' => 'components.samples.short_text',
                 ],
                 [
                     'name' => 'components.samples.plan_pro',
@@ -53,7 +53,7 @@ return [
                     'extra_text_2' => 'components.samples.extra_text',
                     'extra_text_3' => 'components.samples.extra_text',
                     'extra_text_4' => 'components.samples.extra_text',
-                    'extra_text_5' => 'components.samples.extra_text',
+                    'extra_text_5' => 'components.samples.short_text',
                 ],
                 [
                     'name' => 'components.samples.plan_basic',
@@ -63,7 +63,7 @@ return [
                     'extra_text_2' => 'components.samples.extra_text',
                     'extra_text_3' => 'components.samples.extra_text',
                     'extra_text_4' => 'components.samples.extra_text',
-                    'extra_text_5' => 'components.samples.extra_text',
+                    'extra_text_5' => 'components.samples.short_text',
                 ],
             ],
         ],

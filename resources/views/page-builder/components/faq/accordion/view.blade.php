@@ -1,6 +1,6 @@
-<div class="mx-auto max-w-3xl px-5 md:px-8">
+<div class="pb-container max-w-3xl">
     <div class="text-center">
-        <h2 class="font-heading text-3xl font-bold tracking-tight text-(--b-heading) md:text-4xl">{{ $data['title'] }}</h2>
+        <h2 class="pb-title">{{ $data['title'] }}</h2>
         @if ($elements['subtitle'] && filled($data['subtitle']))
             <p class="mt-4 text-lg leading-relaxed">{{ $data['subtitle'] }}</p>
         @endif

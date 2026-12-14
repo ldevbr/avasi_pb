@@ -1,18 +1,18 @@
 <div class="overflow-x-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap lg:flex-nowrap">
       @if ($elements['image'])
       <div class="relative w-full lg:w-1/2 order-1 lg:order-0 my-12 lg:my-0">
-        @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'relative mx-auto rounded-xl w-full z-10', 'placeholderClass' => 'relative mx-auto rounded-xl w-full z-10 aspect-[4/3]'])
+        @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'relative mx-auto w-full z-10 pb-media aspect-[4/3] max-h-[40rem]'])
       </div>
       @endif
       <div class="w-full lg:w-1/2 lg:order-1">
         <div class="py-6 lg:pl-32">
           <div class="mb-4">
             @if ($elements['badge'] && filled($data['badge']))
-            <span class="text-xs py-1 px-3 text-(--b-accent) font-semibold bg-(--b-accent)/10 rounded-xl">{{ $data['badge'] }}</span>
+            <span class="pb-eyebrow pb-card py-1 px-3 text-(--b-accent) bg-(--b-accent)/10">{{ $data['badge'] }}</span>
             @endif
-            <h2 class="text-4xl mt-3 font-bold font-heading text-(--b-heading)">{{ $data['title'] }}</h2>
+            <h2 class="pb-title mt-3 text-(--b-heading)">{{ $data['title'] }}</h2>
           </div>
           @foreach ($data['benefits'] as $item)
           <div class="flex items-start py-4">
@@ -22,8 +22,8 @@
               </svg>
             </div>
             <div>
-              <h3 class="mb-2 text-xl font-semibold font-heading text-(--b-heading)">{{ $item['title'] }}</h3>
-              <p class="text-(--b-text) leading-loose">{{ $item['text'] }}</p>
+              <h3 class="pb-heading mb-2 text-(--b-heading)">{{ $item['title'] }}</h3>
+              <p class="text-(--b-text)">{{ $item['text'] }}</p>
             </div>
           </div>
           @endforeach

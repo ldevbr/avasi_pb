@@ -3,13 +3,13 @@
   <img src="{{ $backgroundUrl }}" alt="" class="absolute bottom-0 left-0 w-full h-full object-cover" aria-hidden="true">
   <div class="absolute inset-0 bg-(--b-background)/70" aria-hidden="true"></div>
   @endif
-  <div class="container px-4 mx-auto relative">
+  <div class="pb-container relative">
     <div class="max-w-4xl mx-auto text-center">
-      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl xl:text-9xl font-bold text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
-      <span class="relative group inline-block w-full sm:w-auto py-4 px-7 mb-24 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+      <h1 class="pb-display text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
+      <div class="pb-card relative group inline-block w-full sm:w-auto py-4 px-7 mb-24 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
         <div class="relative flex items-center justify-center">
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <span class="mr-4">{{ $data['subtitle'] }}</span>
+          <span class="pb-lead mr-4">{{ $data['subtitle'] }}</span>
           @endif
           <span>
             <svg width="8" height="12" viewbox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -17,7 +17,7 @@
             </svg>
           </span>
         </div>
-      </span>
+      </div>
     </div>
     <div class="xl:flex justify-between items-end">
       <div class="flex flex-col mb-14 xl:mb-0">
@@ -25,16 +25,16 @@
           <div class="relative flex flex-col">
             @if ($elements['extra_text'] && filled($data['extra_text']))
             <div class="sm:w-100 max-w-xs pl-5 sm:pl-10 pt-10 pr-20 sm:pr-5 z-10">
-              <h3 class="text-xl font-semibold text-(--b-heading)">{{ $data['extra_text'] }}</h3>
+              <h3 class="text-(--b-heading)">{{ $data['extra_text'] }}</h3>
             </div>
             @endif
-            <div class="sm:w-100 max-w-md -mt-10 px-5 sm:px-10 pb-12 pt-18 bg-(--b-accent)/10 rounded-b-3xl">
+            <div class="pb-card sm:w-100 max-w-md -mt-10 px-5 sm:px-10 pb-12 pt-18 bg-(--b-accent)/10">
               <div class="flex items-center">
                 @if ($elements['stats'] && filled($data['stats']))
                 @foreach ($data['stats'] as $item)
                 <div>
-                  <span class="text-3xl sm:text-5xl font-semibold text-(--b-heading)">{{ $item['value'] }}</span>
-                  <span class="block text-sm text-(--b-text)">{{ $item['label'] }}</span>
+                  <span class="pb-stat text-(--b-heading)">{{ $item['value'] }}</span>
+                  <span class="text-sm block text-(--b-text)">{{ $item['label'] }}</span>
                 </div>
                 @endforeach
                 @endif
@@ -45,14 +45,14 @@
         </div>
       </div>
       <div class="md:flex justify-end max-w-xs sm:max-w-sm md:max-w-none ml-auto">
-        <div class="mb-6 md:mb-0 md:mr-8 pt-3 text-(--b-background)">
+        <div class="mb-6 md:mb-0 md:mr-8 pt-3 text-(--b-heading)">
           <svg width="84" height="10" viewbox="0 0 84 10" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M1 4.25C0.585786 4.25 0.25 4.58579 0.25 5C0.25 5.41421 0.585786 5.75 1 5.75L1 4.25ZM84 5.00001L76.5 0.669879L76.5 9.33013L84 5.00001ZM1 5.75L77.25 5.75001L77.25 4.25001L1 4.25L1 5.75Z" fill="currentColor"></path>
           </svg>
         </div>
         @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
         <div class="max-w-md">
-          <p class="md:text-xl text-(--b-background) font-semibold">{{ $data['extra_text_2'] }}</p>
+          <p class="text-(--b-heading)">{{ $data['extra_text_2'] }}</p>
         </div>
         @endif
       </div>

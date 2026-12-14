@@ -5,7 +5,6 @@ namespace App\Actions;
 use App\Enums\PageDeliveryMode;
 use App\Enums\PageVariantStatus;
 use App\Enums\PageVersionStatus;
-use App\Models\Menu;
 use App\Models\Page;
 use App\Models\PageVariant;
 use App\Models\PageVersion;
@@ -99,16 +98,9 @@ class CreatePage
      */
     private function starterBlocks(Site $site): array
     {
-        $menuIds = Menu::withoutGlobalScope(Menu::ACCOUNT_SCOPE)->where('site_id', $site->id)->orderBy('id')->pluck('id')->all();
-
-        $navigation = BlockData::create($this->registry->get('navigation.simple'));
-        $navigation['data']['brand'] = $site->name;
-        $navigation['data']['menu'] = $menuIds[0] ?? null;
-
-        $footer = BlockData::create($this->registry->get('footer.simple'));
-        $footer['data']['brand'] = $site->name;
+        $navigation = BlockData::create($this->registry->get('navigation.simple'), $site);
+        $footer = BlockData::create($this->registry->get('footer.simple'), $site);
         $footer['data']['copyright'] = '© '.now()->year.' '.$site->name;
-        $footer['data']['menu'] = $menuIds[1] ?? null;
 
         return [$navigation, $footer];
     }

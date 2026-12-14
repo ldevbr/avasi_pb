@@ -11,7 +11,7 @@ return [
     'spacing' => 'md',
     'status' => 'review',
     'fields' => [
-        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.badge'],
+        'badge' => ['type' => 'text', 'label' => 'components.fields.badge', 'max' => 40, 'default' => 'components.samples.short_text'],
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.logos_title'],
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
         'items' => [
@@ -23,26 +23,21 @@ return [
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
             'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
         ],
-        'stats' => [
+        'items_2' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
-            'item_label' => 'value',
+            'item_label' => 'text',
             'min' => 0,
             'max' => 12,
-            'fields' => ['value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160], 'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160]],
-            'default' => [
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'],
-            ],
+            'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
+            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
         ],
     ],
     'elements' => [
         'badge' => ['label' => 'components.elements.badge', 'default' => true, 'fields' => ['badge']],
         'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
         'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
-        'stats' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats']],
+        'items_2' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items_2']],
     ],
     'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

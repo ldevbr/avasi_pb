@@ -14,27 +14,26 @@ return [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.hero_title_start'],
         'title_highlight' => ['type' => 'text', 'label' => 'components.fields.title_highlight', 'max' => 60, 'default' => 'components.samples.hero_title_highlight'],
         'title_end' => ['type' => 'text', 'label' => 'components.fields.title_end', 'max' => 80, 'default' => 'components.samples.hero_title_end'],
-        'stats' => [
+        'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
-            'item_label' => 'value',
+            'item_label' => 'title',
             'min' => 0,
             'max' => 12,
             'fields' => [
                 'image' => ['type' => 'image', 'label' => 'components.fields.image'],
-                'value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160],
-                'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160],
-                'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160],
+                'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 160],
+                'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
             ],
             'default' => [
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
-                ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label', 'extra_text' => 'components.samples.extra_text'],
+                ['title' => 'components.samples.short_text', 'text' => 'components.samples.short_text'],
+                ['title' => 'components.samples.short_text', 'text' => 'components.samples.short_text'],
+                ['title' => 'components.samples.short_text', 'text' => 'components.samples.short_text'],
             ],
         ],
     ],
     'elements' => [
-        'stats' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats']],
+        'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
     ],
     'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

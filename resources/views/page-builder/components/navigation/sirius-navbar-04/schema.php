@@ -13,6 +13,7 @@ return [
     'fields' => [
         'brand' => ['type' => 'text', 'label' => 'components.fields.brand', 'max' => 60, 'required' => true, 'default' => 'components.samples.brand'],
         'logo' => ['type' => 'image', 'label' => 'components.fields.logo'],
+        'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
         'items' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -20,7 +21,7 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
         'items_2' => [
             'type' => 'repeater',
@@ -29,11 +30,12 @@ return [
             'min' => 0,
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+            'default' => [['text' => 'components.samples.short_text'], ['text' => 'components.samples.short_text']],
         ],
     ],
     'elements' => [
         'logo' => ['label' => 'components.elements.logo', 'default' => true, 'fields' => ['logo']],
+        'menu' => ['label' => 'components.elements.menu', 'default' => true, 'fields' => ['menu']],
         'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
         'items_2' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items_2']],
     ],

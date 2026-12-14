@@ -1,5 +1,5 @@
 @php($items = $elements['menu'] ? $pb->menu($data['menu']) : [])
-<div class="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
+<div class="pb-container relative flex items-center justify-between gap-6">
     @if ($elements['logo'] && ($logo = $pb->image($data['logo'])))
         <img src="{{ $logo }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-9 w-auto">
     @else
@@ -26,9 +26,9 @@
                         </div>
                     </div>
                 @elseif ($item['style'] === 'button')
-                    <a href="{{ $item['href'] ?? '#' }}" @if ($item['new_tab']) target="_blank" rel="noopener" @endif class="pb-btn px-4 py-2 text-sm">{{ $item['label'] }}</a>
+                    <a href="{{ $item['href'] ?? '#' }}" @if ($item['new_tab']) target="_blank" rel="noopener" @endif class="pb-btn pb-btn-sm">{{ $item['label'] }}</a>
                 @else
-                    <a href="{{ $item['href'] ?? '#' }}" @if ($item['new_tab']) target="_blank" rel="noopener" @endif class="text-sm font-medium text-(--b-heading) hover:text-(--b-accent)">{{ $item['label'] }}</a>
+                    <a href="{{ $item['href'] ?? '#' }}" @if ($item['new_tab']) target="_blank" rel="noopener" @endif class="pb-nav-link">{{ $item['label'] }}</a>
                 @endif
             @endforeach
         </nav>
@@ -36,7 +36,7 @@
 
     <div class="flex items-center gap-3">
         @if ($elements['button'])
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn px-5 py-2.5 text-sm max-md:hidden'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn pb-btn-sm max-md:hidden'])
         @endif
 
         @if ($items !== [])
@@ -65,7 +65,7 @@
                 </div>
             </details>
         @elseif ($elements['button'])
-            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn px-4 py-2 text-sm md:hidden'])
+            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn pb-btn-sm md:hidden'])
         @endif
     </div>
 </div>

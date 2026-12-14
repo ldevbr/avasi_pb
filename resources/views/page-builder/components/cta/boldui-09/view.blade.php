@@ -10,7 +10,7 @@
     </div>
     <div class="w-full md:w-1/2 lg:w-1/3 px-4 self-center">
       <div class="px-4 py-20 lg:py-40">
-        <h2 class="mb-6 text-2xl text-(--b-heading) uppercase font-heading">{{ $data['title'] }}</h2>
+        <h2 class="pb-title mb-6 text-(--b-heading) uppercase">{{ $data['title'] }}</h2>
         @if ($elements['items'] && filled($data['items']))
         <ul class="mb-8 text-lg text-(--b-text)">
           @foreach ($data['items'] as $item)
@@ -21,7 +21,7 @@
           @endforeach
           </ul>
         @endif
-        <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn inline-flex items-center py-4 px-6 transform"><x-slot:before><svg class="mr-3" width="16" height="9" viewbox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.01 3.16553H0V5.24886H12.01V8.37386L16 4.20719L12.01 0.0405273V3.16553Z" fill="black"></path></svg></x-slot:before></x-pb::button>
+        <x-pb::button :pb="$pb" :button="$data['button']" class="pb-btn transform"><x-slot:before><svg class="mr-3" width="16" height="9" viewbox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.01 3.16553H0V5.24886H12.01V8.37386L16 4.20719L12.01 0.0405273V3.16553Z" fill="black"></path></svg></x-slot:before></x-pb::button>
       </div>
     </div>
   </div>

@@ -1,22 +1,22 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="realtive">
+  <div class="">
     @if ($elements['image'])
     <div class="absolute bottom-0 left-0 w-full h-full flex items-end">
-      @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'block w-full object-bottom max-h-200', 'placeholderClass' => 'block w-full object-bottom max-h-200 aspect-[4/3]'])
+      @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'block w-full max-h-200 aspect-[4/3] max-h-[40rem]'])
     </div>
     @endif
-    <div class="relative container px-4 mx-auto">
+    <div class="pb-container relative">
       <div class="max-w-xl xl:max-w-4xl mb-16 lg:mb-32">
         @if ($elements['badge'] && filled($data['badge']))
-        <span class="block mb-8 font-semibold text-(--b-accent)">{{ $data['badge'] }}</span>
+        <span class="pb-eyebrow block mb-8 text-(--b-accent)">{{ $data['badge'] }}</span>
         @endif
-        <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl xl:text-9xl font-bold text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
+        <h1 class="pb-display text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
         <div class="lg:flex items-center">
           <div class="mb-8 lg:mb-0 lg:mr-8">
-            <span class="relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) rounded-md overflow-hidden">
+            <div class="pb-card relative group inline-block w-full sm:w-auto py-4 px-6 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
               <div class="relative flex items-center justify-center">
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <span class="mr-4">{{ $data['subtitle'] }}</span>
+                <span class="pb-lead mr-4">{{ $data['subtitle'] }}</span>
                 @endif
                 <span>
                   <svg width="8" height="12" viewbox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,18 +24,18 @@
                   </svg>
                 </span>
               </div>
-            </span>
+            </div>
           </div>
           <div class="flex items-center">
             @if ($elements['avatars'] && filled($data['avatars']))
             @foreach ($data['avatars'] as $item)
-            @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'w-10 h-10', 'placeholderClass' => 'w-10 h-10 size-10 rounded-full'])
+            @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'w-10 h-10'])
             @endforeach
             @endif
             @if ($elements['extra_text'] && filled($data['extra_text']))
             <div class="p-px bg-(--b-background) rounded-full -ml-2">
               <div class="flex items-center justify-center w-10 h-10 rounded-full bg-(--b-surface)">
-                <span class="font-semibold">{{ $data['extra_text'] }}</span>
+                <span>{{ $data['extra_text'] }}</span>
               </div>
             </div>
             @endif
@@ -45,13 +45,13 @@
       <div class="xl:flex">
         <div class="max-w-2xl xl:mr-32">
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <span class="block mb-6 text-sm font-semibold text-(--b-text)">{{ $data['extra_text_2'] }}</span>
+          <span class="text-sm block mb-6 text-(--b-text)">{{ $data['extra_text_2'] }}</span>
           @endif
           @if ($elements['logos'] && filled($data['logos']))
           <div class="flex items-center -mx-4">
             @foreach ($data['logos'] as $item)
             <div class="w-1/3 px-4">
-              @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'block', 'placeholderClass' => 'block h-8 w-28'])
+              @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'block h-10 w-32'])
             </div>
             @endforeach
             </div>

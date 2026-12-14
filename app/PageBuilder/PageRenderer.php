@@ -64,7 +64,18 @@ final class PageRenderer
      */
     public function renderComponentDocument(ComponentDefinition $component, Site $site, RenderContext $context, Theme $theme): string
     {
-        $body = $this->renderBlock($component, BlockData::create($component), $context);
+        return $this->renderComponentsDocument([[$component, BlockData::create($component)]], $site, $context, $theme);
+    }
+
+    /**
+     * A document with several components (published or in review), each
+     * with its block, in order: the local test page of the catalog.
+     *
+     * @param  list<array{ComponentDefinition, array<string, mixed>}>  $blocks
+     */
+    public function renderComponentsDocument(array $blocks, Site $site, RenderContext $context, Theme $theme): string
+    {
+        $body = implode('', array_map(fn (array $pair): string => $this->renderBlock($pair[0], $pair[1], $context), $blocks));
 
         return $this->document($site, null, $body, $context, $theme, noindex: true);
     }

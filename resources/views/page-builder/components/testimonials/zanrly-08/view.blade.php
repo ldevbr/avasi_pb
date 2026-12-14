@@ -1,17 +1,17 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <div class="px-8 border border-(--b-text)/20 rounded-3xl">
-      <div class="max-w-7xl mx-auto">
+  <div class="pb-container">
+    <div class="pb-card px-8 border border-(--b-text)/20">
+      <div class="pb-container">
         <div class="max-w-lg mb-16 mx-auto text-center">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-block mb-2 text-sm text-(--b-accent) font-bold uppercase tracking-widest">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow inline-block mb-2 text-(--b-accent)">{{ $data['badge'] }}</span>
           @endif
-          <h2 class="font-heading text-4xl md:text-5xl text-(--b-heading) font-black tracking-tight">{{ $data['title'] }}</h2>
+          <h2 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h2>
         </div>
         <div class="flex flex-wrap -m-8">
           @if ($elements['image'])
           <div class="w-full md:w-1/2 p-8">
-            @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto md:ml-0 rounded-3xl w-full', 'placeholderClass' => 'mx-auto md:ml-0 rounded-3xl w-full aspect-[4/3]'])
+            @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto md:ml-0 pb-media w-full aspect-[4/3] max-h-[40rem]'])
           </div>
           @endif
           <div class="w-full md:w-1/2 p-8">
@@ -21,9 +21,9 @@
                   <div class="mb-8 whitespace-nowrap flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
                       @foreach ($data['testimonials'] as $item)
                       <div class="inline-block w-full whitespace-normal snap-start shrink-0">
-                        <p class="mb-10 text-2xl font-bold">{{ $item['quote'] }}</p>
-                        <h3 class="font-heading text-2xl font-black text-(--b-heading)">{{ $item['name'] }}</h3>
-                        <p class="text-sm text-(--b-text) font-bold">{{ $item['role'] }}</p>
+                        <p class="pb-quote mb-10">{{ $item['quote'] }}</p>
+                        <h3 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h3>
+                        <p class="text-sm text-(--b-text)">{{ $item['role'] }}</p>
                       </div>
                       @endforeach
                       </div>
@@ -37,7 +37,7 @@
                       @foreach ($data['images'] as $item)
                       <div class="w-auto p-1.5">
                         <span class="flex items-center justify-center w-10 h-10 bg-(--b-background) rounded-full">
-                          @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'w-full', 'placeholderClass' => 'w-full aspect-[4/3]'])
+                          @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'w-full aspect-[4/3] max-h-[40rem]'])
                         </span>
                       </div>
                       @endforeach

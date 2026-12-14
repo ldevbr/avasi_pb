@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap items-center -mx-4">
       <div class="w-full lg:w-1/2 px-4 mb-16 lg:mb-0">
         <div class="max-w-md">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="text-sm font-semibold uppercase">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow">{{ $data['badge'] }}</span>
           @endif
-          <h4 class="font-heading text-3xl sm:text-4xl mt-2 mb-6 text-(--b-heading)">{{ $data['title'] }}</h4>
+          <h2 class="pb-title mt-2 mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="leading-7">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead">{{ $data['subtitle'] }}</p>
           @endif
         </div>
       </div>
@@ -17,7 +17,7 @@
           @foreach ($data['logos'] as $item)
           <div class="w-1/2 sm:w-1/3">
             <div class="flex h-34 p-4 items-center justify-center border-r border-b border-(--b-text)/20">
-              @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'block', 'placeholderClass' => 'block h-8 w-28'])
+              @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'block h-10 w-32'])
             </div>
           </div>
           @endforeach

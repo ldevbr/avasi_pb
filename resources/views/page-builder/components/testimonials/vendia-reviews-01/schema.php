@@ -14,7 +14,7 @@ return [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.testimonials_title'],
         'subtitle' => ['type' => 'text', 'label' => 'components.fields.subtitle', 'max' => 300, 'default' => 'components.samples.section_subtitle'],
         'extra_text' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
-        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
+        'extra_text_2' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.short_text'],
         'extra_text_3' => ['type' => 'text', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'extra_text_4' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'testimonials' => [
@@ -28,7 +28,6 @@ return [
                 'role' => ['type' => 'text', 'label' => 'components.fields.role', 'max' => 160],
                 'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
                 'text_2' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
-                'text_3' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160],
                 'quote' => ['type' => 'textarea', 'label' => 'components.fields.quote', 'max' => 1000],
             ],
             'default' => [
@@ -37,7 +36,6 @@ return [
                     'role' => 'components.samples.person_role',
                     'text' => 'components.samples.list_item',
                     'text_2' => 'components.samples.list_item',
-                    'text_3' => 'components.samples.list_item',
                     'quote' => 'components.samples.testimonial_quote',
                 ],
                 [
@@ -45,7 +43,6 @@ return [
                     'role' => 'components.samples.person_role',
                     'text' => 'components.samples.list_item',
                     'text_2' => 'components.samples.list_item',
-                    'text_3' => 'components.samples.list_item',
                     'quote' => 'components.samples.testimonial_quote',
                 ],
             ],

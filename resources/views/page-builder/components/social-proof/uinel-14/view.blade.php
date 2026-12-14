@@ -1,7 +1,7 @@
 <div class="overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="text-center">
-      <h2 class="mb-14 xl:mb-16 text-6xl leading-relaxed text-(--b-heading) font-heading font-medium">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mb-14 xl:mb-16 text-(--b-heading)">{{ $data['title'] }}</h2>
       <div class="sm:flex sm:items-center">
         <div class="hidden sm:block flex-1">
         </div>

@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
   <div class="pt-24 pb-12 border-b border-(--b-text)/20">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
       <div class="flex items-center justify-between flex-wrap gap-8">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
@@ -36,7 +36,7 @@
   </div>
   @if ($elements['copyright'] && filled($data['copyright']))
   <div class="py-12">
-    <p class="text-center text-sm text-(--b-heading)/50">{{ $data['copyright'] }}</p>
+    <p class="text-sm text-center text-(--b-heading)/50">{{ $data['copyright'] }}</p>
   </div>
   @endif
 </div>

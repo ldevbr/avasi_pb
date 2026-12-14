@@ -30,11 +30,11 @@ return [
             'max' => 12,
             'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
             'default' => [
-                ['text' => 'components.samples.list_item'],
-                ['text' => 'components.samples.list_item'],
-                ['text' => 'components.samples.list_item'],
-                ['text' => 'components.samples.list_item'],
-                ['text' => 'components.samples.list_item'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
+                ['text' => 'components.samples.short_text'],
             ],
         ],
         'avatars' => [

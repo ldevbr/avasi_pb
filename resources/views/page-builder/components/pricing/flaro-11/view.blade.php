@@ -1,17 +1,17 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -m-8">
       <div class="w-full md:w-1/2 p-8">
         <div class="flex flex-col justify-between h-full md:max-w-md">
           <div>
-            <h2 class="mb-8 text-6xl md:text-8xl xl:text-9xl font-bold font-heading tracking-px-n leading-none text-(--b-heading)">{{ $data['title'] }}</h2>
+            <h2 class="pb-title mb-8 text-(--b-heading)">{{ $data['title'] }}</h2>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <p class="mb-16 font-medium text-(--b-text) leading-relaxed">{{ $data['subtitle'] }}</p>
+            <p class="pb-lead mb-16 text-(--b-text)">{{ $data['subtitle'] }}</p>
             @endif
           </div>
           <div>
             @if ($elements['extra_text'] && filled($data['extra_text']))
-            <h3 class="mb-3 text-(--b-heading) font-semibold">{{ $data['extra_text'] }}</h3>
+            <h3 class="mb-3 text-(--b-heading)">{{ $data['extra_text'] }}</h3>
             @endif
             <div class="flex flex-wrap items-center -m-1">
               <div class="w-auto p-1">
@@ -48,7 +48,7 @@
                 <div class="flex flex-wrap -m-0.5">
                   @foreach ($data['items'] as $item)
                   <div class="w-auto p-0.5">
-                    <p class="text-(--b-heading) font-bold">{{ $item['text'] }}</p>
+                    <p class="text-(--b-heading)">{{ $item['text'] }}</p>
                   </div>
                   @endforeach
                   </div>
@@ -62,12 +62,12 @@
         <div class="flex flex-wrap -m-3">
           @foreach ($data['plans'] as $item)
           <div class="w-full xl:w-1/2 p-3">
-            <div class="px-8 py-7 h-full bg-(--b-background)/80 border border-blueGray100 rounded-xl">
-              <span class="mb-2 inline-block font-medium leading-relaxed">{{ $item['name'] }}</span>
-              <h3 class="mb-3 text-6xl md:text-7xl font-bold font-heading tracking-px-n leading-tight text-(--b-heading)">{{ $item['price'] }}</h3>
-              <p class="mb-12 text-(--b-text) font-medium leading-relaxed">{{ $item['text'] }}</p>
-              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn mb-9 py-4 px-9 w-full font-semibold border shadow-2xl ease-in-out'])
-              <h3 class="mb-5 font-semibold leading-normal text-(--b-heading)">{{ $item['extra_text'] }}</h3>
+            <div class="pb-card px-8 py-7 h-full bg-(--b-background)/80 border">
+              <span class="pb-heading mb-2 inline-block">{{ $item['name'] }}</span>
+              <h3 class="pb-price mb-3 text-(--b-heading)">{{ $item['price'] }}</h3>
+              <p class="mb-12 text-(--b-text)">{{ $item['text'] }}</p>
+              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn mb-9 w-full shadow-2xl ease-in-out'])
+              <h3 class="mb-5 text-(--b-heading)">{{ $item['extra_text'] }}</h3>
               <ul>
                 @foreach ($pb->lines($item['features']) as $line)
                 <li class="mb-1.5 text-(--b-text) font-medium leading-normal">{{ $line }}</li>

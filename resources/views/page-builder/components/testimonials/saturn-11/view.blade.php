@@ -1,14 +1,14 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative container px-4 mx-auto">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container relative">
+    <div class="pb-container">
       <div class="flex flex-wrap -mx-4 items-center mb-20">
         <div class="w-full lg:w-2/3 px-4 mb-12 lg:mb-0">
           @if ($elements['badge'] && filled($data['badge']))
-          <span class="inline-block py-1 px-3 mb-4 text-xs font-semibold text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
+          <span class="pb-eyebrow inline-block py-1 px-3 mb-4 text-(--b-accent) bg-(--b-accent)/10 rounded-full">{{ $data['badge'] }}</span>
           @endif
-          <h1 class="font-heading text-5xl sm:text-6xl font-bold text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
+          <h1 class="pb-title text-(--b-heading) mb-4">{{ $data['title'] }}</h1>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="text-(--b-text)">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
           @endif
         </div>
         <div class="w-full lg:w-1/3 px-4">
@@ -29,17 +29,17 @@
       <div class="mb-12 flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
           @foreach ($data['testimonials'] as $item)
           <div class="w-full max-w-lg md:max-w-4xl px-4 shrink-0 snap-start">
-              <div class="px-6 py-12 sm:pl-12 sm:pr-14 bg-(--b-accent)/10 rounded-3xl">
+              <div class="pb-card px-6 py-12 sm:pl-12 sm:pr-14 bg-(--b-accent)/10">
                 <div class="flex flex-wrap -mx-4">
                     <div class="w-full md:w-2/5 px-4 mb-6 lg:mb-0">
-                    @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'block w-full h-full object-cover rounded-3xl', 'placeholderClass' => 'block w-full h-full object-cover rounded-3xl size-10 rounded-full'])
+                    @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'block w-full h-full pb-media'])
                     </div>
                     <div class="w-full md:w-3/5 px-4">
                     <div>
-                        @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'class' => 'block mb-4', 'placeholderClass' => 'block mb-4 size-10 rounded-full'])
-                        <h4 class="text-2xl font-semibold text-(--b-heading) mb-6">{{ $item['name'] }}</h4>
-                        <p class="text-(--b-text) mb-5">{{ $item['quote'] }}</p>
-                        <span class="font-semibold text-(--b-accent)">{{ $item['role'] }}</span>
+                        @include('page-builder.partials.image', ['image' => $item['avatar_2'], 'role' => 'avatar', 'frame' => 'block mb-4 size-12'])
+                        <h4 class="pb-heading text-(--b-heading) mb-6">{{ $item['name'] }}</h4>
+                        <p class="pb-quote text-(--b-text) mb-5">{{ $item['quote'] }}</p>
+                        <span class="text-(--b-accent)">{{ $item['role'] }}</span>
                     </div>
                     </div>
                 </div>

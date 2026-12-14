@@ -3,16 +3,16 @@
         <div class="w-full md:w-3/5 xl:w-2/3">
             <div class="pt-36 pb-20 px-12 xl:pt-48 md:pb-40 md:pr-0">
                 <div class="max-w-2xl">
-                    <h1 class="mb-12 font-heading text-4xl md:text-5xl xl:text-6xl font-bold text-(--b-heading)">{{ $data['title'] }}</h1>
+                    <h1 class="pb-display mb-12 text-(--b-heading)">{{ $data['title'] }}</h1>
                     @if ($elements['subtitle'] && filled($data['subtitle']))
-                    <p class="mb-16 text-3xl text-(--b-heading) font-light leading-tight">{{ $data['subtitle'] }}</p>
+                    <p class="pb-lead mb-16 text-(--b-heading)">{{ $data['subtitle'] }}</p>
                     @endif
                     @if ($elements['images'] && filled($data['images']))
                     <div class="flex flex-wrap -m-2">
                         @foreach ($data['images'] as $item)
                         <div class="w-auto p-2">
                             <span>
-                                @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-14', 'placeholderClass' => 'h-14 w-full'])
+                                @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-14 w-full'])
                             </span>
                         </div>
                         @endforeach
@@ -29,7 +29,7 @@
                 @endif
                 @if ($elements['image'])
                 <div class="absolute top-24 xl:-left-1/2 w-full">
-                    @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'object-cover mx-auto transform hover:scale-105 transition duration-500 w-full', 'placeholderClass' => 'object-cover mx-auto transform hover:scale-105 transition duration-500 w-full aspect-[4/3]'])
+                    @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:scale-105 transition duration-500 w-full aspect-[4/3] max-h-[40rem]'])
                 </div>
                 @endif
             </div>

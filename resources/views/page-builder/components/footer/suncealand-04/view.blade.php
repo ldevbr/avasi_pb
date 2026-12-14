@@ -5,11 +5,11 @@
       <div class="flex flex-wrap -mx-4 -mb-10">
         @foreach ($data['items'] as $item)
         <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-10">
-          <h4 class="font-heading text-3xl font-medium text-(--b-heading) mb-8">{{ $item['text'] }}</h4>
+          <h4 class="text-(--b-heading) mb-8">{{ $item['text'] }}</h4>
           @if ($elements['menu'])
           <ul>
             @foreach ($pb->menu($data['menu']) as $link)
-            <li class="mb-2"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-2xs text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+            <li class="mb-2"><a href="{{ $link['href'] ?? '#' }}" class="text-sm inline-block text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
             @endforeach
             </ul>
           @endif
@@ -22,13 +22,13 @@
       @if ($elements['menu_5'])
       <div class="flex flex-wrap -mx-4 -mb-2">
         @foreach ($pb->menu($data['menu_5']) as $link)
-        <div class="px-4 mb-2"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-xs text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></div>
+        <div class="px-4 mb-2"><a href="{{ $link['href'] ?? '#' }}" class="text-sm inline-block text-(--b-heading) hover:text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></div>
         @endforeach
         </div>
       @endif
       @if ($elements['copyright'] && filled($data['copyright']))
       <div class="mt-3 pt-4 border-t border-(--b-text)/20">
-        <p class="text-xs text-(--b-heading)">{{ $data['copyright'] }}</p>
+        <p class="text-sm text-(--b-heading)">{{ $data['copyright'] }}</p>
       </div>
       @endif
     </div>

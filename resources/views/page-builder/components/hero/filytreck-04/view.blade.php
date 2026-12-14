@@ -11,19 +11,19 @@
             @endif
             <div class="relative pt-20 md:pb-20 xl:py-28 px-12">
                 <div class="max-w-2xl mx-auto">
-                    <h1 class="mb-14 font-heading text-4xl md:text-5xl xl:text-6xl text-(--b-heading) font-bold">{{ $data['title'] }}</h1>
+                    <h1 class="pb-display mb-14 text-(--b-heading)">{{ $data['title'] }}</h1>
                     <div class="flex flex-wrap items-center -m-4 mb-16">
                         <div class="w-auto p-4">
-                            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-flex justify-center items-center text-center h-16 p-8 px-10 font-semibold'])
+                            @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
                         </div>
                         @if ($elements['secondary_button'])
                         <div class="w-auto p-4">
-                            @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'text-(--b-heading) font-medium'])
+                            @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link'])
                         </div>
                         @endif
                     </div>
                     @if ($elements['extra_text'] && filled($data['extra_text']))
-                    <p class="text-3xl text-(--b-heading)/70 font-medium leading-tight">{{ $data['extra_text'] }}</p>
+                    <p class="text-(--b-heading)/70">{{ $data['extra_text'] }}</p>
                     @endif
                 </div>
             </div>
@@ -32,10 +32,10 @@
             <div class="flex flex-col justify-between h-full pt-20 xl:pt-28 text-center overflow-hidden">
                 <div class="max-w-lg px-6 mx-auto">
                     @if ($elements['note'] && filled($data['note']))
-                    <h2 class="mb-6 font-heading text-4xl text-(--b-heading) font-medium">{{ $data['note'] }}</h2>
+                    <h2 class="mb-6 text-(--b-heading)">{{ $data['note'] }}</h2>
                     @endif
                     @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                    <p class="mb-10 text-(--b-heading)/70 text-lg">{{ $data['extra_text_2'] }}</p>
+                    <p class="mb-10 text-(--b-heading)/70">{{ $data['extra_text_2'] }}</p>
                     @endif
                     @if ($elements['images'] && filled($data['images']))
                     <div class="mb-24">
@@ -43,7 +43,7 @@
                             @foreach ($data['images'] as $item)
                             <div class="w-auto p-2">
                                 <span>
-                                    @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'h-14', 'placeholderClass' => 'h-14 w-full'])
+                                    @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'h-14 w-full'])
                                 </span>
                             </div>
                             @endforeach
@@ -52,7 +52,7 @@
                     @endif
                 </div>
                 @if ($elements['image'])
-                @include('page-builder.partials.image', ['image' => $data['image'], 'class' => 'mx-auto object-cover transform hover:scale-110 transition duration-500 w-full', 'placeholderClass' => 'mx-auto object-cover transform hover:scale-110 transition duration-500 w-full aspect-[4/3]'])
+                @include('page-builder.partials.image', ['image' => $data['image'], 'role' => 'photo', 'frame' => 'mx-auto transform hover:scale-110 transition duration-500 w-full aspect-[4/3] max-h-[40rem]'])
                 @endif
             </div>
         </div>

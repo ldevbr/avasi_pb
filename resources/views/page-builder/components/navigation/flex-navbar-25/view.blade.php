@@ -4,11 +4,12 @@
     </div>
     <div class="flex-1 p-2">
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <h2 class="mb-2 font-semibold text-(--b-heading) text-3xl">{{ $data['subtitle'] }}</h2>
+      <h2 class="mb-2 text-(--b-heading)">{{ $data['subtitle'] }}</h2>
       @endif
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <p class="text-(--b-text) font-medium">{{ $data['extra_text'] }}</p>
+      <p class="text-(--b-text)">{{ $data['extra_text'] }}</p>
       @endif
     </div>
   </div>
+@include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
 </div>

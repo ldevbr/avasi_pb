@@ -12,6 +12,15 @@ return [
     'status' => 'review',
     'fields' => [
         'title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 120, 'required' => true, 'default' => 'components.samples.logos_title'],
+        'items' => [
+            'type' => 'repeater',
+            'label' => 'components.fields.items',
+            'item_label' => 'text',
+            'min' => 0,
+            'max' => 12,
+            'fields' => ['text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
+            'default' => [['text' => 'components.samples.list_item'], ['text' => 'components.samples.list_item']],
+        ],
         'stats' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -21,19 +30,10 @@ return [
             'fields' => ['value' => ['type' => 'text', 'label' => 'components.fields.value', 'max' => 160], 'label' => ['type' => 'text', 'label' => 'components.fields.label', 'max' => 160]],
             'default' => [['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label'], ['value' => 'components.samples.stat_value', 'label' => 'components.samples.stat_label']],
         ],
-        'stats_2' => [
-            'type' => 'repeater',
-            'label' => 'components.fields.items',
-            'item_label' => 'title',
-            'min' => 0,
-            'max' => 12,
-            'fields' => ['title' => ['type' => 'text', 'label' => 'components.fields.title', 'max' => 160], 'text' => ['type' => 'text', 'label' => 'components.fields.text', 'max' => 160]],
-            'default' => [['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item'], ['title' => 'components.samples.list_item', 'text' => 'components.samples.list_item']],
-        ],
     ],
     'elements' => [
+        'items' => ['label' => 'components.elements.items', 'default' => true, 'fields' => ['items']],
         'stats' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats']],
-        'stats_2' => ['label' => 'components.elements.stats', 'default' => true, 'fields' => ['stats_2']],
     ],
     'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

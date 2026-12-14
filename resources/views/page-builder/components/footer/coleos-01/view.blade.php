@@ -1,9 +1,9 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap justify-between gap-8 pb-16">
       <div>
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block mb-11">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block mb-11 h-8 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
@@ -53,7 +53,7 @@
       <div class="flex flex-wrap gap-12 justify-between">
         @foreach ($data['items_2'] as $item)
         <div>
-          <p class="text-(--b-text) text-sm uppercase font-semibold mb-6 tracking-widest">{{ $item['text'] }}</p>
+          <p class="text-sm text-(--b-text) uppercase mb-6">{{ $item['text'] }}</p>
           @if ($elements['menu'])
           <ul class="text-sm text-(--b-text)">
             @foreach ($pb->menu($data['menu']) as $link)
@@ -69,12 +69,12 @@
     <div class="w-full h-px bg-(--b-surface) mb-6"></div>
     <div class="flex items-center justify-between flex-wrap gap-8">
       @if ($elements['copyright'] && filled($data['copyright']))
-      <p class="text-(--b-text) text-sm">{{ $data['copyright'] }}</p>
+      <p class="text-sm text-(--b-text)">{{ $data['copyright'] }}</p>
       @endif
       @if ($elements['logos'] && filled($data['logos']))
       <div class="flex gap-5">
         @foreach ($data['logos'] as $item)
-        @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'h-4', 'placeholderClass' => 'h-4 h-8 w-28'])
+        @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'h-4 w-32'])
         @endforeach
         </div>
       @endif

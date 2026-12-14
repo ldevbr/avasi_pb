@@ -1,7 +1,7 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-    <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block mb-8 mx-auto">
+    <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="block mb-8 mx-auto h-8 w-auto max-w-44 object-contain">
     @else
     <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
     @endif
@@ -47,7 +47,7 @@
       </span>
     </div>
     @if ($elements['copyright'] && filled($data['copyright']))
-    <p class="text-center text-sm text-(--b-text)">{{ $data['copyright'] }}</p>
+    <p class="text-sm text-center text-(--b-text)">{{ $data['copyright'] }}</p>
     @endif
   </div>
 </div>

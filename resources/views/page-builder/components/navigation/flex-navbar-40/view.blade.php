@@ -2,10 +2,10 @@
   <div class="flex flex-wrap items-center justify-between pb-6 px-8 -mx-2">
     <div class="w-auto px-2">
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <h2 class="text-lg font-semibold text-(--b-heading)">{{ $data['subtitle'] }}</h2>
+      <h2 class="text-(--b-heading)">{{ $data['subtitle'] }}</h2>
       @endif
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <p class="text-xs font-medium text-(--b-text)">{{ $data['extra_text'] }}</p>
+      <p class="text-sm text-(--b-text)">{{ $data['extra_text'] }}</p>
       @endif
     </div>
     <div class="w-auto px-2">
@@ -15,6 +15,7 @@
         </svg>
       </span>
     </div>
-  </div>
+  @include('page-builder.partials.nav-toggle', ['menu' => $elements['menu'] ? $data['menu'] : null, 'button' => $data['button'] ?? null, 'class' => ''])
+</div>
   <div class="border-b border-(--b-text)/20"></div>
 </div>

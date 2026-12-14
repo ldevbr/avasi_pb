@@ -17,7 +17,7 @@ return [
         'menu' => ['type' => 'menu', 'label' => 'components.fields.menu'],
         'extra_text' => ['type' => 'textarea', 'label' => 'components.fields.extra_text', 'max' => 160, 'default' => 'components.samples.extra_text'],
         'button' => ['type' => 'button', 'label' => 'components.fields.button', 'default' => ['text' => 'components.samples.button', 'link' => ['type' => 'none']]],
-        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.note'],
+        'note' => ['type' => 'text', 'label' => 'components.fields.note', 'max' => 120, 'default' => 'components.samples.short_text'],
         'avatars' => [
             'type' => 'repeater',
             'label' => 'components.fields.items',
@@ -35,5 +35,5 @@ return [
         'note' => ['label' => 'components.elements.note', 'default' => true, 'fields' => ['note']],
         'avatars' => ['label' => 'components.elements.avatars', 'default' => true, 'fields' => ['avatars']],
     ],
-    'colors' => ['background' => 'bg', 'heading' => 'text', 'text' => 'muted', 'surface' => 'surface', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
+    'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'border', 'surface' => 'muted', 'accent' => 'primary', 'button_bg' => 'primary', 'button_text' => 'on-primary'],
 ];

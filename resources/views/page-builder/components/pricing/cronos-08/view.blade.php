@@ -1,15 +1,15 @@
 <div class="overflow-x-clip">
-    <div class="container mx-auto px-4">
+    <div class="pb-container">
         @if ($elements['badge'] && filled($data['badge']))
-        <div class="bg-(--b-accent)/10 px-2 py-1 text-xs font-bold inline-block mb-6">{{ $data['badge'] }}</div>
+        <div class="pb-eyebrow bg-(--b-accent)/10 px-2 py-1 inline-block mb-6">{{ $data['badge'] }}</div>
         @endif
         <div class="flex flex-wrap items-center -m-4 mb-12">
             <div class="w-full lg:w-1/2 p-4">
-                <h1 class="font-heading font-bold text-4xl lg:text-5xl max-w-md lg:max-w-xl text-(--b-heading)">{{ $data['title'] }}</h1>
+                <h1 class="pb-title max-w-md lg:max-w-xl text-(--b-heading)">{{ $data['title'] }}</h1>
             </div>
             @if ($elements['subtitle'] && filled($data['subtitle']))
             <div class="w-full lg:w-1/2 p-4">
-                <p class="text-(--b-text) max-w-md">{{ $data['subtitle'] }}</p>
+                <p class="pb-lead text-(--b-text) max-w-md">{{ $data['subtitle'] }}</p>
             </div>
             @endif
         </div>
@@ -17,7 +17,7 @@
         <div class="bg-(--b-surface) p-12 mb-8">
             <div class="flex flex-wrap items-center -m-4">
                 <div class="w-full lg:w-1/4 p-4">
-                    <h2 class="font-heading text-4xl font-bold text-(--b-heading)">{{ $item['name'] }}</h2>
+                    <h2 class="pb-heading text-(--b-heading)">{{ $item['name'] }}</h2>
                 </div>
                 <div class="w-full lg:w-1/3 p-4">
                     <ul>
@@ -36,12 +36,12 @@
                 </div>
                 <div class="w-full lg:w-1/4 p-4">
                     <div class="text-center">
-                        <h2 class="font-heading text-5xl font-bold text-(--b-accent)">{{ $item['price'] }}</h2>
+                        <h2 class="pb-price text-(--b-accent)">{{ $item['price'] }}</h2>
                         <p class="text-(--b-text)">{{ $item['period'] }}</p>
                     </div>
                 </div>
                 <div class="w-full lg:w-1/6 p-4">
-                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn px-6 py-3 block text-center w-full text-sm font-bold'])
+                    @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn w-full'])
                 </div>
             </div>
         </div>

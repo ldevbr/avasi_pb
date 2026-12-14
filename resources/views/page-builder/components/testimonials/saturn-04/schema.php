@@ -41,7 +41,7 @@ return [
                     'text' => 'components.samples.list_item',
                     'text_2' => 'components.samples.list_item',
                     'text_3' => 'components.samples.list_item',
-                    'text_4' => 'components.samples.list_item',
+                    'text_4' => 'components.samples.short_text',
                     'text_5' => 'components.samples.list_item',
                 ],
                 [
@@ -51,7 +51,7 @@ return [
                     'text' => 'components.samples.list_item',
                     'text_2' => 'components.samples.list_item',
                     'text_3' => 'components.samples.list_item',
-                    'text_4' => 'components.samples.list_item',
+                    'text_4' => 'components.samples.short_text',
                     'text_5' => 'components.samples.list_item',
                 ],
                 [
@@ -61,7 +61,7 @@ return [
                     'text' => 'components.samples.list_item',
                     'text_2' => 'components.samples.list_item',
                     'text_3' => 'components.samples.list_item',
-                    'text_4' => 'components.samples.list_item',
+                    'text_4' => 'components.samples.short_text',
                     'text_5' => 'components.samples.list_item',
                 ],
             ],

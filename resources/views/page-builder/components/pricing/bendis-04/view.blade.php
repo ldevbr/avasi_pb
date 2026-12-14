@@ -1,17 +1,17 @@
 <div class="relative overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="max-w-3xl mx-auto mb-16 text-center">
       @if ($elements['badge'] && filled($data['badge']))
-      <span class="text-(--b-accent) uppercase font-semibold tracking-widest">{{ $data['badge'] }}</span>
+      <span class="pb-eyebrow text-(--b-accent)">{{ $data['badge'] }}</span>
       @endif
-      <h2 class="mt-8 mb-6 text-4xl font-bold font-heading text-(--b-accent)">{{ $data['title'] }}</h2>
+      <h2 class="pb-title mt-8 mb-6 text-(--b-accent)">{{ $data['title'] }}</h2>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="mb-8 text-xl text-(--b-text)">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead mb-8 text-(--b-text)">{{ $data['subtitle'] }}</p>
       @endif
-      <div class="max-w-max mx-auto flex- flex-row">
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn px-8 py-2 leading-8 font-semibold'])
+      <div class="max-w-max mx-auto flex-row">
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
         @if ($elements['secondary_button'])
-        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary px-8 py-2 leading-8'])
+        @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-btn-secondary'])
         @endif
       </div>
     </div>
@@ -19,11 +19,11 @@
       @foreach ($data['plans'] as $item)
       <div class="w-full lg:w-1/3 px-3 mb-6 lg:mb-0">
         <div class="relative pt-12 pb-10 px-10 bg-(--b-background) lg:text-center">
-          <span class="absolute top-0 left-0 w-1/2 py-2 bg-(--b-accent)/10 clip-path-right-badge text-center text-sm leading-8 font-medium uppercase text-(--b-accent) tracking-widest">{{ $item['name'] }}</span>
+          <span class="pb-heading absolute top-0 left-0 w-1/2 py-2 bg-(--b-accent)/10 text-center uppercase text-(--b-accent)">{{ $item['name'] }}</span>
           <div class="flex lg:justify-center mt-8 mb-8">
-            <span class="self-end inline-block text-6xl font-semibold text-(--b-accent)">{{ $item['price'] }}</span>
-            <p class="self-start text-4xl font-semibold font-heading text-(--b-accent)">{{ $item['text'] }}</p>
-            <span class="self-end inline-block ml-6 text-sm text-(--b-accent)">{{ $item['period'] }}</span>
+            <span class="pb-price self-end inline-block text-(--b-accent)">{{ $item['price'] }}</span>
+            <p class="self-start text-4xl font-semibold font-heading text-(--b-accent)">{{ $loop->iteration }}</p>
+            <span class="text-sm self-end inline-block ml-6 text-(--b-accent)">{{ $item['period'] }}</span>
           </div>
           <ul class="mb-6 text-left">
             @foreach ($pb->lines($item['features']) as $line)
@@ -35,7 +35,7 @@
             </li>
             @endforeach
             </ul>
-          @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary block py-5 text-sm text-center uppercase font-bold leading-normal border-2'])
+          @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn-secondary'])
         </div>
       </div>
       @endforeach

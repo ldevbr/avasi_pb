@@ -1,13 +1,13 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap lg:items-center -m-8">
       <div class="w-full md:w-1/2 p-8">
         <div class="max-w-xl">
-          <h2 class="font-heading mb-6 text-6xl text-(--b-heading) tracking-tighter">{{ $data['title'] }}</h2>
+          <h2 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
           @if ($elements['subtitle'] && filled($data['subtitle']))
-          <p class="mb-8 text-xl tracking-tight">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead mb-8">{{ $data['subtitle'] }}</p>
           @endif
-          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block px-5 py-4 font-semibold tracking-tight'])
+          @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
         </div>
       </div>
       <div class="w-full md:w-1/2 p-8">
@@ -20,7 +20,7 @@
           <div class="flex flex-wrap gap-px relative">
             @foreach ($data['avatars'] as $item)
             <div class="w-auto">
-              @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => '', 'placeholderClass' => 'size-10 rounded-full'])
+              @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'size-12'])
             </div>
             @endforeach
             </div>

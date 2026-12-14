@@ -1,18 +1,16 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container px-4 mx-auto mb-24 md:mb-40">
+  <div class="pb-container mb-24 md:mb-40">
     <div class="flex items-center mb-32">
-      @if ($elements['badge'] && filled($data['badge']))
-      <span class="font-heading text-xl text-(--b-heading)">{{ $data['badge'] }}</span>
-      @endif
+      <span class="font-heading text-xl text-(--b-heading)">04</span>
       <div class="mx-4 rounded-full bg-(--b-heading) h-1 w-1 text-(--b-background)"></div>
       @if ($elements['extra_text'] && filled($data['extra_text']))
-      <span class="font-heading text-xl text-(--b-heading)">{{ $data['extra_text'] }}</span>
+      <span class="text-(--b-heading)">{{ $data['extra_text'] }}</span>
       @endif
     </div>
     <div class="max-w-2xl mx-auto text-center">
-      <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl text-(--b-heading) mb-16">{{ $data['title'] }}</h1>
+      <h1 class="pb-title text-(--b-heading) mb-16">{{ $data['title'] }}</h1>
       @if ($elements['subtitle'] && filled($data['subtitle']))
-      <p class="text-(--b-heading) mb-2">{{ $data['subtitle'] }}</p>
+      <p class="pb-lead text-(--b-heading) mb-2">{{ $data['subtitle'] }}</p>
       @endif
       <span class="inline-block">
         <svg width="17" height="20" viewbox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -21,14 +19,14 @@
       </span>
     </div>
   </div>
-  <div class="flex items-start relative mb-20">
+  <div class="flex items-start relative mb-20 overflow-x-auto snap-x snap-mandatory [scrollbar-width:thin]">
     @foreach ($data['questions'] as $item)
-    <div class="hidden 3xl:block -ml-80 -mt-32 shrink-0 max-w-lg py-14 pl-12 pr-20 mr-6 border border-(--b-text)/20 rounded-sm">
-      <h4 class="font-heading text-3xl text-(--b-heading) mb-16">{{ $item['question'] }}</h4>
+    <div class="pb-card hidden -ml-80 -mt-32 shrink-0 max-w-lg py-14 pl-12 pr-20 mr-6 border border-(--b-text)/20 snap-start">
+      <h4 class="pb-heading text-(--b-heading) mb-16">{{ $item['question'] }}</h4>
       <p class="text-(--b-text)">{{ $item['answer'] }}</p>
     </div>
     @endforeach
-    <div class="container px-4 mx-auto">
+    <div class="pb-container snap-start">
       <div class="flex flex-wrap md:flex-nowrap justify-center">
         <div class="hidden md:block self-center px-4">
           <span class="inline-block">
@@ -43,12 +41,12 @@
                 @foreach ($data['items'] as $item)
                 <div class="shrink-0 w-full snap-start">
                   <div class="inline-flex justify-center w-full">
-                    <div class="xl:shrink-0 max-w-lg py-14 px-8 xl:pl-12 xl:pr-20 xl:mt-24 xl:mr-6 border border-(--b-text)/20 rounded-sm">
-                      <h4 class="font-heading text-3xl text-(--b-heading) mb-16">{{ $item['title'] }}</h4>
+                    <div class="pb-card xl:shrink-0 max-w-lg py-14 px-8 xl:pl-12 xl:pr-20 xl:mt-24 xl:mr-6 border border-(--b-text)/20">
+                      <h4 class="pb-heading text-(--b-heading) mb-16">{{ $item['title'] }}</h4>
                       <p class="text-(--b-text)">{{ $item['text'] }}</p>
                     </div>
-                    <div class="hidden xl:block shrink-0 self-start max-w-lg py-14 pl-12 pr-20 border border-(--b-text)/20 rounded-sm">
-                      <h4 class="font-heading text-3xl text-(--b-heading) mb-16">{{ $item['extra_text'] }}</h4>
+                    <div class="pb-card hidden xl:block shrink-0 self-start max-w-lg py-14 pl-12 pr-20 border border-(--b-text)/20">
+                      <h4 class="text-(--b-heading) mb-16">{{ $item['extra_text'] }}</h4>
                       <p class="text-(--b-text)">{{ $item['extra_text_2'] }}</p>
                     </div>
                   </div>
@@ -60,8 +58,8 @@
                   <div class="inline-flex justify-center w-full">
                     <div class="inline-flex justify-center w-full whitespace-normal">
                         @foreach ($data['items_2'] as $item)
-                        <div class="xl:shrink-0 max-w-lg py-14 px-8 xl:pl-12 xl:pr-20 xl:mt-24 xl:mr-6 border border-(--b-text)/20 rounded-sm">
-                          <h4 class="font-heading text-3xl text-(--b-heading) mb-16">{{ $item['title'] }}</h4>
+                        <div class="pb-card xl:shrink-0 max-w-lg py-14 px-8 xl:pl-12 xl:pr-20 xl:mt-24 xl:mr-6 border border-(--b-text)/20">
+                          <h4 class="pb-heading text-(--b-heading) mb-16">{{ $item['title'] }}</h4>
                           <p class="text-(--b-text)">{{ $item['text'] }}</p>
                         </div>
                         @endforeach
@@ -93,5 +91,5 @@
       </div>
     </div>
     </div>
-  <div class="container px-4 mx-auto text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-block px-7 py-4 text-center font-medium'])</div>
+  <div class="pb-container text-center">@include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])</div>
 </div>

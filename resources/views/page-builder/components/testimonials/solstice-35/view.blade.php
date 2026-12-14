@@ -1,19 +1,16 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
-    <div class="border border-(--b-accent)/30 rounded-3xl p-8 lg:p-16 relative">
-      <div class="lg:max-w-md xl:max-w-2xl">
-        <h1 class="text-(--b-heading) text-3xl lg:text-4xl font-semibold mb-16 max-w-lg">{{ $data['title'] }}</h1>
-        @if ($elements['subtitle'] && filled($data['subtitle']))
-        <h1 class="hidden text-(--b-heading) text-3xl lg:text-4xl font-semibold mb-16 max-w-lg">{{ $data['subtitle'] }}</h1>
-        @endif
-        @if ($elements['extra_text'] && filled($data['extra_text']))
-        <h1 class="hidden text-(--b-heading) text-3xl lg:text-4xl font-semibold mb-16 max-w-lg">{{ $data['extra_text'] }}</h1>
-        @endif
+  <div class="pb-container">
+    <div class="pb-card border border-(--b-accent)/30 p-8 lg:p-16 relative">
+      <h2 class="pb-title mb-12 text-(--b-heading)">{{ $data['title'] }}</h2>
+        <div class="lg:max-w-md xl:max-w-2xl">
+        @foreach ($data['testimonials'] as $item)
+        <h1 class="pb-quote text-(--b-heading) mb-16 max-w-lg">{{ $item['quote'] }}</h1>
+        @endforeach
         <div class="flex items-center justify-between flex-wrap gap-4">
           @if ($elements['items'] && filled($data['items']))
           @foreach ($data['items'] as $item)
           <div>
-            <h2 class="text-(--b-heading) text-lg font-semibold mb-1">{{ $item['title'] }}</h2>
+            <h2 class="pb-heading text-(--b-heading) mb-1">{{ $item['title'] }}</h2>
             <p class="text-(--b-accent)">{{ $item['text'] }}</p>
           </div>
           @endforeach

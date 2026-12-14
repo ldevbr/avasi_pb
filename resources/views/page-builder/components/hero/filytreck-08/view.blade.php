@@ -1,5 +1,5 @@
 <div class="relative overflow-hidden overflow-x-clip">
-    <div class="container mx-auto px-4 relative">
+    <div class="pb-container relative">
         <div class="relative z-10 py-24 md:pb-36">
             <div class="flex flex-wrap items-center -m-8">
                 @if ($elements['images'] && filled($data['images']))
@@ -7,7 +7,7 @@
                     <div class="flex flex-wrap justify-center md:justify-start">
                         <div class="relative w-auto">
                             @foreach ($data['images'] as $item)
-                            @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'lg:mt-9 object-cover transform hover:scale-105 transition duration-500 w-full', 'placeholderClass' => 'lg:mt-9 object-cover transform hover:scale-105 transition duration-500 w-full aspect-[4/3]'])
+                            @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'lg:mt-9 transform hover:scale-105 transition duration-500 w-full aspect-[4/3] max-h-[40rem]'])
                             @endforeach
                             </div>
                     </div>
@@ -21,7 +21,7 @@
                                 <div class="flex flex-wrap">
                                     @foreach ($data['avatars'] as $item)
                                     <div class="w-auto">
-                                        @include('page-builder.partials.image', ['image' => $item['avatar'], 'class' => 'h-10', 'placeholderClass' => 'h-10 size-10 rounded-full'])
+                                        @include('page-builder.partials.image', ['image' => $item['avatar'], 'role' => 'avatar', 'frame' => 'h-10 aspect-square w-auto'])
                                     </div>
                                     @endforeach
                                     </div>
@@ -29,18 +29,18 @@
                             @endif
                             @if ($elements['badge'] && filled($data['badge']))
                             <div class="w-auto p-2">
-                                <span class="text-sm font-medium text-(--b-heading)">{{ $data['badge'] }}</span>
+                                <span class="pb-eyebrow text-(--b-heading)">{{ $data['badge'] }}</span>
                             </div>
                             @endif
                         </div>
-                        <h1 class="mb-12 font-heading text-4xl md:text-5xl xl:text-6xl text-(--b-heading) font-bold">{{ $data['title'] }}</h1>
+                        <h1 class="pb-display mb-12 text-(--b-heading)">{{ $data['title'] }}</h1>
                         <div class="flex flex-wrap items-center -m-4">
                             <div class="w-auto p-4">
-                                @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn inline-flex justify-center items-center text-center h-16 p-8 px-10 font-semibold'])
+                                @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn'])
                             </div>
                             @if ($elements['secondary_button'])
                             <div class="w-auto p-4">
-                                @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'text-(--b-heading) font-medium'])
+                                @include('page-builder.partials.button', ['button' => $data['secondary_button'], 'class' => 'pb-link'])
                             </div>
                             @endif
                         </div>

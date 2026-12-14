@@ -1,13 +1,13 @@
 <div class="relative overflow-hidden overflow-x-clip">
   @if ($elements['images'] && filled($data['images']))
   @foreach ($data['images'] as $item)
-  @include('page-builder.partials.image', ['image' => $item['image'], 'class' => 'absolute top-0 right-0 w-52 md:w-auto', 'placeholderClass' => 'absolute top-0 right-0 w-52 md:w-auto aspect-[4/3]'])
+  @include('page-builder.partials.image', ['image' => $item['image'], 'role' => 'photo', 'frame' => 'absolute top-0 right-0 w-52 h-full aspect-[4/3] max-h-[40rem]'])
   @endforeach
   @endif
-  <div class="relative container px-4 mx-auto">
-    <div class="max-w-7xl mx-auto">
+  <div class="pb-container relative">
+    <div class="pb-container">
       <div class="max-w-4xl mx-auto text-center">
-        <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl xl:text-9xl font-bold text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
+        <h1 class="pb-display text-(--b-heading) mb-8 sm:mb-14">{{ $data['title'] }}</h1>
       </div>
       <div class="md:flex mb-14 max-w-xs sm:max-w-sm md:max-w-none">
         <div class="mb-6 md:mb-0 md:mr-8 pt-3">
@@ -17,11 +17,11 @@
         </div>
         @if ($elements['subtitle'] && filled($data['subtitle']))
         <div class="max-w-md">
-          <p class="md:text-xl text-(--b-heading) font-semibold">{{ $data['subtitle'] }}</p>
+          <p class="pb-lead text-(--b-heading)">{{ $data['subtitle'] }}</p>
         </div>
         @endif
       </div>
-      <span class="relative group inline-block w-full sm:w-auto py-4 px-6 mb-24 text-(--b-button-text) font-semibold rounded-md bg-(--b-accent) overflow-hidden">
+      <div class="pb-card relative group inline-block w-full sm:w-auto py-4 px-6 mb-24 text-(--b-button-text) font-semibold bg-(--b-accent) overflow-hidden">
         <div class="relative flex items-center justify-center">
           @if ($elements['extra_text'] && filled($data['extra_text']))
           <span class="mr-4">{{ $data['extra_text'] }}</span>
@@ -32,17 +32,17 @@
             </svg>
           </span>
         </div>
-      </span>
+      </div>
       <div class="lg:flex">
         <div class="max-w-2xl mb-20 lg:mb-0 lg:mr-32">
           @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-          <span class="block mb-6 text-sm font-semibold text-(--b-text)">{{ $data['extra_text_2'] }}</span>
+          <span class="text-sm block mb-6 text-(--b-text)">{{ $data['extra_text_2'] }}</span>
           @endif
           @if ($elements['logos'] && filled($data['logos']))
           <div class="flex items-center -mx-4">
             @foreach ($data['logos'] as $item)
             <div class="w-1/3 px-4">
-              @include('page-builder.partials.image', ['image' => $item['logo'], 'class' => 'block', 'placeholderClass' => 'block h-8 w-28'])
+              @include('page-builder.partials.image', ['image' => $item['logo'], 'role' => 'logo', 'frame' => 'block h-10 w-32'])
             </div>
             @endforeach
             </div>
@@ -52,16 +52,16 @@
           <div class="relative flex flex-col">
             @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
             <div class="sm:w-100 max-w-xs pl-5 sm:pl-10 pt-10 pr-20 sm:pr-5 z-10">
-              <h3 class="text-xl font-semibold text-(--b-heading)">{{ $data['extra_text_3'] }}</h3>
+              <h3 class="text-(--b-heading)">{{ $data['extra_text_3'] }}</h3>
             </div>
             @endif
-            <div class="sm:w-100 max-w-md -mt-10 px-5 sm:px-10 pb-12 pt-18 bg-(--b-accent)/10 rounded-b-3xl">
+            <div class="pb-card sm:w-100 max-w-md -mt-10 px-5 sm:px-10 pb-12 pt-18 bg-(--b-accent)/10">
               <div class="flex items-center">
                 @if ($elements['stats'] && filled($data['stats']))
                 @foreach ($data['stats'] as $item)
                 <div>
-                  <span class="text-3xl sm:text-5xl font-semibold text-(--b-heading)">{{ $item['value'] }}</span>
-                  <span class="block text-sm text-(--b-text)">{{ $item['label'] }}</span>
+                  <span class="pb-stat text-(--b-heading)">{{ $item['value'] }}</span>
+                  <span class="text-sm block text-(--b-text)">{{ $item['label'] }}</span>
                 </div>
                 @endforeach
                 @endif

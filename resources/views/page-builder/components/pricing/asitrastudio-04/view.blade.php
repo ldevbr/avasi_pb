@@ -1,14 +1,14 @@
 <div class="overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="max-w-md lg:max-w-none mx-auto">
       <div class="flex flex-wrap -mx-4 items-end mb-20">
         <div class="w-full lg:w-5/12 px-4 mb-20 lg:mb-0">
-          <h1 class="font-heading text-6xl sm:text-8xl lg:text-9xl tracking-tighter text-(--b-heading)">{{ $data['title'] }}</h1>
+          <h1 class="pb-title text-(--b-heading)">{{ $data['title'] }}</h1>
         </div>
         <div class="w-full lg:w-7/12 px-4">
           <div class="flex flex-col sm:flex-row mb-10 items-center justify-end">
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <span class="text-xl">{{ $data['subtitle'] }}</span>
+            <span class="pb-lead">{{ $data['subtitle'] }}</span>
             @endif
             <div class="inline-flex p-0.5 my-4 sm:my-0 sm:mx-4 lg:mx-8 bg-(--b-heading) rounded-full text-(--b-background)">
                 <span class="inline-block w-7 h-7 bg-(--b-background) rounded-full"></span>
@@ -16,29 +16,29 @@
             </div>
             <div class="inline-flex items-center">
               @if ($elements['extra_text'] && filled($data['extra_text']))
-              <span class="inline-block mr-3 text-xl text-(--b-text)">{{ $data['extra_text'] }}</span>
+              <span class="inline-block mr-3 text-(--b-text)">{{ $data['extra_text'] }}</span>
               @endif
               @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-              <span class="inline-block py-1.5 px-3 text-xs border-1.5 border-(--b-text)/20 rounded-full">{{ $data['extra_text_2'] }}</span>
+              <span class="text-sm inline-block py-1.5 px-3 border-(--b-text)/20 rounded-full">{{ $data['extra_text_2'] }}</span>
               @endif
             </div>
           </div>
         </div>
       </div>
-      <div class="border border-(--b-text)/20 rounded-4xl">
+      <div class="pb-card border border-(--b-text)/20">
         <div class="flex flex-wrap">
           <div class="w-full lg:w-1/3">
             <div class="h-full pt-10 pb-10 px-8">
               @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-              <span class="block mb-2 text-xl font-medium">{{ $data['extra_text_3'] }}</span>
+              <span class="block mb-2">{{ $data['extra_text_3'] }}</span>
               @endif
               @if ($elements['extra_text_4'] && filled($data['extra_text_4']))
-              <h3 class="text-7xl tracking-tighter mb-4 text-(--b-heading)">{{ $data['extra_text_4'] }}</h3>
+              <h3 class="mb-4 text-(--b-heading)">{{ $data['extra_text_4'] }}</h3>
               @endif
               @if ($elements['extra_text_5'] && filled($data['extra_text_5']))
               <p class="text-(--b-text) mb-8">{{ $data['extra_text_5'] }}</p>
               @endif
-              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary block mb-16 py-5 px-4 text-center leading-none font-medium border-1.5'])
+              @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary mb-16'])
               @if ($elements['items'] && filled($data['items']))
               <ul>
                 @foreach ($data['items'] as $item)
@@ -57,15 +57,15 @@
           @foreach ($data['plans'] as $item)
           <div class="w-full lg:w-1/3">
             <div class="relative h-full pt-10 pb-10 px-8 overflow-hidden">
-              <span class="block mb-2 text-xl font-medium">{{ $item['name'] }}</span>
+              <span class="pb-heading block mb-2">{{ $item['name'] }}</span>
               <div class="flex mb-4 items-end">
-                <h3 class="text-7xl tracking-tighter text-(--b-heading)">{{ $item['price'] }}</h3>
-                <h3 class="hidden text-7xl tracking-tighter text-(--b-heading)">{{ $item['text'] }}</h3>
-                <span class="ml-2 text-lg text-(--b-text)">{{ $item['period'] }}</span>
-                <span class="ml-2 text-lg text-(--b-text)">{{ $item['extra_text'] }}</span>
+                <h3 class="pb-price text-(--b-heading)">{{ $item['price'] }}</h3>
+                <h3 class="text-(--b-heading)">{{ $item['text'] }}</h3>
+                <span class="ml-2 text-(--b-text)">{{ $item['period'] }}</span>
+                <span class="ml-2 text-(--b-text)">{{ $item['extra_text'] }}</span>
               </div>
               <p class="text-(--b-text) mb-8">{{ $item['extra_text_2'] }}</p>
-              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn block mb-16 py-5 px-4 text-center leading-none font-medium'])
+              @include('page-builder.partials.button', ['button' => $item['button'], 'class' => 'pb-btn mb-16'])
               <ul>
                 @foreach ($pb->lines($item['features']) as $line)
                 <li class="flex items-center mb-4">

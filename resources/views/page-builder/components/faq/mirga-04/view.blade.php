@@ -1,19 +1,19 @@
 <div class="overflow-hidden overflow-x-clip">
-  <div class="container mx-auto px-4">
+  <div class="pb-container">
     <div class="flex flex-wrap -m-8">
       <div class="w-full md:w-1/3 p-8">
-        <h1 class="text-6xl sm:text-9xl xl:text-9xl text-(--b-heading) font-semibold mb-10 font-heading">{{ $data['title'] }}</h1>
+        <h1 class="pb-title text-(--b-heading) mb-10">{{ $data['title'] }}</h1>
         @if ($elements['subtitle'] && filled($data['subtitle']))
-        <p class="text-(--b-text) text-xl font-medium max-w-xs">{{ $data['subtitle'] }}</p>
+        <p class="pb-lead text-(--b-text) max-w-xs">{{ $data['subtitle'] }}</p>
         @endif
       </div>
       <div class="w-full md:w-2/3 p-8">
         @foreach ($data['questions'] as $item)
         <div class="pt-4 pb-8 border-t border-b border-(--b-text)/20">
             <div class="flex justify-between gap-4">
-                <h2 class="text-(--b-heading) text-2xl sm:text-3xl font-semibold font-heading">{{ $item['question'] }}</h2>
+                <h2 class="pb-heading text-(--b-heading)">{{ $item['question'] }}</h2>
                 <span class="text-(--b-accent) hover:text-(--b-accent) transition duration-200">
-                  <div class="hidden">
+                  <div>
                       <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewbox="0 0 40 40" fill="none">
                           <circle cx="20" cy="20" r="20" fill="currentColor"></circle>
                           <rect x="15" y="18.7" width="10" height="2.6" rx="1.3" fill="currentColor"></rect>
@@ -27,12 +27,12 @@
                   </div>
                 </span>
             </div>
-            <div class="overflow-hidden h-0 duration-500">
-                <p class="text-(--b-text) text-xl font-medium max-w-3xl mt-4">{{ $item['answer'] }}</p>
+            <div class="duration-500">
+                <p class="text-(--b-text) max-w-3xl mt-4">{{ $item['answer'] }}</p>
             </div>
         </div>
         @endforeach
-        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary inline-flex items-center justify-center text-center h-16 p-5 font-semibold text-lg tracking-tight'])
+        @include('page-builder.partials.button', ['button' => $data['button'], 'class' => 'pb-btn-secondary'])
       </div>
     </div>
   </div>

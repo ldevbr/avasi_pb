@@ -1,9 +1,9 @@
 <div class="relative overflow-hidden overflow-x-clip">
-  <div class="relative z-10 container px-4 mx-auto">
+  <div class="pb-container relative z-10">
     <div class="flex flex-wrap justify-between items-center -m-8">
       <div class="w-auto p-8">
         @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+        <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
         @else
         <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
         @endif
@@ -12,7 +12,7 @@
       <div class="w-auto p-8">
         <ul class="flex flex-wrap items-center -m-5">
           @foreach ($pb->menu($data['menu']) as $link)
-          <li class="p-5"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-text) hover:text-(--b-text) font-medium" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+          <li class="p-5"><a href="{{ $link['href'] ?? '#' }}" class="text-(--b-text) hover:text-(--b-text)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
           @endforeach
           </ul>
       </div>

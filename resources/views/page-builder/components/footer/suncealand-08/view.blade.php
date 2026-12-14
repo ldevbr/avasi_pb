@@ -1,11 +1,11 @@
 <div class="relative overflow-hidden overflow-x-clip">
   <div class="absolute bottom-0 left-0 w-full bg-(--b-surface)">
-    <div class="container px-4 mx-auto">
+    <div class="pb-container">
       <div class="flex flex-wrap py-8 lg:py-0 -mx-4 items-center">
         @if ($elements['copyright'] && filled($data['copyright']))
         <div class="w-full lg:w-1/2 xl:w-2/5 px-4 mb-6 lg:mb-0 lg:border-r border-(--b-text)/10">
           <div class="flex items-center lg:h-36">
-            <p class="text-xs text-(--b-heading)">{{ $data['copyright'] }}</p>
+            <p class="text-sm text-(--b-heading)">{{ $data['copyright'] }}</p>
           </div>
         </div>
         @endif
@@ -13,7 +13,7 @@
           <div class="xl:pl-24 sm:flex items-center justify-between">
             @if ($elements['menu'])
             <div class="mb-6 sm:mb-0">@foreach ($pb->menu($data['menu']) as $link)
-<a href="{{ $link['href'] ?? '#' }}" class="inline-block mr-8 text-xs text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
+<a href="{{ $link['href'] ?? '#' }}" class="text-sm inline-block mr-8 text-(--b-heading)" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a>
 @endforeach</div>
             @endif
             <div class="flex items-center -mb-3">
@@ -44,25 +44,25 @@
       </div>
     </div>
   </div>
-  <div class="container px-4 mx-auto">
+  <div class="pb-container">
     <div class="flex flex-wrap -mx-4">
       <div class="w-full lg:w-1/2 xl:w-2/5 px-4 mb-24 lg:mb-0 lg:border-r border-(--b-text)/10">
         <div class="lg:max-w-lg pt-20 lg:pb-24">
           <div class="inline-flex items-center px-5 py-2 bg-(--b-accent)/10 rounded-full mb-8">
             <span class="block w-2 h-2 mr-2 rounded-full bg-(--b-accent)"></span>
             @if ($elements['subtitle'] && filled($data['subtitle']))
-            <span class="uppercase text-sm font-medium tracking-tight">{{ $data['subtitle'] }}</span>
+            <span class="text-sm uppercase">{{ $data['subtitle'] }}</span>
             @endif
           </div>
           @if ($elements['extra_text'] && filled($data['extra_text']))
-          <h1 class="max-w-md text-5xl sm:text-7xl xl:text-8xl font-heading font-semibold mb-12 text-(--b-heading)">{{ $data['extra_text'] }}</h1>
+          <h1 class="max-w-md mb-12 text-(--b-heading)">{{ $data['extra_text'] }}</h1>
           @endif
-          <span class="inline-block py-5 px-6 md:pl-8 md:pr-16 border border-(--b-text)/20 hover:border-(--b-text)/20 rounded-3xl">
+          <div class="pb-card inline-block py-5 px-6 md:pl-8 md:pr-16 border border-(--b-text)/20 hover:border-(--b-text)/20">
             <div class="flex flex-wrap md:flex-nowrap items-center">
               <div class="shrink-0 w-full md:w-auto mb-2 md:mb-0 md:mr-6">
                 <div class="relative w-11 h-11">
                   @if ($elements['logo'] && ($logoUrl = $pb->image($data['logo'])))
-                  <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto">
+                  <img src="{{ $logoUrl }}" alt="{{ $data['logo']['alt'] ?: $data['brand'] }}" class="h-8 w-auto max-w-44 object-contain">
                   @else
                   <span class="font-heading text-xl font-bold text-(--b-heading)">{{ $data['brand'] }}</span>
                   @endif
@@ -70,14 +70,14 @@
               </div>
               <div class="w-full md:w-auto">
                 @if ($elements['extra_text_2'] && filled($data['extra_text_2']))
-                <h5 class="text-2xl font-medium text-(--b-heading)">{{ $data['extra_text_2'] }}</h5>
+                <h5 class="text-(--b-heading)">{{ $data['extra_text_2'] }}</h5>
                 @endif
                 @if ($elements['extra_text_3'] && filled($data['extra_text_3']))
-                <p class="text-xs text-(--b-heading)">{{ $data['extra_text_3'] }}</p>
+                <p class="text-sm text-(--b-heading)">{{ $data['extra_text_3'] }}</p>
                 @endif
               </div>
             </div>
-          </span>
+          </div>
         </div>
       </div>
       @if ($elements['items'] && filled($data['items']))
@@ -86,11 +86,11 @@
           <div class="flex flex-wrap -mx-4 -mb-10">
             @foreach ($data['items'] as $item)
             <div class="w-full sm:w-1/2 sm:w-1/3 px-4 mb-10">
-              <h4 class="font-heading text-3xl font-medium mb-8 text-(--b-heading)">{{ $item['text'] }}</h4>
+              <h4 class="mb-8 text-(--b-heading)">{{ $item['text'] }}</h4>
               @if ($elements['menu_2'])
               <ul>
                 @foreach ($pb->menu($data['menu_2']) as $link)
-                <li class="mb-2"><a href="{{ $link['href'] ?? '#' }}" class="inline-block text-2xs" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
+                <li class="mb-2"><a href="{{ $link['href'] ?? '#' }}" class="text-sm inline-block" @if ($link['new_tab']) target="_blank" rel="noopener" @endif>{{ $link['label'] }}</a></li>
                 @endforeach
                 </ul>
               @endif

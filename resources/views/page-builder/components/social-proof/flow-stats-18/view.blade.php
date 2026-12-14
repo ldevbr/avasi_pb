@@ -1,9 +1,9 @@
 <div class="overflow-x-clip">
-        <div class="container mx-auto px-4">
+        <div class="pb-container">
             <div class="text-center mb-20">
-                <h2 class="font-heading text-6xl mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
+                <h2 class="pb-title mb-6 text-(--b-heading)">{{ $data['title'] }}</h2>
                 @if ($elements['subtitle'] && filled($data['subtitle']))
-                <p class="text-lg text-(--b-text)">{{ $data['subtitle'] }}</p>
+                <p class="pb-lead text-(--b-text)">{{ $data['subtitle'] }}</p>
                 @endif
             </div>
             @if ($elements['items'] && filled($data['items']))
@@ -23,8 +23,8 @@
                                 <rect x="26.1213" y="27.5356" width="2" height="12" rx="1" transform="rotate(-45 26.1213 27.5356)" fill="currentColor"></rect>
                                 <rect x="11.9792" y="13.3936" width="2" height="12" rx="1" transform="rotate(-45 11.9792 13.3936)" fill="currentColor"></rect>
                             </svg>
-                            <h5 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl mt-6 mb-4 text-(--b-heading)">{{ $item['title'] }}</h5>
-                            <span class="block mb-6 text-base lg:text-xl font-medium">{{ $item['text'] }}</span>
+                            <h5 class="pb-heading mt-6 mb-4 text-(--b-heading)">{{ $item['title'] }}</h5>
+                            <span class="block mb-6">{{ $item['text'] }}</span>
                             <p class="text-(--b-text)">{{ $item['extra_text'] }}</p>
                         </div>
                     </div>
