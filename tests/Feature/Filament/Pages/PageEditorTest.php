@@ -159,6 +159,21 @@ class PageEditorTest extends TestCase
         $this->assertSame([['text' => 'Item guardado']], $block['data']['items']);
     }
 
+    public function test_saving_keeps_the_content_of_a_field_whose_element_is_off(): void
+    {
+        $hero = $this->makeBlock('hero.split-right', ['elements' => ['badge' => false], 'data' => ['badge' => 'Guardado']]);
+        $page = $this->customerPage([$hero]);
+
+        $this->editor($page)
+            ->set('blockData.data.title', 'Outro título')
+            ->assertHasNoErrors();
+
+        $block = $this->variantOf($page)->draftVersion->blocks[0];
+        $this->assertSame('Outro título', $block['data']['title']);
+        $this->assertSame('Guardado', $block['data']['badge']);
+        $this->assertSame($hero['data']['items'], $block['data']['items']);
+    }
+
     public function test_field_of_an_element_the_layout_does_not_show_stays_visible(): void
     {
         $this->useComponentFixtures();

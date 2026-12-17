@@ -171,8 +171,9 @@ final class BlockForm
 
     /**
      * Block changes (for UpdateBlock) from the form state. Only the fields
-     * the layout shows are sent: UpdateBlock merges them, so the values of
-     * the others stay in the block for the next layout.
+     * in the state are sent (the layout shows them and their element is on;
+     * hidden fields are not dehydrated): UpdateBlock merges them, so the
+     * values of the others stay in the block.
      *
      * @param  array<string, mixed>  $state
      * @return array<string, mixed>
@@ -182,8 +183,8 @@ final class BlockForm
         $data = [];
 
         foreach ($component->fields as $name => $field) {
-            if ($component->usesField($name)) {
-                $data[$name] = self::stateToValue($field, $state['data'][$name] ?? null);
+            if ($component->usesField($name) && array_key_exists($name, (array) ($state['data'] ?? []))) {
+                $data[$name] = self::stateToValue($field, $state['data'][$name]);
             }
         }
 
