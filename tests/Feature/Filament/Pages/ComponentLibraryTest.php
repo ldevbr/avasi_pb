@@ -34,6 +34,9 @@ class ComponentLibraryTest extends TestCase
     public function test_customer_browses_the_catalog_under_the_library_group(): void
     {
         $this->actingAsCustomer();
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $this->makeLayout('hero.split', ['label' => 'components.items.hero_image_right']);
 
         $response = $this->get(ComponentLibrary::getUrl());
 
@@ -70,8 +73,9 @@ class ComponentLibraryTest extends TestCase
     {
         $this->actingAsCustomer();
         $this->useComponentFixtures();
-        $folder = $this->makeComponent('hero.shot');
-        $this->makeComponent('hero.live');
+        $this->makeType('hero');
+        $folder = $this->makeLayout('hero.shot');
+        $this->makeLayout('hero.live');
         File::put("{$folder}/thumbnail.webp", self::webp());
 
         $catalog = collect(Livewire::test(ComponentLibrary::class)->instance()->catalog()['components'])->keyBy('key');
@@ -86,8 +90,9 @@ class ComponentLibraryTest extends TestCase
     {
         $this->actingAsCustomer();
         $this->useComponentFixtures();
-        $this->makeComponent('hero.approved');
-        $this->makeComponent('hero.generated', ['status' => 'review']);
+        $this->makeType('hero');
+        $this->makeLayout('hero.approved');
+        $this->makeLayout('hero.generated', ['status' => 'review']);
         config(['platform.show_review_components' => true]);
 
         $catalog = collect(Livewire::test(ComponentLibrary::class)->instance()->catalog()['components'])->pluck('review', 'key');

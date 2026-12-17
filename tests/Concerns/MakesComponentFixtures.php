@@ -54,6 +54,68 @@ trait MakesComponentFixtures
     }
 
     /**
+     * Writes the type schema `{type}/schema.php` (merged over a valid one);
+     * returns the type folder.
+     *
+     * @param  array<string, mixed>  $schema
+     */
+    protected function makeType(string $type, array $schema = []): string
+    {
+        $folder = "{$this->componentFixturesPath}/{$type}";
+
+        File::ensureDirectoryExists($folder);
+        File::put("{$folder}/schema.php", '<?php return '.var_export($schema + self::validTypeSchema(), true).';');
+
+        return $folder;
+    }
+
+    /**
+     * Writes the layout `{type}/{layout}` with `layout.php` (merged over a
+     * valid one) and `$view`; the type schema must exist. Returns the folder.
+     *
+     * @param  array<string, mixed>|string  $meta
+     */
+    protected function makeLayout(string $key, array|string $meta = [], ?string $view = null): string
+    {
+        [$type, $layout] = explode('.', $key);
+        $folder = "{$this->componentFixturesPath}/{$type}/{$layout}";
+
+        File::ensureDirectoryExists($folder);
+        File::put("{$folder}/layout.php", is_string($meta) ? $meta : '<?php return '.var_export($meta + self::validLayoutMeta(), true).';');
+        File::put("{$folder}/view.blade.php", $view ?? '<h1 class="text-(--b-heading)">{{ $data[\'title\'] }}</h1>');
+
+        return $folder;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected static function validTypeSchema(): array
+    {
+        return [
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'components.fields.title', 'default' => 'components.samples.hero_title'],
+                'subtitle' => ['type' => 'textarea', 'label' => 'components.fields.subtitle', 'default' => 'components.samples.hero_subtitle'],
+            ],
+            'elements' => [
+                'subtitle' => ['label' => 'components.elements.subtitle', 'default' => true, 'fields' => ['subtitle']],
+            ],
+            'colors' => ['background' => 'bg', 'heading' => 'text'],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected static function validLayoutMeta(): array
+    {
+        return [
+            'label' => 'components.items.hero_centered',
+            'tags' => ['text'],
+        ];
+    }
+
+    /**
      * @return array<string, mixed>
      */
     protected static function validSchema(): array

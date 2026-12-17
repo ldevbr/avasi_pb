@@ -14,6 +14,7 @@ use App\PageBuilder\PageRenderer;
 use App\PageBuilder\RenderContext;
 use App\Support\CurrentAccount;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -61,6 +62,17 @@ class PageRendererTest extends TestCase
         $this->assertStringNotContainsString('Oculto', $html);
         $this->assertStringNotContainsString('Sumiu', $html);
         $this->assertStringContainsString('Visível', $html);
+    }
+
+    public function test_unknown_component_is_logged_but_a_hidden_one_is_not(): void
+    {
+        Log::spy();
+        $unknown = ['id' => 'x1', 'component' => 'removed.component', 'data' => ['title' => 'Sumiu']];
+        $hiddenUnknown = ['id' => 'x2', 'component' => 'removed.other', 'hidden' => true, 'data' => []];
+
+        $this->render($this->site(), [$unknown, $hiddenUnknown]);
+
+        Log::shouldHaveReceived('warning')->once()->with('page-builder.unknown-component', ['component' => 'removed.component', 'block' => 'x1']);
     }
 
     public function test_mobile_only_and_desktop_only_visibility(): void

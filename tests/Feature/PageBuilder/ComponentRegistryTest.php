@@ -29,12 +29,30 @@ class ComponentRegistryTest extends TestCase
     {
         $keys = [];
 
-        foreach (glob(dirname(__DIR__, 3).'/resources/views/page-builder/components/*/*/schema.php') as $file) {
+        foreach (glob(dirname(__DIR__, 3).'/resources/views/page-builder/components/*/*/{schema,layout}.php', GLOB_BRACE) as $file) {
             $key = basename(dirname($file, 2)).'.'.basename(dirname($file));
             $keys[$key] = [$key];
         }
 
         return $keys;
+    }
+
+    /**
+     * What the folder of `$key` declares: the old per-folder schema, or the
+     * type schema plus the layout file.
+     *
+     * @return array<string, mixed>
+     */
+    private static function declared(string $key): array
+    {
+        [$category, $name] = explode('.', $key);
+        $root = dirname(__DIR__, 3).'/resources/views/page-builder/components';
+
+        if (is_file("{$root}/{$category}/{$name}/layout.php")) {
+            return [...require "{$root}/{$category}/schema.php", ...require "{$root}/{$category}/{$name}/layout.php"];
+        }
+
+        return require "{$root}/{$category}/{$name}/schema.php";
     }
 
     /**
@@ -47,10 +65,7 @@ class ComponentRegistryTest extends TestCase
     public static function componentKeys(): array
     {
         return array_filter(self::folderKeys(), function (array $key): bool {
-            [$category, $name] = explode('.', $key[0]);
-            $schema = require dirname(__DIR__, 3)."/resources/views/page-builder/components/{$category}/{$name}/schema.php";
-
-            return ($schema['status'] ?? null) !== 'review';
+            return (self::declared($key[0])['status'] ?? null) !== 'review';
         });
     }
 
@@ -59,9 +74,8 @@ class ComponentRegistryTest extends TestCase
         $registry = app(ComponentRegistry::class);
 
         $this->assertEqualsCanonicalizing(array_keys(self::folderKeys()), array_keys($registry->allIncludingReview()));
-        $this->assertSame('navigation.simple', array_key_first($registry->all()));
-        $this->assertSame('footer.simple', array_key_last($registry->all()));
-        $this->assertSame(3, $registry->categoryCounts()['hero']);
+        $this->assertStringStartsWith('navigation.', array_key_first($registry->allIncludingReview()));
+        $this->assertStringStartsWith('footer.', array_key_last($registry->allIncludingReview()));
     }
 
     #[DataProvider('componentKeys')]
@@ -83,9 +97,7 @@ class ComponentRegistryTest extends TestCase
     #[DataProvider('componentKeys')]
     public function test_every_translation_key_of_the_schema_exists_in_every_locale(string $key): void
     {
-        [$category, $name] = explode('.', $key);
-        $schema = require resource_path("views/page-builder/components/{$category}/{$name}/schema.php");
-        $keys = array_filter(Arr::flatten($schema), fn (mixed $value): bool => is_string($value) && preg_match('/^components(-generated)?\./', $value) === 1);
+        $keys = array_filter(Arr::flatten(self::declared($key)), fn (mixed $value): bool => is_string($value) && preg_match('/^components(-generated)?\./', $value) === 1);
         $missing = [];
 
         foreach (['pt_BR', 'en', 'es'] as $locale) {
@@ -102,8 +114,9 @@ class ComponentRegistryTest extends TestCase
     public function test_components_in_review_stay_out_of_the_store_and_the_editor(): void
     {
         $this->useComponentFixtures();
-        $this->makeComponent('hero.approved');
-        $this->makeComponent('hero.generated', ['status' => 'review']);
+        $this->makeType('hero');
+        $this->makeLayout('hero.approved');
+        $this->makeLayout('hero.generated', ['status' => 'review']);
         $registry = app(ComponentRegistry::class);
 
         $this->assertSame(['hero.approved'], array_keys($registry->all()));
@@ -116,8 +129,9 @@ class ComponentRegistryTest extends TestCase
     public function test_local_option_lets_components_in_review_into_the_catalog(): void
     {
         $this->useComponentFixtures();
-        $this->makeComponent('hero.approved');
-        $this->makeComponent('hero.generated', ['status' => 'review']);
+        $this->makeType('hero');
+        $this->makeLayout('hero.approved');
+        $this->makeLayout('hero.generated', ['status' => 'review']);
         config(['platform.show_review_components' => true]);
 
         $this->assertSame(['hero.approved', 'hero.generated'], array_keys(app(ComponentRegistry::class)->all()));
@@ -127,7 +141,8 @@ class ComponentRegistryTest extends TestCase
     public function test_local_option_is_ignored_in_production(): void
     {
         $this->useComponentFixtures();
-        $this->makeComponent('hero.generated', ['status' => 'review']);
+        $this->makeType('hero');
+        $this->makeLayout('hero.generated', ['status' => 'review']);
         config(['platform.show_review_components' => true]);
         $this->app->detectEnvironment(fn (): string => 'production');
 
@@ -142,5 +157,109 @@ class ComponentRegistryTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         app(ComponentRegistry::class)->all();
+    }
+
+    public function test_builds_one_definition_per_layout_with_the_type_fields(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $this->makeLayout('hero.a', ['description' => 'components.items.hero_centered']);
+        $this->makeLayout('hero.b');
+        $registry = app(ComponentRegistry::class);
+
+        $this->assertSame(['hero.a', 'hero.b'], array_keys($registry->all()));
+        $this->assertSame(['title', 'subtitle'], array_keys($registry->get('hero.b')->fields));
+        $this->assertFalse($registry->get('hero.a')->legacy);
+        $this->assertSame('page-builder.components.hero.a.view', $registry->get('hero.a')->view());
+        $this->assertSame(__('components.items.hero_centered'), $registry->get('hero.a')->description());
+        $this->assertNull($registry->get('hero.b')->description());
+        $this->assertSame(['hero.a', 'hero.b'], array_keys($registry->layoutsOf('hero')));
+    }
+
+    public function test_layout_overrides_element_defaults_colors_and_spacing(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero', ['spacing' => 'lg']);
+        $this->makeLayout('hero.plain', ['elements' => ['subtitle' => false], 'colors' => ['background' => 'text'], 'spacing' => 'sm']);
+        $this->makeLayout('hero.default');
+        $registry = app(ComponentRegistry::class);
+
+        $this->assertFalse($registry->get('hero.plain')->elements['subtitle']['default']);
+        $this->assertSame(['subtitle'], $registry->get('hero.plain')->elements['subtitle']['fields']);
+        $this->assertSame(['background' => 'text', 'heading' => 'text'], $registry->get('hero.plain')->colors);
+        $this->assertSame('sm', $registry->get('hero.plain')->spacing);
+        $this->assertTrue($registry->get('hero.default')->elements['subtitle']['default']);
+        $this->assertSame('lg', $registry->get('hero.default')->spacing);
+    }
+
+    public function test_layout_uses_limit_the_fields_and_elements_it_shows(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $this->makeLayout('hero.short', ['uses' => ['title']]);
+        $this->makeLayout('hero.full');
+        $registry = app(ComponentRegistry::class);
+
+        $this->assertTrue($registry->get('hero.short')->usesField('title'));
+        $this->assertFalse($registry->get('hero.short')->usesField('subtitle'));
+        $this->assertFalse($registry->get('hero.short')->usesElement('subtitle'));
+        $this->assertTrue($registry->get('hero.full')->usesField('subtitle'));
+        $this->assertTrue($registry->get('hero.full')->usesElement('subtitle'));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>}>
+     */
+    public static function invalidLayouts(): array
+    {
+        return [
+            'declares fields' => [['fields' => ['title' => ['type' => 'text', 'label' => 'components.fields.title']]]],
+            'uses an unknown name' => [['uses' => ['title', 'photo']]],
+            'overrides an unknown element' => [['elements' => ['photo' => false]]],
+            'overrides a slot the type lacks' => [['colors' => ['accent' => 'primary']]],
+            'has no label' => [['label' => null]],
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $meta
+     */
+    #[DataProvider('invalidLayouts')]
+    public function test_invalid_layout_fails_when_the_catalog_loads(array $meta): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $this->makeLayout('hero.broken', $meta);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        app(ComponentRegistry::class)->all();
+    }
+
+    public function test_folder_with_layout_and_old_schema_fails(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $this->makeComponent('hero.mixed');
+        $this->makeLayout('hero.mixed');
+
+        $this->expectException(InvalidArgumentException::class);
+
+        app(ComponentRegistry::class)->all();
+    }
+
+    public function test_legacy_component_renders_but_stays_out_of_the_store(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $this->makeLayout('hero.new');
+        $this->makeComponent('hero.old');
+        $registry = app(ComponentRegistry::class);
+
+        $this->assertTrue($registry->find('hero.old')->legacy);
+        $this->assertSame(['hero.new'], array_keys($registry->all()));
+        $this->assertSame(['hero.new'], array_keys($registry->layoutsOf('hero')));
+        $this->assertSame(['hero' => 1], $registry->categoryCounts());
+        $this->assertSame(['hero.new', 'hero.old'], array_keys($registry->allIncludingReview()));
     }
 }

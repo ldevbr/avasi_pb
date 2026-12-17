@@ -7,10 +7,14 @@ use App\Models\ComponentReview;
 use InvalidArgumentException;
 
 /**
- * Catalog of block components, discovered from
- * `resources/views/page-builder/components/{category}/{name}/schema.php`
- * (each folder also holds `view.blade.php`). Adding a component is adding
- * a folder: there is no class per component and no manual map.
+ * Catalog of block components: one per layout, discovered from
+ * `resources/views/page-builder/components/{type}/schema.php` (the fields of
+ * the type) and `{type}/{layout}/layout.php` + `view.blade.php`. Adding a
+ * layout is adding a folder: there is no class per component and no map.
+ *
+ * Folders in the old format (`{category}/{name}/schema.php`) are legacy:
+ * `find()` still returns them so existing blocks render, but they stay out
+ * of `all()` (store and editor).
  *
  * Components in review (`'status' => 'review'`) stay out of `all()`,
  * `find()` and `get()` (store, editor and pages) until the platform team
@@ -53,6 +57,27 @@ final class ComponentRegistry
      */
     public function all(): array
     {
+        return array_filter($this->renderable(), fn (ComponentDefinition $component): bool => ! $component->legacy);
+    }
+
+    /**
+     * Layouts of `$type` in the catalog (no legacy), in store order.
+     *
+     * @return array<string, ComponentDefinition>
+     */
+    public function layoutsOf(string $type): array
+    {
+        return array_filter($this->all(), fn (ComponentDefinition $component): bool => $component->category === $type);
+    }
+
+    /**
+     * Published components and the approved ones in review, legacy
+     * included: what a page may render.
+     *
+     * @return array<string, ComponentDefinition>
+     */
+    private function renderable(): array
+    {
         if ($this->showsComponentsInReview()) {
             return $this->allIncludingReview();
         }
@@ -93,9 +118,12 @@ final class ComponentRegistry
         return $this->components ??= $this->discover();
     }
 
+    /**
+     * A component a page may render (legacy included), or null.
+     */
     public function find(string $key): ?ComponentDefinition
     {
-        return $this->all()[$key] ?? null;
+        return $this->renderable()[$key] ?? null;
     }
 
     public function findIncludingReview(string $key): ?ComponentDefinition
@@ -135,17 +163,27 @@ final class ComponentRegistry
     private function discover(): array
     {
         $components = [];
+        $typeSchemas = [];
 
-        foreach (glob($this->path.'/*/*/schema.php') ?: [] as $file) {
-            $category = basename(dirname($file, 2));
-            $name = basename(dirname($file));
-            $schema = require $file;
+        foreach (glob($this->path.'/*/*/layout.php') ?: [] as $file) {
+            $directory = dirname($file);
+            $type = basename(dirname($directory));
 
-            if (! is_array($schema)) {
-                throw new InvalidArgumentException("Component schema [{$file}] must return an array.");
+            if (is_file("{$directory}/schema.php")) {
+                throw new InvalidArgumentException("Component folder [{$directory}] has both layout.php and schema.php.");
             }
 
-            $component = ComponentDefinition::fromSchema($category, $name, $schema, dirname($file));
+            if (! is_file(dirname($directory).'/schema.php')) {
+                throw new InvalidArgumentException("Layout [{$directory}] needs the type schema [{$type}/schema.php].");
+            }
+
+            $typeSchemas[$type] ??= $this->load(dirname($directory).'/schema.php');
+            $component = ComponentDefinition::fromLayout($type, basename($directory), $typeSchemas[$type], $this->load($file), $directory);
+            $components[$component->key] = $component;
+        }
+
+        foreach (glob($this->path.'/*/*/schema.php') ?: [] as $file) {
+            $component = ComponentDefinition::fromSchema(basename(dirname($file, 2)), basename(dirname($file)), $this->load($file), dirname($file));
             $components[$component->key] = $component;
         }
 
@@ -160,5 +198,19 @@ final class ComponentRegistry
         });
 
         return $components;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function load(string $file): array
+    {
+        $schema = require $file;
+
+        if (! is_array($schema)) {
+            throw new InvalidArgumentException("Component file [{$file}] must return an array.");
+        }
+
+        return $schema;
     }
 }

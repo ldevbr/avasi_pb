@@ -4,11 +4,12 @@ namespace App\PageBuilder;
 
 use App\Models\Page;
 use App\Models\Site;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Turns the blocks of a version into HTML: each block inside its wrapper
  * (anchor id, spacing, visibility, color variables), then the full document
- * with the site theme. Unknown components are skipped.
+ * with the site theme. Blocks of unknown components are skipped and logged.
  */
 final class PageRenderer
 {
@@ -22,9 +23,15 @@ final class PageRenderer
         $html = '';
 
         foreach ($blocks as $block) {
+            if ($block['hidden'] ?? false) {
+                continue;
+            }
+
             $component = $this->registry->find((string) ($block['component'] ?? ''));
 
-            if ($component === null || ($block['hidden'] ?? false)) {
+            if ($component === null) {
+                Log::warning('page-builder.unknown-component', ['component' => (string) ($block['component'] ?? ''), 'block' => (string) ($block['id'] ?? '')]);
+
                 continue;
             }
 
