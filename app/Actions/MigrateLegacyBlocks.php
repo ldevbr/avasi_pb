@@ -10,6 +10,7 @@ use App\PageBuilder\LegacyBlockMapper;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 /**
  * Moves the blocks of the old component catalog to the layouts of their
@@ -122,7 +123,8 @@ class MigrateLegacyBlocks
     }
 
     /**
-     * Writes what is about to change and returns the file path.
+     * Writes what is about to change and returns the file path; throws
+     * (before anything changes) when the file cannot be written.
      *
      * @param  list<array{PageVersion, list<mixed>}>  $versions
      * @param  list<array{SavedBlock, array<string, mixed>}>  $saved
@@ -132,7 +134,7 @@ class MigrateLegacyBlocks
     {
         $path = self::BACKUP_FOLDER.'/'.now()->format('Y-m-d_His_u').'.json';
 
-        Storage::disk('local')->put($path, (string) json_encode([
+        $written = Storage::disk('local')->put($path, json_encode([
             'versions' => array_map(fn (array $pair): array => [
                 'id' => $pair[0]->getKey(),
                 'blocks' => $pair[0]->getOriginal('blocks'),
@@ -149,7 +151,11 @@ class MigrateLegacyBlocks
                 'reviewed_by' => $review->reviewed_by,
                 'reviewed_at' => $review->reviewed_at?->toIso8601String(),
             ])->values()->all(),
-        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+
+        if ($written !== true) {
+            throw new RuntimeException("Could not write the migration backup [{$path}]; nothing was changed.");
+        }
 
         return $path;
     }

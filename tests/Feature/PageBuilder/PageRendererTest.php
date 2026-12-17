@@ -75,6 +75,19 @@ class PageRendererTest extends TestCase
         Log::shouldHaveReceived('warning')->once()->with('page-builder.unknown-component', ['component' => 'removed.component', 'block' => 'x1']);
     }
 
+    public function test_logo_without_a_picture_shows_its_name(): void
+    {
+        $site = $this->site();
+        $logos = ['data' => ['logos' => [['logo' => ['path' => null, 'alt' => 'ACME Ltda']], ['logo' => ['path' => null, 'alt' => null]]]]];
+
+        foreach (['social-proof.logo-row', 'social-proof.logo-grid', 'social-proof.logos-stats'] as $key) {
+            $block = $this->block($key, $logos);
+            $block['data']['logos'] = $logos['data']['logos'];
+
+            $this->assertStringContainsString('ACME Ltda', $this->render($site, [$block]), $key);
+        }
+    }
+
     public function test_mobile_only_and_desktop_only_visibility(): void
     {
         $desktopOnly = $this->block('cta.band', ['visibility' => ['mobile' => false]]);

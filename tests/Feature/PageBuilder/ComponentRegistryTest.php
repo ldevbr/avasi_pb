@@ -243,4 +243,28 @@ class ComponentRegistryTest extends TestCase
 
         app(ComponentRegistry::class)->all();
     }
+
+    #[DataProvider('componentKeys')]
+    public function test_only_the_elements_the_layout_uses_change_the_page(string $key): void
+    {
+        $site = Site::factory()->create();
+        app(CurrentAccount::class)->set($site->account);
+        $component = app(ComponentRegistry::class)->get($key);
+        $block = BlockData::create($component);
+
+        foreach ($component->fields as $name => $field) {
+            if ($field['type'] === 'image') {
+                $block['data'][$name] = ['path' => "sites/{$site->id}/images/{$name}.png", 'alt' => 'Imagem'];
+            }
+        }
+
+        $allOn = array_fill_keys(array_keys($component->elements), true);
+        $render = fn (array $elements): string => app(PageRenderer::class)->renderBlock($component, ['elements' => $elements] + $block, RenderContext::forSite($site));
+
+        foreach (array_keys($component->elements) as $element) {
+            $changes = $render($allOn) !== $render([...$allOn, $element => false]);
+
+            $this->assertSame($component->usesElement($element), $changes, "Element [{$element}] of [{$key}]");
+        }
+    }
 }

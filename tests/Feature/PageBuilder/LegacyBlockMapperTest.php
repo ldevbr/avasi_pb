@@ -162,4 +162,20 @@ class LegacyBlockMapperTest extends TestCase
         $this->assertTrue($mapper->needsMigration($this->legacyBlock('hero.kit-01', [])));
         $this->assertFalse($mapper->needsMigration($this->legacyBlock('hero.center', [])));
     }
+
+    public function test_cleared_optional_texts_stay_empty(): void
+    {
+        $result = app(LegacyBlockMapper::class)->map($this->legacyBlock('hero.centered', ['badge' => null, 'title' => 'T', 'subtitle' => null]));
+
+        $this->assertNull($result['block']['data']['badge']);
+        $this->assertNull($result['block']['data']['subtitle']);
+        $this->assertSame([], $result['dropped']);
+    }
+
+    public function test_emptied_list_switches_its_element_off(): void
+    {
+        $result = app(LegacyBlockMapper::class)->map($this->legacyBlock('cta.kit-01', ['title' => 'T', 'items' => []], ['elements' => ['items' => true]]));
+
+        $this->assertFalse($result['block']['elements']['items']);
+    }
 }

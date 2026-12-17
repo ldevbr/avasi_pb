@@ -11,9 +11,12 @@ use App\Models\PageVersion;
 use App\Models\SavedBlock;
 use App\PageBuilder\BlockData;
 use App\PageBuilder\ComponentRegistry;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Mockery;
+use RuntimeException;
 use Tests\Concerns\CreatesPages;
 use Tests\TestCase;
 
@@ -139,5 +142,20 @@ class MigrateLegacyBlocksTest extends TestCase
 
         $this->assertSame('faq.accordion-list', $block['component']);
         $this->assertSame($block, BlockData::validate(app(ComponentRegistry::class)->get('faq.accordion-list'), $block, $page->site));
+    }
+
+    public function test_migration_stops_when_the_backup_cannot_be_written(): void
+    {
+        $page = $this->pageWith(draft: [$this->faqBlock()]);
+        $disk = Mockery::mock(Filesystem::class);
+        $disk->shouldReceive('put')->andReturnFalse();
+        Storage::shouldReceive('disk')->with('local')->andReturn($disk);
+
+        try {
+            app(MigrateLegacyBlocks::class)->handle();
+            $this->fail('The migration ran without a backup.');
+        } catch (RuntimeException) {
+            $this->assertSame('faq.accordion', $this->variantOf($page)->draftVersion->blocks[0]['component']);
+        }
     }
 }

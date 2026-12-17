@@ -116,6 +116,8 @@ final class LegacyBlockMapper
     /**
      * The block rebuilt on its target layout (call only when `targetKey()`
      * is not null), and the names of the filled fields that did not fit.
+     * Emptied optional fields stay empty; an emptied list keeps the sample
+     * items but switches its element off.
      *
      * @param  array<string, mixed>  $block
      * @return array{block: array<string, mixed>, target: string, dropped: list<string>}
@@ -145,6 +147,23 @@ final class LegacyBlockMapper
 
         foreach ($data as $name => $value) {
             $field = $component->fields[$name] ?? null;
+
+            if ($field !== null && $value === null && self::isNullable($field)) {
+                $copied[$name] = null;
+
+                continue;
+            }
+
+            if ($field !== null && $field['type'] === 'repeater' && $value === []) {
+                $element = self::elementOf($component, (string) $name);
+
+                if ($element !== null) {
+                    $elements[$element] = false;
+                }
+
+                continue;
+            }
+
             $converted = $field === null ? null : self::convert($field, $value);
 
             if ($converted !== null) {
@@ -267,6 +286,35 @@ final class LegacyBlockMapper
             'path' => $image['path'] ?? null,
             'alt' => filled($alt) ? $alt : ($logo['name'] ?? null),
         ];
+    }
+
+    /**
+     * Whether an emptied value of `$field` stays empty (instead of getting
+     * the sample default): optional texts, images, links, menus and forms.
+     *
+     * @param  array<string, mixed>  $field
+     */
+    private static function isNullable(array $field): bool
+    {
+        return match ($field['type']) {
+            'text', 'textarea' => ! ($field['required'] ?? false),
+            'image', 'link', 'menu', 'form' => true,
+            default => false,
+        };
+    }
+
+    /**
+     * The on/off element of `$component` that shows the field `$name`.
+     */
+    private static function elementOf(ComponentDefinition $component, string $name): ?string
+    {
+        foreach ($component->elements as $element => $definition) {
+            if (in_array($name, $definition['fields'], true)) {
+                return $element;
+            }
+        }
+
+        return null;
     }
 
     private static function hasImage(mixed $value): bool
