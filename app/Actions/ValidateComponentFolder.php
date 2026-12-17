@@ -15,7 +15,8 @@ use Throwable;
 
 /**
  * Checks one component folder the way the platform will use it: it sits in
- * `{components}/{category}/{name}`, the schema loads, every translation key
+ * `{components}/{category}/{name}`, the schema loads (a layout folder with
+ * `layout.php` loads with its type schema), every translation key
  * exists in all locales, the Blade view compiles, has nothing unsafe and
  * renders with the default content. Used by `components:validate`, mainly
  * on the folders written by the component operator.
@@ -118,8 +119,38 @@ class ValidateComponentFolder
      */
     private function loadDefinition(string $directory, string $category, string $name, ?array &$errors): ?ComponentDefinition
     {
-        $file = "{$directory}/schema.php";
+        $isLayout = is_file("{$directory}/layout.php");
 
+        if ($isLayout && ! is_file(dirname($directory).'/schema.php')) {
+            $errors = [__('components.commands.errors.missing_type_schema')];
+
+            return null;
+        }
+
+        $schema = $this->loadFile($isLayout ? dirname($directory).'/schema.php' : "{$directory}/schema.php", $errors);
+        $layout = $isLayout && $schema !== null ? $this->loadFile("{$directory}/layout.php", $errors) : null;
+
+        if ($schema === null || ($isLayout && $layout === null)) {
+            return null;
+        }
+
+        try {
+            return $isLayout
+                ? ComponentDefinition::fromLayout($category, $name, $schema, $layout, $directory)
+                : ComponentDefinition::fromSchema($category, $name, $schema, $directory);
+        } catch (Throwable $exception) {
+            $errors = [__('components.commands.errors.invalid_schema', ['message' => $exception->getMessage()])];
+
+            return null;
+        }
+    }
+
+    /**
+     * @param  list<string>|null  $errors
+     * @return array<string, mixed>|null
+     */
+    private function loadFile(string $file, ?array &$errors): ?array
+    {
         if (! is_file($file)) {
             $errors = [__('components.commands.errors.missing_schema')];
 
@@ -140,13 +171,7 @@ class ValidateComponentFolder
             return null;
         }
 
-        try {
-            return ComponentDefinition::fromSchema($category, $name, $schema, $directory);
-        } catch (Throwable $exception) {
-            $errors = [__('components.commands.errors.invalid_schema', ['message' => $exception->getMessage()])];
-
-            return null;
-        }
+        return $schema;
     }
 
     /**
@@ -155,6 +180,10 @@ class ValidateComponentFolder
     private function missingTranslations(ComponentDefinition $component): array
     {
         $keys = [$component->labelKey, ...array_map(fn (string $tag): string => "components.tags.{$tag}", $component->tags)];
+
+        if ($component->descriptionKey !== null) {
+            $keys[] = $component->descriptionKey;
+        }
 
         foreach ($component->elements as $element) {
             $keys[] = $element['label'];
