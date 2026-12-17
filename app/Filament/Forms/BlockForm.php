@@ -50,7 +50,9 @@ final class BlockForm
         $context = ['site' => $site, 'anchors' => self::anchorOptions($blocks, $blockId)];
         $elementOfField = [];
 
-        foreach ($component->elements as $element => $definition) {
+        $elements = array_filter($component->elements, fn (string $element): bool => $component->usesElement($element), ARRAY_FILTER_USE_KEY);
+
+        foreach ($elements as $element => $definition) {
             foreach ($definition['fields'] as $field) {
                 $elementOfField[$field] = $element;
             }
@@ -59,6 +61,10 @@ final class BlockForm
         $fields = [];
 
         foreach ($component->fields as $name => $field) {
+            if (! $component->usesField($name)) {
+                continue;
+            }
+
             $input = self::field($name, $field, $context);
 
             if (isset($elementOfField[$name])) {
@@ -75,13 +81,13 @@ final class BlockForm
                 ->schema([Group::make($fields)->statePath('data')]),
         ];
 
-        if ($component->elements !== []) {
+        if ($elements !== []) {
             $sections[] = Section::make(fn (): string => __('editor.sections.elements'))
                 ->compact()
                 ->schema([Group::make(array_map(
                     fn (string $element, array $definition): Checkbox => Checkbox::make($element)->label(fn (): string => __($definition['label']))->live(),
-                    array_keys($component->elements),
-                    $component->elements,
+                    array_keys($elements),
+                    $elements,
                 ))->statePath('elements')]);
         }
 
@@ -164,7 +170,10 @@ final class BlockForm
     }
 
     /**
-     * Block changes (for UpdateBlock) from the form state.
+     * Block changes (for UpdateBlock) from the form state. Only the fields
+     * in the state are sent (the layout shows them and their element is on;
+     * hidden fields are not dehydrated): UpdateBlock merges them, so the
+     * values of the others stay in the block.
      *
      * @param  array<string, mixed>  $state
      * @return array<string, mixed>
@@ -174,7 +183,9 @@ final class BlockForm
         $data = [];
 
         foreach ($component->fields as $name => $field) {
-            $data[$name] = self::stateToValue($field, $state['data'][$name] ?? null);
+            if ($component->usesField($name) && array_key_exists($name, (array) ($state['data'] ?? []))) {
+                $data[$name] = self::stateToValue($field, $state['data'][$name]);
+            }
         }
 
         $colors = [];

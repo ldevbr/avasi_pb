@@ -52,13 +52,13 @@ class ValidateComponentsCommandTest extends TestCase
     {
         $this->useComponentFixtures();
         $this->makeComponent('hero.broken', $schema, $view);
-        $this->makeComponent('hero.fine');
+        $this->makeComponent('faq.fine');
 
         $exitCode = Artisan::call('components:validate', ['--json' => true]);
         $results = collect(json_decode(Artisan::output(), true))->keyBy('key');
 
         $this->assertSame(1, $exitCode);
-        $this->assertSame([], $results['hero.fine']['errors']);
+        $this->assertSame([], $results['faq.fine']['errors']);
         $this->assertNotEmpty($results['hero.broken']['errors']);
         $this->assertStringStartsWith(rtrim(__($messageKey, $replace), '.'), $results['hero.broken']['errors'][0]);
     }
@@ -80,5 +80,52 @@ class ValidateComponentsCommandTest extends TestCase
         $this->artisan('components:validate', ['path' => "{$root}/faq"])
             ->expectsOutputToContain(__('components.commands.nothing_found', ['path' => "{$root}/faq"]))
             ->assertFailed();
+    }
+
+    public function test_a_valid_layout_folder_passes(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $folder = $this->makeLayout('hero.fresh', ['description' => 'components.items.hero_center', 'uses' => ['title']]);
+
+        $this->artisan('components:validate', ['path' => $folder])
+            ->expectsOutputToContain('hero.fresh')
+            ->expectsOutputToContain(__('components.commands.summary', ['valid' => 1, 'invalid' => 0]))
+            ->assertSuccessful();
+    }
+
+    public function test_layout_without_the_type_schema_fails(): void
+    {
+        $this->useComponentFixtures();
+        $folder = $this->makeLayout('hero.orphan');
+
+        Artisan::call('components:validate', ['path' => $folder, '--json' => true]);
+        $results = json_decode(Artisan::output(), true);
+
+        $this->assertSame([__('components.commands.errors.missing_type_schema')], $results[0]['errors']);
+    }
+
+    public function test_layout_with_a_missing_description_translation_fails(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $folder = $this->makeLayout('hero.nodesc', ['description' => 'components.descriptions.hero_missing_key']);
+
+        Artisan::call('components:validate', ['path' => $folder, '--json' => true]);
+        $results = json_decode(Artisan::output(), true);
+
+        $this->assertContains(__('components.commands.errors.missing_translation', ['key' => 'components.descriptions.hero_missing_key', 'locale' => 'pt_BR']), $results[0]['errors']);
+    }
+
+    public function test_layout_declaring_fields_fails_as_an_invalid_schema(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero');
+        $folder = $this->makeLayout('hero.fields', ['fields' => []]);
+
+        Artisan::call('components:validate', ['path' => $folder, '--json' => true]);
+        $results = json_decode(Artisan::output(), true);
+
+        $this->assertStringStartsWith(rtrim(__('components.commands.errors.invalid_schema', ['message' => '']), '.'), $results[0]['errors'][0]);
     }
 }

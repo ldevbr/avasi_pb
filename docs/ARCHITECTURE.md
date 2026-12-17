@@ -66,21 +66,29 @@ Novos grupos: `sites`, `domains`, `pages`, `forms`, `leads`, `menus`, `themes`, 
 * Editor de página: página Filament customizada em tela cheia (`EditPageVariant`), com Livewire. Estado salvo por Actions (`SaveDraftVersion`, `PublishVersion`, `AddBlock`, `MoveBlock`, `UpdateBlockData`...).
 * Loja de componentes: modal Livewire alimentado pelo registro de componentes.
 
-## Registro de componentes (blocos)
-* Cada componente = schema PHP + view Blade. Proposta: `app/PageBuilder/Components/<Categoria>/<Nome>Component.php` (schema: campos, tipos, limites, elementos opcionais, slots de cor, defaults, categoria, tags) e `resources/views/page-builder/components/<categoria>/<nome>.blade.php`. **Pasta nova: confirmar com o dono antes de criar** (regra do kit).
-* Registro por descoberta (sem `match`/mapa manual). O formulário do Filament, a validação e (fase 2) as ferramentas MCP são gerados a partir do schema. Rótulos do schema são chaves de tradução.
+## Registro de componentes (blocos): tipos e layouts
+* O catálogo é feito de **tipos** (as categorias: `navigation`, `hero`, `benefits`, `social-proof`, `testimonials`, `pricing`, `faq`, `cta`, `form`, `footer`) e **layouts**. Cada tipo tem **um** schema de campos em `resources/views/page-builder/components/{tipo}/schema.php` (campos, elementos liga/desliga, slots de cor, espaçamento); cada layout é uma pasta `{tipo}/{layout}/` com `layout.php` + `view.blade.php` (+ miniaturas opcionais). A chave do bloco é `tipo.layout` (ex.: `hero.split-right`).
+* `layout.php` traz rótulo e descrição (chaves `components.items.*` e `components.descriptions.*`; a descrição diz para que o layout serve e é mostrada e buscada na loja), tags, `uses` (campos e elementos que o layout mostra) e pode trocar só padrões: `elements` (liga/desliga padrão), `colors` (token de slots do tipo), `spacing`, `status` (`review`). Um layout nunca declara campos: campo novo entra no schema do tipo como opcional e os outros layouts o ignoram. Evite trocar o padrão de um elemento que o layout não usa (trocar de layout mantém o estado dos elementos).
+* `ComponentRegistry` descobre as pastas e monta um `ComponentDefinition` por layout (`fromLayout()`); uma pasta no formato antigo (com `schema.php` próprio) falha ao carregar o catálogo. Validação, normalização, cores e elementos ficam em `BlockData`.
+* Como todos os layouts de um tipo leem o mesmo schema, "Trocar layout" dentro do tipo não perde nada. O painel do bloco (`BlockForm`) mostra só o que está em `uses` e envia só os campos presentes no estado do formulário (campos escondidos não são enviados e continuam no bloco).
+* Peças compartilhadas das views em `resources/views/page-builder/partials/` (`heading`, `actions`, `brand`, `nav-links`, `nav-toggle`, `check-list`, `logos`, `person`, `accordion`, `footer-links`, `lead-form`, `image`, `button`) sobre a camada `pb-*` de `resources/css/site.css`. As classes novas de uma view só entram no CSS público depois de `npm run build`.
+* `components:validate` valida cada pasta de layout (schema do tipo + `layout.php`, traduções, Blade, trechos proibidos e render com o conteúdo padrão). `/teste/componentes/{chaves}` (só local, sobre o site de `components:audit-site`) renderiza vários layouts juntos para conferência visual.
 * Blocos ligados a dados guardam só `menu_id`/`form_id`.
-* Miniaturas da loja geradas por job (render do componente com dados default + screenshot) e salvas no `s3-public`.
-* Biblioteca inicial própria (~40–60 componentes). O repositório `components-shuffle` serve só de referência de estrutura; não copiar componentes de bibliotecas licenciadas de terceiros.
+* Layouts são design próprio; nenhum markup copiado de bibliotecas de terceiros.
+
+### Migração do catálogo antigo
+* `MigrateBlocksToLayoutsSeeder` (à mão: `php artisan db:seed --class=MigrateBlocksToLayoutsSeeder --force`; fora do `DatabaseSeeder`) chama `MigrateLegacyBlocks`: todo bloco cuja chave não é um layout (versões em qualquer status e `saved_blocks`) vai para o layout do seu tipo (`LegacyBlockMapper`: sucessores fixos dos 12 componentes feitos à mão, regra por conteúdo para os gerados, campos copiados pelo nome quando cabem no schema) e as aprovações (`component_reviews`) de chaves fora do catálogo são removidas. Cada execução que muda algo grava um backup em `storage/app/private/block-migrations/`; rodar de novo não muda nada. Chave de tipo desconhecido fica como está e aparece no relatório.
+* `RestoreLegacyBlocksSeeder` devolve o backup mais recente (ou o indicado na variável de ambiente `PB_MIGRATION_BACKUP` do comando): blocos, `updated_at` e aprovações. Para voltar ao catálogo antigo: `git revert` do commit que removeu as pastas, deploy, e esse seeder.
+* `PageRenderer` registra em log (`page-builder.unknown-component`) todo bloco pulado por componente desconhecido.
 
 ## JSON de uma versão
 ```json
-{"blocks":[{"id":"uuid","component":"hero.image-right","hidden":false,"visibility":{"desktop":true,"mobile":true},
-  "elements":{"badge":true,"subtitle":true,"image":true,"secondaryButton":false},
+{"blocks":[{"id":"uuid","component":"hero.split-right","hidden":false,"visibility":{"desktop":true,"mobile":true},
+  "elements":{"badge":true,"subtitle":true,"image":true,"secondary_button":false},
   "colors":{"background":{"token":"bg"},"button_bg":{"hex":"#16A34A"}},
   "spacing":"md","data":{"title":"...","subtitle":"...","button":{"text":"...","link":{"type":"anchor","target":"form"}},"image":{"media_id":123}}}]}
 ```
-Validação contra o schema do componente em toda escrita (Action).
+Validação contra o schema do tipo em toda escrita (Action). `data` guarda os campos de todo o tipo, inclusive os que o layout atual não mostra.
 
 ## Tema e cores (Tailwind 4)
 * Tokens do site em `site_themes`; o PHP gera o bloco `:root { --c-primary: R G B; ... }` por site.
@@ -129,25 +137,10 @@ Validação contra o schema do componente em toda escrita (Action).
 Jobs: `VerifyDomainDns`, `RenderComponentThumbnail`, `PublishScheduledVersions`, `AggregatePageStats`, `DeliverLeadWebhook`, `SearchCreatives`, `SyncAdsAccountCreatives`, `ImportContextFromUrl`.
 
 ## Operador de componentes (projeto Python separado)
-> **Não implementar agora e não neste repositório.** É um projeto à parte, para depois das fundações. Está aqui só como referência do contrato que os componentes vão seguir.
-
-Evolução do protótipo `components-shuffle` (scripts `test.py`/`test2.py` e a conversão manual de 15 componentes Flex). Foco atual: **só automatizar componentes**; scraping e demais tarefas ficam para depois.
-* **Entrada:** componentes HTML/Tailwind que já temos (pasta `old/` do protótipo). Não buscar nada externamente.
-* **Saída:** arquivos no repositório Laravel (os blocos do Filament exigem arquivos): por componente, uma pasta com `view.blade.php` + `schema.php` (contrato a definir). Uma fábrica genérica no Laravel monta o `Block` do Filament a partir do schema e o registro é por descoberta: sem classe de Block por componente e sem `match`.
-* **Pipeline:**
-  1. Parse do HTML como árvore (lxml/selectolax), limpeza de scripts e atributos perigosos.
-  2. Cores fixas → tokens do tema (mapa determinístico de classes Tailwind; IA só para casos ambíguos).
-  3. Marcas, logos e imagens → placeholders neutros/genéricos.
-  4. Extração do schema com posição de cada nó editável: textos, links/botões, imagens (`alt`), grupos repetidos detectados por semelhança de estrutura (não só `ul/li`) → `@foreach`; elementos opcionais → `@if`.
-  5. Grava `view.blade.php` + `schema.php` (valores padrão escapados corretamente).
-  6. `sail artisan components:validate` (compila o Blade, valida o schema).
-  7. Playwright abre a rota local de prévia assinada com **tema neutro**, tira print desktop/mobile → miniatura da loja.
-  8. Revisão humana pelo diff no git e commit.
-* **Correções em relação ao protótipo:** passar os dados ao componente corretamente (o `v-bind` do `show.blade.php` antigo não é Blade e fazia tudo renderizar com valores padrão); escapar apóstrofos nos defaults (ParseError em 3 views antigas); nada de Tailwind via CDN nem classes montadas dinamicamente; textos via i18n; não versionar `venv/` nem `old/`.
-* Stack: Python 3, Playwright, lxml/selectolax, Pillow, cliente de LLM. CLI (`operator import`, `operator thumbs`), rodando na máquina de desenvolvimento ao lado do Sail.
+O operador gerava um componente por pasta a partir de kits de terceiros; esse formato foi substituído por tipos e layouts e as pastas geradas foram removidas. Se voltar a ser usado, a saída passa a ser uma pasta de layout (`layout.php` + `view.blade.php`, lendo o schema do tipo) com `'status' => 'review'`, validada por `components:validate`; as rotas de prévia neutra assinada (`components:preview-urls`) continuam para as miniaturas.
 
 ## Fase 2 (não implementar agora)
-* Servidor MCP remoto com OAuth por conta, ferramentas geradas a partir do schema dos componentes; MCP Apps para formulário + prévia.
+* Servidor MCP remoto com OAuth por conta, ferramentas geradas a partir dos schemas dos tipos (a IA escolhe tipo e layout pela descrição e preenche os campos); MCP Apps para formulário + prévia.
 * Otimizador e cobrança por créditos: ver `PRODUCT.md`.
 
 ## Ordem sugerida de implementação

@@ -25,8 +25,8 @@ class ScheduleVersionTest extends TestCase
     public function test_scheduled_snapshot_goes_live_when_its_time_comes(): void
     {
         $this->travelTo('2026-12-10 10:00:00');
-        $blocks = [$this->makeBlock('hero.centered', ['data' => ['title' => 'Black Friday']])];
-        $page = $this->pageWith(draft: $blocks, published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Antes']])]);
+        $blocks = [$this->makeBlock('hero.center', ['data' => ['title' => 'Black Friday']])];
+        $page = $this->pageWith(draft: $blocks, published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Antes']])]);
 
         app(ScheduleVersion::class)->handle($this->variantOf($page), Carbon::parse('2026-12-10 12:00:00'));
 
@@ -45,10 +45,10 @@ class ScheduleVersionTest extends TestCase
     public function test_draft_edited_after_scheduling_stays_as_pending_changes(): void
     {
         $this->travelTo('2026-12-10 10:00:00');
-        $page = $this->pageWith(draft: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Agendado']])]);
+        $page = $this->pageWith(draft: [$this->makeBlock('hero.center', ['data' => ['title' => 'Agendado']])]);
         app(ScheduleVersion::class)->handle($this->variantOf($page), Carbon::parse('2026-12-10 11:00:00'));
         $draft = $this->variantOf($page)->draftVersion;
-        $draft->update(['blocks' => [$this->makeBlock('hero.centered', ['data' => ['title' => 'Editado depois']])]]);
+        $draft->update(['blocks' => [$this->makeBlock('hero.center', ['data' => ['title' => 'Editado depois']])]]);
 
         $this->travelTo('2026-12-10 11:01:00');
         (new PublishScheduledVersions)->handle();

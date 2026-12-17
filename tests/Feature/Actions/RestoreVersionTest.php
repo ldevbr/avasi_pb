@@ -14,9 +14,9 @@ class RestoreVersionTest extends TestCase
 
     public function test_brings_an_old_version_back_into_the_draft_without_publishing(): void
     {
-        $page = $this->pageWith(draft: null, published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Atual']])]);
+        $page = $this->pageWith(draft: null, published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Atual']])]);
         $old = PageVersion::factory()->for($this->variantOf($page), 'variant')->archived()
-            ->withBlocks([$this->makeBlock('hero.centered', ['data' => ['title' => 'Antiga']])])->create();
+            ->withBlocks([$this->makeBlock('hero.center', ['data' => ['title' => 'Antiga']])])->create();
 
         app(RestoreVersion::class)->handle($old);
 

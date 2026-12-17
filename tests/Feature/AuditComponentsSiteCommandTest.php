@@ -31,7 +31,7 @@ class AuditComponentsSiteCommandTest extends TestCase
             }
         }
 
-        $block = (new SampleContent($site))->block(app(ComponentRegistry::class)->get('navigation.simple'));
+        $block = (new SampleContent($site))->block(app(ComponentRegistry::class)->get('navigation.bar'));
         $this->assertSame([$site->name, $menus[0]], [$block['data']['brand'], $block['data']['menu']]);
         $this->assertStringStartsWith(SampleContent::imagePath($site, 'logo-'), $block['data']['logo']['path']);
         $this->assertNotContains(false, $block['elements']);

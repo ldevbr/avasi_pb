@@ -27,7 +27,7 @@ class ManagePageVariantsTest extends TestCase
         $this->seed(RoleAndPermissionSeeder::class);
         $customer = User::factory()->create();
         $account = app(CreateAccountForUser::class)->handle($customer, 'Conta da Ana');
-        $page = $this->pageWith(draft: [$this->makeBlock('hero.centered')], published: [], site: Site::factory()->for($account)->create());
+        $page = $this->pageWith(draft: [$this->makeBlock('hero.center')], published: [], site: Site::factory()->for($account)->create());
         app(CurrentAccount::class)->clear();
         $this->actingAs($customer);
 
@@ -53,7 +53,7 @@ class ManagePageVariantsTest extends TestCase
         $variants = $page->variants()->get();
         $this->assertSame(['A', 'B'], $variants->pluck('key')->all());
         $this->assertSame([50, 50], $variants->pluck('weight')->all());
-        $this->assertSame('hero.centered', $variants[1]->draftVersion->blocks[0]['component']);
+        $this->assertSame('hero.center', $variants[1]->draftVersion->blocks[0]['component']);
         $this->assertSame(PageDeliveryMode::Ab, $page->refresh()->delivery_mode);
     }
 

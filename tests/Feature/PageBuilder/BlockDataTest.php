@@ -18,7 +18,7 @@ class BlockDataTest extends TestCase
 
     private function hero(): array
     {
-        return BlockData::create(app(ComponentRegistry::class)->get('hero.image-right'));
+        return BlockData::create(app(ComponentRegistry::class)->get('hero.split-right'));
     }
 
     private function site(): Site
@@ -37,7 +37,7 @@ class BlockDataTest extends TestCase
     private function errors(array $block, Site $site): array
     {
         try {
-            BlockData::validate(app(ComponentRegistry::class)->get('hero.image-right'), $block, $site);
+            BlockData::validate(app(ComponentRegistry::class)->get('hero.split-right'), $block, $site);
 
             return [];
         } catch (ValidationException $exception) {
@@ -52,7 +52,7 @@ class BlockDataTest extends TestCase
         $block['malicious'] = true;
         $block['colors'] = ['background' => ['hex' => 'url(javascript:alert(1))'], 'heading' => ['token' => 'primary'], 'unknown' => ['hex' => '#000000']];
 
-        $normalized = BlockData::normalize(app(ComponentRegistry::class)->get('hero.image-right'), $block);
+        $normalized = BlockData::normalize(app(ComponentRegistry::class)->get('hero.split-right'), $block);
 
         $this->assertArrayNotHasKey('onclick', $normalized['data']);
         $this->assertArrayNotHasKey('malicious', $normalized);

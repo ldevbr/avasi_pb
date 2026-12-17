@@ -14,12 +14,12 @@ class UnpublishPageTest extends TestCase
 
     public function test_takes_the_page_off_the_air_and_keeps_the_draft(): void
     {
-        $page = $this->pageWith(draft: [$this->makeBlock('hero.centered')], published: [$this->makeBlock('cta.banner')]);
+        $page = $this->pageWith(draft: [$this->makeBlock('hero.center')], published: [$this->makeBlock('cta.band')]);
 
         app(UnpublishPage::class)->handle($page);
 
         $this->assertSame(PageState::Draft, $page->refresh()->state());
         $this->assertNull($this->variantOf($page)->publishedVersion);
-        $this->assertSame(['hero.centered'], $this->draftComponents($page));
+        $this->assertSame(['hero.center'], $this->draftComponents($page));
     }
 }

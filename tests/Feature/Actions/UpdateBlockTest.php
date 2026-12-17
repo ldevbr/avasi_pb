@@ -14,7 +14,7 @@ class UpdateBlockTest extends TestCase
 
     public function test_merges_content_elements_colors_and_appearance(): void
     {
-        $hero = $this->makeBlock('hero.centered');
+        $hero = $this->makeBlock('hero.center');
         $page = $this->pageWith(draft: [$hero]);
 
         app(UpdateBlock::class)->handle($this->variantOf($page), $hero['id'], [
@@ -36,7 +36,7 @@ class UpdateBlockTest extends TestCase
 
     public function test_resetting_a_color_slot_returns_to_the_theme_default(): void
     {
-        $hero = $this->makeBlock('hero.centered', ['colors' => ['background' => ['hex' => '#000000']]]);
+        $hero = $this->makeBlock('hero.center', ['colors' => ['background' => ['hex' => '#000000']]]);
         $page = $this->pageWith(draft: [$hero]);
 
         app(UpdateBlock::class)->handle($this->variantOf($page), $hero['id'], ['colors' => ['background' => null]]);
@@ -46,7 +46,7 @@ class UpdateBlockTest extends TestCase
 
     public function test_invalid_content_is_rejected_and_the_draft_is_unchanged(): void
     {
-        $hero = $this->makeBlock('hero.centered');
+        $hero = $this->makeBlock('hero.center');
         $page = $this->pageWith(draft: [$hero]);
 
         try {

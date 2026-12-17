@@ -14,6 +14,7 @@ use App\PageBuilder\PageRenderer;
 use App\PageBuilder\RenderContext;
 use App\Support\CurrentAccount;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -41,7 +42,7 @@ class PageRendererTest extends TestCase
 
     public function test_block_colors_become_css_variables_from_tokens_or_custom_hex(): void
     {
-        $block = $this->block('hero.centered', ['colors' => ['button_bg' => ['hex' => '#16a34a'], 'heading' => ['token' => 'secondary']]]);
+        $block = $this->block('hero.center', ['colors' => ['button_bg' => ['hex' => '#16a34a'], 'heading' => ['token' => 'secondary']]]);
 
         $html = $this->render($this->site(), [$block]);
 
@@ -52,9 +53,9 @@ class PageRendererTest extends TestCase
 
     public function test_hidden_blocks_and_unknown_components_are_skipped(): void
     {
-        $hidden = $this->block('hero.centered', ['hidden' => true, 'data' => ['title' => 'Oculto']]);
+        $hidden = $this->block('hero.center', ['hidden' => true, 'data' => ['title' => 'Oculto']]);
         $unknown = ['id' => 'x1', 'component' => 'removed.component', 'data' => ['title' => 'Sumiu']];
-        $visible = $this->block('cta.banner', ['data' => ['title' => 'Visível']]);
+        $visible = $this->block('cta.band', ['data' => ['title' => 'Visível']]);
 
         $html = $this->render($this->site(), [$hidden, $unknown, $visible]);
 
@@ -63,10 +64,34 @@ class PageRendererTest extends TestCase
         $this->assertStringContainsString('Visível', $html);
     }
 
+    public function test_unknown_component_is_logged_but_a_hidden_one_is_not(): void
+    {
+        Log::spy();
+        $unknown = ['id' => 'x1', 'component' => 'removed.component', 'data' => ['title' => 'Sumiu']];
+        $hiddenUnknown = ['id' => 'x2', 'component' => 'removed.other', 'hidden' => true, 'data' => []];
+
+        $this->render($this->site(), [$unknown, $hiddenUnknown]);
+
+        Log::shouldHaveReceived('warning')->once()->with('page-builder.unknown-component', ['component' => 'removed.component', 'block' => 'x1']);
+    }
+
+    public function test_logo_without_a_picture_shows_its_name(): void
+    {
+        $site = $this->site();
+        $logos = ['data' => ['logos' => [['logo' => ['path' => null, 'alt' => 'ACME Ltda']], ['logo' => ['path' => null, 'alt' => null]]]]];
+
+        foreach (['social-proof.logo-row', 'social-proof.logo-grid', 'social-proof.logos-stats'] as $key) {
+            $block = $this->block($key, $logos);
+            $block['data']['logos'] = $logos['data']['logos'];
+
+            $this->assertStringContainsString('ACME Ltda', $this->render($site, [$block]), $key);
+        }
+    }
+
     public function test_mobile_only_and_desktop_only_visibility(): void
     {
-        $desktopOnly = $this->block('cta.banner', ['visibility' => ['mobile' => false]]);
-        $mobileOnly = $this->block('faq.accordion', ['visibility' => ['desktop' => false]]);
+        $desktopOnly = $this->block('cta.band', ['visibility' => ['mobile' => false]]);
+        $mobileOnly = $this->block('faq.accordion-list', ['visibility' => ['desktop' => false]]);
 
         $html = $this->render($this->site(), [$desktopOnly, $mobileOnly]);
 
@@ -76,7 +101,7 @@ class PageRendererTest extends TestCase
 
     public function test_customer_text_is_escaped(): void
     {
-        $block = $this->block('hero.centered', ['data' => ['title' => '<img src=x onerror=alert(1)>']]);
+        $block = $this->block('hero.center', ['data' => ['title' => '<img src=x onerror=alert(1)>']]);
 
         $html = $this->render($this->site(), [$block]);
 
@@ -89,12 +114,12 @@ class PageRendererTest extends TestCase
         $site = $this->site();
         $offer = Page::factory()->for($site)->create(['path' => '/oferta']);
         $home = Page::factory()->for($site)->home()->create(['path' => '/inicio']);
-        $faq = $this->block('faq.accordion');
-        $hero = $this->block('hero.centered', ['elements' => ['secondary_button' => true], 'data' => [
+        $faq = $this->block('faq.accordion-list');
+        $hero = $this->block('hero.center', ['elements' => ['secondary_button' => true], 'data' => [
             'button' => ['text' => 'Ver oferta', 'link' => ['type' => 'page', 'target' => $offer->id]],
             'secondary_button' => ['text' => 'Dúvidas', 'link' => ['type' => 'anchor', 'target' => $faq['id']]],
         ]]);
-        $cta = $this->block('cta.banner', ['data' => ['button' => ['text' => 'Início', 'link' => ['type' => 'page', 'target' => $home->id]]]]);
+        $cta = $this->block('cta.band', ['data' => ['button' => ['text' => 'Início', 'link' => ['type' => 'page', 'target' => $home->id]]]]);
 
         $html = $this->render($site, [$hero, $faq, $cta]);
 
@@ -128,7 +153,7 @@ class PageRendererTest extends TestCase
             ['label' => 'Depoimentos', 'link_type' => 'anchor', 'anchor' => 'depoimentos'],
         ]);
 
-        $html = $this->render($site, [$this->block('navigation.simple', ['data' => ['menu' => $menu->id]])]);
+        $html = $this->render($site, [$this->block('navigation.bar', ['data' => ['menu' => $menu->id]])]);
 
         $this->assertStringContainsString('href="/oferta"', $html);
         $this->assertStringContainsString('href="#depoimentos"', $html);
@@ -142,7 +167,7 @@ class PageRendererTest extends TestCase
         $empty = app(CreateMenu::class)->handle($site, 'Principal');
 
         foreach ([null, $empty->id] as $menu) {
-            $html = $this->render($site, [$this->block('navigation.simple', ['data' => ['menu' => $menu]])]);
+            $html = $this->render($site, [$this->block('navigation.bar', ['data' => ['menu' => $menu]])]);
 
             $this->assertStringContainsString(__('components.samples.menu_1'), $html);
             $this->assertStringContainsString(__('components.samples.menu_4'), $html);
@@ -155,8 +180,8 @@ class PageRendererTest extends TestCase
         $site = $this->site();
         $frame = 'class="pb-frame pb-media aspect-[4/3] w-full" data-pb-image="photo"';
 
-        $placeholder = $this->render($site, [$this->block('hero.image-right')]);
-        $picture = $this->render($site, [$this->block('hero.image-right', ['data' => ['image' => ['path' => 'sites/1/images/foto.jpg', 'alt' => 'Foto']]])]);
+        $placeholder = $this->render($site, [$this->block('hero.split-right')]);
+        $picture = $this->render($site, [$this->block('hero.split-right', ['data' => ['image' => ['path' => 'sites/1/images/foto.jpg', 'alt' => 'Foto']]])]);
 
         $this->assertStringContainsString($frame, $placeholder);
         $this->assertStringContainsString('class="pb-placeholder"', $placeholder);
@@ -171,7 +196,7 @@ class PageRendererTest extends TestCase
         $form = app(CreateForm::class)->handle($site, 'Matrícula');
         $page = Page::factory()->for($site)->create();
 
-        $html = app(PageRenderer::class)->renderDocument($site, $page, [$this->block('form.simple', ['data' => ['form' => $form->id]])], RenderContext::forSite($site, page: $page));
+        $html = app(PageRenderer::class)->renderDocument($site, $page, [$this->block('form.card', ['data' => ['form' => $form->id]])], RenderContext::forSite($site, page: $page));
 
         $this->assertStringContainsString('action="/_pb/forms/'.$form->id.'"', $html);
         $this->assertStringContainsString('name="email"', $html);

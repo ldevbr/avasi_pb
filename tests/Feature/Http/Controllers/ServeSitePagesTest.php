@@ -36,8 +36,8 @@ class ServeSitePagesTest extends TestCase
     {
         $site = $this->siteOn('loja-ana.com.br');
         $this->pageWith(
-            draft: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Rascunho secreto']])],
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'No ar']])],
+            draft: [$this->makeBlock('hero.center', ['data' => ['title' => 'Rascunho secreto']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'No ar']])],
             site: $site,
             attributes: ['is_home' => true, 'path' => '/inicio', 'title' => 'Início'],
         );
@@ -54,7 +54,7 @@ class ServeSitePagesTest extends TestCase
     {
         $site = $this->siteOn('loja-ana.com.br');
         $this->pageWith(draft: null, published: [], site: $site, attributes: ['is_home' => true, 'path' => '/inicio']);
-        $this->pageWith(draft: null, published: [$this->makeBlock('cta.banner', ['data' => ['title' => 'Oferta especial']])], site: $site, attributes: ['path' => '/oferta']);
+        $this->pageWith(draft: null, published: [$this->makeBlock('cta.band', ['data' => ['title' => 'Oferta especial']])], site: $site, attributes: ['path' => '/oferta']);
 
         $this->get('http://loja-ana.com.br/oferta')->assertOk()->assertSee('Oferta especial');
         $this->get('http://loja-ana.com.br/inicio?utm_source=ig')->assertMovedPermanently()->assertRedirect('http://loja-ana.com.br/?utm_source=ig');
@@ -66,14 +66,14 @@ class ServeSitePagesTest extends TestCase
         $site = $this->siteOn('loja-ana.com.br');
         $fallback = $this->pageWith(
             draft: null,
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Conteúdo alternativo']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Conteúdo alternativo']])],
             site: $site,
             attributes: ['path' => '/alternativa', 'delivery_mode' => PageDeliveryMode::Ab],
         );
         $profile = DeliveryProfile::create(['name' => 'Campanha', 'required_query_params' => ['campaign']]);
         $page = $this->pageWith(
             draft: null,
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Oferta exclusiva']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Oferta exclusiva']])],
             site: $site,
             attributes: ['path' => '/oferta', 'delivery_profile_id' => $profile->id, 'fallback_page_id' => $fallback->id],
         );
@@ -126,13 +126,13 @@ class ServeSitePagesTest extends TestCase
         $site = $this->siteOn('loja-ana.com.br');
         $page = $this->pageWith(
             draft: null,
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Conteúdo Brasil']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Conteúdo Brasil']])],
             site: $site,
             attributes: ['is_home' => true],
         );
         $fallback = $this->pageWith(
             draft: null,
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Conteúdo internacional']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Conteúdo internacional']])],
             site: $site,
         );
         $profile = DeliveryProfile::create(['name' => 'Brasil', 'allowed_countries' => ['BR']]);
@@ -181,8 +181,8 @@ class ServeSitePagesTest extends TestCase
     public function test_unpublished_pages_are_not_served(): void
     {
         $site = $this->siteOn('loja-ana.com.br');
-        $this->pageWith(draft: [$this->makeBlock('hero.centered')], site: $site, attributes: ['is_home' => true]);
-        $this->pageWith(draft: [$this->makeBlock('hero.centered')], site: $site, attributes: ['path' => '/vip']);
+        $this->pageWith(draft: [$this->makeBlock('hero.center')], site: $site, attributes: ['is_home' => true]);
+        $this->pageWith(draft: [$this->makeBlock('hero.center')], site: $site, attributes: ['path' => '/vip']);
 
         $this->get('http://loja-ana.com.br/')->assertOk()->assertSee(__('delivery.under_construction'));
         $this->get('http://loja-ana.com.br/vip')->assertNotFound();
@@ -203,7 +203,7 @@ class ServeSitePagesTest extends TestCase
     public function test_theme_changes_reach_published_pages_without_republishing(): void
     {
         $site = $this->siteOn('loja-ana.com.br');
-        $this->pageWith(draft: null, published: [$this->makeBlock('cta.banner')], site: $site, attributes: ['is_home' => true]);
+        $this->pageWith(draft: null, published: [$this->makeBlock('cta.band')], site: $site, attributes: ['is_home' => true]);
         $this->get('http://loja-ana.com.br/')->assertSee('--c-primary: 79 70 229;', false);
 
         SiteTheme::query()->create(['site_id' => $site->id, 'tokens' => ['colors' => ['primary' => '#16A34A']]]);
@@ -215,7 +215,7 @@ class ServeSitePagesTest extends TestCase
     {
         $this->withoutDefer();
         $site = $this->siteOn('loja-ana.com.br');
-        $page = $this->pageWith(draft: null, published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Variante A']])], site: $site, attributes: ['is_home' => true, 'delivery_mode' => PageDeliveryMode::Ab, 'sticky_days' => 30]);
+        $page = $this->pageWith(draft: null, published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Variante A']])], site: $site, attributes: ['is_home' => true, 'delivery_mode' => PageDeliveryMode::Ab, 'sticky_days' => 30]);
         $variant = $this->variantOf($page);
 
         $response = $this->get('http://loja-ana.com.br/', ['User-Agent' => 'Mozilla/5.0 (Macintosh)']);
@@ -239,14 +239,14 @@ class ServeSitePagesTest extends TestCase
         $site = $this->siteOn('loja-ana.com.br');
         $page = $this->pageWith(
             draft: null,
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Variante padrão']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Variante padrão']])],
             site: $site,
             attributes: ['is_home' => true],
         );
         $a = $this->variantOf($page);
         $b = PageVariant::factory()->for($page)->create(['key' => 'B']);
         PageVersion::factory()->for($b, 'variant')->published()->withBlocks([
-            $this->makeBlock('hero.centered', ['data' => ['title' => 'Variante campanha']]),
+            $this->makeBlock('hero.center', ['data' => ['title' => 'Variante campanha']]),
         ])->create();
         $profile = DeliveryProfile::create(['name' => 'Campanha', 'required_query_params' => ['campaign']]);
         $page->forceFill(['delivery_profile_id' => $profile->id, 'matched_variant_id' => $b->id, 'fallback_variant_id' => $a->id])->save();

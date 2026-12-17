@@ -36,7 +36,7 @@ class CreatePageTest extends TestCase
         $this->assertSame('A', $variant->key);
         $draft = $variant->versions()->sole();
         $this->assertSame(PageVersionStatus::Draft, $draft->status);
-        $this->assertSame(['navigation.simple', 'footer.simple'], array_column($draft->blocks, 'component'));
+        $this->assertSame(['navigation.bar', 'footer.standard'], array_column($draft->blocks, 'component'));
         $this->assertSame('Loja da Ana', $draft->blocks[0]['data']['brand']);
     }
 
@@ -80,7 +80,7 @@ class CreatePageTest extends TestCase
 
     public function test_copies_the_current_content_of_a_source_page(): void
     {
-        $source = $this->pageWith(draft: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Copiar']])]);
+        $source = $this->pageWith(draft: [$this->makeBlock('hero.center', ['data' => ['title' => 'Copiar']])]);
 
         $copy = app(CreatePage::class)->handle($source->site, 'copia', 'Cópia', $source);
 

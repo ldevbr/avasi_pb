@@ -8,7 +8,9 @@
 * **Variante:** uma versão do conteúdo de uma página (A, B, C...).
 * **Versão:** snapshot do conteúdo de uma variante (rascunho ou publicada).
 * **Bloco:** instância de um componente dentro de uma versão, com seus dados.
-* **Componente:** tipo de bloco do catálogo (ex.: "Hero · imagem à direita"), com schema de campos e view.
+* **Componente:** um layout de um tipo do catálogo, chave `tipo.layout` (ex.: `hero.split-right`, "Hero · imagem à direita").
+* **Tipo:** categoria do catálogo (hero, benefícios, preços...) com um único schema de campos; todos os seus layouts leem esse schema.
+* **Layout:** o visual de um tipo (uma view). Trocar de layout dentro do tipo mantém todo o conteúdo. Não confundir com **Variante** (versão A/B de uma página).
 * **Componente salvo da conta:** bloco pré-configurado salvo pelo cliente para reutilizar.
 * **Tema:** tokens visuais do site (cores, fontes, raio, escala).
 * **Menu:** lista hierárquica de links do site, usada por blocos de navegação/rodapé.

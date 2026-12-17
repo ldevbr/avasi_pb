@@ -17,8 +17,8 @@ class PublishVersionTest extends TestCase
     public function test_draft_goes_live_and_the_previous_version_moves_to_the_history(): void
     {
         $page = $this->pageWith(
-            draft: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Novo']])],
-            published: [$this->makeBlock('hero.centered', ['data' => ['title' => 'Antigo']])],
+            draft: [$this->makeBlock('hero.center', ['data' => ['title' => 'Novo']])],
+            published: [$this->makeBlock('hero.center', ['data' => ['title' => 'Antigo']])],
         );
         $actor = User::factory()->create();
 
