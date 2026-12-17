@@ -24,7 +24,7 @@
 
             return pool
                 .filter((item) => this.category === 'all' || item.category === this.category)
-                .filter((item) => term === '' || (item.label + ' ' + item.tags.join(' ')).toLowerCase().includes(term))
+                .filter((item) => term === '' || (item.label + ' ' + (item.description ?? '') + ' ' + item.tags.join(' ')).toLowerCase().includes(term))
         },
         get heading() {
             const category = this.catalog.categories.find((category) => category.key === this.category)
@@ -112,6 +112,9 @@
                                     <x-filament::badge color="warning" size="sm" class="shrink-0">{{ __('components.store.in_review') }}</x-filament::badge>
                                 </template>
                             </div>
+                            <template x-if="item.description">
+                                <p class="text-xs leading-snug text-gray-500 dark:text-gray-400" x-text="item.description"></p>
+                            </template>
                             <div class="flex flex-wrap gap-1">
                                 <template x-for="tag in item.tags" x-bind:key="tag">
                                     <span class="rounded-md bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-white/10 dark:text-gray-300" x-text="tag"></span>

@@ -6,4 +6,5 @@ return [
     'tags' => ['image', 'colored'],
     'uses' => ['badge', 'title', 'title_highlight', 'subtitle', 'button', 'secondary_button', 'background', 'note'],
     'colors' => ['background' => 'text', 'heading' => 'bg', 'text' => 'bg', 'accent' => 'bg'],
+    'elements' => ['background' => true],
 ];

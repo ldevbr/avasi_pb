@@ -32,4 +32,22 @@ class ReplaceBlockComponentTest extends TestCase
         $this->assertSame('sm', $block['spacing']);
         $this->assertArrayNotHasKey('image', $block['data']);
     }
+
+    public function test_switching_layouts_of_the_same_type_keeps_every_field(): void
+    {
+        $hero = $this->makeBlock('hero.split-right', [
+            'data' => ['title' => 'Título', 'image' => ['path' => 'sites/1/images/foto.jpg', 'alt' => 'Foto'], 'items' => [['text' => 'Um'], ['text' => 'Dois']]],
+            'elements' => ['items' => true, 'image' => true],
+        ]);
+        $page = $this->pageWith(draft: [$hero]);
+
+        $block = app(ReplaceBlockComponent::class)->handle($this->variantOf($page), $hero['id'], 'hero.center');
+        $back = app(ReplaceBlockComponent::class)->handle($this->variantOf($page), $hero['id'], 'hero.split-left');
+
+        $this->assertSame('hero.center', $block['component']);
+        $this->assertSame($hero['data'], $block['data']);
+        $this->assertSame($hero['data'], $back['data']);
+        $this->assertTrue($back['elements']['items']);
+        $this->assertTrue($back['elements']['image']);
+    }
 }

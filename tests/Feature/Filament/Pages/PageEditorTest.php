@@ -16,11 +16,12 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\Concerns\CreatesPages;
+use Tests\Concerns\MakesComponentFixtures;
 use Tests\TestCase;
 
 class PageEditorTest extends TestCase
 {
-    use CreatesPages, LazilyRefreshDatabase;
+    use CreatesPages, LazilyRefreshDatabase, MakesComponentFixtures;
 
     private User $customer;
 
@@ -138,6 +139,52 @@ class PageEditorTest extends TestCase
         $block = $this->variantOf($page)->draftVersion->blocks[0];
         $this->assertSame('hero.centered', $block['component']);
         $this->assertSame('Mantido', $block['data']['title']);
+    }
+
+    public function test_panel_shows_only_what_the_layout_uses_and_keeps_the_rest(): void
+    {
+        $hero = $this->makeBlock('hero.center');
+        $hero['data']['items'] = [['text' => 'Item guardado']];
+        $page = $this->customerPage([$hero]);
+
+        $this->editor($page)
+            ->assertFormFieldExists('data.title', 'blockForm')
+            ->assertFormFieldDoesNotExist('data.items', 'blockForm')
+            ->assertFormFieldDoesNotExist('data.image.path', 'blockForm')
+            ->set('blockData.data.title', 'Novo título')
+            ->assertHasNoErrors();
+
+        $block = $this->variantOf($page)->draftVersion->blocks[0];
+        $this->assertSame('Novo título', $block['data']['title']);
+        $this->assertSame([['text' => 'Item guardado']], $block['data']['items']);
+    }
+
+    public function test_field_of_an_element_the_layout_does_not_show_stays_visible(): void
+    {
+        $this->useComponentFixtures();
+        $this->makeType('hero', [
+            'fields' => [
+                'title' => ['type' => 'text', 'label' => 'components.fields.title', 'default' => 'components.samples.hero_title'],
+                'photo' => ['type' => 'image', 'label' => 'components.fields.image'],
+            ],
+            'elements' => ['show_photo' => ['label' => 'components.elements.image', 'default' => false, 'fields' => ['photo']]],
+        ]);
+        $this->makeLayout('hero.photo', ['uses' => ['title', 'photo']]);
+        $page = $this->customerPage([$this->makeBlock('hero.photo')]);
+
+        $this->editor($page)
+            ->assertFormFieldIsVisible('data.photo.path', 'blockForm')
+            ->assertFormFieldDoesNotExist('elements.show_photo', 'blockForm');
+    }
+
+    public function test_store_lists_layouts_with_their_description_and_no_legacy_component(): void
+    {
+        $page = $this->customerPage([$this->makeBlock('hero.center')]);
+
+        $catalog = collect($this->editor($page)->instance()->storeCatalog()['components'])->keyBy('key');
+
+        $this->assertSame(__('components.descriptions.hero_center'), $catalog['hero.center']['description']);
+        $this->assertFalse($catalog->has('hero.centered'));
     }
 
     public function test_publish_puts_the_draft_on_the_air(): void

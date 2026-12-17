@@ -69,6 +69,7 @@ class ComponentLibrary extends Page
             'components' => collect($registry->all())->map(fn (ComponentDefinition $component): array => [
                 'key' => $component->key,
                 'label' => $component->label(),
+                'description' => $component->description(),
                 'category' => $component->category,
                 'tags' => $component->tagLabels(),
                 'preview' => route('components.preview', ['component' => $component->key]),
