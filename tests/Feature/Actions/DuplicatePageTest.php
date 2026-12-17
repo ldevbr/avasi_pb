@@ -13,7 +13,7 @@ class DuplicatePageTest extends TestCase
 
     public function test_copy_gets_the_next_free_path_and_a_marked_title(): void
     {
-        $page = $this->pageWith(draft: [$this->makeBlock('hero.centered')], attributes: ['path' => '/oferta', 'title' => 'Oferta']);
+        $page = $this->pageWith(draft: [$this->makeBlock('hero.center')], attributes: ['path' => '/oferta', 'title' => 'Oferta']);
         $this->pageWith(site: $page->site, attributes: ['path' => '/oferta-2']);
 
         $copy = app(DuplicatePage::class)->handle($page);
@@ -21,6 +21,6 @@ class DuplicatePageTest extends TestCase
         $this->assertSame('/oferta-3', $copy->path);
         $this->assertSame('Oferta '.__('pages.copy_suffix'), $copy->title);
         $this->assertFalse($copy->is_home);
-        $this->assertSame(['hero.centered'], $this->draftComponents($copy));
+        $this->assertSame(['hero.center'], $this->draftComponents($copy));
     }
 }

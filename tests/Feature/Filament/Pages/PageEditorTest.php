@@ -49,8 +49,8 @@ class PageEditorTest extends TestCase
 
     public function test_opens_full_screen_with_the_first_block_selected(): void
     {
-        $navigation = $this->makeBlock('navigation.simple');
-        $page = $this->customerPage([$navigation, $this->makeBlock('footer.simple')]);
+        $navigation = $this->makeBlock('navigation.bar');
+        $page = $this->customerPage([$navigation, $this->makeBlock('footer.standard')]);
 
         $this->get(PageEditor::getUrl(['record' => $page]))
             ->assertOk()
@@ -61,12 +61,12 @@ class PageEditorTest extends TestCase
 
         $this->editor($page)
             ->assertSet('selectedBlockId', $navigation['id'])
-            ->assertSee(__('components.items.navigation_simple'));
+            ->assertSee(__('components.items.navigation_bar'));
     }
 
     public function test_editing_a_field_saves_the_draft(): void
     {
-        $hero = $this->makeBlock('hero.centered');
+        $hero = $this->makeBlock('hero.center');
         $page = $this->customerPage([$hero]);
 
         $this->editor($page)
@@ -79,7 +79,7 @@ class PageEditorTest extends TestCase
     public function test_uploaded_image_is_stored_in_the_site_folder_and_saved_in_the_draft(): void
     {
         Storage::fake('s3-public');
-        $page = $this->customerPage([$this->makeBlock('hero.image-right')]);
+        $page = $this->customerPage([$this->makeBlock('hero.split-right')]);
 
         $this->editor($page)
             ->set('blockData.data.image.path', UploadedFile::fake()->image('retrato.jpg', 900, 1300))
@@ -92,7 +92,7 @@ class PageEditorTest extends TestCase
 
     public function test_custom_block_color_is_saved_and_reset_to_the_theme(): void
     {
-        $hero = $this->makeBlock('hero.centered');
+        $hero = $this->makeBlock('hero.center');
         $page = $this->customerPage([$hero]);
 
         $editor = $this->editor($page)
@@ -108,36 +108,36 @@ class PageEditorTest extends TestCase
 
     public function test_structure_operations_change_the_draft(): void
     {
-        $navigation = $this->makeBlock('navigation.simple');
-        $footer = $this->makeBlock('footer.simple');
+        $navigation = $this->makeBlock('navigation.bar');
+        $footer = $this->makeBlock('footer.standard');
         $page = $this->customerPage([$navigation, $footer]);
 
         $editor = $this->editor($page)
-            ->call('addComponent', 'hero.centered')
+            ->call('addComponent', 'hero.center')
             ->assertNotified();
-        $this->assertSame(['navigation.simple', 'hero.centered', 'footer.simple'], $this->draftComponents($page));
+        $this->assertSame(['navigation.bar', 'hero.center', 'footer.standard'], $this->draftComponents($page));
 
         $heroId = $this->variantOf($page)->draftVersion->blocks[1]['id'];
         $editor->assertSet('selectedBlockId', $heroId)
             ->call('moveBlock', $heroId, -1)
             ->call('duplicateBlock', $heroId)
             ->call('toggleHidden', $heroId);
-        $this->assertSame(['hero.centered', 'hero.centered', 'navigation.simple', 'footer.simple'], $this->draftComponents($page));
+        $this->assertSame(['hero.center', 'hero.center', 'navigation.bar', 'footer.standard'], $this->draftComponents($page));
         $this->assertTrue($this->variantOf($page)->draftVersion->blocks[0]['hidden']);
 
         $editor->callAction(TestAction::make('removeBlock')->arguments(['block' => $heroId]));
-        $this->assertSame(['hero.centered', 'navigation.simple', 'footer.simple'], $this->draftComponents($page));
+        $this->assertSame(['hero.center', 'navigation.bar', 'footer.standard'], $this->draftComponents($page));
     }
 
     public function test_change_layout_keeps_the_content(): void
     {
-        $hero = $this->makeBlock('hero.image-right', ['data' => ['title' => 'Mantido']]);
+        $hero = $this->makeBlock('hero.split-right', ['data' => ['title' => 'Mantido']]);
         $page = $this->customerPage([$hero]);
 
-        $this->editor($page)->call('replaceComponent', 'hero.centered');
+        $this->editor($page)->call('replaceComponent', 'hero.center');
 
         $block = $this->variantOf($page)->draftVersion->blocks[0];
-        $this->assertSame('hero.centered', $block['component']);
+        $this->assertSame('hero.center', $block['component']);
         $this->assertSame('Mantido', $block['data']['title']);
     }
 
@@ -204,7 +204,7 @@ class PageEditorTest extends TestCase
 
     public function test_publish_puts_the_draft_on_the_air(): void
     {
-        $page = $this->customerPage([$this->makeBlock('hero.centered')]);
+        $page = $this->customerPage([$this->makeBlock('hero.center')]);
 
         $this->editor($page)
             ->callAction('publish', data: ['when' => 'now', 'note' => 'Primeira versão'])
@@ -218,14 +218,14 @@ class PageEditorTest extends TestCase
 
     public function test_saved_block_goes_to_the_account_library(): void
     {
-        $hero = $this->makeBlock('hero.centered');
+        $hero = $this->makeBlock('hero.center');
         $page = $this->customerPage([$hero]);
 
         $this->editor($page)
             ->callAction(TestAction::make('saveBlock')->arguments(['block' => $hero['id']]), data: ['name' => 'Hero da oferta'])
             ->assertHasNoFormErrors();
 
-        $this->assertDatabaseHas('saved_blocks', ['name' => 'Hero da oferta', 'component' => 'hero.centered', 'account_id' => $page->account_id]);
+        $this->assertDatabaseHas('saved_blocks', ['name' => 'Hero da oferta', 'component' => 'hero.center', 'account_id' => $page->account_id]);
     }
 
     public function test_pages_of_another_account_are_not_found(): void

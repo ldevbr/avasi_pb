@@ -16,11 +16,10 @@ use InvalidArgumentException;
  * - `status`: optional, `review` keeps a generated component out of the
  *   store until someone approves it (removes the line).
  *
- * A layout (`{type}/{layout}/layout.php`) is built by `fromLayout()`: the
- * fields come from the type schema (`{type}/schema.php`) and the layout
- * only adds its label, description, tags, the fields and elements it shows
- * (`uses`) and new defaults. A folder with its own `schema.php` is the old
- * format (`fromSchema()`, `legacy`): it still renders, outside the store.
+ * Each component is a layout (`{type}/{layout}/layout.php`) built by
+ * `fromLayout()`: the fields come from the type schema (`{type}/schema.php`)
+ * and the layout only adds its label, description, tags, the fields and
+ * elements it shows (`uses`) and new defaults.
  *
  * The folder may also hold `thumbnail.webp` and `thumbnail-mobile.webp`,
  * screenshots used by the store instead of a live preview.
@@ -58,21 +57,9 @@ final readonly class ComponentDefinition
         public string $spacing,
         public string $status = self::STATUS_PUBLISHED,
         public array $thumbnails = [],
-        public bool $legacy = false,
         public ?string $descriptionKey = null,
         public ?array $uses = null,
     ) {}
-
-    /**
-     * A component in the old format: one folder with its own schema.
-     *
-     * @param  array<string, mixed>  $schema
-     * @param  string|null  $directory  the component folder, to find its thumbnails
-     */
-    public static function fromSchema(string $category, string $name, array $schema, ?string $directory = null): self
-    {
-        return self::build($category, $name, $schema, $directory, legacy: true);
-    }
 
     /**
      * A layout of `$type`: the type schema's fields with the layout's label,
@@ -145,7 +132,7 @@ final readonly class ComponentDefinition
      * @param  array<string, mixed>  $schema
      * @param  list<string>|null  $uses
      */
-    private static function build(string $category, string $name, array $schema, ?string $directory, bool $legacy = false, ?string $descriptionKey = null, ?array $uses = null): self
+    private static function build(string $category, string $name, array $schema, ?string $directory, ?string $descriptionKey = null, ?array $uses = null): self
     {
         $key = "{$category}.{$name}";
 
@@ -203,7 +190,6 @@ final readonly class ComponentDefinition
             spacing: in_array($schema['spacing'] ?? null, BlockData::SPACINGS, true) ? $schema['spacing'] : 'md',
             status: $status,
             thumbnails: $thumbnails,
-            legacy: $legacy,
             descriptionKey: $descriptionKey,
             uses: $uses,
         );

@@ -68,16 +68,13 @@ final class LegacyBlockMapper
     public function __construct(private readonly ComponentRegistry $registry) {}
 
     /**
-     * Whether the block's component is not a layout of the catalog (old
-     * format, or a key that no longer exists).
+     * Whether the block's component is not a layout of the catalog.
      *
      * @param  array<string, mixed>  $block
      */
     public function needsMigration(array $block): bool
     {
-        $component = $this->registry->allIncludingReview()[(string) ($block['component'] ?? '')] ?? null;
-
-        return $component === null || $component->legacy;
+        return ! isset($this->registry->allIncludingReview()[(string) ($block['component'] ?? '')]);
     }
 
     /**

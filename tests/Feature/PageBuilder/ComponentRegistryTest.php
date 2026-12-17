@@ -10,6 +10,7 @@ use App\PageBuilder\RenderContext;
 use App\Support\CurrentAccount;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\MakesComponentFixtures;
@@ -29,7 +30,7 @@ class ComponentRegistryTest extends TestCase
     {
         $keys = [];
 
-        foreach (glob(dirname(__DIR__, 3).'/resources/views/page-builder/components/*/*/{schema,layout}.php', GLOB_BRACE) as $file) {
+        foreach (glob(dirname(__DIR__, 3).'/resources/views/page-builder/components/*/*/layout.php') as $file) {
             $key = basename(dirname($file, 2)).'.'.basename(dirname($file));
             $keys[$key] = [$key];
         }
@@ -38,21 +39,16 @@ class ComponentRegistryTest extends TestCase
     }
 
     /**
-     * What the folder of `$key` declares: the old per-folder schema, or the
-     * type schema plus the layout file.
+     * What the layout `$key` declares: its type schema plus its layout file.
      *
      * @return array<string, mixed>
      */
     private static function declared(string $key): array
     {
-        [$category, $name] = explode('.', $key);
+        [$type, $layout] = explode('.', $key);
         $root = dirname(__DIR__, 3).'/resources/views/page-builder/components';
 
-        if (is_file("{$root}/{$category}/{$name}/layout.php")) {
-            return [...require "{$root}/{$category}/schema.php", ...require "{$root}/{$category}/{$name}/layout.php"];
-        }
-
-        return require "{$root}/{$category}/{$name}/schema.php";
+        return [...require "{$root}/{$type}/schema.php", ...require "{$root}/{$type}/{$layout}/layout.php"];
     }
 
     /**
@@ -163,15 +159,14 @@ class ComponentRegistryTest extends TestCase
     {
         $this->useComponentFixtures();
         $this->makeType('hero');
-        $this->makeLayout('hero.a', ['description' => 'components.items.hero_centered']);
+        $this->makeLayout('hero.a', ['description' => 'components.items.hero_center']);
         $this->makeLayout('hero.b');
         $registry = app(ComponentRegistry::class);
 
         $this->assertSame(['hero.a', 'hero.b'], array_keys($registry->all()));
         $this->assertSame(['title', 'subtitle'], array_keys($registry->get('hero.b')->fields));
-        $this->assertFalse($registry->get('hero.a')->legacy);
         $this->assertSame('page-builder.components.hero.a.view', $registry->get('hero.a')->view());
-        $this->assertSame(__('components.items.hero_centered'), $registry->get('hero.a')->description());
+        $this->assertSame(__('components.items.hero_center'), $registry->get('hero.a')->description());
         $this->assertNull($registry->get('hero.b')->description());
         $this->assertSame(['hero.a', 'hero.b'], array_keys($registry->layoutsOf('hero')));
     }
@@ -236,30 +231,16 @@ class ComponentRegistryTest extends TestCase
         app(ComponentRegistry::class)->all();
     }
 
-    public function test_folder_with_layout_and_old_schema_fails(): void
+    public function test_folder_in_the_old_format_fails(): void
     {
-        $this->useComponentFixtures();
+        $root = $this->useComponentFixtures();
         $this->makeType('hero');
-        $this->makeComponent('hero.mixed');
-        $this->makeLayout('hero.mixed');
+        $this->makeLayout('hero.new');
+        File::ensureDirectoryExists("{$root}/hero/old");
+        File::put("{$root}/hero/old/schema.php", '<?php return [];');
 
         $this->expectException(InvalidArgumentException::class);
 
         app(ComponentRegistry::class)->all();
-    }
-
-    public function test_legacy_component_renders_but_stays_out_of_the_store(): void
-    {
-        $this->useComponentFixtures();
-        $this->makeType('hero');
-        $this->makeLayout('hero.new');
-        $this->makeComponent('hero.old');
-        $registry = app(ComponentRegistry::class);
-
-        $this->assertTrue($registry->find('hero.old')->legacy);
-        $this->assertSame(['hero.new'], array_keys($registry->all()));
-        $this->assertSame(['hero.new'], array_keys($registry->layoutsOf('hero')));
-        $this->assertSame(['hero' => 1], $registry->categoryCounts());
-        $this->assertSame(['hero.new', 'hero.old'], array_keys($registry->allIncludingReview()));
     }
 }

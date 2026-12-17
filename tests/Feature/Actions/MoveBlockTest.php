@@ -13,19 +13,19 @@ class MoveBlockTest extends TestCase
 
     public function test_moves_blocks_up_and_down_and_stops_at_the_edges(): void
     {
-        $navigation = $this->makeBlock('navigation.simple');
-        $hero = $this->makeBlock('hero.centered');
-        $footer = $this->makeBlock('footer.simple');
+        $navigation = $this->makeBlock('navigation.bar');
+        $hero = $this->makeBlock('hero.center');
+        $footer = $this->makeBlock('footer.standard');
         $page = $this->pageWith(draft: [$navigation, $hero, $footer]);
         $variant = $this->variantOf($page);
 
         app(MoveBlock::class)->handle($variant, $hero['id'], -1);
-        $this->assertSame(['hero.centered', 'navigation.simple', 'footer.simple'], $this->draftComponents($page));
+        $this->assertSame(['hero.center', 'navigation.bar', 'footer.standard'], $this->draftComponents($page));
 
         app(MoveBlock::class)->handle($variant, $hero['id'], -1);
-        $this->assertSame(['hero.centered', 'navigation.simple', 'footer.simple'], $this->draftComponents($page));
+        $this->assertSame(['hero.center', 'navigation.bar', 'footer.standard'], $this->draftComponents($page));
 
         app(MoveBlock::class)->handle($variant, $navigation['id'], 1);
-        $this->assertSame(['hero.centered', 'footer.simple', 'navigation.simple'], $this->draftComponents($page));
+        $this->assertSame(['hero.center', 'footer.standard', 'navigation.bar'], $this->draftComponents($page));
     }
 }

@@ -40,14 +40,14 @@ class ComponentSnapshotControllerTest extends TestCase
 
     public function test_link_with_a_changed_signature_is_refused(): void
     {
-        $url = $this->signedUrl('hero.centered');
+        $url = $this->signedUrl('hero.center');
 
         $this->get(substr($url, 0, -1).(str_ends_with($url, '0') ? '1' : '0'))->assertForbidden();
     }
 
     public function test_expired_link_is_refused(): void
     {
-        $url = $this->signedUrl('hero.centered');
+        $url = $this->signedUrl('hero.center');
 
         $this->travel(2)->hours();
 

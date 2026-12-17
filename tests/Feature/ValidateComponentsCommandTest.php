@@ -52,13 +52,13 @@ class ValidateComponentsCommandTest extends TestCase
     {
         $this->useComponentFixtures();
         $this->makeComponent('hero.broken', $schema, $view);
-        $this->makeComponent('hero.fine');
+        $this->makeComponent('faq.fine');
 
         $exitCode = Artisan::call('components:validate', ['--json' => true]);
         $results = collect(json_decode(Artisan::output(), true))->keyBy('key');
 
         $this->assertSame(1, $exitCode);
-        $this->assertSame([], $results['hero.fine']['errors']);
+        $this->assertSame([], $results['faq.fine']['errors']);
         $this->assertNotEmpty($results['hero.broken']['errors']);
         $this->assertStringStartsWith(rtrim(__($messageKey, $replace), '.'), $results['hero.broken']['errors'][0]);
     }
@@ -86,7 +86,7 @@ class ValidateComponentsCommandTest extends TestCase
     {
         $this->useComponentFixtures();
         $this->makeType('hero');
-        $folder = $this->makeLayout('hero.fresh', ['description' => 'components.items.hero_centered', 'uses' => ['title']]);
+        $folder = $this->makeLayout('hero.fresh', ['description' => 'components.items.hero_center', 'uses' => ['title']]);
 
         $this->artisan('components:validate', ['path' => $folder])
             ->expectsOutputToContain('hero.fresh')

@@ -14,9 +14,9 @@ use ParseError;
 use Throwable;
 
 /**
- * Checks one component folder the way the platform will use it: it sits in
- * `{components}/{category}/{name}`, the schema loads (a layout folder with
- * `layout.php` loads with its type schema), every translation key
+ * Checks one layout folder the way the platform will use it: it sits in
+ * `{components}/{type}/{layout}`, its `layout.php` loads with the type
+ * schema of the folder above, every translation key
  * exists in all locales, the Blade view compiles, has nothing unsafe and
  * renders with the default content. Used by `components:validate`, mainly
  * on the folders written by the component operator.
@@ -119,25 +119,27 @@ class ValidateComponentFolder
      */
     private function loadDefinition(string $directory, string $category, string $name, ?array &$errors): ?ComponentDefinition
     {
-        $isLayout = is_file("{$directory}/layout.php");
+        if (! is_file("{$directory}/layout.php")) {
+            $errors = [__('components.commands.errors.missing_layout')];
 
-        if ($isLayout && ! is_file(dirname($directory).'/schema.php')) {
+            return null;
+        }
+
+        if (! is_file(dirname($directory).'/schema.php')) {
             $errors = [__('components.commands.errors.missing_type_schema')];
 
             return null;
         }
 
-        $schema = $this->loadFile($isLayout ? dirname($directory).'/schema.php' : "{$directory}/schema.php", $errors);
-        $layout = $isLayout && $schema !== null ? $this->loadFile("{$directory}/layout.php", $errors) : null;
+        $schema = $this->loadFile(dirname($directory).'/schema.php', $errors);
+        $layout = $schema === null ? null : $this->loadFile("{$directory}/layout.php", $errors);
 
-        if ($schema === null || ($isLayout && $layout === null)) {
+        if ($schema === null || $layout === null) {
             return null;
         }
 
         try {
-            return $isLayout
-                ? ComponentDefinition::fromLayout($category, $name, $schema, $layout, $directory)
-                : ComponentDefinition::fromSchema($category, $name, $schema, $directory);
+            return ComponentDefinition::fromLayout($category, $name, $schema, $layout, $directory);
         } catch (Throwable $exception) {
             $errors = [__('components.commands.errors.invalid_schema', ['message' => $exception->getMessage()])];
 

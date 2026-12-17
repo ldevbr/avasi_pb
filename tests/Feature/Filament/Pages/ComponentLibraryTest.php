@@ -36,12 +36,12 @@ class ComponentLibraryTest extends TestCase
         $this->actingAsCustomer();
         $this->useComponentFixtures();
         $this->makeType('hero');
-        $this->makeLayout('hero.split', ['label' => 'components.items.hero_image_right']);
+        $this->makeLayout('hero.split', ['label' => 'components.items.hero_split_right']);
 
         $response = $this->get(ComponentLibrary::getUrl());
 
         $response->assertOk();
-        $response->assertSee(__('components.items.hero_image_right'), false);
+        $response->assertSee(__('components.items.hero_split_right'), false);
         $response->assertSeeInOrder([__('navigation.groups.library'), __('components.library.navigation')]);
     }
 
@@ -50,8 +50,8 @@ class ComponentLibraryTest extends TestCase
         $this->actingAsCustomer();
         $saved = SavedBlock::query()->create([
             'name' => 'Hero BF',
-            'component' => 'hero.centered',
-            'block' => BlockData::create(app(ComponentRegistry::class)->get('hero.centered')),
+            'component' => 'hero.center',
+            'block' => BlockData::create(app(ComponentRegistry::class)->get('hero.center')),
         ]);
 
         Livewire::test(ComponentLibrary::class)

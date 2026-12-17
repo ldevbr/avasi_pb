@@ -27,7 +27,7 @@ class PagePreviewControllerTest extends TestCase
     public function test_owner_previews_the_draft_with_the_editor_selection_script(): void
     {
         $customer = $this->customer();
-        $hero = $this->makeBlock('hero.centered', ['data' => ['title' => 'Ainda em rascunho']]);
+        $hero = $this->makeBlock('hero.center', ['data' => ['title' => 'Ainda em rascunho']]);
         $page = $this->pageWith(draft: [$hero], site: Site::factory()->for($customer->currentAccount())->create());
 
         $response = $this->actingAs($customer)->get(route('pages.preview', ['page' => $page, 'editor' => 1, 'selected' => $hero['id']]));
@@ -41,7 +41,7 @@ class PagePreviewControllerTest extends TestCase
     public function test_pages_of_another_account_are_not_found(): void
     {
         $customer = $this->customer();
-        $foreign = $this->pageWith(draft: [$this->makeBlock('hero.centered')]);
+        $foreign = $this->pageWith(draft: [$this->makeBlock('hero.center')]);
         app(CurrentAccount::class)->clear();
 
         $this->actingAs($customer)->get(route('pages.preview', ['page' => $foreign]))->assertNotFound();
@@ -58,7 +58,7 @@ class PagePreviewControllerTest extends TestCase
     {
         $customer = $this->customer();
 
-        $response = $this->actingAs($customer)->get(route('components.preview', ['component' => 'hero.centered']));
+        $response = $this->actingAs($customer)->get(route('components.preview', ['component' => 'hero.center']));
 
         $response->assertOk();
         $response->assertSee(__('components.samples.hero_title'));
@@ -70,6 +70,6 @@ class PagePreviewControllerTest extends TestCase
         $member = User::factory()->create();
         $this->pageWith();
 
-        $this->actingAs($member)->get(route('components.preview', ['component' => 'hero.centered']))->assertForbidden();
+        $this->actingAs($member)->get(route('components.preview', ['component' => 'hero.center']))->assertForbidden();
     }
 }

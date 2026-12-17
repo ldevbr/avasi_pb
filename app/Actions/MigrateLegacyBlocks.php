@@ -5,7 +5,6 @@ namespace App\Actions;
 use App\Models\ComponentReview;
 use App\Models\PageVersion;
 use App\Models\SavedBlock;
-use App\PageBuilder\ComponentDefinition;
 use App\PageBuilder\ComponentRegistry;
 use App\PageBuilder\LegacyBlockMapper;
 use Illuminate\Database\Eloquent\Collection;
@@ -55,7 +54,7 @@ class MigrateLegacyBlocks
             }
         }
 
-        $catalog = array_keys(array_filter($this->registry->allIncludingReview(), fn (ComponentDefinition $component): bool => ! $component->legacy));
+        $catalog = array_keys($this->registry->allIncludingReview());
         $reviews = ComponentReview::query()->whereNotIn('component', $catalog)->get();
 
         if ($versions === [] && $saved === [] && $reviews->isEmpty()) {
