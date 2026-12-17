@@ -36,7 +36,7 @@ class CreatePageTest extends TestCase
         $this->assertSame('A', $variant->key);
         $draft = $variant->versions()->sole();
         $this->assertSame(PageVersionStatus::Draft, $draft->status);
-        $this->assertSame(['navigation.simple', 'footer.simple'], array_column($draft->blocks, 'component'));
+        $this->assertSame(['navigation.bar', 'footer.standard'], array_column($draft->blocks, 'component'));
         $this->assertSame('Loja da Ana', $draft->blocks[0]['data']['brand']);
     }
 

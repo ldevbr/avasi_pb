@@ -98,8 +98,8 @@ class CreatePage
      */
     private function starterBlocks(Site $site): array
     {
-        $navigation = BlockData::create($this->registry->get('navigation.simple'), $site);
-        $footer = BlockData::create($this->registry->get('footer.simple'), $site);
+        $navigation = BlockData::create($this->registry->get('navigation.bar'), $site);
+        $footer = BlockData::create($this->registry->get('footer.standard'), $site);
         $footer['data']['copyright'] = '© '.now()->year.' '.$site->name;
 
         return [$navigation, $footer];
